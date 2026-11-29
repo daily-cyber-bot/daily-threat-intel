@@ -1,0 +1,149 @@
+{
+  "zpravy": [
+    {
+      "poradi": 1,
+      "titulek": "Nástroje Q-Dir a DesktopOK kompromitovány pro šíření Python RAT",
+      "kategorie": "malware",
+      "zavaznost_skore": 4,
+      "zavaznost_slova": "STŘEDNÍ",
+      "zavaznost_zduvodneni": "+2 Dopad na enterprise software / kritickou infrastrukturu +1 Veřejný PoC exploit +1 Umožňuje Privilege Escalation nebo Lateral Movement (Pozn.: Skóre posouzeno podle přítomnosti škodlivého kodu v oficiálních instalátorech nástrojů využívaných správci sítě)",
+      "aktivne_zneuzivano": true,
+      "cve": [],
+      "zdroje": [
+        {
+          "nazev": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/q-dir-and-desktopok-windows-utilities-compromised-to-push-python-rat/"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "Oficiální distribuční kanály pro správcovské nástroje Q-Dir a DesktopOK byly napadeny a infikovány škodlivým Python RAT malwarem.",
+        "cil": "Windows stanice a IT administrátoři využívající správcovské nástroje Q-Dir a DesktopOK.",
+        "dopad_laici": "Pokud jste nedávno stahovali nebo aktualizovali tyto programy, váš počítač mohl být tajně ovládaný útočníky. Je nutné provést důkladnou kontrolu systému na přítomnost podezřelých procesů."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "Oficiální distribuční kanály pro správcovské nástroje Q-Dir a DesktopOK pro operační systém Windows byly kompromitovány za účelem šíření instalátorů obsahujících Python-based remote access malware. Podle výzkumníků ze společnosti AhnLab jsou trojanizované verze obou softwarových produktů digitálně podepsány certifikátem vydaným jejich legitimním vývojářem. Q-Dir je správce souborů propagovaný jako bezplatná a výkonnější alternativa k výchozímu Průzkumníku Windows, zatímco DesktopOK slouží k ukládání pozic ikon na ploše při změně rozlišení či monitorů. Nástroje vyvinul Nenad Hrg a distribuuje je prostřednictvím webu SoftwareOK. Ačkoliv nejde o mainstreamový software, masivně jej využívají IT profesionálové, pokročilí uživatelé a administrátoři. Následovaly uživatelské stížnosti staré dva týdny, přičemž bezpečnostní centrum ASEC potvrdilo, že instalátory pro oba nástroje byly zmanipulovány a ovlivnily nové stahování i aktualizace již běžících programů. Výzkumníci identifikovali zasažené verze Q-Dir (12.83.0.0, 12.84.0.0 a 12.85.0.0) a DesktopOK (12.82.0.0 a 12.85.0.0), nicméně varují, že uživatelé, kteří aplikaci nedávno instalovali či aktualizovali, by měli své zařízení považovat za potenciálně kompromitované bez ohledu na verzi. Python RAT stažený škodlivým instalátorem registruje naplánovanou úlohu (scheduled task) pro zajištění perzistence na infikovaném zařízení. Malware podporuje spouštění shell příkazů, kódu v jazyce Python, přenos souborů, pořizování snímků obrazovky a sběr systémových informací včetně seznamu bezpečnostních produktů. Obsahuje seznam 1206 procesů antivirů a EDR řešení, které reportuje na C2 server, aby se operátoři vyhnuli detekci.",
+        "jak_to_funguje": "Útočníci zneužili oficiální distribuční cestu vývojáře k dodání trojanizovaných instalátorů podepsaných platným certifikátem, čímž obešli bezpečnostní kontroly operačního systému. Po spuštění instalace se do systému nasadí Python RAT, který si vytvoří naplánovanou úlohu pro perzistenci, skenuje běžící bezpečnostní software na základě rozsáhlé hardcoded černé listiny a komunikuje s C2 serverem.",
+        "mitre": [
+          "T1543.003",
+          "T1059.006",
+          "T1071.001",
+          "T1114"
+        ],
+        "mitigace": [
+          "Ověřit SHA-256 hashe stažených instalátorů oproti oficiálním hodnotám.",
+          "Zkontrolovat přítomnost neznámých Python běhových prostředí a podezřelých naplánovaných úloh v systému.",
+          "Analyzovat síťový provoz na podezřelé externí C2 komunikace."
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "Python RAT",
+          "vysvetleni": "Vzdálený přístupový trojský kůň naprogramovaný v jazyce Python, který útočníkům umožňuje plnou kontrolu nad napadeným systémem."
+        },
+        {
+          "pojem": "EDR",
+          "vysvetleni": "Endpoint Detection and Response - bezpečnostní nástroj pro detekci a reakci na hrozby přímo na koncových zařízeních."
+        },
+        {
+          "pojem": "C2 server",
+          "vysvetleni": "Command and Control server - centrální server ovládaný útočníkem, ze kterého je řízen malware v napadené síti."
+        },
+        {
+          "pojem": "SHA-256",
+          "vysvetleni": "Kryptografická hashovací funkce, která slouží k jednoznačné identifikaci souborů a ověření jejich integrity."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    },
+    {
+      "poradi": 2,
+      "titulek": "College Board hlásí únik dat po zneužití registračního systému AI nástroji",
+      "kategorie": "data-breach",
+      "zavaznost_skore": 2,
+      "zavaznost_slova": "NÍZKÁ",
+      "zavaznost_zduvodneni": "+2 Dopad na enterprise software / kritickou infrastrukturu (Pozn.: Skóre posouzeno na základě zásahu do systémů pro zpracování finanční pomoci a registrací)",
+      "aktivne_zneuzivano": true,
+      "cve": [],
+      "zdroje": [
+        {
+          "nazev": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/college-board-confirms-data-breach-after-unauthorized-password-changes/"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "Organizace College Board utrpěla narušení bezpečnosti systémů pro správu účtů a žádostí o finanční pomoc po útoku s využitím AI nástrojů.",
+        "cil": "Systémy pro registraci uživatelů a podávání žádostí o finanční pomoc organizace College Board.",
+        "dopad_laici": "Útočníci získali neoprávněný přístup k některým účtům a osobním údajům studentů. Pokud využíváte tyto služby, sledujte zabezpečení svých účtů a případné neautorizované změny hesel."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "College Board potvrdil, že utrpěl únik dat poté, co studenti o Dni díkůvzdání nahlásili neočekávané změny hesla. Organizace uvedla, že útočníci získali přístup do jejích systémů pro registraci účtů a podávání žádostí o finanční pomoc. College Board je nezisková organizace poskytující služby v oblasti přijímacích zkoušek na vysoké školy (SAT, AP zkoušky) a spravuje systémy CSS Profile a IDOC, které univerzity využívají k hodnocení nároků na finanční pomoc. V aktualizaci bezpečnosti organizace uvedla, že incident zahrnoval použití sofistikovaných AI nástrojů k objevování zranitelností v registrační stránce pro profesionální účty. Útočníci následně iniciovali reset hesel a získali přístup k základním registračním údajům, jako jsou jména a e-mailové adresy. Současně probíhá vyšetřování u třetí strany, která uchovává data o finanční pomoci. College Board dočasně deaktivoval nové registrace a přístup ke službě CSS Profile, přičemž testovací skóre a otázky zůstaly bezpečně uloženy a nedotčeny.",
+        "jak_to_funguje": "Útočníci využili AI nástroje k průzkumu a nalezení zranitelnosti v registračním formuláři pro profesionální účty. Skrze ni pronikli do autentizační logiky, což jim umožnilo provádět hromadné či cílené resety hesel uživatelů a obcházet standardní autorizační mechanismy.",
+        "mitre": [
+          "T1078",
+          "T1110",
+          "T1589"
+        ],
+        "mitigace": [
+          "Dočasné odstavení ohrožených registračních stránek a vyžadování silné autentizace.",
+          "Audit přístupových protokolů a ověření platnosti hesel uživatelů."
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "API",
+          "vysvetleni": "Application Programming Interface - rozhraní pro komunikaci mezi různými softwarovými systémy."
+        },
+        {
+          "pojem": "AI nástroje",
+          "vysvetleni": "Nástroje založené na umeleé inteligenci, které útočníci využívají k automatizaci průzkumu chyb a provádění útoků."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    },
+    {
+      "poradi": 3,
+      "titulek": "Správce hesla pCloud Pass čelil kybernetickému útoku a pokusům o přihlášení",
+      "kategorie": "data-breach",
+      "zavaznost_skore": 2,
+      "zavaznost_slova": "NÍZKÁ",
+      "zavaznost_zduvodneni": "+2 Dopad na enterprise software / kritickou infrastrukturu (Pozn.: Útok na cloudovou službu pro správu hesel a citlivých dat)",
+      "aktivne_zneuzivano": true,
+      "cve": [],
+      "zdroje": [
+        {
+          "nazev": "The Hacker News",
+          "url": "https://thehackernews.com/2026/11/pcloud-password-manager-hit-by-cyber.html"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "Správce hesla pCloud Pass byl terčem kybernetického útoku, který vedl k odhalení některých e-mailových adres a pokusům o přihlášení do účtů.",
+        "cil": "Uživatelské účty a backendová infrastruktura správce hesla pCloud Pass.",
+        "dopad_laici": "Vaše uložená hesla a šifrované poznámky zůstávají v bezpečí, protože jsou chráněny hlavním heslem (Master Password), které útočníci nezískali. Doporučuje se však zvýšená opatrnost vůči phishingu."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "Multiplatformní správce hesla pCloud Pass potvrdil, že se stal terčem kybernetického útoku poté, co uživatelé na Redditu hlásili připojení neznámých zařízení k jejich účtům. Švýcarská společnost uvedla, že útok byl rychle ohraničen a zneutralizován. Bohužel došlo k odhalení malého počtu e-mailových adres uživatelů pCloud Pass a byly provedeny pokusy o přihlášení, přičemž systém automaticky odeslal upozornění na dotčené adresy. Společnost zdůraznila, že data uživatelů nebyla kompromitována, hesla a poznámky jsou šifrovány a přístup k nim je možný pouze po zadání hlavního hesla (Master Password). Incident se týkal výhradně pCloud Pass, přičemž cloudové úložiště pCloud Cloud Storage zasaženo nebolo. Uživatelé hlásili připojení neznámého zařízení s názvem 'pd' z lucemburských IP adres patřících infrastruktuře pCloud, a to i přes zapnuté dvoufázové ověření (2FA). Přesný způsob proniknutí útočníků a délka trvání neautorizovaného přístupu nebyly plně zveřejněny.",
+        "jak_to_funguje": "Útočníci cílili na autentizační infrastrukturu správce hesel, kde se pokusili o přihlášení k existujícím účtům za použití externích zdrojů nebo zneužitím vnitřních testovacích prostředí (QA), což vyvolalo automatické bezpečnostní notifikace uživatelům.",
+        "mitre": [
+          "T1078",
+          "T1110",
+          "T1589.002"
+        ],
+        "mitigace": [
+          "Okamžitá změna hlavního hesla v případě podezřelé aktivity.",
+          "Vynucení a kontrola dvoufázového ověření (2FA)."
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "2FA",
+          "vysvetleni": "Two-Factor Authentication - dvoufázové ověření totožnosti pomocí doplňkového faktoru (např. SMS, aplikace)."
+        },
+        {
+          "pojem": "QA environment",
+          "vysvetleni": "Quality Assurance environment - testovací prostředí určené pro ověřování funkčnosti softwaru před jeho nasazením do ostrého provozu."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    }
+  ]
+}
