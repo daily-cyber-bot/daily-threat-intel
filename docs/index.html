@@ -11,7 +11,7 @@
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="CTI Svodka">
-    <title>Threat Intel Svodka | 29.11.2026</title>
+    <title>Threat Intel Svodka | 30.11.2026</title>
     <style>
         :root { --bg-main: #0d1117; --bg-card: #161b22; --bg-acc: #090d13; --border: #30363d; --text-main: #e6edf3; --text-muted: #8b949e; --accent: #58a6ff; }
         * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -58,25 +58,25 @@
     <div class="container">
         <header class="site-header">
             <div><h1>🛡️ Cyber Threat Intelligence</h1></div>
-            <span style="color: var(--accent); font-family: monospace;">29.11.2026 • 3 hrozeb</span>
+            <span style="color: var(--accent); font-family: monospace;">30.11.2026 • 4 hrozeb</span>
         </header>
         <main>
-        <article class="card sev-medium" style="--sev-color: #ffcc00;">
+        <article class="card sev-critical" style="--sev-color: #ff3b30;">
             <header class="card-header">
                 <div class="score-box">
-                    <span class="score-num">4<small>/10</small></span>
-                    <span class="score-word">STŘEDNÍ</span>
+                    <span class="score-num">9<small>/10</small></span>
+                    <span class="score-word">KRITICKÁ</span>
                 </div>
                 <div class="title-box">
-                    <div class="meta-tags"><span class="badge badge-cat">MALWARE</span><span class="badge badge-itw">🔥 IN THE WILD</span></div>
-                    <h2>#1 Nástroje Q-Dir a DesktopOK kompromitovány pro šíření Python RAT</h2>
+                    <div class="meta-tags"><span class="badge badge-cat">ZERO-DAY</span><span class="badge badge-itw">🔥 IN THE WILD</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-136716" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-136716</a></div>
+                    <h2>#1 Kritická zranitelnost v Drupalu umožňuje aktivní převzetí webů</h2>
                 </div>
             </header>
             <section class="quick-summary">
-                <p><strong>🎯 Cíl:</strong> Windows stanice a IT administrátoři využívající správcovské nástroje Q-Dir a DesktopOK.</p>
-                <p><strong>⚡ Podstata:</strong> Oficiální distribuční kanály pro správcovské nástroje Q-Dir a DesktopOK byly napadeny a infikovány škodlivým Python RAT malwarem.</p>
+                <p><strong>🎯 Cíl:</strong> Webové servery a aplikace běhající na redakčním systému Drupal.</p>
+                <p><strong>⚡ Podstata:</strong> Drupal varoval před vysoce kritickou zranitelností v jaderném systému, která je aktivně zneužívána k ovládnutí webových stránek.</p>
                 <div class="layman-impact">
-                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Pokud jste nedávno stahovali nebo aktualizovali tyto programy, váš počítač mohl být tajně ovládaný útočníky. Je nutné provést důkladnou kontrolu systému na přítomnost podezřelých procesů.</p>
+                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Útočníci mohou zcela ovládnout nechráněné webové stránky postavené na systému Drupal. Pokud spravujete web, zkontrolujte bezpečnost instalačních skriptů.</p>
                 </div>
             </section>
             <details class="tech-accordion">
@@ -84,38 +84,38 @@
                 <div class="accordion-content">
                     <div class="section-block">
                         <h3>📄 Překlad článku</h3>
-                        <p class="long-text">Oficiální distribuční kanály pro správcovské nástroje Q-Dir a DesktopOK pro operační systém Windows byly kompromitovány za účelem šíření instalátorů obsahujících Python-based remote access malware. Podle výzkumníků ze společnosti AhnLab jsou trojanizované verze obou softwarových produktů digitálně podepsány certifikátem vydaným jejich legitimním vývojářem. Q-Dir je správce souborů propagovaný jako bezplatná a výkonnější alternativa k výchozímu Průzkumníku Windows, zatímco DesktopOK slouží k ukládání pozic ikon na ploše při změně rozlišení či monitorů. Nástroje vyvinul Nenad Hrg a distribuuje je prostřednictvím webu SoftwareOK. Ačkoliv nejde o mainstreamový software, masivně jej využívají IT profesionálové, pokročilí uživatelé a administrátoři. Následovaly uživatelské stížnosti staré dva týdny, přičemž bezpečnostní centrum ASEC potvrdilo, že instalátory pro oba nástroje byly zmanipulovány a ovlivnily nové stahování i aktualizace již běžících programů. Výzkumníci identifikovali zasažené verze Q-Dir (12.83.0.0, 12.84.0.0 a 12.85.0.0) a DesktopOK (12.82.0.0 a 12.85.0.0), nicméně varují, že uživatelé, kteří aplikaci nedávno instalovali či aktualizovali, by měli své zařízení považovat za potenciálně kompromitované bez ohledu na verzi. Python RAT stažený škodlivým instalátorem registruje naplánovanou úlohu (scheduled task) pro zajištění perzistence na infikovaném zařízení. Malware podporuje spouštění shell příkazů, kódu v jazyce Python, přenos souborů, pořizování snímků obrazovky a sběr systémových informací včetně seznamu bezpečnostních produktů. Obsahuje seznam 1206 procesů antivirů a EDR řešení, které reportuje na C2 server, aby se operátoři vyhnuli detekci.</p>
+                        <p class="long-text">Drupal varoval před vysoce kritickou bezpečnostní chybou ovlivňující jádro Drupalu, která je aktivně zneužívána v reálném prostředí. Zranitelnost, sledovaná pod oznamovacím identifikátorem CVE-2026-136716, je popsána jako případ nesprávné kontroly neobvyklých nebo výjimečných stavů. Souvisí také s dřívějším označením CVE-2026-132165 známým jako Fail2Install, protože se zabývá zbývajícími zranitelnými stavy instalace, které lze stále zneužít k usnadnění převzetí stránek i po aplikaci dřívější opravy. Drupal potvrdil, že zranitelnost je aktivně zneužívána in the wild, ale zdůraznil, že majitelé stránek, kteří již zabezpečili instalační skript instal.php, zasaženi nejsou. Drupal nezveřejnil žádné informace o samotných útokech a zůstává nejasné, kdo za zneužíváním stojí.</p>
                     </div>
                     <div class="section-block">
                         <h3>⚙️ Jak to funguje</h3>
-                        <p>Útočníci zneužili oficiální distribuční cestu vývojáře k dodání trojanizovaných instalátorů podepsaných platným certifikátem, čímž obešli bezpečnostní kontroly operačního systému. Po spuštění instalace se do systému nasadí Python RAT, který si vytvoří naplánovanou úlohu pro perzistenci, skenuje běžící bezpečnostní software na základě rozsáhlé hardcoded černé listiny a komunikuje s C2 serverem.</p>
+                        <p>Chyba spočívá v nesprávném ověřování stavů v instalačním procesu (install.php), což neautentizovanému útočníkovi umožňuje obejít bezpečnostní mechanismy a dokončit nebo zrekonstruovat instalační sekvenci vedoucí k úplnému převzetí aplikace (site takeover) a eskalaci oprávnění v systému.</p>
                     </div>
                     <div class="grid-2col">
-                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Ověřit SHA-256 hashe stažených instalátorů oproti oficiálním hodnotám.</li><li>Zkontrolovat přítomnost neznámých Python běhových prostředí a podezřelých naplánovaných úloh v systému.</li><li>Analyzovat síťový provoz na podezřelé externí C2 komunikace.</li></ul></div>
-                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1543.003</code></li><li><code>T1059.006</code></li><li><code>T1071.001</code></li><li><code>T1114</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +2 Dopad na enterprise software / kritickou infrastrukturu +1 Veřejný PoC exploit +1 Umožňuje Privilege Escalation nebo Lateral Movement (Pozn.: Skóre posouzeno podle přítomnosti škodlivého kodu v oficiálních instalátorech nástrojů využívaných správci sítě)</p></div>
+                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Zabezpečit nebo zcela odstranit instalační skript install.php na produkčních serverech.</li><li>Sledovat oficiální bezpečnostní doporučení Drupalu a aplikovat nejnovější aktualizace jádra.</li></ul></div>
+                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1190</code></li><li><code>T1068</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +3 zneužití in the wild, +2 remote exploit bez autentizace, +2 dopad na enterprise software, +1 chybí patch (neopravený zero-day), +1 umožňuje Privilege Escalation nebo Lateral Movement</p></div>
                     </div>
-                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>Python RAT:</strong> Vzdálený přístupový trojský kůň naprogramovaný v jazyce Python, který útočníkům umožňuje plnou kontrolu nad napadeným systémem.</div><div class='glossary-item'><strong>EDR:</strong> Endpoint Detection and Response - bezpečnostní nástroj pro detekci a reakci na hrozby přímo na koncových zařízeních.</div><div class='glossary-item'><strong>C2 server:</strong> Command and Control server - centrální server ovládaný útočníkem, ze kterého je řízen malware v napadené síti.</div><div class='glossary-item'><strong>SHA-256:</strong> Kryptografická hashovací funkce, která slouží k jednoznačné identifikaci souborů a ověření jejich integrity.</div></div>
+                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>Zero-day:</strong> Dosud neznámá zranitelnost softwaru, na kterou neexistuje oficiální oprava v době jejího zneužití.</div><div class='glossary-item'><strong>Eskalace oprávnění:</strong> Získání vyšších systémových práv (např. administrátorských) z původně omezeného účtu.</div></div>
                 </div>
             </details>
-            <footer class="card-footer"><span>🔗 Zdroje: <a href="https://www.bleepingcomputer.com/news/security/q-dir-and-desktopok-windows-utilities-compromised-to-push-python-rat/" target="_blank" rel="noopener noreferrer">BleepingComputer ↗</a></span></footer>
+            <footer class="card-footer"><span>🔗 Zdroje: <a href="https://thehackernews.com/2026/11/weekly-recap-1password-breach-iphone.html" target="_blank" rel="noopener noreferrer">The Hacker News ↗</a></span></footer>
         </article>
         
-        <article class="card sev-low" style="--sev-color: #34c759;">
+        <article class="card sev-critical" style="--sev-color: #ff3b30;">
             <header class="card-header">
                 <div class="score-box">
-                    <span class="score-num">2<small>/10</small></span>
-                    <span class="score-word">NÍZKÁ</span>
+                    <span class="score-num">9<small>/10</small></span>
+                    <span class="score-word">KRITICKÁ</span>
                 </div>
                 <div class="title-box">
-                    <div class="meta-tags"><span class="badge badge-cat">DATA-BREACH</span><span class="badge badge-itw">🔥 IN THE WILD</span></div>
-                    <h2>#2 College Board hlásí únik dat po zneužití registračního systému AI nástroji</h2>
+                    <div class="meta-tags"><span class="badge badge-cat">ZERO-DAY</span><span class="badge badge-itw">🔥 IN THE WILD</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-125812" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-125812</a></div>
+                    <h2>#2 Aktivní zneužívání kritické zranitelnosti v doplňku WP Rocket pro WordPress</h2>
                 </div>
             </header>
             <section class="quick-summary">
-                <p><strong>🎯 Cíl:</strong> Systémy pro registraci uživatelů a podávání žádostí o finanční pomoc organizace College Board.</p>
-                <p><strong>⚡ Podstata:</strong> Organizace College Board utrpěla narušení bezpečnosti systémů pro správu účtů a žádostí o finanční pomoc po útoku s využitím AI nástrojů.</p>
+                <p><strong>🎯 Cíl:</strong> WordPress weby využívající plugin WP Rocket ve verzích starších než 3.24.2 s aktivními specifickými funkcemi.</p>
+                <p><strong>⚡ Podstata:</strong> Hakeři aktivně zneužívají kritickou zranitelnost v populárním cachovacím pluginu WP Rocket, která umožňuje spuštění libovolného PHP kódu na napadených webech.</p>
                 <div class="layman-impact">
-                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Útočníci získali neoprávněný přístup k některým účtům a osobním údajům studentů. Pokud využíváte tyto služby, sledujte zabezpečení svých účtů a případné neautorizované změny hesel.</p>
+                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Útočníci mohou skrze chybu v oblíbeném doplňku pro zrychlení webu nahrát na cizí servery škodlivý kód a ovládnout je. Pro nápravu je nutné ihned aktualizovat plugin nebo vypnout rizikové funkce.</p>
                 </div>
             </section>
             <details class="tech-accordion">
@@ -123,38 +123,38 @@
                 <div class="accordion-content">
                     <div class="section-block">
                         <h3>📄 Překlad článku</h3>
-                        <p class="long-text">College Board potvrdil, že utrpěl únik dat poté, co studenti o Dni díkůvzdání nahlásili neočekávané změny hesla. Organizace uvedla, že útočníci získali přístup do jejích systémů pro registraci účtů a podávání žádostí o finanční pomoc. College Board je nezisková organizace poskytující služby v oblasti přijímacích zkoušek na vysoké školy (SAT, AP zkoušky) a spravuje systémy CSS Profile a IDOC, které univerzity využívají k hodnocení nároků na finanční pomoc. V aktualizaci bezpečnosti organizace uvedla, že incident zahrnoval použití sofistikovaných AI nástrojů k objevování zranitelností v registrační stránce pro profesionální účty. Útočníci následně iniciovali reset hesel a získali přístup k základním registračním údajům, jako jsou jména a e-mailové adresy. Současně probíhá vyšetřování u třetí strany, která uchovává data o finanční pomoci. College Board dočasně deaktivoval nové registrace a přístup ke službě CSS Profile, přičemž testovací skóre a otázky zůstaly bezpečně uloženy a nedotčeny.</p>
+                        <p class="long-text">Hakeři aktivně zneužívají kritickou chybu sledovanou jako CVE-2026-125812 v cachovacím pluginu WP Rocket, která umožňuje spouštění libovolného PHP kódu na webech postavených na WordPressu. WP Rocket je placený plugin sloužící ke zlepšení výkonu webu pomocí cachování stránek, optimalizace CSS a lazy-loadingu obrázků. Podle vývojáře WP Media je plugin používán na více než 5,6 milionech stránek. Zranitelnost je způsobená nedostatečnou validací dat odesílaných na veřejný koncový bod, což neautentizovaným útočníkům umožňuje zapisovat a spouštět PHP kód stažený z externího zdroje. Chyba zasahuje verze starší než 3.24.2 v případě, že jsou aktivní volby „LazyLoad for CSS background images“ nebo „Host Fonts Locally“. WP Media vydala opravy 19. listopadu. Bezpečnostní firma Patchstack zaznamenala první pokusy o zneužití 25. listopadu, přičemž aktivita rychle eskalovala do plně automatizovaných kampaní. Útočníci hostují své payloady na holých IP adresách, divokých DNS jménech jako nip.io nebo dočasných tunelech trycloudflare.com.</p>
                     </div>
                     <div class="section-block">
                         <h3>⚙️ Jak to funguje</h3>
-                        <p>Útočníci využili AI nástroje k průzkumu a nalezení zranitelnosti v registračním formuláři pro profesionální účty. Skrze ni pronikli do autentizační logiky, což jim umožnilo provádět hromadné či cílené resety hesel uživatelů a obcházet standardní autorizační mechanismy.</p>
+                        <p>Zranitelnost typu Remote Code Execution (RCE) spočívá v chybějící validaci vstupů na veřejně dostupném API koncovém bodu. Neautentizovaný útočník může skrze speciálně crafted HTTP požadavek přimět aplikaci ke stažení a spuštění libovolného externího PHP skriptu na napadeném serveru.</p>
                     </div>
                     <div class="grid-2col">
-                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Dočasné odstavení ohrožených registračních stránek a vyžadování silné autentizace.</li><li>Audit přístupových protokolů a ověření platnosti hesel uživatelů.</li></ul></div>
-                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1078</code></li><li><code>T1110</code></li><li><code>T1589</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +2 Dopad na enterprise software / kritickou infrastrukturu (Pozn.: Skóre posouzeno na základě zásahu do systémů pro zpracování finanční pomoci a registrací)</p></div>
+                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Aktualizovat WP Rocket na verzi 3.24.2 nebo novější.</li><li>V případě nemožnosti okamžité aktualizace deaktivovat volby LazyLoad pro CSS obrázky a lokální hostování Google fontů.</li><li>Zkontrolovat systémové logy na podezřelé odchozí připojení a neautorizované soubory.</li></ul></div>
+                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1190</code></li><li><code>T1059.004</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +3 zneužití in the wild, +2 remote exploit bez autentizace, +2 dopad na enterprise software (miliony webů), +1 chybí patch v době začátku útoků, +1 RCE kód</p></div>
                     </div>
-                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>API:</strong> Application Programming Interface - rozhraní pro komunikaci mezi různými softwarovými systémy.</div><div class='glossary-item'><strong>AI nástroje:</strong> Nástroje založené na umeleé inteligenci, které útočníci využívají k automatizaci průzkumu chyb a provádění útoků.</div></div>
+                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>Remote Code Execution (RCE):</strong> Schopnost útočníka vzdáleně spouštět libovolný kód na napadeném systému nebo serveru.</div><div class='glossary-item'><strong>Payload:</strong> Škodlivá část kódu, která je doručena na cílový systém a vykonána za účelem kompromitace.</div><div class='glossary-item'><strong>Endpoint:</strong> Koncový bod, resp. URL adresa rozhraní aplikace, se kterou komunikují klienti či jiné systémy.</div></div>
                 </div>
             </details>
-            <footer class="card-footer"><span>🔗 Zdroje: <a href="https://www.bleepingcomputer.com/news/security/college-board-confirms-data-breach-after-unauthorized-password-changes/" target="_blank" rel="noopener noreferrer">BleepingComputer ↗</a></span></footer>
+            <footer class="card-footer"><span>🔗 Zdroje: <a href="https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-wordpress-wp-rocket-flaw-to-breach-sites/" target="_blank" rel="noopener noreferrer">BleepingComputer ↗</a></span></footer>
         </article>
         
-        <article class="card sev-low" style="--sev-color: #34c759;">
+        <article class="card sev-high" style="--sev-color: #ff9500;">
             <header class="card-header">
                 <div class="score-box">
-                    <span class="score-num">2<small>/10</small></span>
-                    <span class="score-word">NÍZKÁ</span>
+                    <span class="score-num">7<small>/10</small></span>
+                    <span class="score-word">VYSOKÁ</span>
                 </div>
                 <div class="title-box">
-                    <div class="meta-tags"><span class="badge badge-cat">DATA-BREACH</span><span class="badge badge-itw">🔥 IN THE WILD</span></div>
-                    <h2>#3 Správce hesla pCloud Pass čelil kybernetickému útoku a pokusům o přihlášení</h2>
+                    <div class="meta-tags"><span class="badge badge-cat">ZERO-DAY</span></div>
+                    <h2>#3 Kritická zranitelnost v RabbitMQ OAuth2 umožňuje získání administrátorského přístupu bez oprávnění</h2>
                 </div>
             </header>
             <section class="quick-summary">
-                <p><strong>🎯 Cíl:</strong> Uživatelské účty a backendová infrastruktura správce hesla pCloud Pass.</p>
-                <p><strong>⚡ Podstata:</strong> Správce hesla pCloud Pass byl terčem kybernetického útoku, který vedl k odhalení některých e-mailových adres a pokusům o přihlášení do účtů.</p>
+                <p><strong>🎯 Cíl:</strong> Nasazení RabbitMQ využívající management plugin a OAuth2 přihlášení.</p>
+                <p><strong>⚡ Podstata:</strong> Kritická chyba v message brokeru RabbitMQ umožňuje útočníkům s přístupem ke správcovskému portu vytvářet přístupové tokeny s vysokými oprávněními bez nutnosti ověření.</p>
                 <div class="layman-impact">
-                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Vaše uložená hesla a šifrované poznámky zůstávají v bezpečí, protože jsou chráněny hlavním heslem (Master Password), které útočníci nezískali. Doporučuje se však zvýšená opatrnost vůči phishingu.</p>
+                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Firmy využívající tento systém pro správu zpráv mohou čelit neoprávněnému ovládnutí administračního rozhraní útočníkem ze sítě. Je nutné aktualizovat software.</p>
                 </div>
             </section>
             <details class="tech-accordion">
@@ -162,20 +162,59 @@
                 <div class="accordion-content">
                     <div class="section-block">
                         <h3>📄 Překlad článku</h3>
-                        <p class="long-text">Multiplatformní správce hesla pCloud Pass potvrdil, že se stal terčem kybernetického útoku poté, co uživatelé na Redditu hlásili připojení neznámých zařízení k jejich účtům. Švýcarská společnost uvedla, že útok byl rychle ohraničen a zneutralizován. Bohužel došlo k odhalení malého počtu e-mailových adres uživatelů pCloud Pass a byly provedeny pokusy o přihlášení, přičemž systém automaticky odeslal upozornění na dotčené adresy. Společnost zdůraznila, že data uživatelů nebyla kompromitována, hesla a poznámky jsou šifrovány a přístup k nim je možný pouze po zadání hlavního hesla (Master Password). Incident se týkal výhradně pCloud Pass, přičemž cloudové úložiště pCloud Cloud Storage zasaženo nebolo. Uživatelé hlásili připojení neznámého zařízení s názvem &#x27;pd&#x27; z lucemburských IP adres patřících infrastruktuře pCloud, a to i přes zapnuté dvoufázové ověření (2FA). Přesný způsob proniknutí útočníků a délka trvání neautorizovaného přístupu nebyly plně zveřejněny.</p>
+                        <p class="long-text">Kritická zranitelnost v message brokeru RabbitMQ umožňuje komukoliv, kdo dosáhne na management port, mintovat (vytvářet) privilegované přístupové tokeny bez přihlašovacích údajů na nasazeních, která používají OAuth2 přihlášení management pluginu. Tvůrci chybu zveřejnili a opravené verze 4.4.1 a 4.3.8 jsou k dispozici od 16. listopadu. Chyba je evidována pod označením GHSA-cfvg-5q96-8mhm s CVSS skóre 9.1 a dosud nebyly hlášeny aktivní útoky. Zasažena jsou pouze nasazení s nakonfigurovaným OAuth2. Management plugin obsahuje proxy, která přeposílá požadavky na tokeny z přihlašovacího toků do identity provideru. V zasažených verzích tato proxy odpovídá volajícím, kteří se nikdy neautentizovali, přidává uložený klientský sekret brokeru k požadavkům, kterým chybí, a předává požadovaný rozsah oprávnění nezměněný. Anonymní volající tak může přimět broker, aby se choval jako vlastní OAuth2 klient a požádal o podepsaný token s libovolnými právy.</p>
                     </div>
                     <div class="section-block">
                         <h3>⚙️ Jak to funguje</h3>
-                        <p>Útočníci cílili na autentizační infrastrukturu správce hesel, kde se pokusili o přihlášení k existujícím účtům za použití externích zdrojů nebo zneužitím vnitřních testovacích prostředí (QA), což vyvolalo automatické bezpečnostní notifikace uživatelům.</p>
+                        <p>Zranitelnost spočívá v nesprávném chování interní proxy v management pluginu, která neověřuje autentizaci příchozích požadavků na OAuth2 tokeny a automaticky doplňuje klientský tajný klíč (client secret), což umožňuje vygenerování platného administrátorského tokenu pro AMQP a management rozhraní.</p>
                     </div>
                     <div class="grid-2col">
-                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Okamžitá změna hlavního hesla v případě podezřelé aktivity.</li><li>Vynucení a kontrola dvoufázového ověření (2FA).</li></ul></div>
-                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1078</code></li><li><code>T1110</code></li><li><code>T1589.002</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +2 Dopad na enterprise software / kritickou infrastrukturu (Pozn.: Útok na cloudovou službu pro správu hesel a citlivých dat)</p></div>
+                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Aktualizovat RabbitMQ na verzi 4.4.1 nebo 4.3.8.</li><li>Jako dočasné řešení odebrat nastavení management.oauth_client_secret nebo umístit autentizační vrstvu před management port.</li></ul></div>
+                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1190</code></li><li><code>T1078</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +2 remote exploit bez autentizace, +2 dopad na enterprise software, +1 veřejný PoC exploit, +1 chybí patch pro starší verze, +1 Privilege Escalation</p></div>
                     </div>
-                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>2FA:</strong> Two-Factor Authentication - dvoufázové ověření totožnosti pomocí doplňkového faktoru (např. SMS, aplikace).</div><div class='glossary-item'><strong>QA environment:</strong> Quality Assurance environment - testovací prostředí určené pro ověřování funkčnosti softwaru před jeho nasazením do ostrého provozu.</div></div>
+                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>Message Broker:</strong> Software pro správu a směrování zpráv mezi různými aplikacemi a službami v distribuovaném prostředí.</div><div class='glossary-item'><strong>OAuth2:</strong> Otevřený standard pro autorizaci a delegování přístupu k uživatelským účtům bez předání hesel.</div></div>
                 </div>
             </details>
-            <footer class="card-footer"><span>🔗 Zdroje: <a href="https://thehackernews.com/2026/11/pcloud-password-manager-hit-by-cyber.html" target="_blank" rel="noopener noreferrer">The Hacker News ↗</a></span></footer>
+            <footer class="card-footer"><span>🔗 Zdroje: <a href="https://thehackernews.com/2026/11/critical-rabbitmq-oauth2-flaw-could.html" target="_blank" rel="noopener noreferrer">The Hacker News ↗</a></span></footer>
+        </article>
+        
+        <article class="card sev-high" style="--sev-color: #ff9500;">
+            <header class="card-header">
+                <div class="score-box">
+                    <span class="score-num">7<small>/10</small></span>
+                    <span class="score-word">VYSOKÁ</span>
+                </div>
+                <div class="title-box">
+                    <div class="meta-tags"><span class="badge badge-cat">ZERO-DAY</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-124286" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-124286</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-32433" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2025-32433</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2022-37026" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2022-37026</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-55953" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-55953</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-89422" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-89422</a></div>
+                    <h2>#4 Kritická zranitelnost v Erlang/OTP TLS klientu umožňuje útoky typu Adversary-in-the-Middle</h2>
+                </div>
+            </header>
+            <section class="quick-summary">
+                <p><strong>🎯 Cíl:</strong> Aplikace postavené na platformě Erlang/OTP využívající TLS 1.2 klienty.</p>
+                <p><strong>⚡ Podstata:</strong> Kritická chyba v implementaci TLS v prostředí Erlang/OTP umožňuje útočníkům vydávat se za legitimní servery a odposlouchávat šifrovanou komunikaci.</p>
+                <div class="layman-impact">
+                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Firmy a služby používající tento programovací jazyk mohou mít narušenou šifrovanou komunikaci, což umožní útočníkům číst citlivá data přenášená po síti.</p>
+                </div>
+            </section>
+            <details class="tech-accordion">
+                <summary>Rozbalit přeložený článek a technický rozbor</summary>
+                <div class="accordion-content">
+                    <div class="section-block">
+                        <h3>📄 Překlad článku</h3>
+                        <p class="long-text">Byla zveřejněna kritická zranitelnost v implementaci TLS klienta Erlang/Open Telecom Platform (OTP), kterou může útočník zneužít k vydávání se za legitimní HTTPS/TLS server a odposlouchávání šifrované komunikace. Zranitelnost, označená jako CVE-2026-124286, má CVSS skóre 9.1 z 10.0. Podle vyjádření tvůrců dokončí Erlang/OTP TLS klient nakonfigurovaný pro plnou serverovou autentizaci TLS 1.2 handshake (např. se šifrovací suitou ECDHE_RSA) i v případě, že škodlivý server nepošle žádnou zprávu s certifikátem a odešle nepodepsanou zprávu ServerKeyExchange. Útočník v pozici Adversary-in-the-Middle (AitM) tak může obejít autentizační kontroly, vydávat se za server a číst či modifikovat veškerý síťový provoz. Jako hlavní náprava slouží aktualizace na opravené verze (např. 29.0.3, 28.5.0.9, 27.3.4.14) nebo vynucení použití protokolu TLS 1.3, který touto chybou není zasažen.</p>
+                    </div>
+                    <div class="section-block">
+                        <h3>⚙️ Jak to funguje</h3>
+                        <p>Chyba spočívá v nedostatečné validaci stavu handshaku v protokolu TLS 1.2, kde klient akceptuje chybějící digitální certifikát a nepodepsaný klíč od serveru, čímž selže ověření důvěryhodnosti komunikující strany a umožní se navázání relace bez platného ověření identity.</p>
+                    </div>
+                    <div class="grid-2col">
+                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Aktualizovat Erlang/OTP na opravené verze (29.0.3, 28.5.0.9, 27.3.4.14 a novější).</li><li>Vynutit používání pouze protokolu TLS 1.3 pro veškerou síťovou komunikaci.</li></ul></div>
+                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1557</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +2 remote exploit bez autentizace, +2 dopad na enterprise software, +1 veřejný PoC / detaily od výzkumníků, +1 chybí patch na starších verzích, +1 možnost manipulace s provozem</p></div>
+                    </div>
+                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>Adversary-in-the-Middle (AitM):</strong> Typ útoků, kdy útočník tajně přeposílá a může měnit komunikaci mezi dvěma stranami, které si myslí, že komunikují přímo spolu.</div><div class='glossary-item'><strong>TLS Handshake:</strong> Úvodní proces navazování zabezpečeného spojení, při kterém se strany dohodnou na šifrování a ověří své identity.</div></div>
+                </div>
+            </details>
+            <footer class="card-footer"><span>🔗 Zdroje: <a href="https://thehackernews.com/2026/11/critical-erlangotp-tls-flaw-could-let.html" target="_blank" rel="noopener noreferrer">The Hacker News ↗</a></span></footer>
         </article>
         </main>
     </div>

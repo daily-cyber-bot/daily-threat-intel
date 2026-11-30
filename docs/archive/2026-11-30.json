@@ -1,0 +1,194 @@
+{
+  "zpravy": [
+    {
+      "poradi": 1,
+      "titulek": "Kritická zranitelnost v Drupalu umožňuje aktivní převzetí webů",
+      "kategorie": "zero-day",
+      "zavaznost_skore": 9,
+      "zavaznost_slova": "KRITICKÁ",
+      "zavaznost_zduvodneni": "+3 zneužití in the wild, +2 remote exploit bez autentizace, +2 dopad na enterprise software, +1 chybí patch (neopravený zero-day), +1 umožňuje Privilege Escalation nebo Lateral Movement",
+      "aktivne_zneuzivano": true,
+      "cve": [
+        "CVE-2026-136716"
+      ],
+      "zdroje": [
+        {
+          "nazev": "The Hacker News",
+          "url": "https://thehackernews.com/2026/11/weekly-recap-1password-breach-iphone.html"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "Drupal varoval před vysoce kritickou zranitelností v jaderném systému, která je aktivně zneužívána k ovládnutí webových stránek.",
+        "cil": "Webové servery a aplikace běhající na redakčním systému Drupal.",
+        "dopad_laici": "Útočníci mohou zcela ovládnout nechráněné webové stránky postavené na systému Drupal. Pokud spravujete web, zkontrolujte bezpečnost instalačních skriptů."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "Drupal varoval před vysoce kritickou bezpečnostní chybou ovlivňující jádro Drupalu, která je aktivně zneužívána v reálném prostředí. Zranitelnost, sledovaná pod oznamovacím identifikátorem CVE-2026-136716, je popsána jako případ nesprávné kontroly neobvyklých nebo výjimečných stavů. Souvisí také s dřívějším označením CVE-2026-132165 známým jako Fail2Install, protože se zabývá zbývajícími zranitelnými stavy instalace, které lze stále zneužít k usnadnění převzetí stránek i po aplikaci dřívější opravy. Drupal potvrdil, že zranitelnost je aktivně zneužívána in the wild, ale zdůraznil, že majitelé stránek, kteří již zabezpečili instalační skript instal.php, zasaženi nejsou. Drupal nezveřejnil žádné informace o samotných útokech a zůstává nejasné, kdo za zneužíváním stojí.",
+        "jak_to_funguje": "Chyba spočívá v nesprávném ověřování stavů v instalačním procesu (install.php), což neautentizovanému útočníkovi umožňuje obejít bezpečnostní mechanismy a dokončit nebo zrekonstruovat instalační sekvenci vedoucí k úplnému převzetí aplikace (site takeover) a eskalaci oprávnění v systému.",
+        "mitre": [
+          "T1190",
+          "T1068"
+        ],
+        "mitigace": [
+          "Zabezpečit nebo zcela odstranit instalační skript install.php na produkčních serverech.",
+          "Sledovat oficiální bezpečnostní doporučení Drupalu a aplikovat nejnovější aktualizace jádra."
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "Zero-day",
+          "vysvetleni": "Dosud neznámá zranitelnost softwaru, na kterou neexistuje oficiální oprava v době jejího zneužití."
+        },
+        {
+          "pojem": "Eskalace oprávnění",
+          "vysvetleni": "Získání vyšších systémových práv (např. administrátorských) z původně omezeného účtu."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    },
+    {
+      "poradi": 2,
+      "titulek": "Aktivní zneužívání kritické zranitelnosti v doplňku WP Rocket pro WordPress",
+      "kategorie": "zero-day",
+      "zavaznost_skore": 9,
+      "zavaznost_slova": "KRITICKÁ",
+      "zavaznost_zduvodneni": "+3 zneužití in the wild, +2 remote exploit bez autentizace, +2 dopad na enterprise software (miliony webů), +1 chybí patch v době začátku útoků, +1 RCE kód",
+      "aktivne_zneuzivano": true,
+      "cve": [
+        "CVE-2026-125812"
+      ],
+      "zdroje": [
+        {
+          "nazev": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-wordpress-wp-rocket-flaw-to-breach-sites/"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "Hakeři aktivně zneužívají kritickou zranitelnost v populárním cachovacím pluginu WP Rocket, která umožňuje spuštění libovolného PHP kódu na napadených webech.",
+        "cil": "WordPress weby využívající plugin WP Rocket ve verzích starších než 3.24.2 s aktivními specifickými funkcemi.",
+        "dopad_laici": "Útočníci mohou skrze chybu v oblíbeném doplňku pro zrychlení webu nahrát na cizí servery škodlivý kód a ovládnout je. Pro nápravu je nutné ihned aktualizovat plugin nebo vypnout rizikové funkce."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "Hakeři aktivně zneužívají kritickou chybu sledovanou jako CVE-2026-125812 v cachovacím pluginu WP Rocket, která umožňuje spouštění libovolného PHP kódu na webech postavených na WordPressu. WP Rocket je placený plugin sloužící ke zlepšení výkonu webu pomocí cachování stránek, optimalizace CSS a lazy-loadingu obrázků. Podle vývojáře WP Media je plugin používán na více než 5,6 milionech stránek. Zranitelnost je způsobená nedostatečnou validací dat odesílaných na veřejný koncový bod, což neautentizovaným útočníkům umožňuje zapisovat a spouštět PHP kód stažený z externího zdroje. Chyba zasahuje verze starší než 3.24.2 v případě, že jsou aktivní volby „LazyLoad for CSS background images“ nebo „Host Fonts Locally“. WP Media vydala opravy 19. listopadu. Bezpečnostní firma Patchstack zaznamenala první pokusy o zneužití 25. listopadu, přičemž aktivita rychle eskalovala do plně automatizovaných kampaní. Útočníci hostují své payloady na holých IP adresách, divokých DNS jménech jako nip.io nebo dočasných tunelech trycloudflare.com.",
+        "jak_to_funguje": "Zranitelnost typu Remote Code Execution (RCE) spočívá v chybějící validaci vstupů na veřejně dostupném API koncovém bodu. Neautentizovaný útočník může skrze speciálně crafted HTTP požadavek přimět aplikaci ke stažení a spuštění libovolného externího PHP skriptu na napadeném serveru.",
+        "mitre": [
+          "T1190",
+          "T1059.004"
+        ],
+        "mitigace": [
+          "Aktualizovat WP Rocket na verzi 3.24.2 nebo novější.",
+          "V případě nemožnosti okamžité aktualizace deaktivovat volby LazyLoad pro CSS obrázky a lokální hostování Google fontů.",
+          "Zkontrolovat systémové logy na podezřelé odchozí připojení a neautorizované soubory."
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "Remote Code Execution (RCE)",
+          "vysvetleni": "Schopnost útočníka vzdáleně spouštět libovolný kód na napadeném systému nebo serveru."
+        },
+        {
+          "pojem": "Payload",
+          "vysvetleni": "Škodlivá část kódu, která je doručena na cílový systém a vykonána za účelem kompromitace."
+        },
+        {
+          "pojem": "Endpoint",
+          "vysvetleni": "Koncový bod, resp. URL adresa rozhraní aplikace, se kterou komunikují klienti či jiné systémy."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    },
+    {
+      "poradi": 3,
+      "titulek": "Kritická zranitelnost v RabbitMQ OAuth2 umožňuje získání administrátorského přístupu bez oprávnění",
+      "kategorie": "zero-day",
+      "zavaznost_skore": 7,
+      "zavaznost_slova": "VYSOKÁ",
+      "zavaznost_zduvodneni": "+2 remote exploit bez autentizace, +2 dopad na enterprise software, +1 veřejný PoC exploit, +1 chybí patch pro starší verze, +1 Privilege Escalation",
+      "aktivne_zneuzivano": false,
+      "cve": [],
+      "zdroje": [
+        {
+          "nazev": "The Hacker News",
+          "url": "https://thehackernews.com/2026/11/critical-rabbitmq-oauth2-flaw-could.html"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "Kritická chyba v message brokeru RabbitMQ umožňuje útočníkům s přístupem ke správcovskému portu vytvářet přístupové tokeny s vysokými oprávněními bez nutnosti ověření.",
+        "cil": "Nasazení RabbitMQ využívající management plugin a OAuth2 přihlášení.",
+        "dopad_laici": "Firmy využívající tento systém pro správu zpráv mohou čelit neoprávněnému ovládnutí administračního rozhraní útočníkem ze sítě. Je nutné aktualizovat software."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "Kritická zranitelnost v message brokeru RabbitMQ umožňuje komukoliv, kdo dosáhne na management port, mintovat (vytvářet) privilegované přístupové tokeny bez přihlašovacích údajů na nasazeních, která používají OAuth2 přihlášení management pluginu. Tvůrci chybu zveřejnili a opravené verze 4.4.1 a 4.3.8 jsou k dispozici od 16. listopadu. Chyba je evidována pod označením GHSA-cfvg-5q96-8mhm s CVSS skóre 9.1 a dosud nebyly hlášeny aktivní útoky. Zasažena jsou pouze nasazení s nakonfigurovaným OAuth2. Management plugin obsahuje proxy, která přeposílá požadavky na tokeny z přihlašovacího toků do identity provideru. V zasažených verzích tato proxy odpovídá volajícím, kteří se nikdy neautentizovali, přidává uložený klientský sekret brokeru k požadavkům, kterým chybí, a předává požadovaný rozsah oprávnění nezměněný. Anonymní volající tak může přimět broker, aby se choval jako vlastní OAuth2 klient a požádal o podepsaný token s libovolnými právy.",
+        "jak_to_funguje": "Zranitelnost spočívá v nesprávném chování interní proxy v management pluginu, která neověřuje autentizaci příchozích požadavků na OAuth2 tokeny a automaticky doplňuje klientský tajný klíč (client secret), což umožňuje vygenerování platného administrátorského tokenu pro AMQP a management rozhraní.",
+        "mitre": [
+          "T1190",
+          "T1078"
+        ],
+        "mitigace": [
+          "Aktualizovat RabbitMQ na verzi 4.4.1 nebo 4.3.8.",
+          "Jako dočasné řešení odebrat nastavení management.oauth_client_secret nebo umístit autentizační vrstvu před management port."
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "Message Broker",
+          "vysvetleni": "Software pro správu a směrování zpráv mezi různými aplikacemi a službami v distribuovaném prostředí."
+        },
+        {
+          "pojem": "OAuth2",
+          "vysvetleni": "Otevřený standard pro autorizaci a delegování přístupu k uživatelským účtům bez předání hesel."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    },
+    {
+      "poradi": 4,
+      "titulek": "Kritická zranitelnost v Erlang/OTP TLS klientu umožňuje útoky typu Adversary-in-the-Middle",
+      "kategorie": "zero-day",
+      "zavaznost_skore": 7,
+      "zavaznost_slova": "VYSOKÁ",
+      "zavaznost_zduvodneni": "+2 remote exploit bez autentizace, +2 dopad na enterprise software, +1 veřejný PoC / detaily od výzkumníků, +1 chybí patch na starších verzích, +1 možnost manipulace s provozem",
+      "aktivne_zneuzivano": false,
+      "cve": [
+        "CVE-2026-124286",
+        "CVE-2025-32433",
+        "CVE-2022-37026",
+        "CVE-2026-55953",
+        "CVE-2026-89422"
+      ],
+      "zdroje": [
+        {
+          "nazev": "The Hacker News",
+          "url": "https://thehackernews.com/2026/11/critical-erlangotp-tls-flaw-could-let.html"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "Kritická chyba v implementaci TLS v prostředí Erlang/OTP umožňuje útočníkům vydávat se za legitimní servery a odposlouchávat šifrovanou komunikaci.",
+        "cil": "Aplikace postavené na platformě Erlang/OTP využívající TLS 1.2 klienty.",
+        "dopad_laici": "Firmy a služby používající tento programovací jazyk mohou mít narušenou šifrovanou komunikaci, což umožní útočníkům číst citlivá data přenášená po síti."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "Byla zveřejněna kritická zranitelnost v implementaci TLS klienta Erlang/Open Telecom Platform (OTP), kterou může útočník zneužít k vydávání se za legitimní HTTPS/TLS server a odposlouchávání šifrované komunikace. Zranitelnost, označená jako CVE-2026-124286, má CVSS skóre 9.1 z 10.0. Podle vyjádření tvůrců dokončí Erlang/OTP TLS klient nakonfigurovaný pro plnou serverovou autentizaci TLS 1.2 handshake (např. se šifrovací suitou ECDHE_RSA) i v případě, že škodlivý server nepošle žádnou zprávu s certifikátem a odešle nepodepsanou zprávu ServerKeyExchange. Útočník v pozici Adversary-in-the-Middle (AitM) tak může obejít autentizační kontroly, vydávat se za server a číst či modifikovat veškerý síťový provoz. Jako hlavní náprava slouží aktualizace na opravené verze (např. 29.0.3, 28.5.0.9, 27.3.4.14) nebo vynucení použití protokolu TLS 1.3, který touto chybou není zasažen.",
+        "jak_to_funguje": "Chyba spočívá v nedostatečné validaci stavu handshaku v protokolu TLS 1.2, kde klient akceptuje chybějící digitální certifikát a nepodepsaný klíč od serveru, čímž selže ověření důvěryhodnosti komunikující strany a umožní se navázání relace bez platného ověření identity.",
+        "mitre": [
+          "T1557"
+        ],
+        "mitigace": [
+          "Aktualizovat Erlang/OTP na opravené verze (29.0.3, 28.5.0.9, 27.3.4.14 a novější).",
+          "Vynutit používání pouze protokolu TLS 1.3 pro veškerou síťovou komunikaci."
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "Adversary-in-the-Middle (AitM)",
+          "vysvetleni": "Typ útoků, kdy útočník tajně přeposílá a může měnit komunikaci mezi dvěma stranami, které si myslí, že komunikují přímo spolu."
+        },
+        {
+          "pojem": "TLS Handshake",
+          "vysvetleni": "Úvodní proces navazování zabezpečeného spojení, při kterém se strany dohodnou na šifrování a ověří své identity."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    }
+  ]
+}
