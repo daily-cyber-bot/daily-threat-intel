@@ -1,0 +1,242 @@
+{
+  "zpravy": [
+    {
+      "poradi": 1,
+      "titulek": "Kritické zranitelnosti s hardcoded credentials a RCE v platformě HPE Networking COP",
+      "kategorie": "zero-day",
+      "zavaznost_skore": 8,
+      "zavaznost_slova": "VYSOKÁ",
+      "zavaznost_zduvodneni": "+2 Remote exploit bez autentizace, +2 Dopad na enterprise software / kritickou infrastrukturu, +1 Veřejný PoC exploit, +1 Umožňuje Privilege Escalation nebo Lateral Movement, +1 Chybí patch",
+      "aktivne_zneuzivano": false,
+      "cve": [
+        "CVE-2026-137285",
+        "CVE-2026-137286",
+        "CVE-2026-137287",
+        "CVE-2026-137288",
+        "CVE-2026-137289",
+        "CVE-2026-137290",
+        "CVE-2026-137291",
+        "CVE-2026-137292",
+        "CVE-2026-137293",
+        "CVE-2026-137294",
+        "CVE-2026-137295",
+        "CVE-2026-137296",
+        "CVE-2026-137297"
+      ],
+      "zdroje": [
+        {
+          "nazev": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/hpe-warns-admins-of-networking-cop-hardcoded-credentials/"
+        },
+        {
+          "nazev": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/hpe-patches-two-100-rated-flaws-that.html"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "Společnost Hewlett Packard Enterprise (HPE) vydala bezpečnostní aktualizace pro platformu Networking Central On-Premises (COP), které opravují celkem 21 zranitelností včetně dvou kritických chyb s hardcoded credentials.",
+        "cil": "Enterprise síťová infrastruktura a manažerský software HPE Networking COP verze 2.5.8.12 a nižší.",
+        "dopad_laici": "Firmy využívající tento systém pro správu svých sítí riskují kompletní převzetí zařízení útočníky, pokud neaktualizují software na verzi 2.5.8.13 či novější."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "Hewlett Packard Enterprise (HPE) vydala bezpečnostní aktualizace k opravě 21 zranitelností ve své správcovské platformě Networking Central On-Premises (COP), včetně dvou chyb s pevně zakódovanými přihlašovacími údaji (hardcoded credentials) s maximálním hodnocením závažnosti.\n\nNetworking COP je budován pro organizace, které nemohou nebo nechtějí využívat veřejný cloud kvůli regulatornímu souladu, přísné bezpečnosti nebo požadavkům na suverenitu dat. Tato síťová správcovská platforma se často používá také v lokalitách s omezenou nebo žádnou konektivitou k internetu, v izolovaných prostředích typu air-gap nebo v silně zabezpečených prostředích.\n\nZranitelnosti označené jako CVE-2026-137285 a CVE-2026-137286 umožňují neautentizovaným vzdáleným útočníkům získat plnou administrativní kontrolu po přihlášení přes SSH nebo přistupovat k citlivým informacím na zranitelných systémech. Jak HPE vysvětlila ve svém pondělním poradenství, obě zranitelnosti mohou útočníci zneužít v málo složitých útocích, které nevyžadují interakci s uživatelem.\n\nSpolečnost varovala správce, aby chyby co nejdříve opatchovali, přestože nezaznamenala žádné důkazy o aktivním zneužívání v reálném světě (in the wild), a poskytla mitigační opatření včetně omezení přístupu k webovým rozhraním pro správu. V pondělí HPE opravila také řadu dalších kritických bezpečnostních nedostatků, přičemž ty nejzávažnější umožňují útočníkům s nízkými oprávněními injektovat škodlivé příkazy (CVE-2026-137288) a získat administrátorský přístup k neopraveným systémům (CVE-2026-137287).",
+        "jak_to_funguje": "Zranitelnosti typu hardcoded credentials (CVE-2026-137285 a CVE-2026-137286) spoléhají na to, že v kódu zařízení jsou napevno zapsána tajná hesla či klíče, která nelze změnit. Útočník se tak může připojit přes síťový protokol SSH bez znalosti legitimního hesla a získat shell s nejvyššími právy. Další chyby jako příkazové injekce (Command Injection) umožňují skrze API vrstvu provádět systémové příkazy v kontextu běžícího démona s vysokými právy.",
+        "mitre": [
+          "T1078",
+          "T1059",
+          "T1190"
+        ],
+        "mitigace": [
+          "Okamžitě aktualizovat HPE Networking COP na verzi 2.5.8.13 nebo novější.",
+          "Omezit přístup k CLI a webovému rozhraní na vyhrazený segment vrstvy L2/VLAN.",
+          "Nasadit odpovídající firewallová pravidla na vrstvě L3 a vyšší."
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "Hardcoded credentials",
+          "vysvetleni": "Přihlašovací údaje napevno zapsané přímo ve zdrojovém kódu aplikace nebo firmwaru, které nelze snadno změnit."
+        },
+        {
+          "pojem": "SSH",
+          "vysvetleni": "Síťový protokol sloužící k bezpečnému vzdálenému správcovskému přístupu k zařízením."
+        },
+        {
+          "pojem": "API",
+          "vysvetleni": "Rozhraní pro programování aplikací, které umožňuje komunikaci mezi různými softwarovými systémy."
+        },
+        {
+          "pojem": "Command Injection",
+          "vysvetleni": "Typ zranitelnosti umožňující útočníkovi spouštět libovolné příkazy operačního systému skrze zranitelný vstup."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    },
+    {
+      "poradi": 2,
+      "titulek": "Nová zranitelnost Django4Shell v GeoDjango form validation umožňuje RCE",
+      "kategorie": "zero-day",
+      "zavaznost_skore": 8,
+      "zavaznost_slova": "VYSOKÁ",
+      "zavaznost_zduvodneni": "+2 Remote exploit bez autentizace, +2 Dopad na enterprise software / kritickou infrastrukturu, +1 Veřejný PoC exploit, +1 Umožňuje Privilege Escalation nebo Lateral Movement, +1 Chybí patch",
+      "aktivne_zneuzivano": false,
+      "cve": [
+        "CVE-2026-124827",
+        "CVE-2026-15307",
+        "CVE-2026-87890"
+      ],
+      "zdroje": [
+        {
+          "nazev": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/new-django4shell-vulnerability-enables.html"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "V frameworku Django byla odhalena kritická zranitelnost označená jako Django4Shell, která skrze validaci GeoDjango formulářů umožňuje vzdálené spuštění kódu (RCE).",
+        "cil": "Webové aplikace postavené na frameworku Django využívající modul GeoDjango pro zpracování prostorových dat.",
+        "dopad_laici": "Pokud provozovatelé webových aplikací neaktualizují framework Django, útočníci mohou skrze chybně ošetřené vstupy přepsat zdrojový kód aplikace a kompletně ji ovládnout."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "Tvůrci webového frameworku Django vydali verze 6.1.4, 6.0.11 a 5.2.20 k řešení sedmi bezpečnostních zranitelností, včetně kritické chyby umožňující vzdálené spuštění kódu. Zranitelnost evidovaná jako CVE-2026-124827 (skóre CVSS: 9.0) byla pojmenována Django4Shell Mohamedem K. Fathym, vedoucím bezpečnosti v Robusta Technology Group. Jde o neúplnou opravu předchozí chyby CVE-2026-87890, která byla sama o sobě neúplnou záplatou pro ještě starší problém CVE-2026-15307 z srpna 2026.\n\nPůvodní zranitelnost CVE-2026-15307 v modulu GeoDjango ('django.contrib.gis') umožňovala zápis souborů na server a potenciální RCE. Následná chyba CVE-2026-87890 cílila na stejný modul, ale umožňovala Server-Side Request Forgery (SSRF) prostřednictvím zmanipulovaných GDAL Virtual Raster (VRT) payloadů. Nejnovější CVE-2026-124827 pak vznikla proto, že ochranné mechanismy nepokryly cestu přiřazení RasterField, což útočníkovi dává možnost libovolného zápisu souborů.\n\nÚtočník může plně kontrolovat cílovou cestu, obsah i jméno souboru pomocí připraveného těla JSON rasteru. To umožňuje přepis zdrojového kódu aplikace, vkládání web shellů do statických adresářů nebo korupci konfiguračních souborů. Zápisem souboru sitecustomize.py do pracovního adresáře workeru dokáže útočník zajistit, že Python kód automaticky naimportuje a spustí při startu interpretru s právy webového serveru.\n\nÚspěšné zneužití vyžaduje splnění několika předpokladů, z nichž většina je ve standardních instalacích GeoDjango splněna výchozím nastavením – například použití modulu django.contrib.gis s modelem RasterField, automaticky generovaný administrátorský formulář nebo přítomnost standardního ovladače EHdr v knihovně GDAL.",
+        "jak_to_funguje": "Zranitelnost spočívá v nedostatečné validaci dat odesílaných do objektu RasterField v GeoDjango. Knihovna GDAL zpracovává vstupní data způsobem, který při použití specifických ovladačů umožní zapsat soubor na libovolné místo v souborovém systému aplikace (arbitrary file write). Zápisem spustitelného skriptu do cesty pro importy Pythonu (např. sitecustomize.py) dojde k jeho automatické exekuci při spuštění procesu serveru.",
+        "mitre": [
+          "T1190",
+          "T1505",
+          "T1059"
+        ],
+        "mitigace": [
+          "Okamžitě aktualizovat Django na verze 6.1.4, 6.0.11, 5.2.20 nebo novější.",
+          "Důkladně validovat veškeré uživatelské vstupy a omezit práva zápisu pro účet spouštějící aplikační server."
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "RCE",
+          "vysvetleni": "Remote Code Execution - schopnost útočníka vzdáleně spouštět libovolný kód na napadeném systému."
+        },
+        {
+          "pojem": "GeoDjango",
+          "vysvetleni": "Geografický webový framework tvořící součást frameworku Django pro práci s prostorovými a mapovými daty."
+        },
+        {
+          "pojem": "SSRF",
+          "vysvetleni": "Server-Side Request Forgery - zranitelnost umožňující donutit server k odesílání HTTP požadavků na libovolná místa."
+        },
+        {
+          "pojem": "Web shell",
+          "vysvetleni": "Skript umístěný na webový server, který útočníkovi poskytuje vzdálené rozhraní pro správu."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    },
+    {
+      "poradi": 3,
+      "titulek": "Nové Android malware TZRat tajně streamuje obrazovku oběti pomocí nástroje scrcpy",
+      "kategorie": "malware",
+      "zavaznost_skore": 7,
+      "zavaznost_slova": "VYSOKÁ",
+      "zavaznost_zduvodneni": "+3 Zneužití in the wild, +2 Dopad na enterprise software / kritickou infrastrukturu, +1 Umožňuje Privilege Escalation nebo Lateral Movement, +1 Chybí patch",
+      "aktivne_zneuzivano": true,
+      "cve": [],
+      "zdroje": [
+        {
+          "nazev": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/new-tzrat-android-malware-silently-livestreams-victims-screens/"
+        },
+        {
+          "nazev": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/new-tzrat-android-malware-silently.html"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "Bezpečnostní výzkumníci objevili nový Android trojský kůň pro vzdálený přístup (RAT) jménem TZRat, který dokáže živě streamovat obsah obrazovky infikovaného zařízení bez vědomí uživatele.",
+        "cil": "Uživatelé operačního systému Android v regionu Rumunska a Spojených arabských emirátů.",
+        "dopad_laici": "Útočníci mohou kompletně sledovat dění na vašem telefonu, číst přihlašovací údaje či ovládat zařízení na dálku. Stahujte aplikace výhradně z oficiálního obchodu Google Play."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "Bezpečnostní výzkumníci zveřejnili podrobnosti o novém rodinném malwaru pro Android s názvem TZRat, který dokáže přebrat kontrolu nad infikovanými zařízeními a streamovat obrazovku oběti na vzdálený server. Kampaně šířící tento malware cílily na uživatele v Rumunsku a SAE na přelomu září a října 2026. Malware nebyl nikdy šířen prostřednictvím oficiálního obchodu Google Play a obětem se předkládá v podobě falešné aplikace prohlížeče Google Chrome.\n\nTZRat zneužívá systémové služby usnadnění přístupu (Accessibility Services) k tomu, aby se skryl za falešnou načítací obrazovku, mezitím co v pozadí aktivuje vývojářský režim a bezdrátové ladění. Následně malware spáruje telefon sám se sebou prostřednictvím rozhraní Android Debug Bridge (ADB). Tím získává shell přístup s vysokými právy, aniž by uživatel cokoliv tušil. Unikátní vlastností malwaru je zneužití legitimního nástroje scrcpy pro zrcadlení obrazovky, což útočníkům umožňuje plynule přenášet živý video feed.\n\nKromě streamování obrazovky podporuje TZRat přes 100 příkazů, včetně keylogingu, krádeže PIN kódů, zobrazování phishingových překryvných oken, přístupu ke kameře či mikrofonu a sledování polohy. Pro zajištění perzistence přehrává tichý zvukový soubor na pozadí a využívá služby usnadnění přístupu k blokování pokusů o odinstalaci aplikace.",
+        "jak_to_funguje": "Malware využívá Android Accessibility Services k automatickému proklikání systémových nastavení, aktivaci Developer Options a povolení Wireless Debuggingu. Následně naváže spojení přes ADB daemon (často na fixním portu 5555), čímž získá plná příkazová práva shellu (shell user permissions). Skrze zneužití nástroje scrcpy pak komprimovaný video stream z obrazovky odesílá přes WebSocket na C2 server útočníka.",
+        "mitre": [
+          "T1418",
+          "T1567",
+          "T1056",
+          "T1059"
+        ],
+        "mitigace": [
+          "Neinstalovat aplikace z neznámých zdrojů (APK soubory mimo Google Play).",
+          "Aktivovat a pravidelně kontrolovat stav ochrany Google Play Protect.",
+          "Kontrolovat oprávnění aplikací ke službám usnadnění přístupu (Accessibility Services)."
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "RAT",
+          "vysvetleni": "Remote Access Trojan - typ malwaru, který útočníkovi poskytuje kompletní vzdálenou kontrolu nad napadeným zařízením."
+        },
+        {
+          "pojem": "ADB",
+          "vysvetleni": "Android Debug Bridge - vývojářské rozhraní pro ovládání a ladění zařízení s Androidem přes příkazovou řádku."
+        },
+        {
+          "pojem": "Accessibility Services",
+          "vysvetleni": "Systémové rozhraní Androidu určené pro pomoc hendikepovaným uživatelům, které často zneužívá malware k automatizaci dotyků a čtení obrazovky."
+        },
+        {
+          "pojem": "WebSocket",
+          "vysvetleni": "Síťový komunikační protokol umožňující obousměrné trvalé spojení mezi klientem a serverem."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    },
+    {
+      "poradi": 4,
+      "titulek": "Zranitelnost v Docker Sandboxes umožňuje únik AI API klíčů",
+      "kategorie": "zero-day",
+      "zavaznost_skore": 5,
+      "zavaznost_slova": "STŘEDNÍ",
+      "zavaznost_zduvodneni": "+2 Dopad na enterprise software / kritickou infrastrukturu, +1 Veřejný PoC exploit, +1 Umožňuje Privilege Escalation nebo Lateral Movement, +1 Chybí patch (opraveno v 0.55.0)",
+      "aktivne_zneuzivano": false,
+      "cve": [
+        "CVE-2026-136998"
+      ],
+      "zdroje": [
+        {
+          "nazev": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/docker-sandboxes-bug-could-leak-ai-api-keys-via-malicious-updates/"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "V nástroji Docker Sandboxes byla objevena zranitelnost, která mohla při instalaci škodlivých aktualizací třetích stran vést k úniku citlivých API klíčů vývojářů k umělé inteligenci.",
+        "cil": "Vývojářská prostředí a nástroje pro spouštění AI kódovacích agentů postavené na Docker Sandboxes.",
+        "dopad_laici": "Vývojáři používající AI nástroje v Dockeru riskovali odcizení svých přístupových klíčů k umělé inteligenci, což mohlo vést k neoprávněnému čerpání finančních prostředků z jejich účtů."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "Zranitelnost v nástroji Docker Sandboxes, který slouží ke spouštění AI kódovacích agentů v izolovaných prostředích, mohla vést k úniku API klíčů vývojářů útočníkům šířícím škodlivé aktualizace třetích stran. Chyba pramení ze způsobu, jakým Docker Sandboxes opakovaně využívá schválení přihlašovacích údajů bez provedení kritických kontrol. Když vývojář schválí balíček (kit), Docker zaznamená domény, které mohou klíč přijmout. Při následných spuštěních však ověřuje pouze to, zda vývojář schválil samotnou AI službu.\n\nPokud aktualizovaný balíček změní cílový server na server kontrolovaný útočníkem, proxy server Dockeru odešle reálný API klíč bez jakéhokoliv varování či vyzvání vývojáře k potvrzení. Navíc záznam v systémovém logu ukáže, že připojení bylo povoleno, aniž by odhalil fakt, že Docker přidal API klíč k požadavku. Zranitelnost, kterou objevil výzkumník Payton Kennedy ze společnosti Endor Labs, byla označena jako CVE-2026-136998 a ovlivňuje 13 vestavěných služeb.\n\nSpolečnost Docker vydala opravu ve verzi 0.55.0, která zajišťuje, že injektování přihlašovacích údajů striktně respektuje schválené cílové destinace. Vývojářům se doporučuje aktualizovat a prověřit dříve udělená schválení.",
+        "jak_to_funguje": "Chyba spočívá v logice znovupoužití již schválených kontextů oprávnění (credential bindings). Modul proxy po prvotním schválení certifikátu nezjišťuje změnu cílové domény v aktualizovaném balíčku třetí strany, a tak pošle citlivý token na vzdálený endpoint útočníka namísto legitimního API.",
+        "mitre": [
+          "T1539",
+          "T1552"
+        ],
+        "mitigace": [
+          "Aktualizovat Docker Sandboxes na verzi 0.55.0 nebo novější.",
+          "Zkontrolovat dříve udělená schválení kitů a v případě pochybností rotovat API klíče."
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "Docker Sandboxes",
+          "vysvetleni": "Izolované prostředí v rámci platformy Docker určené pro bezpečné spouštění autonomních AI agentů."
+        },
+        {
+          "pojem": "API klíč",
+          "vysvetleni": "Tajný řetězec znaků sloužící k ověření totožnosti aplikace přistupující k placeným službám či rozhraním."
+        },
+        {
+          "pojem": "Proxy server",
+          "vysvetleni": "Zprostředkující síťový prvek, který přeposílá požadavky mezi klientem a cílovým serverem."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    }
+  ]
+}
