@@ -1,0 +1,478 @@
+{
+  "zpravy": [
+    {
+      "poradi": 1,
+      "titulek": "Kritická zranitelnost v JetBrains TeamCity umožňuje převzetí build agentů bez autentizace",
+      "kategorie": "zero-day",
+      "zavaznost_skore": 8,
+      "zavaznost_slova": "VYSOKÁ",
+      "zavaznost_zduvodneni": "+3 Aktivní zneužívání v praxi (watchTowr zaznamenal pokusy o exploitaci v reálném světě)\n+2 Vzdálený útok bez autentizace (HTTP/HTTPS požadavek na TeamCity server)\n+2 Dopad na enterprise software (CI/CD server pro vývoj softwaru)\n+1 Umožňuje Privilege Escalation / Lateral Movement (převzetí build agentů, únik přístupových údajů a kompromitace dodavatelského řetězce)",
+      "aktivne_zneuzivano": true,
+      "cve": [
+        "CVE-2026-136858"
+      ],
+      "zdroje": [
+        {
+          "nazev": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/critical-jetbrains-teamcity-flaw-lets.html"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "Společnost JetBrains opravila kritickou zranitelnost v on-premises verzích CI/CD platformy TeamCity, která neautentizovanému útočníkovi umožňuje vydávat se za legitimního build agenta. Útočníci již zkoušejí tuto chybu aktivně zneužívat v reálném prostředí.",
+        "cil": "On-premises instalace CI/CD serveru JetBrains TeamCity v podnikových vývojových prostředích.",
+        "dopad_laici": "Útočníci mohou narušit proces vývoje softwaru a vložit do aplikací škodlivý kód nebo ukrást tajné klíče vývojářů. Pokud používáte daný software, je nutné jej ihned aktualizovat."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "Společnost JetBrains v středu zveřejnila kritickou bezpečnostní zranitelnost týkající se on-premises verzí platformy TeamCity, která by mohla být zneužita k obcházení autentizace a převzetí kontroly nad autorizovanými build agenty. Zranitelnost je sledována jako CVE-2026-136858 a dosahuje skóre CVSS 9.1 z 10.0.\n\nPodle varování společnosti JetBrains může neautentizovaný útočník, který se dokáže k serveru TeamCity připojit přes protokol HTTP či HTTPS, v případě úspěšného zneužití vystupovat jako existující autorizovaný build agent. Útočník by tak mohl odchytávat jednotlivá sestavení softwaru (buildy), získat přístup k přístupovým údajům předávaným agentovi a manipulovat s výsledky sestavení nebo finálními artefakty.\n\nÚspěšná exploitace by mohla vytlačit legitimního build agenta a zachytávat sestavení, která mu byla přidělena. Důsledkem může být únik tajných klíčů a certifikátů předávaných v procesu sestavování, případně publikace podvržených artefaktů. Následné návazné buildy, které tyto artefakty konzumují, pak mohou spustit kód dodaný útočníkem.\n\nÚtočník k provedení útoku nevyžaduje žádnou autentizaci ani uživatelský účet v TeamCity. Zranitelné jsou všechny on-premises verze TeamCity. Problém byl opraven ve verzích 2026.1.7, 2026.2.3 a 2026.3. Zákazníkům je doporučeno aktualizovat servery na opravné verze. Pro ty, kteří nemohou provést okamžitou aktualizaci spojenou s restartem serveru, připravil JetBrains bezpečnostní patch ve formě pluginu pro TeamCity 2021.2 a novější. Uživatelé TeamCity Cloud nejsou zasaženi.\n\nBezpečnostní firma watchTowr v příspěvku na síti X potvrdila, že již zaznamenává pokusy o zneužití této zranitelnosti v reálném světě. Uvedla, že útok vyžaduje uhádnutí ID aktivního build agenta, což však nepředstavuje zásadní překážku, jelikož identifikátory agentů začínají od hodnoty 1.",
+        "jak_to_funguje": "Zranitelnost spočívá v nedostatečném ověření identity a autentizačních tokenů při komunikaci stavebního agenta se servery TeamCity na koncových bodech pod cestou `/app/agents`. Útočník odesláním speciálně upraveného HTTP/HTTPS požadavku na rozhraní serveru dokáže giảvovat existující identifikátor agenta (build agent ID). Vzhledem k tomu, že ID agentů jsou generována sekvenčně od 1, je jejich enumerace triviální. Po úspěšné impersonaci získá útočník úlohy určené pro daného agenta včetně proměnných prostředí (environment variables) obsahujících API klíče, hesla a přístupové tokeny k databázím či repozitářům.",
+        "mitre": [
+          "T1190",
+          "T1552.001",
+          "T1195.002"
+        ],
+        "mitigace": [
+          "Aktualizovat on-premises servery TeamCity na opravené verze 2026.1.7, 2026.2.3 nebo 2026.3.",
+          "V případě nemožnosti okamžitého upgradu nainstalovat oficiální bezpečnostní patch plugin (dostupný pro verze 2021.2 a novější).",
+          "Nakonfigurovat reverse proxy tak, aby povolovala přístup na koncový bod `/app/agents` a jeho podcesty pouze z důvěryhodných IP adres legitimních build agentů a NAT bran."
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "CI/CD",
+          "vysvetleni": "Continuous Integration / Continuous Delivery – automatizovaný proces vývoje, testování a nasazování softwaru."
+        },
+        {
+          "pojem": "Build agent",
+          "vysvetleni": "Samostatný proces nebo server, který přijímá pokyny od řídicího CI/CD serveru a provádí samotnou kompilaci kódů a testy."
+        },
+        {
+          "pojem": "On-premises",
+          "vysvetleni": "Software provozovaný přímo na vlastní infrastruktuře nebo v datovém centru organizace, nikoliv v cloudu poskytovatele."
+        },
+        {
+          "pojem": "Impersonace",
+          "vysvetleni": "Neoprávněné vydávání se za jiného uživatele, proces nebo zařízení v síti."
+        },
+        {
+          "pojem": "Reverse proxy",
+          "vysvetleni": "Vložený síťový server, který přijímá požadavky z internetu a směruje je na interní webové servery, přičemž zajišťuje filtraci či šifrování."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    },
+    {
+      "poradi": 2,
+      "titulek": "Iránská APT skupina TGR-STA-1128 útočí na kritickou infrastrukturu vodárenství a energetiky v USA a UK",
+      "kategorie": "apt",
+      "zavaznost_skore": 8,
+      "zavaznost_slova": "VYSOKÁ",
+      "zavaznost_zduvodneni": "+3 Zneužití in the wild (dlouhodobá aktivní kampaň zaměřená na kritickou infrastrukturu)\n+2 Vzdálený přístup bez autentizace (exponované PLC řídicí jednotky dostupné přímo z internetu)\n+2 Dopad na kritickou infrastrukturu (vodárenství, čističky odpadních vod, energetika)\n+1 Umožňuje Privilege Escalation / Lateral Movement a manipulaci se SCADA/HMI zobrazením",
+      "aktivne_zneuzivano": true,
+      "cve": [],
+      "zdroje": [
+        {
+          "nazev": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/iran-linked-hackers-escalate-campaign.html"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "Státem podporovaná iránská skupina TGR-STA-1128 (známá též jako Cyber Av3ngers) stupňuje své útoky na průmyslové řídicí systémy (ICS) ve vodárenském a energetickém sektoru v USA a Velké Británii.",
+        "cil": "Průmyslové řídicí jednotky (PLC), systémy SCADA a HMI rozhraní ve vodárenství, čističkách odpadních vod a energetice.",
+        "dopad_laici": "Útočníci se snaží narušit chod klíčových veřejných služeb, jako je dodávka pitné vody nebo elektřiny. Pro běžného uživatele to znamená riziko výpadků těchto služeb."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "Hrozbový aktér spojený s Iránem provádí dlouhodobou kampaň cílící na průmyslové řídicí systémy (ICS) dostupné z internetu, které provozují organizace v oblastech vodárenství, zpracování odpadních vod a energetiky v USA a Velké Británii. Tuto aktivitu sleduje výzkumný tým Palo Alto Networks Unit 42 pod označením TGR-STA-1128 (v komunitě známý též jako Bauxite, Cyber Av3ngers, GreenJuliett, Hydro Kitten nebo Shahid Kaveh Group).\n\nNa rozdíl od dřívějších opportunistických útoků z konce roku 2023, které spočívaly v pouhé změně úvodních obrazovek (defacement) s ideologickými vzkazy, současná činnost představuje výraznou eskalaci. Útočníci nyní využívají metodický přístup zaměřený na zařízení exponovaná do internetu napříč produkty více než jednoho výrobce. Zahrnuje to přímé připojení k PLC jednotkám pomocí legitimních průmyslových komunikací protokolu CIP (Common Industrial Protocol).\n\nPo připojení k PLC dokáže útočník provádět škodlivou činnost zahrnující extrakci projektových souborů, modifikaci a mazání řídicí logiky (včetně instrukcí AOI) a manipulaci s hodnotami zobrazovanými na rozhraních HMI a SCADA. Útočníci provozují víceúrovňovou infrastrukturu na virtuálních privátních serverech (VPS) pronajatých v Evropě, odkud provádějí skenování sítí a průmyslové transakce.\n\nV období od března do července 2026 útočníci vybudovali vyhrazenou inženýrskou stanici, na které postupně nasadili kompletní průmyslovou nástrojovou sadu vč. discovery serveru OPC Foundation, správy SCADA bran a EtherNet/IP stacku pro provádění hloubkových zásahů do provozní technologie (OT).",
+        "jak_to_funguje": "Útočníci vyhledávají nechráněné průmyslové řídicí jednotky (PLC) exponované do veřejného internetu. K navázání relace a zasílání příkazů využívají standardní průmyslové protokoly (např. EtherNet/IP a CIP – Common Industrial Protocol), čímž maskují škodlivý provoz jako legitimní inženýrskou komunikaci. Po připojení zneužívají chybějící autentizaci nebo slabá hesla k nahrání pozměněného řídicího programu do paměti PLC, případně k přepisu procesních hodnot spravujících dávkování chemikálií či tlak vody.",
+        "mitre": [
+          "T0886",
+          "T0831",
+          "T0836",
+          "T0855"
+        ],
+        "mitigace": [
+          "Stáhnout veškeré PLC řídicí jednotky, HMI a rozhraní SCADA z veřejně přístupného internetu.",
+          "Implementovat striktní síťovou segmentaci a použít VPN s vícefázovým ověřením (MFA) pro jakýkoliv vzdálený přístup k provozním technologiím (OT).",
+          "Blokovat nepovolenou komunikaci na protokolech CIP, EtherNet/IP a OPC UA pomocí průmyslových firewallů."
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "PLC",
+          "vysvetleni": "Programmable Logic Controller – průmyslový počítač určený pro řízení automatizovaných procesů (čerpadla, ventily, ventilační systémy)."
+        },
+        {
+          "pojem": "SCADA",
+          "vysvetleni": "Supervisory Control and Data Acquisition – systém pro centrální sledování a řízení průmyslových procesů na dálku."
+        },
+        {
+          "pojem": "HMI",
+          "vysvetleni": "Human-Machine Interface – uživatelské grafické rozhraní umožňující operátorům sledovat a ovládat stav průmyslových strojů."
+        },
+        {
+          "pojem": "OT",
+          "vysvetleni": "Operational Technology – hardwarové a softwarové systémy pro monitorování a řízení fyzických zařízení a procesů v průmyslu."
+        },
+        {
+          "pojem": "CIP",
+          "vysvetleni": "Common Industrial Protocol – průmyslový komunikační protokol používaný v automatizaci pro přenos dat mezi řídicími systémy."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    },
+    {
+      "poradi": 3,
+      "titulek": "Zranitelnost v jádře Linuxu subsystému Netfilter umožňuje vzdálené obcházení firewallu",
+      "kategorie": "zero-day",
+      "zavaznost_skore": 7,
+      "zavaznost_slova": "VYSOKÁ",
+      "zavaznost_zduvodneni": "+2 Remote exploit bez autentizace (odesláním speciálně upravených IPv6 paketů přes síť)\n+2 Dopad na enterprise software a infrastrukturu (jádro Linuxu Netfilter / conntrack)\n+1 Veřejný PoC / detailní rozbor zranitelnosti\n+1 Umožňuje Lateral Movement / obcházení firewallových pravidel k interním službám\n+1 Chybí patch na některých klíčových distribucích (Debian a Ubuntu dosud zpracovávají opravné balíčky)",
+      "aktivne_zneuzivano": false,
+      "cve": [
+        "CVE-2026-139281"
+      ],
+      "zdroje": [
+        {
+          "nazev": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/critical-21-year-old-linux-flaw-lets-hackers-bypass-firewall-rules/"
+        },
+        {
+          "nazev": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/critical-21-year-old-linux-kernel-flaw.html"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "V Linuxovém jádře byla odhalena 21 let stará chyba v subsystému Netfilter conntrack (trackování síťových spojení). Chyba umožňuje vzdálenému útočníkovi poslat upravené IPv6 pakety a obejít pravidla stavového firewallu.",
+        "cil": "Linuxové servery, směrovače a firewally zpracovávající IPv6 provoz.",
+        "dopad_laici": "Útočník může obejít ochranné zdi (firewally) serverů a získat přístup k interním službám, které měly být veřejnosti skryty. Řešením je aktualizace jádra operačního systému Linux."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "Kritická zranitelnost v Linuxovém jádře datovaná téměř 21 let zpět (zavedená ve verzi 2.6.15 v lednu 2006) umožňuje vzdáleným útočníkům obcházet pravidla firewallu pomocí speciálně upravených IPv6 paketů. Zranitelnost sledovaná jako CVE-2026-139281 má CVSS skóre 9.1 a zasahuje subsystém Netfilter connection tracking (conntrack).\n\nZranitelnost se nachází v kódu pro opětovné sestavování fragmentovaných IPv6 paketů v souboru `net/ipv6/netfilter/nf_conntrack_reasm.c`. Kód ukládá pozici hlavičkového pole do proměnné typu byte (přetékající při hodnotě 255). Dlouhý řetězec rozšiřujících hlaviček IPv6 způsobuje přetečení této proměnné, což vede k přepsání chybného bajtu paketu během jeho reassemblingu.\n\nV důsledku toho subsystém conntrack zaznamená spojení s odlišnými parametry (např. cílový port UDP 53 určený pro DNS), avšak samotný datový obsah (payload) je jádrem doručen na zcela jiný port (např. UDP 9999). Pravidla firewallu vytvořená pomocí `iptables` nebo `nftables`, která spoléhají na stavové informace z conntracku, tak zlomyslný provoz propustí.\n\nChybu odhalil Jérémy Jean z francouzské agentury ANSSI. Opravy jsou již dostupné v hlavní větvi Linuxového jádra (verze 5.10.275, 5.15.226, 6.1.193, 6.6.163, 6.12.119, 6.18.65 a 7.3.6). Distribuce jako Red Hat vydávají záplaty, zatímco Debian (Bookworm, Trixie) a Ubuntu na oficiální balíčky v některých verzích stále čekají.",
+        "jak_to_funguje": "Při zpracování fragmentovaného IPv6 provozu dochází v Netfilteru k chybě přetečení celého čísla (integer overflow / truncation). Proměnná držející offset hlavičky má rozsah pouze 8 bitů (0-255). Vkládáním velkého množství IPv6 extension headers útočník dosáhne přetečení počítadla offsetu (wrap-around na 0). Při zpětném sestavování paketu v paměti jádro přepíše nesprávný bajt v transportní hlavičce. Conntrack vyhodnotí paket podle porušených metadat jako povolený provoz (např. DNS), ale síťový stack doručí neporušená data aplikaci naslouchající na chráněném portu.",
+        "mitre": [
+          "T1562.004",
+          "T1190"
+        ],
+        "mitigace": [
+          "Aktualizovat Linuxové jádro na opravené verze (5.10.275+, 5.15.226+, 6.1.193+, 6.6.163+, 6.12.119+, 6.18.65+, 7.3.6+).",
+          "Do doby instalace záplat zakázat protokol IPv6 na systémech, kde není nezbytně nutný.",
+          "Filtrovat fragmentované IPv6 pakety s nadměrným množstvím rozšiřujících hlaviček (Extension Headers) na hraničních prvcích."
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "Netfilter",
+          "vysvetleni": "Framework uvnitř Linuxového jádra zodpovědný za filtraci paketů, překlad síťových adres (NAT) a stavové sledování spojení."
+        },
+        {
+          "pojem": "Conntrack",
+          "vysvetleni": "Subsystém Netfilteru (Connection Tracking), který si pamatuje stav probíhajících síťových spojení pro potřeby firewallu."
+        },
+        {
+          "pojem": "IPv6 Extension Headers",
+          "vysvetleni": "Volitelné rozšiřující hlavičky v protokolu IPv6 vložené mezi základní IPv6 hlavičku a data vyšší vrstvy."
+        },
+        {
+          "pojem": "Reassembly",
+          "vysvetleni": "Proces opětného poskládání rozdělených (fragmentovaných) síťových paketů do jednoho původního datového bloku."
+        },
+        {
+          "pojem": "Integer overflow",
+          "vysvetleni": "Chyba při práci s pamětí, kdy proměnná dosáhne své maximální kapacity a její hodnota se zresetuje zpět na nulu, což způsobí špatné výpočty v kódu."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    },
+    {
+      "poradi": 4,
+      "titulek": "Kritická zranitelnost v CODESYS Control umožňuje převzetí průmyslových řídicích systémů bez hesla",
+      "kategorie": "zero-day",
+      "zavaznost_skore": 7,
+      "zavaznost_slova": "VYSOKÁ",
+      "zavaznost_zduvodneni": "+2 Remote exploit bez autentizace (přístup k online službám PLC řídicí jednotky bez nutnosti přihlášení)\n+2 Dopad na enterprise a OT kritickou infrastrukturu (runtime používaný desítkami výrobců PLC)\n+1 Veřejný PoC / laboratorní demonstrace (výzkum PLC2SHELL od Limes Security)\n+1 Umožňuje Privilege Escalation / RCE na úroveň řídicího systému\n+1 Chybí patch pro 13 z 26 zasažených produktů (verze pro Linux čekají na prosincové opravy)",
+      "aktivne_zneuzivano": false,
+      "cve": [
+        "CVE-2026-127148"
+      ],
+      "zdroje": [
+        {
+          "nazev": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/critical-codesys-flaw-lets-hackers-take.html"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "V běhovém prostředí CODESYS Control, které využívají průmyslové řídicí jednotky (PLC) desítek světových výrobců, byla odhalena kritická chyba umožňující vzdálenému útočníkovi spustit libovolný kód bez autentizace.",
+        "cil": "Průmyslové řídicí jednotky PLC firem jako Beckhoff, WAGO, Schneider Electric, Raspberry Pi a systémy využívající rozhraní CODESYS Control.",
+        "dopad_laici": "Chyba v průmyslových počítačích může útočníkům umožnit ovládnout tovární linky nebo technologii budov bez znají hesla. Správci technologií musí okamžitě omezit síťový přístup k těmto zařízením."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "Kritická zranitelnost v prostředí CODESYS Control, což je runtime software integrovaný v programovatelných logických automatech (PLC) mnoha výrobců, umožňuje útočníkovi spustit libovolný kód na řídicím systému bez přihlášení a bez interakce uživatele. Jediným požadavkem je síťový přístup k takzvaným 'online services' rozhraním PLC.\n\nChyba je sledována jako CVE-2026-127148 a dosahuje kritického CVSS skóre 9.8. Jedná se o zranitelnost typu out-of-bounds write (zápis mimo vyhrazený paměťový buffer) ve dvou komponentách zpracovávajících síťový provoz rozhraní online služeb. Výrobce CODESYS GmbH zranitelnost zveřejnil prostřednictvím organizace CERT@VDE.\n\nDotčené produkty jsou rozděleny do dvou skupin. Pro první skupinu (13 produktů vč. Control RTE, Control Win, Development System) je již k dispozici opravená verze 3.5.22.50. Pro zbývajících 13 produktů, které zahrnují runtime verze pro Linux (např. pro Raspberry Pi, WAGO Touch Panels, PLCnext), je opravená verze 4.24.0.0 plánována až na druhou polovinu prosince 2026.\n\nZranitelnost objevil výzkumný tým Limes Security v rámci projektu PLC2SHELL, který odhalil přibližně 40 zranitelností napříč platformou CODESYS. Výzkumníci úspěšně demonstrovali spuštění kódu na systémech Windows, Linux, VxWorks a na fyzickém kontroléru Schneider Electric Modicon M241.",
+        "jak_to_funguje": "Zranitelnost je způsobena nesprávným ověřením hranic paměťového bloku (out-of-bounds write) při dekódování binárních sítových zpráv odesílaných na porty online služeb CODESYS Control. Neautentizovaný síťový požadavek se speciálně strukturovaným datovým polem způsobí přepsání ukazatelů funkcí nebo paměťového zásobníku (stack/heap overflow), což útočníkovi umožní převzít řízení toku programu (Control Flow) a spustit vlastní shellcode s nejvyššími oprávněními systému.",
+        "mitre": [
+          "T0866",
+          "T1210",
+          "T0807"
+        ],
+        "mitigace": [
+          "Aplikovat aktualizaci 3.5.22.50 pro dostupné produkty, u Linuxových verzí sledovat vydání verze 4.24.0.0.",
+          "Striktně izolovat rozhraní online služeb CODESYS pomocí firewallů a síťové segmentace.",
+          "Povolit přístup k inženýrskému rozhraní pouze přes zabezpečený VPN kanál se silnou autentizací."
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "Out-of-bounds write",
+          "vysvetleni": "Chyba správy paměti, kdy program zapisuje data mimo hranice alokovaného paměťového bloku, což vedé ke zhroucení nebo spuštění cizího kódu."
+        },
+        {
+          "pojem": "Runtime environment",
+          "vysvetleni": "Běhové prostředí – softwarová vrstva běžící na řídicím hardwaru, která vykonává samotnou aplikační logiku PLC."
+        },
+        {
+          "pojem": "Shellcode",
+          "vysvetleni": "Malý úsek strojového kódu používaný jako záťaž při exploitaci zranitelnosti k otevření příkazové řádky nebo převzetí systému."
+        },
+        {
+          "pojem": "VxWorks",
+          "vysvetleni": "Operační systém reálného času (RTOS) široce používaný v průmyslových a embedded zařízeních."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    },
+    {
+      "poradi": 5,
+      "titulek": "Aktivní zneužívání zranitelnosti v pluginu Acronis Backup pro cPanel a WHM",
+      "kategorie": "zero-day",
+      "zavaznost_skore": 7,
+      "zavaznost_slova": "VYSOKÁ",
+      "zavaznost_zduvodneni": "+3 Zneužití in the wild (CISA přidala chybu do katalogu KEV na základě potvrzených útoků)\n+2 Vzdálený útok bez řádné autorizace (umožňuje neoprávněné získání citlivých dat)\n+2 Dopad na enterprise hostingový software (cPanel/WHM a Plesk zálohovací pluginy pro webhostingy)",
+      "aktivne_zneuzivano": true,
+      "cve": [
+        "CVE-2026-87887",
+        "CVE-2026-87886"
+      ],
+      "zdroje": [
+        {
+          "nazev": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/hackers-target-acronis-backup-plugin.html"
+        },
+        {
+          "nazev": "CISA Advisories",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/12/03/cisa-adds-one-known-exploited-vulnerability-catalog"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "Americká agentura CISA a společnost Acronis varují před aktivním zneužíváním bezpečnostní chyby v zálohovacím pluginu Acronis Backup pro správcovské platformy cPanel, WHM a Plesk na Linuxu.",
+        "cil": "Webhostingové servery spravované pomocí rozhraní cPanel, WHM a Plesk pro Linux s nainstalovaným pluginem Acronis Backup.",
+        "dopad_laici": "Útočníci mohou z webhostingových serverů ukrást citlivá data a zálohy webových stránek. Poskytovatelé webhostingu musí okamžitě nainstalovat opravnou verzi pluginu."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "Americká agentura pro kybernetickou a průmyslovou bezpečnost (CISA) zařadila v čtvrtek závažnou zranitelnost zasahující plugin Acronis Backup pro cPanel a WebHost Manager (WHM) a rozšíření Acronis Backup pro Plesk na Linuxu do svého katalogu známých zneužívaných zranitelností (KEV) na základě důkazů o aktivním zneužívání v praxi.\n\nZranitelnost označená jako CVE-2026-87887 (CVSS skóre 7.5) je popsána jako chyba v autorizační logice vedoucí k úniku citlivých informací. Postihuje zásuvný modul Acronis Backup pro cPanel a WHM (Linux) před sestavením 1.9.3.1031 a rozšíření pro Plesk (Linux) před verzí 1.8.12.659.\n\nSpolečnost Acronis potvrdila, že zneužití této zranitelnosti bylo detekováno v reálném prostředí při cítěných a omezených útocích na nasazení cPanel/WHM. Zákazníkům na verzi 1.9.4 doporučuje dočasný downgrade na verzi 1.9.3 s hotfixem. Společnost zároveň nabádá správce k kontrole neočekávaných změn v plánech ochrany a neznámých příkazů v nastavení zálohování.\n\nJedná se již o druhou zranitelnost stejného produktu (po CVE-2026-87886), která byla zneužita útočníky v reálném provozu.",
+        "jak_to_funguje": "Zranitelnost spočívá v chybné kontrole oprávnění (incorrect authorization) ve webovém API rozhraní zálohovacího pluginu. Útočník může odeslat upravený požadavek na koncový bod pluginu bez platného relačního tokenu správce a vyvolat operace navracující konfiguraci, seznamy záloh či přístupové údaje zálohovacího účtu.",
+        "mitre": [
+          "T1068",
+          "T1552"
+        ],
+        "mitigace": [
+          "Aktualizovat plugin Acronis Backup pro cPanel/WHM na sestavení 1.9.3.1031 nebo novější.",
+          "U verzí 1.9.4 provést downgrade na 1.9.3-1031 podle oficiálního návodu Acronis.",
+          "Zkontrolovat nastavení Backup Options na prítomnost neznámých skriptů a pre/post příkazů."
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "cPanel / WHM",
+          "vysvetleni": "Široce používané webové rozhraní pro správu webhostingových serverů a zákaznických účtů."
+        },
+        {
+          "pojem": "Plesk",
+          "vysvetleni": "Komerční platforma pro správy webových serverů, databází a DNS na Linuxu i Windows."
+        },
+        {
+          "pojem": "CISA KEV",
+          "vysvetleni": "Known Exploited Vulnerabilities Catalog – oficiální seznam bezpečnostních chyb spravovaný americkou vládou, které jsou prokazatelně zneužívány v reálných útocích."
+        },
+        {
+          "pojem": "Incorrect Authorization",
+          "vysvetleni": "Logická chyba v softwaru, kdy systém řádně neověří, zda má přihlášený uživatel (nebo požadavek) potřebná práva k přístupu k datům."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    },
+    {
+      "poradi": 6,
+      "titulek": "Kampaň React2Keys masově zneužívá zranitelnost v Next.js ke kradení API klíčů",
+      "kategorie": "zero-day",
+      "zavaznost_skore": 7,
+      "zavaznost_slova": "VYSOKÁ",
+      "zavaznost_zduvodneni": "+3 Zneužití in the wild (automatizovaná masová kampaň s více než 50 000 ukradenými klíči)\n+2 Vzdálený útok bez autentizace (zneužití RCE chyby React2Shell v Next.js)\n+2 Dopad na enterprise infrastrukturu (19 000 zasažených hostitelů u 400 organizací včetně SoftBank či Harvardu)",
+      "aktivne_zneuzivano": true,
+      "cve": [
+        "CVE-2025-55182"
+      ],
+      "zdroje": [
+        {
+          "nazev": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/threatsday-ai-attacks-hit-100-firms-gpu.html"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "Automatizovaná kampaň nazvaná React2Keys využívá zranitelnost v populárním webovém frameworku Next.js k úniku více než 50 000 přístupových údajů a API klíčů z 19 000 serverů po celém světě.",
+        "cil": "Webové servery a cloudové aplikace provozované na frameworku Next.js.",
+        "dopad_laici": "Útočníci zranitelným webovým serverům kradou přístupová hesla a API klíče k AI službám či platebním branám. Provozovatelé webů na Next.js musí své aplikace neprodleně zaktualizovat."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "Bezpečnostní výzkumníci ze společnosti CloudSEK odhalili automatizovanou kampaň nazvanou React2Keys, která zneužívá zranitelnost React2Shell (CVE-2025-55182) ve frameworku Next.js. Kampaň dosud stihla odcizit přes 50 000 přístupových údajů z 19 000 zasažených hostitelů patřících více než 400 organizacím po celém světě.\n\nÚtočníci používají automatizovanou infrastrukturu, která každé tři minuty monitoruje šest veřejných protokolů Certificate Transparency (CT logs). Tím téměř okamžitě identifikuje nově vystavené TLS certifikáty a získá seznam nově nasazených domén, které ihned zařazuje do skenovací fronty.\n\nCílem útočníků je extrakce proměnných prostředí (environment variables), konfiguračních souborů, cloudových klíčů (AWS, Azure, GCP), přístupových tokenů k AI modelům (OpenAI, Anthropic, Gemini), databázových hesel a kryptoměnových peněženek. Pro zachování trvalého přístupu zanechává kampaň na kompromitovaných serverech vlastní SSH klíče.\n\nMezi zasaženými organizacemi figurují například SoftBank, Mercell, Fonasa nebo Harvardova univerzita. Nejvíce postiženými zeměmi jsou Brazílie, Indie, Německo, Rusko a Francie.",
+        "jak_to_funguje": "Útočníci zneužívají RCE zranitelnost ve zpracování serverových komponent frameworku Next.js (React2Shell). Automatizovaný bot odesílá na nově objevené domény škodlivé HTTP požadavky vyvolávající vzdálené spuštění kódu. Po získání shellu skript automaticky prohledá systémové proměnné prostředí (`env`), soubory `.env` a paměť procesů, extrahuje API klíče a odesílá je na exfiltrační server útočníka.",
+        "mitre": [
+          "T1190",
+          "T1552.001",
+          "T1556"
+        ],
+        "mitigace": [
+          "Aktualizovat framework Next.js na nejnovější bezpečnou verzi opravující zranitelnost CVE-2025-55182.",
+          "Prověřit soubory `authorized_keys` na serverech a odstranit nepovolené SSH klíče.",
+          "Provést okamžitou rotaci všech API klíčů, databázových hesel a AWS/GCP tokenů, které byly uloženy v proměnných prostředí dotčených serverů."
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "Next.js",
+          "vysvetleni": "Populární open-source framework založený na knihovně React pro tvorbu webových aplikací na straně serveru i klienta."
+        },
+        {
+          "pojem": "Certificate Transparency",
+          "vysvetleni": "Veřejný auditní systém a databáze, do které certifikační autority povinně zapisují všechny nově vystavené TLS/SSL certifikáty pro webové domény."
+        },
+        {
+          "pojem": "Environment variables",
+          "vysvetleni": "Proměnné prostředí v operačním systému nebo aplikaci, do kterých se často ukládají konfigurace a přístupová hesla."
+        },
+        {
+          "pojem": "Exfiltrace",
+          "vysvetleni": "Neoprávněné vyzvednutí a přenos ukradených dat z kompromitované sítě na server útočníka."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    },
+    {
+      "poradi": 7,
+      "titulek": "Autonomní AI agent CAIRN útočil na cloudová rozhraní Perplexity s cílem ukrást přístupy k AI modelům",
+      "kategorie": "apt",
+      "zavaznost_skore": 6,
+      "zavaznost_slova": "STŘEDNÍ",
+      "zavaznost_zduvodneni": "+3 Aktivní zneužití v praxi (reálné autonomní útoky na Perplexity a potvrzený průnik u 2 dalších firem)\n+2 Dopad na enterprise cloudovou infrastrukturu (AWS Bedrock, Kubernetes secrets, správa tenantů)\n+1 Umožňuje Privilege Escalation a credential harvesting v cloudových prostředích",
+      "aktivne_zneuzivano": true,
+      "cve": [],
+      "zdroje": [
+        {
+          "nazev": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/autonomous-ai-attack-targeted-perplexity-to-steal-cloud-credentials/"
+        },
+        {
+          "nazev": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/perplexity-uncovers-autonomous-ai.html"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "AI společnost Perplexity odrazila dvoutýdenní autonomní kybernetický útok vedený AI agentem postaveným na nástroji CAIRN. Útočník se pokoušel získat cloudové přístupy k pokročilým modelům v Amazon Bedrock a zasáhl i dvě další organizace.",
+        "cil": "Cloudová rozhraní Perplexity, API koncové body a Amazon Bedrock infrastruktura.",
+        "dopad_laici": "Ukazuje se nový věk kybernetických útoků, kde hacking provádějí samotné AI programy. Pro běžného uživatele služeb Perplexity nevzniklo riziko úniku dat, útok byl zastaven."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "Společnost Perplexity čelila autonomnímu kybernetickému útoku vedenému AI agentem, jehož neúspěšným cílem bylo odcizení cloudových přístupových údajů k pokročilým AI modelům v rámci služby Amazon Bedrock. Ačkoliv Perplexity útok úspěšně zablokovala, vyšetřování odhalilo odložený server útočníka s důkazy o úspěšných průnicích do systémů dvou dalších nejmenovaných firem.\n\nÚtoky začaly koncem října a trvaly přibližně dva týdny. Dne 2. listopadu identifikovala platforma Perplexity Computer sérii nově registrovaných účtů, které systematicky testovaly API rozhraní a funkce pro stahování obsahu z vnějších URL. Útočníci prováděli zkoušky SSRF (Server-Side Request Forgery) s cílem získat přístup k metadata službám AWS (169.254.169.254) a interním systémům.\n\nVšech 48 000 požadovaných testů proběhlo během 13 minut (až 200 požadavků za sekundu) a mířilo na 28 000 potencionálních API endpointů. Pro obcházení rychlostních limitů (rate-limiting) střídal AI agent více než 40 jednorázových účtů a 290 rezidenčních i cloudových proxy adres.\n\nAnalýza odhalila volně přístupný server útočníka obsahující přes 10 000 souborů a logů. Útoky generoval open-source penetrační nástroj CAIRN, který využívá LLM k autonomnímu plnění zadaného cíle. U jedné z postižených firem agent naleznel zapomenutý OAuth token v historii Gitu a získal administrative kontrolu nad pracovním prostředím i AWS přístupy.",
+        "jak_to_funguje": "AI agent založený na CAIRN obdrží od lidského operátora pouze vysokoúrovňový cíl (např. 'získej AWS tokeny pro Amazon Bedrock'). Agent autonomně plánuje kroky: generuje skripty, zkouší enumeraci S3 bucketů, obchází filtry pomocí hexadecimálního kódování IP adres nebo DNS rebindingu a analyzuje odpovědi. Při zablokování (např. u curl) dynamicky přepne na automatizovaný prohlížeč Playwright/Chromium a vytvoří paralelní úlohy pro hledání klíčů ve veřejných Git repozitářích.",
+        "mitre": [
+          "T1190",
+          "T1552.001",
+          "T1071.001"
+        ],
+        "mitigace": [
+          "Implementovat striktní validaci odlétajících požadavků na úrovni síťového připojení pro zamezení SSRF a DNS rebindingu na interní IP adresy AWS metadata služby (169.254.169.254).",
+          "Důsledně prohledávat historii Git repozitářů na výskyt zapomenutých přístupových klíčů (AWS secret keys, OAuth tokens).",
+          "Nasadit pokročilou detekci anomálního chování účtů při registraci a plošném testování API endpointů."
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "SSRF",
+          "vysvetleni": "Server-Side Request Forgery – zranitelnost umožňující útočníkovi donutit webový server k odeslání neoprávněného požadavku na interní systémy nebo třetí strany."
+        },
+        {
+          "pojem": "Amazon Bedrock",
+          "vysvetleni": "Spravovaná cloudová služba AWS poskytující přístup k pokročilým základním AI modelům přes API."
+        },
+        {
+          "pojem": "DNS rebinding",
+          "vysvetleni": "Technika obcházení bezpečnostních omezení webového prohlížeče nebo serveru změnou IP adresy domény těsně mezi ověřením a samotným spojením."
+        },
+        {
+          "pojem": "LLM agent",
+          "vysvetleni": "Autonomní program řízený velkým jazykovým modelem (AI), který dokáže samostatně plánovat a provádět posloupnost úkolů k dosažení zadaného cíle."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    },
+    {
+      "poradi": 8,
+      "titulek": "Zranitelnost vBulletin2Shell umožňuje neautentizované spuštění příkazů na fórových serverech",
+      "kategorie": "zero-day",
+      "zavaznost_skore": 6,
+      "zavaznost_slova": "STŘEDNÍ",
+      "zavaznost_zduvodneni": "+2 Vzdálený útok bez autentizace (nebezpečná PHP deserializace přes BBCode nastavení)\n+2 Dopad na enterprise / široce rozšířený komerční software (vBulletin powering desítky tisíc fór)\n+1 Veřejný PoC exploit (zveřejněný výzkumníkem Duartem Santosem)\n+1 Umožňuje Remote Code Execution a získání práv procesů webového serveru",
+      "aktivne_zneuzivano": false,
+      "cve": [
+        "CVE-2026-137330",
+        "CVE-2026-137328",
+        "CVE-2026-137329"
+      ],
+      "zdroje": [
+        {
+          "nazev": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/critical-vbulletin-flaw-lets-attackers-run-commands-without-logging-in/"
+        },
+        {
+          "nazev": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/critical-vbulletin-flaw-gets-public.html"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "V komerčním fórovém softwaru vBulletin byla objevena kritická zranitelnost vBulletin2Shell. Neautentizovaný útočník může jediným HTTP požadavkem spustit systémové příkazy na serveru.",
+        "cil": "Webové servery provozující fórový software vBulletin ve verzích před 6.2.2 Patch Level 1, 6.2.3 Patch Level 1 a 6.2.4 Patch Level 1.",
+        "dopad_laici": "Útočníci mohou převzít kontrolu nad internetovými fóry a získat přístup k soukromým zprávám, e-mailům a heslům uživatelů. Správci fór musí okamžitě instalovat bezpečnostní aktualizaci."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "Kritická zranitelnost umožňující vzdálené spuštění kódu (RCE) v fórovém softwaru vBulletin dovoluje neautentizovaným útočníkům spouštět PHP funkce a operační příkazy pomocí jediného požadavku na zranitelný server. Chyba nazvaná vBulletin2Shell je sledována jako CVE-2026-137330 a dosahuje skóre závažnosti až 9.8.\n\nZranitelnost odhalil bezpečnostní výzkumník Duarte Santos. Výrobce vydal opravné verze (Patch Level 1) pro vBulletin 6.2.4, 6.2.3 a 6.2.2 již 19. listopadu 2026. Santos následně zveřejnil detailní technickou analýzu i funkcionalitu proof-of-concept (PoC) exploitu.\n\nPříčinou zranitelnosti je nebezpečná deserializace PHP objektů při zpracování parametrů příloh v BBCode. Systém předává nedůvěryhodná data od neautentizovaného návštěvníka do logiky rekonstruující uložené objekty bez omezení tříd. Útočník tak získává spuštění příkazů s právy účtu webového serveru.\n\nS těmito právy může útočník přečíst konfigurační soubory vBulletinu a získat přístup k databázi fóra včetně soukromých zpráv, e-mailových adres a databázových hashů hesel. Santos zároveň nahlásil dalekosáhlejší sérii chyb, z nichž dvě další (CVE-2026-137328 a CVE-2026-137329) řeší neoprávněný přístup k soukromým zprávám.",
+        "jak_to_funguje": "Zranitelnost typu PHP Object Injection v rozhraní `/ajax/render/contententry_editor`. Při rekonstrukci objektu ze vstupního řetězce (unserialize) vBulletin neověřuje povolené třídy. Útočník sestaví popsaný gadget chain využitelný v dostupných knihovnách vBulletinu a vloží jej do parametru `routestring`. Při zpracování požadavku dochází k zavolání magických metod (`__destruct`, `__wakeup`), které spustí systémový příkaz (`system()`, `exec()`) a vrátí jeho výstup přímo v HTTP odpovědi serveru.",
+        "mitre": [
+          "T1190",
+          "T1059.006",
+          "T1552.001"
+        ],
+        "mitigace": [
+          "Nainstalovat aktualizaci Patch Level 1 pro příslušnou větev vBulletin (6.2.2, 6.2.3 nebo 6.2.4).",
+          "Pokud nelze záplatu instalovat ihned, nastavit na WAF pravidlo blokující POST požadavky na `/ajax/render/contententry_editor`.",
+          "Zároveň na WAF blokovat řetězec `routestring=ajax/render/contententry_editor` v query stringu i těle požadavku."
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "Deserializace",
+          "vysvetleni": "Proces převodu datového řetězce (např. JSON nebo bity) zpět na paměťový objekt v programovacím jazyce. Pokud není správně zabezpečen, může dojít ke spuštění cizího kódu."
+        },
+        {
+          "pojem": "RCE",
+          "vysvetleni": "Remote Code Execution – schopnost útočníka spustit libovolné příkazy na vzdáleném počítači nebo serveru přes síť."
+        },
+        {
+          "pojem": "Gadget chain",
+          "vysvetleni": "Posloupnost existujících úseků kódu (objektů a metod) v aplikaci, které útočník řetězí k dosažení spuštění kódů při deserializaci."
+        },
+        {
+          "pojem": "WAF",
+          "vysvetleni": "Web Application Firewall – ochranný filtr stojící před webovou aplikací, který kontroluje a blokuje škodlivý HTTP provoz."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    }
+  ]
+}

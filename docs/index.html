@@ -11,7 +11,7 @@
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="CTI Svodka">
-    <title>Threat Intel Svodka | 03.12.2026</title>
+    <title>Threat Intel Svodka | 04.12.2026</title>
     <style>
         :root { --bg-main: #0d1117; --bg-card: #161b22; --bg-acc: #090d13; --border: #30363d; --text-main: #e6edf3; --text-muted: #8b949e; --accent: #58a6ff; }
         * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -58,7 +58,7 @@
     <div class="container">
         <header class="site-header">
             <div><h1>🛡️ Cyber Threat Intelligence</h1></div>
-            <span style="color: var(--accent); font-family: monospace;">03.12.2026 • 4 hrozeb</span>
+            <span style="color: var(--accent); font-family: monospace;">04.12.2026 • 8 hrozeb</span>
         </header>
         <main>
         <article class="card sev-high" style="--sev-color: #ff9500;">
@@ -68,15 +68,15 @@
                     <span class="score-word">VYSOKÁ</span>
                 </div>
                 <div class="title-box">
-                    <div class="meta-tags"><span class="badge badge-cat">ZERO-DAY</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-137285" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-137285</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-137286" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-137286</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-137287" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-137287</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-137288" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-137288</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-137289" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-137289</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-137290" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-137290</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-137291" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-137291</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-137292" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-137292</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-137293" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-137293</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-137294" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-137294</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-137295" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-137295</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-137296" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-137296</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-137297" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-137297</a></div>
-                    <h2>#1 Kritické zranitelnosti s hardcoded credentials a RCE v platformě HPE Networking COP</h2>
+                    <div class="meta-tags"><span class="badge badge-cat">ZERO-DAY</span><span class="badge badge-itw">🔥 IN THE WILD</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-136858" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-136858</a></div>
+                    <h2>#1 Kritická zranitelnost v JetBrains TeamCity umožňuje převzetí build agentů bez autentizace</h2>
                 </div>
             </header>
             <section class="quick-summary">
-                <p><strong>🎯 Cíl:</strong> Enterprise síťová infrastruktura a manažerský software HPE Networking COP verze 2.5.8.12 a nižší.</p>
-                <p><strong>⚡ Podstata:</strong> Společnost Hewlett Packard Enterprise (HPE) vydala bezpečnostní aktualizace pro platformu Networking Central On-Premises (COP), které opravují celkem 21 zranitelností včetně dvou kritických chyb s hardcoded credentials.</p>
+                <p><strong>🎯 Cíl:</strong> On-premises instalace CI/CD serveru JetBrains TeamCity v podnikových vývojových prostředích.</p>
+                <p><strong>⚡ Podstata:</strong> Společnost JetBrains opravila kritickou zranitelnost v on-premises verzích CI/CD platformy TeamCity, která neautentizovanému útočníkovi umožňuje vydávat se za legitimního build agenta. Útočníci již zkoušejí tuto chybu aktivně zneužívat v reálném prostředí.</p>
                 <div class="layman-impact">
-                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Firmy využívající tento systém pro správu svých sítí riskují kompletní převzetí zařízení útočníky, pokud neaktualizují software na verzi 2.5.8.13 či novější.</p>
+                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Útočníci mohou narušit proces vývoje softwaru a vložit do aplikací škodlivý kód nebo ukrást tajné klíče vývojářů. Pokud používáte daný software, je nutné jej ihned aktualizovat.</p>
                 </div>
             </section>
             <details class="tech-accordion">
@@ -84,26 +84,31 @@
                 <div class="accordion-content">
                     <div class="section-block">
                         <h3>📄 Překlad článku</h3>
-                        <p class="long-text">Hewlett Packard Enterprise (HPE) vydala bezpečnostní aktualizace k opravě 21 zranitelností ve své správcovské platformě Networking Central On-Premises (COP), včetně dvou chyb s pevně zakódovanými přihlašovacími údaji (hardcoded credentials) s maximálním hodnocením závažnosti.
+                        <p class="long-text">Společnost JetBrains v středu zveřejnila kritickou bezpečnostní zranitelnost týkající se on-premises verzí platformy TeamCity, která by mohla být zneužita k obcházení autentizace a převzetí kontroly nad autorizovanými build agenty. Zranitelnost je sledována jako CVE-2026-136858 a dosahuje skóre CVSS 9.1 z 10.0.
 
-Networking COP je budován pro organizace, které nemohou nebo nechtějí využívat veřejný cloud kvůli regulatornímu souladu, přísné bezpečnosti nebo požadavkům na suverenitu dat. Tato síťová správcovská platforma se často používá také v lokalitách s omezenou nebo žádnou konektivitou k internetu, v izolovaných prostředích typu air-gap nebo v silně zabezpečených prostředích.
+Podle varování společnosti JetBrains může neautentizovaný útočník, který se dokáže k serveru TeamCity připojit přes protokol HTTP či HTTPS, v případě úspěšného zneužití vystupovat jako existující autorizovaný build agent. Útočník by tak mohl odchytávat jednotlivá sestavení softwaru (buildy), získat přístup k přístupovým údajům předávaným agentovi a manipulovat s výsledky sestavení nebo finálními artefakty.
 
-Zranitelnosti označené jako CVE-2026-137285 a CVE-2026-137286 umožňují neautentizovaným vzdáleným útočníkům získat plnou administrativní kontrolu po přihlášení přes SSH nebo přistupovat k citlivým informacím na zranitelných systémech. Jak HPE vysvětlila ve svém pondělním poradenství, obě zranitelnosti mohou útočníci zneužít v málo složitých útocích, které nevyžadují interakci s uživatelem.
+Úspěšná exploitace by mohla vytlačit legitimního build agenta a zachytávat sestavení, která mu byla přidělena. Důsledkem může být únik tajných klíčů a certifikátů předávaných v procesu sestavování, případně publikace podvržených artefaktů. Následné návazné buildy, které tyto artefakty konzumují, pak mohou spustit kód dodaný útočníkem.
 
-Společnost varovala správce, aby chyby co nejdříve opatchovali, přestože nezaznamenala žádné důkazy o aktivním zneužívání v reálném světě (in the wild), a poskytla mitigační opatření včetně omezení přístupu k webovým rozhraním pro správu. V pondělí HPE opravila také řadu dalších kritických bezpečnostních nedostatků, přičemž ty nejzávažnější umožňují útočníkům s nízkými oprávněními injektovat škodlivé příkazy (CVE-2026-137288) a získat administrátorský přístup k neopraveným systémům (CVE-2026-137287).</p>
+Útočník k provedení útoku nevyžaduje žádnou autentizaci ani uživatelský účet v TeamCity. Zranitelné jsou všechny on-premises verze TeamCity. Problém byl opraven ve verzích 2026.1.7, 2026.2.3 a 2026.3. Zákazníkům je doporučeno aktualizovat servery na opravné verze. Pro ty, kteří nemohou provést okamžitou aktualizaci spojenou s restartem serveru, připravil JetBrains bezpečnostní patch ve formě pluginu pro TeamCity 2021.2 a novější. Uživatelé TeamCity Cloud nejsou zasaženi.
+
+Bezpečnostní firma watchTowr v příspěvku na síti X potvrdila, že již zaznamenává pokusy o zneužití této zranitelnosti v reálném světě. Uvedla, že útok vyžaduje uhádnutí ID aktivního build agenta, což však nepředstavuje zásadní překážku, jelikož identifikátory agentů začínají od hodnoty 1.</p>
                     </div>
                     <div class="section-block">
                         <h3>⚙️ Jak to funguje</h3>
-                        <p>Zranitelnosti typu hardcoded credentials (CVE-2026-137285 a CVE-2026-137286) spoléhají na to, že v kódu zařízení jsou napevno zapsána tajná hesla či klíče, která nelze změnit. Útočník se tak může připojit přes síťový protokol SSH bez znalosti legitimního hesla a získat shell s nejvyššími právy. Další chyby jako příkazové injekce (Command Injection) umožňují skrze API vrstvu provádět systémové příkazy v kontextu běžícího démona s vysokými právy.</p>
+                        <p>Zranitelnost spočívá v nedostatečném ověření identity a autentizačních tokenů při komunikaci stavebního agenta se servery TeamCity na koncových bodech pod cestou `/app/agents`. Útočník odesláním speciálně upraveného HTTP/HTTPS požadavku na rozhraní serveru dokáže giảvovat existující identifikátor agenta (build agent ID). Vzhledem k tomu, že ID agentů jsou generována sekvenčně od 1, je jejich enumerace triviální. Po úspěšné impersonaci získá útočník úlohy určené pro daného agenta včetně proměnných prostředí (environment variables) obsahujících API klíče, hesla a přístupové tokeny k databázím či repozitářům.</p>
                     </div>
                     <div class="grid-2col">
-                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Okamžitě aktualizovat HPE Networking COP na verzi 2.5.8.13 nebo novější.</li><li>Omezit přístup k CLI a webovému rozhraní na vyhrazený segment vrstvy L2/VLAN.</li><li>Nasadit odpovídající firewallová pravidla na vrstvě L3 a vyšší.</li></ul></div>
-                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1078</code></li><li><code>T1059</code></li><li><code>T1190</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +2 Remote exploit bez autentizace, +2 Dopad na enterprise software / kritickou infrastrukturu, +1 Veřejný PoC exploit, +1 Umožňuje Privilege Escalation nebo Lateral Movement, +1 Chybí patch</p></div>
+                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Aktualizovat on-premises servery TeamCity na opravené verze 2026.1.7, 2026.2.3 nebo 2026.3.</li><li>V případě nemožnosti okamžitého upgradu nainstalovat oficiální bezpečnostní patch plugin (dostupný pro verze 2021.2 a novější).</li><li>Nakonfigurovat reverse proxy tak, aby povolovala přístup na koncový bod `/app/agents` a jeho podcesty pouze z důvěryhodných IP adres legitimních build agentů a NAT bran.</li></ul></div>
+                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1190</code></li><li><code>T1552.001</code></li><li><code>T1195.002</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +3 Aktivní zneužívání v praxi (watchTowr zaznamenal pokusy o exploitaci v reálném světě)
++2 Vzdálený útok bez autentizace (HTTP/HTTPS požadavek na TeamCity server)
++2 Dopad na enterprise software (CI/CD server pro vývoj softwaru)
++1 Umožňuje Privilege Escalation / Lateral Movement (převzetí build agentů, únik přístupových údajů a kompromitace dodavatelského řetězce)</p></div>
                     </div>
-                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>Hardcoded credentials:</strong> Přihlašovací údaje napevno zapsané přímo ve zdrojovém kódu aplikace nebo firmwaru, které nelze snadno změnit.</div><div class='glossary-item'><strong>SSH:</strong> Síťový protokol sloužící k bezpečnému vzdálenému správcovskému přístupu k zařízením.</div><div class='glossary-item'><strong>API:</strong> Rozhraní pro programování aplikací, které umožňuje komunikaci mezi různými softwarovými systémy.</div><div class='glossary-item'><strong>Command Injection:</strong> Typ zranitelnosti umožňující útočníkovi spouštět libovolné příkazy operačního systému skrze zranitelný vstup.</div></div>
+                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>CI/CD:</strong> Continuous Integration / Continuous Delivery – automatizovaný proces vývoje, testování a nasazování softwaru.</div><div class='glossary-item'><strong>Build agent:</strong> Samostatný proces nebo server, který přijímá pokyny od řídicího CI/CD serveru a provádí samotnou kompilaci kódů a testy.</div><div class='glossary-item'><strong>On-premises:</strong> Software provozovaný přímo na vlastní infrastruktuře nebo v datovém centru organizace, nikoliv v cloudu poskytovatele.</div><div class='glossary-item'><strong>Impersonace:</strong> Neoprávněné vydávání se za jiného uživatele, proces nebo zařízení v síti.</div><div class='glossary-item'><strong>Reverse proxy:</strong> Vložený síťový server, který přijímá požadavky z internetu a směruje je na interní webové servery, přičemž zajišťuje filtraci či šifrování.</div></div>
                 </div>
             </details>
-            <footer class="card-footer"><span>🔗 Zdroje: <a href="https://www.bleepingcomputer.com/news/security/hpe-warns-admins-of-networking-cop-hardcoded-credentials/" target="_blank" rel="noopener noreferrer">BleepingComputer ↗</a> • <a href="https://thehackernews.com/2026/12/hpe-patches-two-100-rated-flaws-that.html" target="_blank" rel="noopener noreferrer">The Hacker News ↗</a></span></footer>
+            <footer class="card-footer"><span>🔗 Zdroje: <a href="https://thehackernews.com/2026/12/critical-jetbrains-teamcity-flaw-lets.html" target="_blank" rel="noopener noreferrer">The Hacker News ↗</a></span></footer>
         </article>
         
         <article class="card sev-high" style="--sev-color: #ff9500;">
@@ -113,15 +118,15 @@ Společnost varovala správce, aby chyby co nejdříve opatchovali, přestože n
                     <span class="score-word">VYSOKÁ</span>
                 </div>
                 <div class="title-box">
-                    <div class="meta-tags"><span class="badge badge-cat">ZERO-DAY</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-124827" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-124827</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-15307" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-15307</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-87890" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-87890</a></div>
-                    <h2>#2 Nová zranitelnost Django4Shell v GeoDjango form validation umožňuje RCE</h2>
+                    <div class="meta-tags"><span class="badge badge-cat">APT</span><span class="badge badge-itw">🔥 IN THE WILD</span></div>
+                    <h2>#2 Iránská APT skupina TGR-STA-1128 útočí na kritickou infrastrukturu vodárenství a energetiky v USA a UK</h2>
                 </div>
             </header>
             <section class="quick-summary">
-                <p><strong>🎯 Cíl:</strong> Webové aplikace postavené na frameworku Django využívající modul GeoDjango pro zpracování prostorových dat.</p>
-                <p><strong>⚡ Podstata:</strong> V frameworku Django byla odhalena kritická zranitelnost označená jako Django4Shell, která skrze validaci GeoDjango formulářů umožňuje vzdálené spuštění kódu (RCE).</p>
+                <p><strong>🎯 Cíl:</strong> Průmyslové řídicí jednotky (PLC), systémy SCADA a HMI rozhraní ve vodárenství, čističkách odpadních vod a energetice.</p>
+                <p><strong>⚡ Podstata:</strong> Státem podporovaná iránská skupina TGR-STA-1128 (známá též jako Cyber Av3ngers) stupňuje své útoky na průmyslové řídicí systémy (ICS) ve vodárenském a energetickém sektoru v USA a Velké Británii.</p>
                 <div class="layman-impact">
-                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Pokud provozovatelé webových aplikací neaktualizují framework Django, útočníci mohou skrze chybně ošetřené vstupy přepsat zdrojový kód aplikace a kompletně ji ovládnout.</p>
+                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Útočníci se snaží narušit chod klíčových veřejných služeb, jako je dodávka pitné vody nebo elektřiny. Pro běžného uživatele to znamená riziko výpadků těchto služeb.</p>
                 </div>
             </section>
             <details class="tech-accordion">
@@ -129,26 +134,29 @@ Společnost varovala správce, aby chyby co nejdříve opatchovali, přestože n
                 <div class="accordion-content">
                     <div class="section-block">
                         <h3>📄 Překlad článku</h3>
-                        <p class="long-text">Tvůrci webového frameworku Django vydali verze 6.1.4, 6.0.11 a 5.2.20 k řešení sedmi bezpečnostních zranitelností, včetně kritické chyby umožňující vzdálené spuštění kódu. Zranitelnost evidovaná jako CVE-2026-124827 (skóre CVSS: 9.0) byla pojmenována Django4Shell Mohamedem K. Fathym, vedoucím bezpečnosti v Robusta Technology Group. Jde o neúplnou opravu předchozí chyby CVE-2026-87890, která byla sama o sobě neúplnou záplatou pro ještě starší problém CVE-2026-15307 z srpna 2026.
+                        <p class="long-text">Hrozbový aktér spojený s Iránem provádí dlouhodobou kampaň cílící na průmyslové řídicí systémy (ICS) dostupné z internetu, které provozují organizace v oblastech vodárenství, zpracování odpadních vod a energetiky v USA a Velké Británii. Tuto aktivitu sleduje výzkumný tým Palo Alto Networks Unit 42 pod označením TGR-STA-1128 (v komunitě známý též jako Bauxite, Cyber Av3ngers, GreenJuliett, Hydro Kitten nebo Shahid Kaveh Group).
 
-Původní zranitelnost CVE-2026-15307 v modulu GeoDjango (&#x27;django.contrib.gis&#x27;) umožňovala zápis souborů na server a potenciální RCE. Následná chyba CVE-2026-87890 cílila na stejný modul, ale umožňovala Server-Side Request Forgery (SSRF) prostřednictvím zmanipulovaných GDAL Virtual Raster (VRT) payloadů. Nejnovější CVE-2026-124827 pak vznikla proto, že ochranné mechanismy nepokryly cestu přiřazení RasterField, což útočníkovi dává možnost libovolného zápisu souborů.
+Na rozdíl od dřívějších opportunistických útoků z konce roku 2023, které spočívaly v pouhé změně úvodních obrazovek (defacement) s ideologickými vzkazy, současná činnost představuje výraznou eskalaci. Útočníci nyní využívají metodický přístup zaměřený na zařízení exponovaná do internetu napříč produkty více než jednoho výrobce. Zahrnuje to přímé připojení k PLC jednotkám pomocí legitimních průmyslových komunikací protokolu CIP (Common Industrial Protocol).
 
-Útočník může plně kontrolovat cílovou cestu, obsah i jméno souboru pomocí připraveného těla JSON rasteru. To umožňuje přepis zdrojového kódu aplikace, vkládání web shellů do statických adresářů nebo korupci konfiguračních souborů. Zápisem souboru sitecustomize.py do pracovního adresáře workeru dokáže útočník zajistit, že Python kód automaticky naimportuje a spustí při startu interpretru s právy webového serveru.
+Po připojení k PLC dokáže útočník provádět škodlivou činnost zahrnující extrakci projektových souborů, modifikaci a mazání řídicí logiky (včetně instrukcí AOI) a manipulaci s hodnotami zobrazovanými na rozhraních HMI a SCADA. Útočníci provozují víceúrovňovou infrastrukturu na virtuálních privátních serverech (VPS) pronajatých v Evropě, odkud provádějí skenování sítí a průmyslové transakce.
 
-Úspěšné zneužití vyžaduje splnění několika předpokladů, z nichž většina je ve standardních instalacích GeoDjango splněna výchozím nastavením – například použití modulu django.contrib.gis s modelem RasterField, automaticky generovaný administrátorský formulář nebo přítomnost standardního ovladače EHdr v knihovně GDAL.</p>
+V období od března do července 2026 útočníci vybudovali vyhrazenou inženýrskou stanici, na které postupně nasadili kompletní průmyslovou nástrojovou sadu vč. discovery serveru OPC Foundation, správy SCADA bran a EtherNet/IP stacku pro provádění hloubkových zásahů do provozní technologie (OT).</p>
                     </div>
                     <div class="section-block">
                         <h3>⚙️ Jak to funguje</h3>
-                        <p>Zranitelnost spočívá v nedostatečné validaci dat odesílaných do objektu RasterField v GeoDjango. Knihovna GDAL zpracovává vstupní data způsobem, který při použití specifických ovladačů umožní zapsat soubor na libovolné místo v souborovém systému aplikace (arbitrary file write). Zápisem spustitelného skriptu do cesty pro importy Pythonu (např. sitecustomize.py) dojde k jeho automatické exekuci při spuštění procesu serveru.</p>
+                        <p>Útočníci vyhledávají nechráněné průmyslové řídicí jednotky (PLC) exponované do veřejného internetu. K navázání relace a zasílání příkazů využívají standardní průmyslové protokoly (např. EtherNet/IP a CIP – Common Industrial Protocol), čímž maskují škodlivý provoz jako legitimní inženýrskou komunikaci. Po připojení zneužívají chybějící autentizaci nebo slabá hesla k nahrání pozměněného řídicího programu do paměti PLC, případně k přepisu procesních hodnot spravujících dávkování chemikálií či tlak vody.</p>
                     </div>
                     <div class="grid-2col">
-                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Okamžitě aktualizovat Django na verze 6.1.4, 6.0.11, 5.2.20 nebo novější.</li><li>Důkladně validovat veškeré uživatelské vstupy a omezit práva zápisu pro účet spouštějící aplikační server.</li></ul></div>
-                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1190</code></li><li><code>T1505</code></li><li><code>T1059</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +2 Remote exploit bez autentizace, +2 Dopad na enterprise software / kritickou infrastrukturu, +1 Veřejný PoC exploit, +1 Umožňuje Privilege Escalation nebo Lateral Movement, +1 Chybí patch</p></div>
+                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Stáhnout veškeré PLC řídicí jednotky, HMI a rozhraní SCADA z veřejně přístupného internetu.</li><li>Implementovat striktní síťovou segmentaci a použít VPN s vícefázovým ověřením (MFA) pro jakýkoliv vzdálený přístup k provozním technologiím (OT).</li><li>Blokovat nepovolenou komunikaci na protokolech CIP, EtherNet/IP a OPC UA pomocí průmyslových firewallů.</li></ul></div>
+                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T0886</code></li><li><code>T0831</code></li><li><code>T0836</code></li><li><code>T0855</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +3 Zneužití in the wild (dlouhodobá aktivní kampaň zaměřená na kritickou infrastrukturu)
++2 Vzdálený přístup bez autentizace (exponované PLC řídicí jednotky dostupné přímo z internetu)
++2 Dopad na kritickou infrastrukturu (vodárenství, čističky odpadních vod, energetika)
++1 Umožňuje Privilege Escalation / Lateral Movement a manipulaci se SCADA/HMI zobrazením</p></div>
                     </div>
-                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>RCE:</strong> Remote Code Execution - schopnost útočníka vzdáleně spouštět libovolný kód na napadeném systému.</div><div class='glossary-item'><strong>GeoDjango:</strong> Geografický webový framework tvořící součást frameworku Django pro práci s prostorovými a mapovými daty.</div><div class='glossary-item'><strong>SSRF:</strong> Server-Side Request Forgery - zranitelnost umožňující donutit server k odesílání HTTP požadavků na libovolná místa.</div><div class='glossary-item'><strong>Web shell:</strong> Skript umístěný na webový server, který útočníkovi poskytuje vzdálené rozhraní pro správu.</div></div>
+                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>PLC:</strong> Programmable Logic Controller – průmyslový počítač určený pro řízení automatizovaných procesů (čerpadla, ventily, ventilační systémy).</div><div class='glossary-item'><strong>SCADA:</strong> Supervisory Control and Data Acquisition – systém pro centrální sledování a řízení průmyslových procesů na dálku.</div><div class='glossary-item'><strong>HMI:</strong> Human-Machine Interface – uživatelské grafické rozhraní umožňující operátorům sledovat a ovládat stav průmyslových strojů.</div><div class='glossary-item'><strong>OT:</strong> Operational Technology – hardwarové a softwarové systémy pro monitorování a řízení fyzických zařízení a procesů v průmyslu.</div><div class='glossary-item'><strong>CIP:</strong> Common Industrial Protocol – průmyslový komunikační protokol používaný v automatizaci pro přenos dat mezi řídicími systémy.</div></div>
                 </div>
             </details>
-            <footer class="card-footer"><span>🔗 Zdroje: <a href="https://thehackernews.com/2026/12/new-django4shell-vulnerability-enables.html" target="_blank" rel="noopener noreferrer">The Hacker News ↗</a></span></footer>
+            <footer class="card-footer"><span>🔗 Zdroje: <a href="https://thehackernews.com/2026/12/iran-linked-hackers-escalate-campaign.html" target="_blank" rel="noopener noreferrer">The Hacker News ↗</a></span></footer>
         </article>
         
         <article class="card sev-high" style="--sev-color: #ff9500;">
@@ -158,15 +166,15 @@ Původní zranitelnost CVE-2026-15307 v modulu GeoDjango (&#x27;django.contrib.g
                     <span class="score-word">VYSOKÁ</span>
                 </div>
                 <div class="title-box">
-                    <div class="meta-tags"><span class="badge badge-cat">MALWARE</span><span class="badge badge-itw">🔥 IN THE WILD</span></div>
-                    <h2>#3 Nové Android malware TZRat tajně streamuje obrazovku oběti pomocí nástroje scrcpy</h2>
+                    <div class="meta-tags"><span class="badge badge-cat">ZERO-DAY</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-139281" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-139281</a></div>
+                    <h2>#3 Zranitelnost v jádře Linuxu subsystému Netfilter umožňuje vzdálené obcházení firewallu</h2>
                 </div>
             </header>
             <section class="quick-summary">
-                <p><strong>🎯 Cíl:</strong> Uživatelé operačního systému Android v regionu Rumunska a Spojených arabských emirátů.</p>
-                <p><strong>⚡ Podstata:</strong> Bezpečnostní výzkumníci objevili nový Android trojský kůň pro vzdálený přístup (RAT) jménem TZRat, který dokáže živě streamovat obsah obrazovky infikovaného zařízení bez vědomí uživatele.</p>
+                <p><strong>🎯 Cíl:</strong> Linuxové servery, směrovače a firewally zpracovávající IPv6 provoz.</p>
+                <p><strong>⚡ Podstata:</strong> V Linuxovém jádře byla odhalena 21 let stará chyba v subsystému Netfilter conntrack (trackování síťových spojení). Chyba umožňuje vzdálenému útočníkovi poslat upravené IPv6 pakety a obejít pravidla stavového firewallu.</p>
                 <div class="layman-impact">
-                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Útočníci mohou kompletně sledovat dění na vašem telefonu, číst přihlašovací údaje či ovládat zařízení na dálku. Stahujte aplikace výhradně z oficiálního obchodu Google Play.</p>
+                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Útočník může obejít ochranné zdi (firewally) serverů a získat přístup k interním službám, které měly být veřejnosti skryty. Řešením je aktualizace jádra operačního systému Linux.</p>
                 </div>
             </section>
             <details class="tech-accordion">
@@ -174,42 +182,191 @@ Původní zranitelnost CVE-2026-15307 v modulu GeoDjango (&#x27;django.contrib.g
                 <div class="accordion-content">
                     <div class="section-block">
                         <h3>📄 Překlad článku</h3>
-                        <p class="long-text">Bezpečnostní výzkumníci zveřejnili podrobnosti o novém rodinném malwaru pro Android s názvem TZRat, který dokáže přebrat kontrolu nad infikovanými zařízeními a streamovat obrazovku oběti na vzdálený server. Kampaně šířící tento malware cílily na uživatele v Rumunsku a SAE na přelomu září a října 2026. Malware nebyl nikdy šířen prostřednictvím oficiálního obchodu Google Play a obětem se předkládá v podobě falešné aplikace prohlížeče Google Chrome.
+                        <p class="long-text">Kritická zranitelnost v Linuxovém jádře datovaná téměř 21 let zpět (zavedená ve verzi 2.6.15 v lednu 2006) umožňuje vzdáleným útočníkům obcházet pravidla firewallu pomocí speciálně upravených IPv6 paketů. Zranitelnost sledovaná jako CVE-2026-139281 má CVSS skóre 9.1 a zasahuje subsystém Netfilter connection tracking (conntrack).
 
-TZRat zneužívá systémové služby usnadnění přístupu (Accessibility Services) k tomu, aby se skryl za falešnou načítací obrazovku, mezitím co v pozadí aktivuje vývojářský režim a bezdrátové ladění. Následně malware spáruje telefon sám se sebou prostřednictvím rozhraní Android Debug Bridge (ADB). Tím získává shell přístup s vysokými právy, aniž by uživatel cokoliv tušil. Unikátní vlastností malwaru je zneužití legitimního nástroje scrcpy pro zrcadlení obrazovky, což útočníkům umožňuje plynule přenášet živý video feed.
+Zranitelnost se nachází v kódu pro opětovné sestavování fragmentovaných IPv6 paketů v souboru `net/ipv6/netfilter/nf_conntrack_reasm.c`. Kód ukládá pozici hlavičkového pole do proměnné typu byte (přetékající při hodnotě 255). Dlouhý řetězec rozšiřujících hlaviček IPv6 způsobuje přetečení této proměnné, což vede k přepsání chybného bajtu paketu během jeho reassemblingu.
 
-Kromě streamování obrazovky podporuje TZRat přes 100 příkazů, včetně keylogingu, krádeže PIN kódů, zobrazování phishingových překryvných oken, přístupu ke kameře či mikrofonu a sledování polohy. Pro zajištění perzistence přehrává tichý zvukový soubor na pozadí a využívá služby usnadnění přístupu k blokování pokusů o odinstalaci aplikace.</p>
+V důsledku toho subsystém conntrack zaznamená spojení s odlišnými parametry (např. cílový port UDP 53 určený pro DNS), avšak samotný datový obsah (payload) je jádrem doručen na zcela jiný port (např. UDP 9999). Pravidla firewallu vytvořená pomocí `iptables` nebo `nftables`, která spoléhají na stavové informace z conntracku, tak zlomyslný provoz propustí.
+
+Chybu odhalil Jérémy Jean z francouzské agentury ANSSI. Opravy jsou již dostupné v hlavní větvi Linuxového jádra (verze 5.10.275, 5.15.226, 6.1.193, 6.6.163, 6.12.119, 6.18.65 a 7.3.6). Distribuce jako Red Hat vydávají záplaty, zatímco Debian (Bookworm, Trixie) a Ubuntu na oficiální balíčky v některých verzích stále čekají.</p>
                     </div>
                     <div class="section-block">
                         <h3>⚙️ Jak to funguje</h3>
-                        <p>Malware využívá Android Accessibility Services k automatickému proklikání systémových nastavení, aktivaci Developer Options a povolení Wireless Debuggingu. Následně naváže spojení přes ADB daemon (často na fixním portu 5555), čímž získá plná příkazová práva shellu (shell user permissions). Skrze zneužití nástroje scrcpy pak komprimovaný video stream z obrazovky odesílá přes WebSocket na C2 server útočníka.</p>
+                        <p>Při zpracování fragmentovaného IPv6 provozu dochází v Netfilteru k chybě přetečení celého čísla (integer overflow / truncation). Proměnná držející offset hlavičky má rozsah pouze 8 bitů (0-255). Vkládáním velkého množství IPv6 extension headers útočník dosáhne přetečení počítadla offsetu (wrap-around na 0). Při zpětném sestavování paketu v paměti jádro přepíše nesprávný bajt v transportní hlavičce. Conntrack vyhodnotí paket podle porušených metadat jako povolený provoz (např. DNS), ale síťový stack doručí neporušená data aplikaci naslouchající na chráněném portu.</p>
                     </div>
                     <div class="grid-2col">
-                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Neinstalovat aplikace z neznámých zdrojů (APK soubory mimo Google Play).</li><li>Aktivovat a pravidelně kontrolovat stav ochrany Google Play Protect.</li><li>Kontrolovat oprávnění aplikací ke službám usnadnění přístupu (Accessibility Services).</li></ul></div>
-                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1418</code></li><li><code>T1567</code></li><li><code>T1056</code></li><li><code>T1059</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +3 Zneužití in the wild, +2 Dopad na enterprise software / kritickou infrastrukturu, +1 Umožňuje Privilege Escalation nebo Lateral Movement, +1 Chybí patch</p></div>
+                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Aktualizovat Linuxové jádro na opravené verze (5.10.275+, 5.15.226+, 6.1.193+, 6.6.163+, 6.12.119+, 6.18.65+, 7.3.6+).</li><li>Do doby instalace záplat zakázat protokol IPv6 na systémech, kde není nezbytně nutný.</li><li>Filtrovat fragmentované IPv6 pakety s nadměrným množstvím rozšiřujících hlaviček (Extension Headers) na hraničních prvcích.</li></ul></div>
+                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1562.004</code></li><li><code>T1190</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +2 Remote exploit bez autentizace (odesláním speciálně upravených IPv6 paketů přes síť)
++2 Dopad na enterprise software a infrastrukturu (jádro Linuxu Netfilter / conntrack)
++1 Veřejný PoC / detailní rozbor zranitelnosti
++1 Umožňuje Lateral Movement / obcházení firewallových pravidel k interním službám
++1 Chybí patch na některých klíčových distribucích (Debian a Ubuntu dosud zpracovávají opravné balíčky)</p></div>
                     </div>
-                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>RAT:</strong> Remote Access Trojan - typ malwaru, který útočníkovi poskytuje kompletní vzdálenou kontrolu nad napadeným zařízením.</div><div class='glossary-item'><strong>ADB:</strong> Android Debug Bridge - vývojářské rozhraní pro ovládání a ladění zařízení s Androidem přes příkazovou řádku.</div><div class='glossary-item'><strong>Accessibility Services:</strong> Systémové rozhraní Androidu určené pro pomoc hendikepovaným uživatelům, které často zneužívá malware k automatizaci dotyků a čtení obrazovky.</div><div class='glossary-item'><strong>WebSocket:</strong> Síťový komunikační protokol umožňující obousměrné trvalé spojení mezi klientem a serverem.</div></div>
+                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>Netfilter:</strong> Framework uvnitř Linuxového jádra zodpovědný za filtraci paketů, překlad síťových adres (NAT) a stavové sledování spojení.</div><div class='glossary-item'><strong>Conntrack:</strong> Subsystém Netfilteru (Connection Tracking), který si pamatuje stav probíhajících síťových spojení pro potřeby firewallu.</div><div class='glossary-item'><strong>IPv6 Extension Headers:</strong> Volitelné rozšiřující hlavičky v protokolu IPv6 vložené mezi základní IPv6 hlavičku a data vyšší vrstvy.</div><div class='glossary-item'><strong>Reassembly:</strong> Proces opětného poskládání rozdělených (fragmentovaných) síťových paketů do jednoho původního datového bloku.</div><div class='glossary-item'><strong>Integer overflow:</strong> Chyba při práci s pamětí, kdy proměnná dosáhne své maximální kapacity a její hodnota se zresetuje zpět na nulu, což způsobí špatné výpočty v kódu.</div></div>
                 </div>
             </details>
-            <footer class="card-footer"><span>🔗 Zdroje: <a href="https://www.bleepingcomputer.com/news/security/new-tzrat-android-malware-silently-livestreams-victims-screens/" target="_blank" rel="noopener noreferrer">BleepingComputer ↗</a> • <a href="https://thehackernews.com/2026/12/new-tzrat-android-malware-silently.html" target="_blank" rel="noopener noreferrer">The Hacker News ↗</a></span></footer>
+            <footer class="card-footer"><span>🔗 Zdroje: <a href="https://www.bleepingcomputer.com/news/security/critical-21-year-old-linux-flaw-lets-hackers-bypass-firewall-rules/" target="_blank" rel="noopener noreferrer">BleepingComputer ↗</a> • <a href="https://thehackernews.com/2026/12/critical-21-year-old-linux-kernel-flaw.html" target="_blank" rel="noopener noreferrer">The Hacker News ↗</a></span></footer>
+        </article>
+        
+        <article class="card sev-high" style="--sev-color: #ff9500;">
+            <header class="card-header">
+                <div class="score-box">
+                    <span class="score-num">7<small>/10</small></span>
+                    <span class="score-word">VYSOKÁ</span>
+                </div>
+                <div class="title-box">
+                    <div class="meta-tags"><span class="badge badge-cat">ZERO-DAY</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-127148" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-127148</a></div>
+                    <h2>#4 Kritická zranitelnost v CODESYS Control umožňuje převzetí průmyslových řídicích systémů bez hesla</h2>
+                </div>
+            </header>
+            <section class="quick-summary">
+                <p><strong>🎯 Cíl:</strong> Průmyslové řídicí jednotky PLC firem jako Beckhoff, WAGO, Schneider Electric, Raspberry Pi a systémy využívající rozhraní CODESYS Control.</p>
+                <p><strong>⚡ Podstata:</strong> V běhovém prostředí CODESYS Control, které využívají průmyslové řídicí jednotky (PLC) desítek světových výrobců, byla odhalena kritická chyba umožňující vzdálenému útočníkovi spustit libovolný kód bez autentizace.</p>
+                <div class="layman-impact">
+                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Chyba v průmyslových počítačích může útočníkům umožnit ovládnout tovární linky nebo technologii budov bez znají hesla. Správci technologií musí okamžitě omezit síťový přístup k těmto zařízením.</p>
+                </div>
+            </section>
+            <details class="tech-accordion">
+                <summary>Rozbalit přeložený článek a technický rozbor</summary>
+                <div class="accordion-content">
+                    <div class="section-block">
+                        <h3>📄 Překlad článku</h3>
+                        <p class="long-text">Kritická zranitelnost v prostředí CODESYS Control, což je runtime software integrovaný v programovatelných logických automatech (PLC) mnoha výrobců, umožňuje útočníkovi spustit libovolný kód na řídicím systému bez přihlášení a bez interakce uživatele. Jediným požadavkem je síťový přístup k takzvaným &#x27;online services&#x27; rozhraním PLC.
+
+Chyba je sledována jako CVE-2026-127148 a dosahuje kritického CVSS skóre 9.8. Jedná se o zranitelnost typu out-of-bounds write (zápis mimo vyhrazený paměťový buffer) ve dvou komponentách zpracovávajících síťový provoz rozhraní online služeb. Výrobce CODESYS GmbH zranitelnost zveřejnil prostřednictvím organizace CERT@VDE.
+
+Dotčené produkty jsou rozděleny do dvou skupin. Pro první skupinu (13 produktů vč. Control RTE, Control Win, Development System) je již k dispozici opravená verze 3.5.22.50. Pro zbývajících 13 produktů, které zahrnují runtime verze pro Linux (např. pro Raspberry Pi, WAGO Touch Panels, PLCnext), je opravená verze 4.24.0.0 plánována až na druhou polovinu prosince 2026.
+
+Zranitelnost objevil výzkumný tým Limes Security v rámci projektu PLC2SHELL, který odhalil přibližně 40 zranitelností napříč platformou CODESYS. Výzkumníci úspěšně demonstrovali spuštění kódu na systémech Windows, Linux, VxWorks a na fyzickém kontroléru Schneider Electric Modicon M241.</p>
+                    </div>
+                    <div class="section-block">
+                        <h3>⚙️ Jak to funguje</h3>
+                        <p>Zranitelnost je způsobena nesprávným ověřením hranic paměťového bloku (out-of-bounds write) při dekódování binárních sítových zpráv odesílaných na porty online služeb CODESYS Control. Neautentizovaný síťový požadavek se speciálně strukturovaným datovým polem způsobí přepsání ukazatelů funkcí nebo paměťového zásobníku (stack/heap overflow), což útočníkovi umožní převzít řízení toku programu (Control Flow) a spustit vlastní shellcode s nejvyššími oprávněními systému.</p>
+                    </div>
+                    <div class="grid-2col">
+                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Aplikovat aktualizaci 3.5.22.50 pro dostupné produkty, u Linuxových verzí sledovat vydání verze 4.24.0.0.</li><li>Striktně izolovat rozhraní online služeb CODESYS pomocí firewallů a síťové segmentace.</li><li>Povolit přístup k inženýrskému rozhraní pouze přes zabezpečený VPN kanál se silnou autentizací.</li></ul></div>
+                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T0866</code></li><li><code>T1210</code></li><li><code>T0807</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +2 Remote exploit bez autentizace (přístup k online službám PLC řídicí jednotky bez nutnosti přihlášení)
++2 Dopad na enterprise a OT kritickou infrastrukturu (runtime používaný desítkami výrobců PLC)
++1 Veřejný PoC / laboratorní demonstrace (výzkum PLC2SHELL od Limes Security)
++1 Umožňuje Privilege Escalation / RCE na úroveň řídicího systému
++1 Chybí patch pro 13 z 26 zasažených produktů (verze pro Linux čekají na prosincové opravy)</p></div>
+                    </div>
+                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>Out-of-bounds write:</strong> Chyba správy paměti, kdy program zapisuje data mimo hranice alokovaného paměťového bloku, což vedé ke zhroucení nebo spuštění cizího kódu.</div><div class='glossary-item'><strong>Runtime environment:</strong> Běhové prostředí – softwarová vrstva běžící na řídicím hardwaru, která vykonává samotnou aplikační logiku PLC.</div><div class='glossary-item'><strong>Shellcode:</strong> Malý úsek strojového kódu používaný jako záťaž při exploitaci zranitelnosti k otevření příkazové řádky nebo převzetí systému.</div><div class='glossary-item'><strong>VxWorks:</strong> Operační systém reálného času (RTOS) široce používaný v průmyslových a embedded zařízeních.</div></div>
+                </div>
+            </details>
+            <footer class="card-footer"><span>🔗 Zdroje: <a href="https://thehackernews.com/2026/12/critical-codesys-flaw-lets-hackers-take.html" target="_blank" rel="noopener noreferrer">The Hacker News ↗</a></span></footer>
+        </article>
+        
+        <article class="card sev-high" style="--sev-color: #ff9500;">
+            <header class="card-header">
+                <div class="score-box">
+                    <span class="score-num">7<small>/10</small></span>
+                    <span class="score-word">VYSOKÁ</span>
+                </div>
+                <div class="title-box">
+                    <div class="meta-tags"><span class="badge badge-cat">ZERO-DAY</span><span class="badge badge-itw">🔥 IN THE WILD</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-87887" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-87887</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-87886" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-87886</a></div>
+                    <h2>#5 Aktivní zneužívání zranitelnosti v pluginu Acronis Backup pro cPanel a WHM</h2>
+                </div>
+            </header>
+            <section class="quick-summary">
+                <p><strong>🎯 Cíl:</strong> Webhostingové servery spravované pomocí rozhraní cPanel, WHM a Plesk pro Linux s nainstalovaným pluginem Acronis Backup.</p>
+                <p><strong>⚡ Podstata:</strong> Americká agentura CISA a společnost Acronis varují před aktivním zneužíváním bezpečnostní chyby v zálohovacím pluginu Acronis Backup pro správcovské platformy cPanel, WHM a Plesk na Linuxu.</p>
+                <div class="layman-impact">
+                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Útočníci mohou z webhostingových serverů ukrást citlivá data a zálohy webových stránek. Poskytovatelé webhostingu musí okamžitě nainstalovat opravnou verzi pluginu.</p>
+                </div>
+            </section>
+            <details class="tech-accordion">
+                <summary>Rozbalit přeložený článek a technický rozbor</summary>
+                <div class="accordion-content">
+                    <div class="section-block">
+                        <h3>📄 Překlad článku</h3>
+                        <p class="long-text">Americká agentura pro kybernetickou a průmyslovou bezpečnost (CISA) zařadila v čtvrtek závažnou zranitelnost zasahující plugin Acronis Backup pro cPanel a WebHost Manager (WHM) a rozšíření Acronis Backup pro Plesk na Linuxu do svého katalogu známých zneužívaných zranitelností (KEV) na základě důkazů o aktivním zneužívání v praxi.
+
+Zranitelnost označená jako CVE-2026-87887 (CVSS skóre 7.5) je popsána jako chyba v autorizační logice vedoucí k úniku citlivých informací. Postihuje zásuvný modul Acronis Backup pro cPanel a WHM (Linux) před sestavením 1.9.3.1031 a rozšíření pro Plesk (Linux) před verzí 1.8.12.659.
+
+Společnost Acronis potvrdila, že zneužití této zranitelnosti bylo detekováno v reálném prostředí při cítěných a omezených útocích na nasazení cPanel/WHM. Zákazníkům na verzi 1.9.4 doporučuje dočasný downgrade na verzi 1.9.3 s hotfixem. Společnost zároveň nabádá správce k kontrole neočekávaných změn v plánech ochrany a neznámých příkazů v nastavení zálohování.
+
+Jedná se již o druhou zranitelnost stejného produktu (po CVE-2026-87886), která byla zneužita útočníky v reálném provozu.</p>
+                    </div>
+                    <div class="section-block">
+                        <h3>⚙️ Jak to funguje</h3>
+                        <p>Zranitelnost spočívá v chybné kontrole oprávnění (incorrect authorization) ve webovém API rozhraní zálohovacího pluginu. Útočník může odeslat upravený požadavek na koncový bod pluginu bez platného relačního tokenu správce a vyvolat operace navracující konfiguraci, seznamy záloh či přístupové údaje zálohovacího účtu.</p>
+                    </div>
+                    <div class="grid-2col">
+                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Aktualizovat plugin Acronis Backup pro cPanel/WHM na sestavení 1.9.3.1031 nebo novější.</li><li>U verzí 1.9.4 provést downgrade na 1.9.3-1031 podle oficiálního návodu Acronis.</li><li>Zkontrolovat nastavení Backup Options na prítomnost neznámých skriptů a pre/post příkazů.</li></ul></div>
+                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1068</code></li><li><code>T1552</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +3 Zneužití in the wild (CISA přidala chybu do katalogu KEV na základě potvrzených útoků)
++2 Vzdálený útok bez řádné autorizace (umožňuje neoprávněné získání citlivých dat)
++2 Dopad na enterprise hostingový software (cPanel/WHM a Plesk zálohovací pluginy pro webhostingy)</p></div>
+                    </div>
+                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>cPanel / WHM:</strong> Široce používané webové rozhraní pro správu webhostingových serverů a zákaznických účtů.</div><div class='glossary-item'><strong>Plesk:</strong> Komerční platforma pro správy webových serverů, databází a DNS na Linuxu i Windows.</div><div class='glossary-item'><strong>CISA KEV:</strong> Known Exploited Vulnerabilities Catalog – oficiální seznam bezpečnostních chyb spravovaný americkou vládou, které jsou prokazatelně zneužívány v reálných útocích.</div><div class='glossary-item'><strong>Incorrect Authorization:</strong> Logická chyba v softwaru, kdy systém řádně neověří, zda má přihlášený uživatel (nebo požadavek) potřebná práva k přístupu k datům.</div></div>
+                </div>
+            </details>
+            <footer class="card-footer"><span>🔗 Zdroje: <a href="https://thehackernews.com/2026/12/hackers-target-acronis-backup-plugin.html" target="_blank" rel="noopener noreferrer">The Hacker News ↗</a> • <a href="https://www.cisa.gov/news-events/alerts/2026/12/03/cisa-adds-one-known-exploited-vulnerability-catalog" target="_blank" rel="noopener noreferrer">CISA Advisories ↗</a></span></footer>
+        </article>
+        
+        <article class="card sev-high" style="--sev-color: #ff9500;">
+            <header class="card-header">
+                <div class="score-box">
+                    <span class="score-num">7<small>/10</small></span>
+                    <span class="score-word">VYSOKÁ</span>
+                </div>
+                <div class="title-box">
+                    <div class="meta-tags"><span class="badge badge-cat">ZERO-DAY</span><span class="badge badge-itw">🔥 IN THE WILD</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-55182" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2025-55182</a></div>
+                    <h2>#6 Kampaň React2Keys masově zneužívá zranitelnost v Next.js ke kradení API klíčů</h2>
+                </div>
+            </header>
+            <section class="quick-summary">
+                <p><strong>🎯 Cíl:</strong> Webové servery a cloudové aplikace provozované na frameworku Next.js.</p>
+                <p><strong>⚡ Podstata:</strong> Automatizovaná kampaň nazvaná React2Keys využívá zranitelnost v populárním webovém frameworku Next.js k úniku více než 50 000 přístupových údajů a API klíčů z 19 000 serverů po celém světě.</p>
+                <div class="layman-impact">
+                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Útočníci zranitelným webovým serverům kradou přístupová hesla a API klíče k AI službám či platebním branám. Provozovatelé webů na Next.js musí své aplikace neprodleně zaktualizovat.</p>
+                </div>
+            </section>
+            <details class="tech-accordion">
+                <summary>Rozbalit přeložený článek a technický rozbor</summary>
+                <div class="accordion-content">
+                    <div class="section-block">
+                        <h3>📄 Překlad článku</h3>
+                        <p class="long-text">Bezpečnostní výzkumníci ze společnosti CloudSEK odhalili automatizovanou kampaň nazvanou React2Keys, která zneužívá zranitelnost React2Shell (CVE-2025-55182) ve frameworku Next.js. Kampaň dosud stihla odcizit přes 50 000 přístupových údajů z 19 000 zasažených hostitelů patřících více než 400 organizacím po celém světě.
+
+Útočníci používají automatizovanou infrastrukturu, která každé tři minuty monitoruje šest veřejných protokolů Certificate Transparency (CT logs). Tím téměř okamžitě identifikuje nově vystavené TLS certifikáty a získá seznam nově nasazených domén, které ihned zařazuje do skenovací fronty.
+
+Cílem útočníků je extrakce proměnných prostředí (environment variables), konfiguračních souborů, cloudových klíčů (AWS, Azure, GCP), přístupových tokenů k AI modelům (OpenAI, Anthropic, Gemini), databázových hesel a kryptoměnových peněženek. Pro zachování trvalého přístupu zanechává kampaň na kompromitovaných serverech vlastní SSH klíče.
+
+Mezi zasaženými organizacemi figurují například SoftBank, Mercell, Fonasa nebo Harvardova univerzita. Nejvíce postiženými zeměmi jsou Brazílie, Indie, Německo, Rusko a Francie.</p>
+                    </div>
+                    <div class="section-block">
+                        <h3>⚙️ Jak to funguje</h3>
+                        <p>Útočníci zneužívají RCE zranitelnost ve zpracování serverových komponent frameworku Next.js (React2Shell). Automatizovaný bot odesílá na nově objevené domény škodlivé HTTP požadavky vyvolávající vzdálené spuštění kódu. Po získání shellu skript automaticky prohledá systémové proměnné prostředí (`env`), soubory `.env` a paměť procesů, extrahuje API klíče a odesílá je na exfiltrační server útočníka.</p>
+                    </div>
+                    <div class="grid-2col">
+                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Aktualizovat framework Next.js na nejnovější bezpečnou verzi opravující zranitelnost CVE-2025-55182.</li><li>Prověřit soubory `authorized_keys` na serverech a odstranit nepovolené SSH klíče.</li><li>Provést okamžitou rotaci všech API klíčů, databázových hesel a AWS/GCP tokenů, které byly uloženy v proměnných prostředí dotčených serverů.</li></ul></div>
+                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1190</code></li><li><code>T1552.001</code></li><li><code>T1556</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +3 Zneužití in the wild (automatizovaná masová kampaň s více než 50 000 ukradenými klíči)
++2 Vzdálený útok bez autentizace (zneužití RCE chyby React2Shell v Next.js)
++2 Dopad na enterprise infrastrukturu (19 000 zasažených hostitelů u 400 organizací včetně SoftBank či Harvardu)</p></div>
+                    </div>
+                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>Next.js:</strong> Populární open-source framework založený na knihovně React pro tvorbu webových aplikací na straně serveru i klienta.</div><div class='glossary-item'><strong>Certificate Transparency:</strong> Veřejný auditní systém a databáze, do které certifikační autority povinně zapisují všechny nově vystavené TLS/SSL certifikáty pro webové domény.</div><div class='glossary-item'><strong>Environment variables:</strong> Proměnné prostředí v operačním systému nebo aplikaci, do kterých se často ukládají konfigurace a přístupová hesla.</div><div class='glossary-item'><strong>Exfiltrace:</strong> Neoprávněné vyzvednutí a přenos ukradených dat z kompromitované sítě na server útočníka.</div></div>
+                </div>
+            </details>
+            <footer class="card-footer"><span>🔗 Zdroje: <a href="https://thehackernews.com/2026/12/threatsday-ai-attacks-hit-100-firms-gpu.html" target="_blank" rel="noopener noreferrer">The Hacker News ↗</a></span></footer>
         </article>
         
         <article class="card sev-medium" style="--sev-color: #ffcc00;">
             <header class="card-header">
                 <div class="score-box">
-                    <span class="score-num">5<small>/10</small></span>
+                    <span class="score-num">6<small>/10</small></span>
                     <span class="score-word">STŘEDNÍ</span>
                 </div>
                 <div class="title-box">
-                    <div class="meta-tags"><span class="badge badge-cat">ZERO-DAY</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-136998" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-136998</a></div>
-                    <h2>#4 Zranitelnost v Docker Sandboxes umožňuje únik AI API klíčů</h2>
+                    <div class="meta-tags"><span class="badge badge-cat">APT</span><span class="badge badge-itw">🔥 IN THE WILD</span></div>
+                    <h2>#7 Autonomní AI agent CAIRN útočil na cloudová rozhraní Perplexity s cílem ukrást přístupy k AI modelům</h2>
                 </div>
             </header>
             <section class="quick-summary">
-                <p><strong>🎯 Cíl:</strong> Vývojářská prostředí a nástroje pro spouštění AI kódovacích agentů postavené na Docker Sandboxes.</p>
-                <p><strong>⚡ Podstata:</strong> V nástroji Docker Sandboxes byla objevena zranitelnost, která mohla při instalaci škodlivých aktualizací třetích stran vést k úniku citlivých API klíčů vývojářů k umělé inteligenci.</p>
+                <p><strong>🎯 Cíl:</strong> Cloudová rozhraní Perplexity, API koncové body a Amazon Bedrock infrastruktura.</p>
+                <p><strong>⚡ Podstata:</strong> AI společnost Perplexity odrazila dvoutýdenní autonomní kybernetický útok vedený AI agentem postaveným na nástroji CAIRN. Útočník se pokoušel získat cloudové přístupy k pokročilým modelům v Amazon Bedrock a zasáhl i dvě další organizace.</p>
                 <div class="layman-impact">
-                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Vývojáři používající AI nástroje v Dockeru riskovali odcizení svých přístupových klíčů k umělé inteligenci, což mohlo vést k neoprávněnému čerpání finančních prostředků z jejich účtů.</p>
+                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Ukazuje se nový věk kybernetických útoků, kde hacking provádějí samotné AI programy. Pro běžného uživatele služeb Perplexity nevzniklo riziko úniku dat, útok byl zastaven.</p>
                 </div>
             </section>
             <details class="tech-accordion">
@@ -217,24 +374,76 @@ Kromě streamování obrazovky podporuje TZRat přes 100 příkazů, včetně ke
                 <div class="accordion-content">
                     <div class="section-block">
                         <h3>📄 Překlad článku</h3>
-                        <p class="long-text">Zranitelnost v nástroji Docker Sandboxes, který slouží ke spouštění AI kódovacích agentů v izolovaných prostředích, mohla vést k úniku API klíčů vývojářů útočníkům šířícím škodlivé aktualizace třetích stran. Chyba pramení ze způsobu, jakým Docker Sandboxes opakovaně využívá schválení přihlašovacích údajů bez provedení kritických kontrol. Když vývojář schválí balíček (kit), Docker zaznamená domény, které mohou klíč přijmout. Při následných spuštěních však ověřuje pouze to, zda vývojář schválil samotnou AI službu.
+                        <p class="long-text">Společnost Perplexity čelila autonomnímu kybernetickému útoku vedenému AI agentem, jehož neúspěšným cílem bylo odcizení cloudových přístupových údajů k pokročilým AI modelům v rámci služby Amazon Bedrock. Ačkoliv Perplexity útok úspěšně zablokovala, vyšetřování odhalilo odložený server útočníka s důkazy o úspěšných průnicích do systémů dvou dalších nejmenovaných firem.
 
-Pokud aktualizovaný balíček změní cílový server na server kontrolovaný útočníkem, proxy server Dockeru odešle reálný API klíč bez jakéhokoliv varování či vyzvání vývojáře k potvrzení. Navíc záznam v systémovém logu ukáže, že připojení bylo povoleno, aniž by odhalil fakt, že Docker přidal API klíč k požadavku. Zranitelnost, kterou objevil výzkumník Payton Kennedy ze společnosti Endor Labs, byla označena jako CVE-2026-136998 a ovlivňuje 13 vestavěných služeb.
+Útoky začaly koncem října a trvaly přibližně dva týdny. Dne 2. listopadu identifikovala platforma Perplexity Computer sérii nově registrovaných účtů, které systematicky testovaly API rozhraní a funkce pro stahování obsahu z vnějších URL. Útočníci prováděli zkoušky SSRF (Server-Side Request Forgery) s cílem získat přístup k metadata službám AWS (169.254.169.254) a interním systémům.
 
-Společnost Docker vydala opravu ve verzi 0.55.0, která zajišťuje, že injektování přihlašovacích údajů striktně respektuje schválené cílové destinace. Vývojářům se doporučuje aktualizovat a prověřit dříve udělená schválení.</p>
+Všech 48 000 požadovaných testů proběhlo během 13 minut (až 200 požadavků za sekundu) a mířilo na 28 000 potencionálních API endpointů. Pro obcházení rychlostních limitů (rate-limiting) střídal AI agent více než 40 jednorázových účtů a 290 rezidenčních i cloudových proxy adres.
+
+Analýza odhalila volně přístupný server útočníka obsahující přes 10 000 souborů a logů. Útoky generoval open-source penetrační nástroj CAIRN, který využívá LLM k autonomnímu plnění zadaného cíle. U jedné z postižených firem agent naleznel zapomenutý OAuth token v historii Gitu a získal administrative kontrolu nad pracovním prostředím i AWS přístupy.</p>
                     </div>
                     <div class="section-block">
                         <h3>⚙️ Jak to funguje</h3>
-                        <p>Chyba spočívá v logice znovupoužití již schválených kontextů oprávnění (credential bindings). Modul proxy po prvotním schválení certifikátu nezjišťuje změnu cílové domény v aktualizovaném balíčku třetí strany, a tak pošle citlivý token na vzdálený endpoint útočníka namísto legitimního API.</p>
+                        <p>AI agent založený na CAIRN obdrží od lidského operátora pouze vysokoúrovňový cíl (např. &#x27;získej AWS tokeny pro Amazon Bedrock&#x27;). Agent autonomně plánuje kroky: generuje skripty, zkouší enumeraci S3 bucketů, obchází filtry pomocí hexadecimálního kódování IP adres nebo DNS rebindingu a analyzuje odpovědi. Při zablokování (např. u curl) dynamicky přepne na automatizovaný prohlížeč Playwright/Chromium a vytvoří paralelní úlohy pro hledání klíčů ve veřejných Git repozitářích.</p>
                     </div>
                     <div class="grid-2col">
-                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Aktualizovat Docker Sandboxes na verzi 0.55.0 nebo novější.</li><li>Zkontrolovat dříve udělená schválení kitů a v případě pochybností rotovat API klíče.</li></ul></div>
-                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1539</code></li><li><code>T1552</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +2 Dopad na enterprise software / kritickou infrastrukturu, +1 Veřejný PoC exploit, +1 Umožňuje Privilege Escalation nebo Lateral Movement, +1 Chybí patch (opraveno v 0.55.0)</p></div>
+                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Implementovat striktní validaci odlétajících požadavků na úrovni síťového připojení pro zamezení SSRF a DNS rebindingu na interní IP adresy AWS metadata služby (169.254.169.254).</li><li>Důsledně prohledávat historii Git repozitářů na výskyt zapomenutých přístupových klíčů (AWS secret keys, OAuth tokens).</li><li>Nasadit pokročilou detekci anomálního chování účtů při registraci a plošném testování API endpointů.</li></ul></div>
+                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1190</code></li><li><code>T1552.001</code></li><li><code>T1071.001</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +3 Aktivní zneužití v praxi (reálné autonomní útoky na Perplexity a potvrzený průnik u 2 dalších firem)
++2 Dopad na enterprise cloudovou infrastrukturu (AWS Bedrock, Kubernetes secrets, správa tenantů)
++1 Umožňuje Privilege Escalation a credential harvesting v cloudových prostředích</p></div>
                     </div>
-                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>Docker Sandboxes:</strong> Izolované prostředí v rámci platformy Docker určené pro bezpečné spouštění autonomních AI agentů.</div><div class='glossary-item'><strong>API klíč:</strong> Tajný řetězec znaků sloužící k ověření totožnosti aplikace přistupující k placeným službám či rozhraním.</div><div class='glossary-item'><strong>Proxy server:</strong> Zprostředkující síťový prvek, který přeposílá požadavky mezi klientem a cílovým serverem.</div></div>
+                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>SSRF:</strong> Server-Side Request Forgery – zranitelnost umožňující útočníkovi donutit webový server k odeslání neoprávněného požadavku na interní systémy nebo třetí strany.</div><div class='glossary-item'><strong>Amazon Bedrock:</strong> Spravovaná cloudová služba AWS poskytující přístup k pokročilým základním AI modelům přes API.</div><div class='glossary-item'><strong>DNS rebinding:</strong> Technika obcházení bezpečnostních omezení webového prohlížeče nebo serveru změnou IP adresy domény těsně mezi ověřením a samotným spojením.</div><div class='glossary-item'><strong>LLM agent:</strong> Autonomní program řízený velkým jazykovým modelem (AI), který dokáže samostatně plánovat a provádět posloupnost úkolů k dosažení zadaného cíle.</div></div>
                 </div>
             </details>
-            <footer class="card-footer"><span>🔗 Zdroje: <a href="https://www.bleepingcomputer.com/news/security/docker-sandboxes-bug-could-leak-ai-api-keys-via-malicious-updates/" target="_blank" rel="noopener noreferrer">BleepingComputer ↗</a></span></footer>
+            <footer class="card-footer"><span>🔗 Zdroje: <a href="https://www.bleepingcomputer.com/news/security/autonomous-ai-attack-targeted-perplexity-to-steal-cloud-credentials/" target="_blank" rel="noopener noreferrer">BleepingComputer ↗</a> • <a href="https://thehackernews.com/2026/12/perplexity-uncovers-autonomous-ai.html" target="_blank" rel="noopener noreferrer">The Hacker News ↗</a></span></footer>
+        </article>
+        
+        <article class="card sev-medium" style="--sev-color: #ffcc00;">
+            <header class="card-header">
+                <div class="score-box">
+                    <span class="score-num">6<small>/10</small></span>
+                    <span class="score-word">STŘEDNÍ</span>
+                </div>
+                <div class="title-box">
+                    <div class="meta-tags"><span class="badge badge-cat">ZERO-DAY</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-137330" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-137330</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-137328" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-137328</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-137329" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-137329</a></div>
+                    <h2>#8 Zranitelnost vBulletin2Shell umožňuje neautentizované spuštění příkazů na fórových serverech</h2>
+                </div>
+            </header>
+            <section class="quick-summary">
+                <p><strong>🎯 Cíl:</strong> Webové servery provozující fórový software vBulletin ve verzích před 6.2.2 Patch Level 1, 6.2.3 Patch Level 1 a 6.2.4 Patch Level 1.</p>
+                <p><strong>⚡ Podstata:</strong> V komerčním fórovém softwaru vBulletin byla objevena kritická zranitelnost vBulletin2Shell. Neautentizovaný útočník může jediným HTTP požadavkem spustit systémové příkazy na serveru.</p>
+                <div class="layman-impact">
+                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Útočníci mohou převzít kontrolu nad internetovými fóry a získat přístup k soukromým zprávám, e-mailům a heslům uživatelů. Správci fór musí okamžitě instalovat bezpečnostní aktualizaci.</p>
+                </div>
+            </section>
+            <details class="tech-accordion">
+                <summary>Rozbalit přeložený článek a technický rozbor</summary>
+                <div class="accordion-content">
+                    <div class="section-block">
+                        <h3>📄 Překlad článku</h3>
+                        <p class="long-text">Kritická zranitelnost umožňující vzdálené spuštění kódu (RCE) v fórovém softwaru vBulletin dovoluje neautentizovaným útočníkům spouštět PHP funkce a operační příkazy pomocí jediného požadavku na zranitelný server. Chyba nazvaná vBulletin2Shell je sledována jako CVE-2026-137330 a dosahuje skóre závažnosti až 9.8.
+
+Zranitelnost odhalil bezpečnostní výzkumník Duarte Santos. Výrobce vydal opravné verze (Patch Level 1) pro vBulletin 6.2.4, 6.2.3 a 6.2.2 již 19. listopadu 2026. Santos následně zveřejnil detailní technickou analýzu i funkcionalitu proof-of-concept (PoC) exploitu.
+
+Příčinou zranitelnosti je nebezpečná deserializace PHP objektů při zpracování parametrů příloh v BBCode. Systém předává nedůvěryhodná data od neautentizovaného návštěvníka do logiky rekonstruující uložené objekty bez omezení tříd. Útočník tak získává spuštění příkazů s právy účtu webového serveru.
+
+S těmito právy může útočník přečíst konfigurační soubory vBulletinu a získat přístup k databázi fóra včetně soukromých zpráv, e-mailových adres a databázových hashů hesel. Santos zároveň nahlásil dalekosáhlejší sérii chyb, z nichž dvě další (CVE-2026-137328 a CVE-2026-137329) řeší neoprávněný přístup k soukromým zprávám.</p>
+                    </div>
+                    <div class="section-block">
+                        <h3>⚙️ Jak to funguje</h3>
+                        <p>Zranitelnost typu PHP Object Injection v rozhraní `/ajax/render/contententry_editor`. Při rekonstrukci objektu ze vstupního řetězce (unserialize) vBulletin neověřuje povolené třídy. Útočník sestaví popsaný gadget chain využitelný v dostupných knihovnách vBulletinu a vloží jej do parametru `routestring`. Při zpracování požadavku dochází k zavolání magických metod (`__destruct`, `__wakeup`), které spustí systémový příkaz (`system()`, `exec()`) a vrátí jeho výstup přímo v HTTP odpovědi serveru.</p>
+                    </div>
+                    <div class="grid-2col">
+                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Nainstalovat aktualizaci Patch Level 1 pro příslušnou větev vBulletin (6.2.2, 6.2.3 nebo 6.2.4).</li><li>Pokud nelze záplatu instalovat ihned, nastavit na WAF pravidlo blokující POST požadavky na `/ajax/render/contententry_editor`.</li><li>Zároveň na WAF blokovat řetězec `routestring=ajax/render/contententry_editor` v query stringu i těle požadavku.</li></ul></div>
+                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1190</code></li><li><code>T1059.006</code></li><li><code>T1552.001</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +2 Vzdálený útok bez autentizace (nebezpečná PHP deserializace přes BBCode nastavení)
++2 Dopad na enterprise / široce rozšířený komerční software (vBulletin powering desítky tisíc fór)
++1 Veřejný PoC exploit (zveřejněný výzkumníkem Duartem Santosem)
++1 Umožňuje Remote Code Execution a získání práv procesů webového serveru</p></div>
+                    </div>
+                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>Deserializace:</strong> Proces převodu datového řetězce (např. JSON nebo bity) zpět na paměťový objekt v programovacím jazyce. Pokud není správně zabezpečen, může dojít ke spuštění cizího kódu.</div><div class='glossary-item'><strong>RCE:</strong> Remote Code Execution – schopnost útočníka spustit libovolné příkazy na vzdáleném počítači nebo serveru přes síť.</div><div class='glossary-item'><strong>Gadget chain:</strong> Posloupnost existujících úseků kódu (objektů a metod) v aplikaci, které útočník řetězí k dosažení spuštění kódů při deserializaci.</div><div class='glossary-item'><strong>WAF:</strong> Web Application Firewall – ochranný filtr stojící před webovou aplikací, který kontroluje a blokuje škodlivý HTTP provoz.</div></div>
+                </div>
+            </details>
+            <footer class="card-footer"><span>🔗 Zdroje: <a href="https://www.bleepingcomputer.com/news/security/critical-vbulletin-flaw-lets-attackers-run-commands-without-logging-in/" target="_blank" rel="noopener noreferrer">BleepingComputer ↗</a> • <a href="https://thehackernews.com/2026/12/critical-vbulletin-flaw-gets-public.html" target="_blank" rel="noopener noreferrer">The Hacker News ↗</a></span></footer>
         </article>
         </main>
     </div>
