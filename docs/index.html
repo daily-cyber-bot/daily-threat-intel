@@ -11,7 +11,7 @@
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="CTI Svodka">
-    <title>Threat Intel Svodka | 05.12.2026</title>
+    <title>Threat Intel Svodka | 06.12.2026</title>
     <style>
         :root { --bg-main: #0d1117; --bg-card: #161b22; --bg-acc: #090d13; --border: #30363d; --text-main: #e6edf3; --text-muted: #8b949e; --accent: #58a6ff; }
         * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -58,25 +58,25 @@
     <div class="container">
         <header class="site-header">
             <div><h1>🛡️ Cyber Threat Intelligence</h1></div>
-            <span style="color: var(--accent); font-family: monospace;">05.12.2026 • 9 hrozeb</span>
+            <span style="color: var(--accent); font-family: monospace;">06.12.2026 • 2 hrozeb</span>
         </header>
         <main>
-        <article class="card sev-high" style="--sev-color: #ff9500;">
+        <article class="card sev-critical" style="--sev-color: #ff3b30;">
             <header class="card-header">
                 <div class="score-box">
-                    <span class="score-num">8<small>/10</small></span>
-                    <span class="score-word">VYSOKÁ</span>
+                    <span class="score-num">9<small>/10</small></span>
+                    <span class="score-word">KRITICKÁ</span>
                 </div>
                 <div class="title-box">
-                    <div class="meta-tags"><span class="badge badge-cat">ZERO-DAY</span><span class="badge badge-itw">🔥 IN THE WILD</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-136858" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-136858</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-63077" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-63077</a></div>
-                    <h2>#1 Neautentizovaná zranitelnost v JetBrains TeamCity umožňuje převzetí sestavovacích agentů</h2>
+                    <div class="meta-tags"><span class="badge badge-cat">ZERO-DAY</span><span class="badge badge-itw">🔥 IN THE WILD</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-124446" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-124446</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-124450" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-124450</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-124469" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-124469</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-124488" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-124488</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-124490" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-124490</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-126443" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-126443</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-24849" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-24849</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-32238" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-32238</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-58072" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-58072</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-58073" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-58073</a></div>
+                    <h2>#1 Aktivní zneužívání kritických chyb ve Veeam Service Provider Console a OpenEMR</h2>
                 </div>
             </header>
             <section class="quick-summary">
-                <p><strong>🎯 Cíl:</strong> Vývojové prostředí a CI/CD infrastruktura organizací využívajících on-premise verzi JetBrains TeamCity.</p>
-                <p><strong>⚡ Podstata:</strong> Útočníci aktivně zneužívají kritickou chybu v CI/CD platformě JetBrains TeamCity On-Premises k převzetí kontroly nad sestavovacími agenty. Zranitelnost spočívá v obcházení autentizace a umožňuje podvrhnout identitu důvěryhodného pracanta.</p>
+                <p><strong>🎯 Cíl:</strong> Enterprise servery využívající Veeam Service Provider Console a systémy pro správu zdravotnických záznamů OpenEMR.</p>
+                <p><strong>⚡ Podstata:</strong> Útočníci aktivně zneužívají řadu závažných zranitelností v platformě Veeam Service Provider Console a systému OpenEMR k nasazení webshellů a krádeži údajů.</p>
                 <div class="layman-impact">
-                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Pokud firma používá tento software k vývoji svých aplikací, útočníci mohou do vyvíjeného softwaru tajně vpravit škodlivý kód nebo ukrást přístupová hesla vývojářů. Běžní uživatelé nemusejí nic dělat, ale riziko spočívá v kompromitaci aplikací, které používají.</p>
+                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Firmy a zdravotnická zařízení využívající tyto systémy čelí riziku plného ovládnutí serverů útočníky a úniku citlivých dat, pokud neprovedly okamžitou aktualizaci.</p>
                 </div>
             </section>
             <details class="tech-accordion">
@@ -84,44 +84,44 @@
                 <div class="accordion-content">
                     <div class="section-block">
                         <h3>📄 Překlad článku</h3>
-                        <p class="long-text">Útočníci se v aktivních útocích zaměřují na řešení JetBrains TeamCity On-Premises a zneužívají kritickou zranitelnost vedenou jako CVE-2026-136858 k převzetí sestavovacích agentů. Tato útočná aktivita byla zaznamenána pouhý jeden den po veřejném zveřejnění zranitelnosti, jak potvrdila bezpečnostní společnost watchTowr.
+                        <p class="long-text">Kanadské centrum pro kybernetickou bezpečnost varovalo před aktivním zneužíváním dvou dříve opravených chyb v aplikaci Veeam Service Provider Console v reálném světě. Tyto zranitelnosti, označené jako CVE-2026-58072 a CVE-2026-58073, byly opraveny v srpnu 2026 ve verzi 9.3.0.35057 a umožňují neautentizovaným útočníkům zápis libovolných souborů vedoucí k RCE nebo vydávání se za spravovaného agenta s krádeží jeho přihlašovacích údajů. Obě chyby byly zařazeny do evropského katalogu KEV.
 
-Podle výzkumníků vyžaduje úspěšné zneužití odhadnutí identifikátoru sestavovacího agenta (build agent ID). To však nepředstavuje reálnou překážku, protože tato ID obvykle začínají od hodnoty 1 a jsou snadno předvídatelná. TeamCity On-Premises je lokalizovaná verze automatizační platformy JetBrains pro sestavování a vydávání softwaru, kterou vývojáři používají k překladu kódu, spouštění testů a automatickému nasazování aplikací.
+Kromě toho útočníci v průběhu uplynulého měsíce zneužívali celkem osm zranitelností v OpenEMR hned den poté, co bylo Veřejně odhaleno přes 100 bezpečnostních nedostatků. Podle společnosti VulnCheck zaznamenala síť honeypotů od 9. listopadu 2026 více než 1 000 útoků cílených specificky na OpenEMR z 12 různých IP adres. Mezi zneužívanými chybami figurují CVE-2026-24849 pro čtení libovolných souborů, CVE-2026-32238 pro command injection a řada dalších chyb zahrnující SQL injection či obcházení autentizace.
 
-Sestavovací agent je pracovní software, který vykonává úlohy přidělené serverem TeamCity. Chyba CVE-2026-136858 umožňuje útočníkovi vydávat se za pracovníka, kterému server již důvěřuje, a přijímat úlohy určené pro něj. To může odhalit přístupové údaje předávané těmto úlohám nebo umožnit útočníkovi vykazovat falešné výsledky sestavení či vracet modifikované výstupní soubory, které by mohly při použití v navazujících sestaveních spustit kód dodaný útočníkem.
+Útočníci při těchto kampaních prokázali pokročilé schopnosti. Během necelých čtyř minut dokázali od krádeže databázových údajů přejít k nasazení webshellů, ověření funkčnosti payloadu na disku a nastavení trvalého přístupu přes SSH backdoor. Využívali soukromé exploitovací sady a víceúrovňové útočné řetězce, přičemž některé servery sloužící jako honeypoty byly terčem pokusů o stahování skriptů z vlastní infrastruktury útočníků.
 
-Společnost JetBrains publikovala 2. prosince bezpečnostní bulletin, v němž důrazně doporučuje všem uživatelům aktualizovat na verze 2026.1.7, 2026.2.3 nebo 2026.3, které problém řeší. Zranitelnost se týká všech verzí TeamCity On-Premises předcházejících těmto vydáním. Pro verze 2021.2 a novější nabízí výrobce také zásuvný modul s bezpečnostní záplatou, který lze nainstalovat bez restartu serveru. Verze TeamCity Cloud byla již záplatována automaticky.</p>
+Obranná doporučení zahrnují okamžitou aktualizaci OpenEMR na verzi 8.5.0 vydanou 26. října 2026. Pokud okamžitý patch není možný, je nutné omezit přímý přístup z internetu na zranitelné instance a provést audit systému se zaměřením na přítomnost neautorizovaných webshellů a cizích SSH klíčů.</p>
                     </div>
                     <div class="section-block">
                         <h3>⚙️ Jak to funguje</h3>
-                        <p>Zranitelnost spočívá v nedostatečném ověření identity při komunikaci mezi TeamCity serverem a jeho sestavovacími agenty (build agents). Útočníkovi stačí uhodnout nebo sekvenčně projít numerické ID agenta (které standardně začíná od 1). Následně se útočník pomocí podvrženého požadavku zaregistruje pod identitou daného agenta, čímž obejde Authentication Bypass logiku. Server TeamCity následně začne útočníkově uzlu důvěřovat a posílat mu naplánované úlohy (build jobs). V rámci těchto úloh útočník získá přístup k proměnným prostředí (včetně přístupových tokenů a API klíčů) a může pozměnit zkompilované artefakty softwaru.</p>
+                        <p>Útoky kombinují síťové vektory jako SQL injection a command injection k dosažení počátečního průniku. Následně zneužívají nedostatky v oprávněních a možnost zápisu souborů (Arbitrary File Write) k umístění škodlivých skriptů (webshellů) do kořenového adresáře webového serveru, což útočníkovi zajišťuje trvalou exekuci příkazů a obcházení bezpečnostních mechanismů.</p>
                     </div>
                     <div class="grid-2col">
-                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Aktualizovat TeamCity On-Premises na verze 2026.1.7, 2026.2.3 nebo 2026.3.</li><li>Nainstalovat bezpečnostní patch plugin vybraný pro starší podporované verze (2021.2+).</li><li>Omezit přístup k cestě `/app/agents` a jejím podcestám výhradně na prověřené IP adresy legitimních build agentů.</li><li>Zkontrolovat soubor `teamcity-server.log` na výskyt řetězce &#x27;of the existing agent, but different authorization token&#x27; a prověřit historii připojení agentů.</li><li>V případě podezření na kompromitaci provést rotaci všech tajných klíčů a certifikátů předávaných do sestavovacích úloh.</li></ul></div>
-                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1190</code></li><li><code>T1556</code></li><li><code>T1578</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +3 Zneužití in the wild (potvrzeno společností watchTowr pouhý den po zveřejnění), +2 Remote exploit bez autentizace (Authentication Bypass zranitelnost), +2 Dopad na enterprise software (vývojová CI/CD platforma JetBrains TeamCity On-Premises), +1 Umožňuje Privilege Escalation a spuštění kódu (převzetí build agentů a podvržení výstupů).</p></div>
+                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Aktualizovat Veeam Service Provider Console a OpenEMR na nejnovější podporované verze.</li><li>Blokovat přímý přístup k citlivým administračním rozhraním z veřejného internetu.</li><li>Pravidelně provádět audit integrity souborového systému za účelem detekce neznámých webshellů.</li><li>Monitorovat databázové logy a neočekávané vytváření SSH klíčů.</li></ul></div>
+                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1190</code></li><li><code>T1059</code></li><li><code>T1505.003</code></li><li><code>T1078</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +3 In the wild, +2 Remote exploit bez autentizace, +2 Dopad na enterprise software / kritickou infrastrukturu, +1 Veřejný PoC exploit, +1 Chybí patch</p></div>
                     </div>
-                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>CI/CD:</strong> Continuous Integration / Continuous Delivery – automatizovaný proces vývoje softwaru pro průběžné testování, sestavování a nasazování aplikací.</div><div class='glossary-item'><strong>Authentication Bypass:</strong> Chyba v návrhu nebo kódu aplikace, která útočníkovi umožňuje obcházet přihlašovací mechanizmy bez znalosti platných hesly či tokenů.</div><div class='glossary-item'><strong>Build Agent:</strong> Samostatný softwarový uzel, který dostává pokyny ze řídicího CI/CD serveru a provádí samotný překlad a testování kódu.</div><div class='glossary-item'><strong>Privilege Escalation:</strong> Získání vyšších uživatelských nebo systémových oprávnění, než jaká byla útočníkovi původně přidělena.</div><div class='glossary-item'><strong>Lateral Movement:</strong> Technika, při níž se útočník po proniknutí do jednoho systému v síti posouvá do dalších propojených počítačů a serverů.</div></div>
+                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>RCE:</strong> Remote Code Execution – schopnost útočníka vzdáleně spouštět libovolný kód na napadeném systému.</div><div class='glossary-item'><strong>Webshell:</strong> Škodlivý skript nahraný na webový server, který útočníkům poskytuje vzdálené grafické nebo příkazové rozhraní přes webový prohlížeč.</div><div class='glossary-item'><strong>SQL injection:</strong> Typ zranitelnosti aplikační logiky umožňující vkládat škodlivé SQL příkazy do databázových dotazů.</div><div class='glossary-item'><strong>Command injection:</strong> Chyba umožňující útočníkovi provádět systémové příkazy operačního systému skrze nedostatečně ošetřený vstup v aplikaci.</div><div class='glossary-item'><strong>PoC:</strong> Proof of Concept – ukázkový kód demonstrující zranitelnost v praxi.</div></div>
                 </div>
             </details>
-            <footer class="card-footer"><span>🔗 Zdroje: <a href="https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/" target="_blank" rel="noopener noreferrer">BleepingComputer ↗</a></span></footer>
+            <footer class="card-footer"><span>🔗 Zdroje: <a href="https://thehackernews.com/2026/12/hackers-exploit-10-veeam-and-openemr.html" target="_blank" rel="noopener noreferrer">The Hacker News ↗</a></span></footer>
         </article>
         
-        <article class="card sev-high" style="--sev-color: #ff9500;">
+        <article class="card sev-critical" style="--sev-color: #ff3b30;">
             <header class="card-header">
                 <div class="score-box">
-                    <span class="score-num">8<small>/10</small></span>
-                    <span class="score-word">VYSOKÁ</span>
+                    <span class="score-num">9<small>/10</small></span>
+                    <span class="score-word">KRITICKÁ</span>
                 </div>
                 <div class="title-box">
                     <div class="meta-tags"><span class="badge badge-cat">ZERO-DAY</span><span class="badge badge-itw">🔥 IN THE WILD</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-139934" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-139934</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-80325" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-80325</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-80326" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-80326</a></div>
-                    <h2>#2 Kritické zranitelnosti v Microsoft Azure API Management a PingIDM jsou aktivně zneužívány</h2>
+                    <h2>#2 CISA varuje před třemi kritickými zranitelnostmi v PingIDM a Azure API Management pod aktivním útokem</h2>
                 </div>
             </header>
             <section class="quick-summary">
-                <p><strong>🎯 Cíl:</strong> Cloudové platformy Azure API Management (verze Classic) a systémy správy identit PingIDM v enterprise a energetickém sektoru.</p>
-                <p><strong>⚡ Podstata:</strong> Americká agentura CISA zařadila na seznam aktivně zneužívaných hrozeb tři kritické zranitelnosti v platformách Ping Identity PingIDM a Microsoft Azure API Management. Útočníci v Norsku zneužili chybu v Azure k útokům na energetické společnosti.</p>
+                <p><strong>🎯 Cíl:</strong> Podnikové identitní systémy PingIDM a klasická vrstva Azure API Management.</p>
+                <p><strong>⚡ Podstata:</strong> CISA zařadila tři kritické zranitelnosti v identitním softwaru PingIDM a cloudové službě Azure API Management do katalogu zneužívaných chyb.</p>
                 <div class="layman-impact">
-                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Chyba se týká velkých firemních a cloudových systémů. Pokud útočníci ovládají tyto řídicí prvky, mohou získat přístup k rozsáhlým databázím nebo službám. Běžní uživatelé nemusejí provádět žádné kroky.</p>
+                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Organizace využívající tyto systémy čelí riziku neoprávněného převzetí kontroly nad identitní platformou a úniku citlivých přihlašovacích údajů.</p>
                 </div>
             </section>
             <details class="tech-accordion">
@@ -129,327 +129,24 @@ Společnost JetBrains publikovala 2. prosince bezpečnostní bulletin, v němž 
                 <div class="accordion-content">
                     <div class="section-block">
                         <h3>📄 Překlad článku</h3>
-                        <p class="long-text">Americká agentura pro kybernetickou bezpečnost CISA přidala tři zranitelnosti v produktech Ping Identity PingIDM a Microsoft Azure API Management do svého katalogu známo zneužívaných zranitelností (KEV). Norský bezpečnostní orgán NSM odhalil, že chyba v Azure byla zneužita při útocích na domácí energetické společnosti.
+                        <p class="long-text">Americká agentura CISA přidala do svého katalogu zneužívaných zranitelností (KEV) tři závažné bezpečnostní díry postihující produkty Ping Identity PingIDM (dříve ForgeRock Identity Management) a Microsoft Azure API Management. Federální úřady měly čas na nápravu do 7. prosince 2026. První dvě chyby, CVE-2026-80325 a CVE-2026-80326 se skóre CVSS 9.3, se týkají nesprávného přiřazení oprávnění a obcházení řízení přístupu v PingIDM, což autentizovanému uživateli umožňuje validací objektů politiky spouštět skripty na serveru IDM nebo získat administrátorská práva. Objevil je výzkumník Bruno Mendes.
 
-Mezi zasažené zranitelnosti patří CVE-2026-80325 v PingIDM s CVSS 9.3 (nesprávné přiřazení oprávnění pro kritický prostředek umožňující autentizovanému uživateli spustit libovolné skripty na serveru IDM), CVE-2026-80326 v PingIDM s CVSS 9.3 (obcházení přístupových práv na úrovni polí s cílem získat zvýšená oprávnění) a CVE-2026-139934 v Microsoft Azure API Management s CVSS 9.8.
+Třetí zranitelnost, CVE-2026-139934 se skóre CVSS 9.8, spočívá v nesprávné autorizaci v Microsoft Azure API Management (APIM). Neautentizovaný vzdálený útočník může odeslat speciálně crafted požadavky na zasažené instance klasické tier verze APIM a provádět neautorizované administrativní operace včetně správy tajných klíčů a certifikátů. Norsko již dříve varovalo, že tato chyba byla zneužívána k útokům na norské energetické společnosti.
 
-Zranitelnost CVE-2026-139934 představuje chybu v autorizaci v rozhraní Azure API Management (APIM), která neautentizovanému vzdálenému útočníkovi umožňuje odesílat speciálně vytvořené požadavky na dotčené instance APIM Classic a provádět neoprávněné administrativní operace, včetně správy tajných klíčů a certifikátů.
-
-Společnost Microsoft potvrdila, že oprava na straně cloudové platformy byla nasazena 19. listopadu 2026. Upozornila však, že sanace nedeaktivuje dříve vyzrazené přístupové údaje. Provozovatelé zasažených instancí musí provést rotaci všech klíčů uložených v APIM i ve službě Azure Key Vault.</p>
+Microsoft problém vyřešil na straně cloudu 19. novembra 2026, přičemž k dispozici není žádná ke stažení určená záplata. Společnost však varovala, že samotná náprava invaliduje dříve vystavené přihlašovací údaje. Administrátoři proto musí manuálně rotovat tajemství a přihlašovací údaje uložené v APIM i propojeném Azure Key Vaultu a provést forenzní audit systémů.</p>
                     </div>
                     <div class="section-block">
                         <h3>⚙️ Jak to funguje</h3>
-                        <p>V případě CVE-2026-139934 v Azure APIM Classic dochází k selhání přístupové logiky na úrovni správy rozhraní (Incorrect Authorization). Útočník přes síť pošle speciálně upravený HTTP požadavek přímo na rozhraní správce APIM instance. Systém požadavek korektně neověří a vykoná administrativní příkazy, čímž útočníkovi vydá uložená hesla, API tokeny a tajné klíče k návazným službám v Azure Key Vault. V případě PingIDM (CVE-2026-80325 a CVE-2026-80326) útočník obchází definované přístupové politiky objektů a manipulací s managed objects dosáhne spuštění skriptu pod priviligovaným kontextem serveru.</p>
+                        <p>Chyba v Azure APIM (CVE-2026-139934) umožňuje odesílání neautorizovaných API příkazů obcházejících aplikační logiku řízení přístupu, čímž útočník získává administrátorský kontext pro extrakci uložených secrets. V případě PingIDM dochází ke zneužití chybné správy objektů a validace polí k eskalaci práv nebo provádění skriptů na aplikační vrstvě.</p>
                     </div>
                     <div class="grid-2col">
-                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Provést rotaci všech přístupových údajů, tokenů a certifikátů uložených v instancích Azure APIM Classic.</li><li>Obnovit tajné klíče uložené ve službě Azure Key Vault, na které zasažené APIM instance odkazovaly.</li><li>Aplikovat dostupné aktualizace a záplaty pro správy identit PingIDM podle pokynů výrobce.</li><li>Prověřit protokoly auditora v Azure a PingIDM na neobvyklé volání administrativních funkcí a správy přístupů.</li></ul></div>
-                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1068</code></li><li><code>T1552</code></li><li><code>T1098</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +3 Zneužití in the wild (varování americké CISA a norské bezpečnostní služby NSM), +2 Remote exploit bez autentizace (CVE-2026-139934 v Azure APIM Classic), +2 Dopad na enterprise software a kritickou infrastrukturu (správa identit a cloudových API v energetickém sektoru), +1 Umožňuje Privilege Escalation a správu tajných klíčů (Secrets Management).</p></div>
+                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Rotovat veškeré přihlašovací údaje, certifikáty a secrets uložené v Azure APIM a Azure Key Vault.</li><li>Aplikovat oficiální cloudové mitigace poskytnuté společností Microsoft.</li><li>Aktualizovat instance PingIDM dle pokynů výrobce.</li><li>Provést audit logů API volání se zaměřením na neautorizované administrativní úkkony.</li></ul></div>
+                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1078</code></li><li><code>T1552</code></li><li><code>T1210</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +3 In the wild, +2 Remote exploit bez autentizace, +2 Dopad na enterprise software / kritickou infrastrukturu, +1 Veřejný PoC exploit, +1 Chybí patch</p></div>
                     </div>
-                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>Azure API Management:</strong> Cloudová služba od Microsoftu určená k publikování, zabezpečení a analýze aplikovaných rozhraní (API).</div><div class='glossary-item'><strong>PingIDM:</strong> Enterprise systém pro správu životního cyklu identit a přístupových práv uživatelů.</div><div class='glossary-item'><strong>CISA:</strong> Cybersecurity and Infrastructure Security Agency – americká vládní agentura zaměřená na kybernetickou bezpečnost a ochranu infrastruktury.</div><div class='glossary-item'><strong>KEV:</strong> Known Exploited Vulnerabilities – katalog aktivně zneužívaných bezpečnostních zranitelností vedený agenturou CISA.</div><div class='glossary-item'><strong>Secrets Management:</strong> Bezpečná správa digitálních tajností, jako jsou hesla, API klíče, databázové řetězce a kryptografické certifikáty.</div></div>
+                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>API Management:</strong> Služba sloužící k bezpečnému publikování, řízení a monitorování aplikačních rozhraní (API).</div><div class='glossary-item'><strong>Secrets:</strong> Citlivá data jako hesla, tokeny, privátní klíče nebo API klíče určená k autentizaci.</div><div class='glossary-item'><strong>Esakalace práv:</strong> Získání vyšších oprávnění v systému, než má uživatel nebo proces standardně povolené.</div></div>
                 </div>
             </details>
-            <footer class="card-footer"><span>🔗 Zdroje: <a href="https://thehackernews.com/2026/12/cisa-warns-of-3-critical-pingidm-and.html" target="_blank" rel="noopener noreferrer">The Hacker News ↗</a> • <a href="https://www.cisa.gov/news-events/alerts/2026/12/04/cisa-adds-three-known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener noreferrer">CISA Advisories ↗</a></span></footer>
-        </article>
-        
-        <article class="card sev-high" style="--sev-color: #ff9500;">
-            <header class="card-header">
-                <div class="score-box">
-                    <span class="score-num">8<small>/10</small></span>
-                    <span class="score-word">VYSOKÁ</span>
-                </div>
-                <div class="title-box">
-                    <div class="meta-tags"><span class="badge badge-cat">ZERO-DAY</span><span class="badge badge-itw">🔥 IN THE WILD</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-58072" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-58072</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-58073" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-58073</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2024-40711" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2024-40711</a></div>
-                    <h2>#3 Útočníci aktivně zneužívají kritické chyby v konzoli Veeam Service Provider Console</h2>
-                </div>
-            </header>
-            <section class="quick-summary">
-                <p><strong>🎯 Cíl:</strong> Centrální zálohovací systémy a poskytovatelé IT služeb (MSP) spravující zálohy enterprise organizací.</p>
-                <p><strong>⚡ Podstata:</strong> Kanadské centrum pro kybernetickou bezpečnost varuje před aktivním zneužíváním dvou kritických zranitelností v řídicí konzoli Veeam Service Provider Console. Útočníci mohou neautentizovaně získat přístupové údaje zálohovacích agentů nebo vykonat libovolný kód.</p>
-                <div class="layman-impact">
-                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Ransomwarové skupiny často útočí na zálohy, aby obětem zabránily v obnovení dat bez zaplacení výkupného. Správci systémů musí okamžitě nainstalovat záplaty, jinak hrozí kompromitace celého firemního zálohování.</p>
-                </div>
-            </section>
-            <details class="tech-accordion">
-                <summary>Rozbalit přeložený článek a technický rozbor</summary>
-                <div class="accordion-content">
-                    <div class="section-block">
-                        <h3>📄 Překlad článku</h3>
-                        <p class="long-text">Dvě kritické zranitelnosti v produktech Veeam záplatované v srpnu jsou nyní aktivně zneužívány při útocích v reálném světě, uvádí Canadian Centre for Cyber Security. Chyby označené jako CVE-2026-58072 a CVE-2026-58073 byly nalezeny v nástroji Veeam Service Provider Console – platformě určené pro poskytovatele řízených služeb (MSP) k centrální správě a monitorování zálohování a obnovy po havárii.
-
-Útočníci s nízkými oprávněními mohou zneužít první chybu (CVE-2026-58072 s CVSS 9.0) k zápisu libovolných souborů na řídicí server a následnému získání Remote Code Execution (RCE). Druhá chyba (CVE-2026-58073 s CVSS 9.5) umožňuje neautentizovanému útočníkovi vydávat se za spravovaného agenta a získat jeho přihlašovací údaje.
-
-Společnost Veeam vydala opravy již v srpnu a uvedla, že problém postihuje verze 9.2.1.33875 a starší sestavení verze 9. Zákazníkům doporučila aktualizovat na verzi 9.3.0.35057. Zranitelnosti ve výrobcích Veeam patří dlouhodobě k primárním cílům ransomwarových skupin (např. Akira, Fog, Frag nebo FIN7), které napadají zálohovací servery s cílem vymazat zálohy a znemožnit obnovu dat.</p>
-                    </div>
-                    <div class="section-block">
-                        <h3>⚙️ Jak to funguje</h3>
-                        <p>V případě CVE-2026-58073 aplikace nedostatečně ověřuje autenticitu agenta přihlašujícího se ke konzoli. Neautentizovaný vzdálený útočník může poslat podvržený protokolární požadavek, simulovat legitimního agenta a extrahovat jeho uložené přihlašovací údaje. U CVE-2026-58072 útočník s nízkými právy zneužije nedostatečnou kontrolu cest při ukládání souborů (Arbitrary File Write), zapíše škodlivý soubor do systémového adresáře serveru a dosáhne jeho spuštění s právy služby (RCE).</p>
-                    </div>
-                    <div class="grid-2col">
-                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Neprodleně aktualizovat Veeam Service Provider Console na verzi 9.3.0.35057 nebo novější.</li><li>Izolovat síťové rozhraní zálohovací konzole a zamezit k němu přímý přístup z veřejného internetu.</li><li>Prověřit účty agentů a historii přihlášení na přítomnost neznámých spojení či manipulací se zálohovacími úlohami.</li></ul></div>
-                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1190</code></li><li><code>T1078</code></li><li><code>T1490</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +3 Zneužití in the wild (potvrzeno Canadian Centre for Cyber Security a zařazeno do KEV v EU), +2 Remote exploit bez autentizace (CVE-2026-58073 impersonace agenta), +2 Dopad na enterprise software (zálohovací infrastruktura využívaná MSP a většinou firem z Fortune 500), +1 Umožňuje Privilege Escalation a RCE (zápis souborů a krádež přístupů).</p></div>
-                    </div>
-                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>MSP:</strong> Managed Service Provider – poskytovatel řízených IT služeb, který vzdáleně spravuje IT infrastrukturu svých zákazníků.</div><div class='glossary-item'><strong>RCE:</strong> Remote Code Execution – zranitelnost umožňující útočníkovi vzdáleně spustit libovolný kód na cílovém zařízení.</div><div class='glossary-item'><strong>Impersonation:</strong> Vydávání se za jiného uživatele, proces nebo zařízení s cílem získat jeho přístupová práva.</div><div class='glossary-item'><strong>Arbitrary File Write:</strong> Bezpečnostní chyba umožňující zápis libovolného souboru na libovolné místo v souborovém systému serveru.</div></div>
-                </div>
-            </details>
-            <footer class="card-footer"><span>🔗 Zdroje: <a href="https://www.bleepingcomputer.com/news/security/hackers-now-exploiting-critical-veeam-flaws-patched-in-august/" target="_blank" rel="noopener noreferrer">BleepingComputer ↗</a> • <a href="https://thehackernews.com/2026/12/hackers-exploit-10-veeam-and-openemr.html" target="_blank" rel="noopener noreferrer">The Hacker News ↗</a></span></footer>
-        </article>
-        
-        <article class="card sev-high" style="--sev-color: #ff9500;">
-            <header class="card-header">
-                <div class="score-box">
-                    <span class="score-num">8<small>/10</small></span>
-                    <span class="score-word">VYSOKÁ</span>
-                </div>
-                <div class="title-box">
-                    <div class="meta-tags"><span class="badge badge-cat">ZERO-DAY</span><span class="badge badge-itw">🔥 IN THE WILD</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-124446" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-124446</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-124450" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-124450</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-124469" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-124469</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-124488" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-124488</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-124490" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-124490</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-126443" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-126443</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-24849" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-24849</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-32238" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-32238</a></div>
-                    <h2>#4 Masivní vlna útoků zneužívá osm zranitelností ve zdravotnickém systému OpenEMR</h2>
-                </div>
-            </header>
-            <section class="quick-summary">
-                <p><strong>🎯 Cíl:</strong> Nemocnice, zdravotnická zařízení a kliniky celosvětově využívající systém OpenEMR k evidenci zdravotních karet pacientů.</p>
-                <p><strong>⚡ Podstata:</strong> Útočníci zahájili masivní vlnu útoků na open-source systém OpenEMR používající se v nemocnicích a klinikách. Zneužívají řetězec 8 zranitelností k obcházení autentizace, krádežím databázových hesel a instalaci zadních vrátků.</p>
-                <div class="layman-impact">
-                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Útočníci se snaží získat přístup k citlivým zdravotním záznamům pacientů a databázím nemocnic. Nemocniční IT týmy musí aplikovat vydanou aktualizaci, aby zabránily úniku osobních údajů.</p>
-                </div>
-            </section>
-            <details class="tech-accordion">
-                <summary>Rozbalit přeložený článek a technický rozbor</summary>
-                <div class="accordion-content">
-                    <div class="section-block">
-                        <h3>📄 Překlad článku</h3>
-                        <p class="long-text">Útočníci začali zneužívat více zranitelností v open-source systému elektronických zdravotních záznamů OpenEMR během 24 hodin od jejich veřejného odhalení. Síť honeypotů společnosti VulnCheck zaznamenala více než 1 000 útoků zaměřených na OpenEMR, které pocházely z 14 IP adres v sedmi zemích.
-
-OpenEMR využívá přes 100 000 poskytovatelů zdravotní péče po celém světě pro správu dokumentace přibližně 200 milionů pacientů. Bezpečnostní analytici pozorovali zneužívání celkem osmi zranitelností, mimo jiné CVE-2026-124469 (SQL Injection ve výkazech poplatků), CVE-2026-126443 (obcházení autentizace v rozhraní Patient Finder) a CVE-2026-32238 (OS Command Injection).
-
-Poincidensční aktivita útočníků trvala v průměru méně než čtyři minuty a zahrnovala krádež databázových přístupových údajů, nasazení PHP Web Shellů a instalaci multiplatformních záplatovaných SSH zadních vrátků pro trvalý přístup k serveru. Správcům se doporučuje aktualizovat na verzi 8.5.0.</p>
-                    </div>
-                    <div class="section-block">
-                        <h3>⚙️ Jak to funguje</h3>
-                        <p>Útok probíhá ve více fázích: Útočník nejprve využije chybu CVE-2026-126443 k obcházení autentizace (Authentication Bypass) v modulu vyhledávání pacientů. Následně zneužije SQL Injection (CVE-2026-124469) k extrakci zahašovaných i čitelných heslech správců z databáze. V dalším kroku pomoci OS Command Injection (CVE-2026-32238) nebo chyby čtení/zápisu souborů (CVE-2026-124450) zapíše na webový server PHP skript (Web Shell) a navíc do systému vloží vlastní SSH klíč, čímž si zajistí trvalý vzdálený přístup (SSH Backdoor).</p>
-                    </div>
-                    <div class="grid-2col">
-                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Aktualizovat OpenEMR na nejnovější stabilní verzi 8.5.0.</li><li>Pokud okamžité náplastování není možné, odebrat dotčeným serverům přímý přístup z internetu.</li><li>Zkontrolovat webové adresáře na přítomnost neznámých PHP souborů (Web Shells) a prověřit soubor `authorized_keys` na SSH serveru.</li></ul></div>
-                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1190</code></li><li><code>T1059.006</code></li><li><code>T1505.003</code></li><li><code>T1098.004</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +3 Zneužití in the wild (zachyceno více než 1 000 útoků v honeypotech VulnCheck během 24 hodin od zveřejnění), +2 Remote exploit bez autentizace (Authentication Bypass a SQL Injection), +2 Dopad na kritickou infrastrukturu (zdravotnické systémy správy elektronických karet pacientů), +1 Umožňuje Privilege Escalation a instalaci SSH backdoor / Web Shell.</p></div>
-                    </div>
-                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>OpenEMR:</strong> Open-source systém elektronické zdravotní dokumentace a řízení praxe pro kliniky a nemocnice.</div><div class='glossary-item'><strong>SQL Injection:</strong> Zranitelnost, při níž útočník vloží škodlivý databázový příkaz do vstupního pole, což mu umožní číst nebo měnit data v databázi.</div><div class='glossary-item'><strong>Web Shell:</strong> Škodlivý skript nahraný na webový server, který útočníkovi umožňuje vzdáleně zadávat příkazy prostřednictvím webového prohlížeče.</div><div class='glossary-item'><strong>SSH Backdoor:</strong> Tajný přístupový mechanizmus (např. vložení útočníkova SSH klíče), který umožňuje vzdálený přihlašovací přístup k serveru.</div><div class='glossary-item'><strong>Honeypot:</strong> Záměrně nezabezpečený nebo vnadidlový systém nasazený v síti k lákání a sledování aktivit útočníků.</div></div>
-                </div>
-            </details>
-            <footer class="card-footer"><span>🔗 Zdroje: <a href="https://www.bleepingcomputer.com/news/security/openemr-healthcare-software-bugs-exploited-for-credential-theft/" target="_blank" rel="noopener noreferrer">BleepingComputer ↗</a> • <a href="https://thehackernews.com/2026/12/hackers-exploit-10-veeam-and-openemr.html" target="_blank" rel="noopener noreferrer">The Hacker News ↗</a></span></footer>
-        </article>
-        
-        <article class="card sev-high" style="--sev-color: #ff9500;">
-            <header class="card-header">
-                <div class="score-box">
-                    <span class="score-num">8<small>/10</small></span>
-                    <span class="score-word">VYSOKÁ</span>
-                </div>
-                <div class="title-box">
-                    <div class="meta-tags"><span class="badge badge-cat">ZERO-DAY</span><span class="badge badge-itw">🔥 IN THE WILD</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-87887" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-87887</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-87886" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-87886</a></div>
-                    <h2>#5 Útočníci zneužívají bezpečnostní chybu v zálohovacím pluginu Acronis pro cPanel a WHM</h2>
-                </div>
-            </header>
-            <section class="quick-summary">
-                <p><strong>🎯 Cíl:</strong> Webhostingoví poskytovatelé a správci serverů využívající Acronis Backup plugin v kombinaci s cPanel, WHM nebo Plesk na Linuxu.</p>
-                <p><strong>⚡ Podstata:</strong> Společnost Acronis a agentura CISA varují před aktivním zneužíváním zranitelnosti CVE-2026-87887 v zálohovacím pluginu Acronis pro hostingové panely cPanel, WHM a Plesk. Chyba umožňuje útočníkům přístup k citlivým datům a úpravu zálohovacích plánů.</p>
-                <div class="layman-impact">
-                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Vzhledem k tomu, že plugin používají poskytovatelé webhostingu, útoky mohou ohrozit zálohy a data tisíců webových stránek. Provozovatelé webů by měli u svého hostingového poskytovatele ověřit nasazení opravy.</p>
-                </div>
-            </section>
-            <details class="tech-accordion">
-                <summary>Rozbalit přeložený článek a technický rozbor</summary>
-                <div class="accordion-content">
-                    <div class="section-block">
-                        <h3>📄 Překlad článku</h3>
-                        <p class="long-text">Společnost Acronis vydala urgentní opravy (hotfixy) pro aktivně zneužívanou zranitelnost v zálohovacím rozšíření pro správcovské panely cPanel, WebHost Manager (WHM) a Plesk. Plugin Acronis Backup propojuje tyto hostingové ovládací panely se službou Acronis Cyber Protect Cloud pro obnovu webů, databází a e-mailových schránek po havárii.
-
-Zranitelnost s vysokou závažností označená jako CVE-2026-87887 (CVSS 7.5) pramení z nesprávné autorizace, která neautorizovaným vzdáleným útočníkům umožňuje přístup k citlivým informacím. Společnost Acronis potvrdila, že detekovala omezené a cílené útoky v praxi.
-
-Americká CISA zařadila chybu do svazku KEV a nařídila federálním orgánům opravit systémy do 17. prosince 2026. Pro uživatele verze 1.9.4 pro cPanel a WHM výrobce doporučuje provést dočasný downgrade na verzi 1.9.3 a instalovat balíček build 1.9.3-1031. Uživatelé systému Plesk mají aktualizovat na build 1.8.12-659.</p>
-                    </div>
-                    <div class="section-block">
-                        <h3>⚙️ Jak to funguje</h3>
-                        <p>Chyba spočívá v mechanizmu ověřování oprávnění (Incorrect Authorization) v API rozhraní pluginu. Vzdálený požadavek neautentizovaného uživatele je nesprávně vyhodnocen jako oprávněný, což útočníkovi umožní získat konfigurační data a přístupové tokeny. Po získání přístupu útočníci upravují plány ochrany (Protection Plans) a vkládají neznámé předsunuté nebo následné příkazy (pre/post commands) do voleb zálohování (Backup Options), čímž si zajišťují spuštění vlastního kódu při každém spuštění úlohy zálohování.</p>
-                    </div>
-                    <div class="grid-2col">
-                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Uživatelé Plesku na Linuxu musí okamžitě aktualizovat plugin na build 1.8.12-659.</li><li>Uživatelé cPanel / WHM s verzí 1.9.4 musí provést downgrade a nainstalovat opravný balíček `acronis-backup-cpanel-1.9.3-1031.el7.x86_64.rpm`.</li><li>Zkontrolovat konfigurace zálohování v Acronis konzoli na neautorizované změny v příkazech pre-exec a post-exec.</li></ul></div>
-                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1068</code></li><li><code>T1552</code></li><li><code>T1059</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +3 Zneužití in the wild (potvrzeno společností Acronis a zařazeno do katalogu CISA KEV), +2 Remote exploit bez autentizace (vzdálené získání citlivých dat neoprávněným útočníkem), +2 Dopad na enterprise software (webhostingové platformy cPanel, WHM a Plesk), +1 Umožňuje Privilege Escalation a spouštění neznámých příkazů v Backup Options.</p></div>
-                    </div>
-                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>cPanel / WHM:</strong> Webové řídicí panely pro správy webhostingu a Linuxových serverů.</div><div class='glossary-item'><strong>Plesk:</strong> Platforma pro správu webových serverů, aplikací a hostingových účtů.</div><div class='glossary-item'><strong>Incorrect Authorization:</strong> Chyba, při níž systém nedokáže správně ověřit, zda má daný uživatel nebo požadavek potřebné oprávnění k provedení akce.</div><div class='glossary-item'><strong>Hotfix:</strong> Rychle vydaný softwarový balíček určený k okamžité nápravě konkrétní kritické chyby nebo bezpečnostní zranitelnosti.</div></div>
-                </div>
-            </details>
-            <footer class="card-footer"><span>🔗 Zdroje: <a href="https://www.bleepingcomputer.com/news/security/acronis-warns-of-new-backup-plugin-flaw-exploited-in-attacks/" target="_blank" rel="noopener noreferrer">BleepingComputer ↗</a> • <a href="https://thehackernews.com/2026/12/hackers-target-acronis-backup-plugin.html" target="_blank" rel="noopener noreferrer">The Hacker News ↗</a></span></footer>
-        </article>
-        
-        <article class="card sev-high" style="--sev-color: #ff9500;">
-            <header class="card-header">
-                <div class="score-box">
-                    <span class="score-num">7<small>/10</small></span>
-                    <span class="score-word">VYSOKÁ</span>
-                </div>
-                <div class="title-box">
-                    <div class="meta-tags"><span class="badge badge-cat">MALWARE</span><span class="badge badge-itw">🔥 IN THE WILD</span></div>
-                    <h2>#6 Oficiální web společnosti G.SKILL byl napaden k šíření zadních vrátků v instalátorech</h2>
-                </div>
-            </header>
-            <section class="quick-summary">
-                <p><strong>🎯 Cíl:</strong> Uživatelé a hráči stahující obslužný software (např. Trident Z Lighting Control) z oficiálního webu gskill.com.</p>
-                <p><strong>⚡ Podstata:</strong> Web známého výrobce počítačových pamětí a periferií G.SKILL byl napaden útočníky, kteří změnili odkazy ke stažení softwaru. Místo legitimních programů balíčky obsahují škodlivý instalátor nasazující JavaScript Backdoor.</p>
-                <div class="layman-impact">
-                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Pokud jste v posledních dnech stahovali software z webu G.SKILL, váš počítač je pravděpodobně infikován útočníky. Doporučuje se počítač okamžitě odpojit od sítě, provést kontrolu antivirem nebo přeinstalovat systém Windows.</p>
-                </div>
-            </section>
-            <details class="tech-accordion">
-                <summary>Rozbalit přeložený článek a technický rozbor</summary>
-                <div class="accordion-content">
-                    <div class="section-block">
-                        <h3>📄 Překlad článku</h3>
-                        <p class="long-text">Oficiální webové stránky výrobce počítačového příslušenství G.SKILL byly napadeny a útočníci upravili odkazy ke stažení softwaru tak, aby šířily škodlivý kód fungující jako backdoor na zařízeních s Windows. Na incident upozornil čtenář portálu BleepingComputer poté, co rozšíření uBlock Origin zablokovalo přístup na vnější doménu gskill[.]cfd.
-
-Doména byla zaregistrována 1. prosince 2026 přes registrátora NiceNIC a je hostována v Maďarsku. Zaznamenané incidenty na platformě Reddit potvrdily, že uživatelé po instalaci softwaru pro řízení osvětlení Trident Z zaznamenali neznámé aplikace ve spouštěcích programech Windows.
-
-Škodlivý instalátor ve formátu MSI využívá techniku zneužití legitimní digitálně podepsané aplikace Twake Desktop. Útočníci nepřepracovali samotný soubor `Twake.exe`, ale upravili archiv `app.asar` v podadresáři `resources`. Tento archiv obsahuje trojanizovaný soubor `gui/main.js`, který je automaticky načten při spuštění programu, což útočníkům umožňuje spouštět kód pod podepsaným procesem.</p>
-                    </div>
-                    <div class="section-block">
-                        <h3>⚙️ Jak to funguje</h3>
-                        <p>Útočníci provedli útok na dodavatelský řetězec (Supply Chain Attack) modifikací odkazů na webu výrobce. Stažený ZIP archiv obsahuje MSI instalátor, který rozbalí podvrženou aplikaci do složky `TechMaxliteTechSoft`. Instalace zneužívá techniku DLL/Asset Sideloading v Electron aplikaci Twake Desktop: legitimní a podepsaný spustitelný soubor `Twake.exe` načte modifikovaný archiv `app.asar` s trojanizovaným skriptem `main.js`. Po spuštění se malware zaregistruje do Po spuštění (Startup), generuje unikátní GUID oběti a naváže spojení s C2 serverem `privatel11ayer[.]com`, odkud každé 3 minuty stahuje a vykonává další JavaScript kód.</p>
-                    </div>
-                    <div class="grid-2col">
-                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Okamžitě zastavit stahování jakéhokoliv softwaru z oficiálních stránek gskill.com až do vyřešení incidentu.</li><li>V případě instalace škodlivého softwaru odpojit počítač od sítě a změnit všechna hesla z čistého zařízení.</li><li>Zkontrolovat registrované položky Po spuštění ve Windows a adresář `%ProgramFiles%\TechMaxliteTechSoft`.</li><li>Doporučuje se provést čistou reinstalaci operačního systému Windows.</li></ul></div>
-                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1195.002</code></li><li><code>T1574.002</code></li><li><code>T1547.001</code></li><li><code>T1071.001</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +3 Zneužití in the wild (podvržené instalátory infikovaly uživatele stahující kód z oficiálního webu), +2 Dopad na dodavatelský řetězec hardwarového výrobce, +1 Umožňuje Privilege Escalation a spouštění vzdáleného kódu přes JavaScript Backdoor, +1 Chybí patch (v době odhalení byl web kompromitován bez oficiální reakce).</p></div>
-                    </div>
-                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>Supply Chain Attack:</strong> Útok na dodavatelský řetězec, při kterém útočník kompromituje legitimní software nebo web vývojáře ještě před doručením koncovým uživatelům.</div><div class='glossary-item'><strong>Backdoor:</strong> Zadní vrátka – tajná metoda umožňující útočníkovi obcházet běžné ověření a získat vzdálený přístup do systému.</div><div class='glossary-item'><strong>MSI Installer:</strong> Instalační balíček určený pro operační systémy Windows.</div><div class='glossary-item'><strong>C2:</strong> Command and Control – řídicí server útočníků, ze kterého posílají příkazy nakaženým zařízením.</div><div class='glossary-item'><strong>Trojanized:</strong> Úprava legitimního programu tak, že vedle původní funkce tajně obsahuje škodlivý kód.</div></div>
-                </div>
-            </details>
-            <footer class="card-footer"><span>🔗 Zdroje: <a href="https://www.bleepingcomputer.com/news/security/gskill-website-hacked-to-distribute-malware-in-software-downloads/" target="_blank" rel="noopener noreferrer">BleepingComputer ↗</a></span></footer>
-        </article>
-        
-        <article class="card sev-high" style="--sev-color: #ff9500;">
-            <header class="card-header">
-                <div class="score-box">
-                    <span class="score-num">7<small>/10</small></span>
-                    <span class="score-word">VYSOKÁ</span>
-                </div>
-                <div class="title-box">
-                    <div class="meta-tags"><span class="badge badge-cat">ZERO-DAY</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-137843" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-137843</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-73570" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-73570</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-93627" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-93627</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-93628" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-93628</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-93629" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-93629</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-93646" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-93646</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-93648" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-93648</a></div>
-                    <h2>#7 Neopravené zranitelnosti v Zimbra Collaboration Suite umožňují trvalý přístup k poštovním schránkám</h2>
-                </div>
-            </header>
-            <section class="quick-summary">
-                <p><strong>🎯 Cíl:</strong> Enterprise e-mailové a kalendářové servery Zimbra Collaboration Suite.</p>
-                <p><strong>⚡ Podstata:</strong> Bezpečnostní výzkumníci ze společnosti Rapid7 odhalili devět zranitelností v e-mailové platformě Zimbra Collaboration Suite, z nichž 5 nemá veřejnou opravu. Útočníci mohou získat trvalý přístup k poště uživatele, který neskončí ani po změně hesla.</p>
-                <div class="layman-impact">
-                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Pokud vaše firma používá e-mailový server Zimbra, útočník by mohl tajně sledovat vaši poštu i poté, co si změníte heslo. Správci musí zkontrolovat oprávnění poštovních schránek.</p>
-                </div>
-            </section>
-            <details class="tech-accordion">
-                <summary>Rozbalit přeložený článek a technický rozbor</summary>
-                <div class="accordion-content">
-                    <div class="section-block">
-                        <h3>📄 Překlad článku</h3>
-                        <p class="long-text">Útočník, který získá přístup k e-mailové schránce v platformě Zimbra Collaboration Suite, si může v tichosti udržet přístup i poté, co si majitel účtu změní heslo, uvedla ve středu bezpečnostní společnost Rapid7. Tato technika je jednou z devíti zranitelností podrobně popsaných ve zprávě, přičemž u pěti z nich výzkumníci uvádějí, že nemají žádnou veřejně dostupnou opravu.
-
-Technika trvalého přístupu zneužívá oprávnění schránky zvané `loginAs`, které umožňuje jednomu účtu otevřít schránku jiného uživatele pomocí vlastních přihlašovacích údajů. Skript běžící v relaci oběti může toto právo udělit lokálnímu účtu pod kontrolou útočníka. Změna hesla a zrušení relací toto přístupové právo neukončí.
-
-Druhá, starší přístupová cesta přebírající stejné právo je sledována jako CVE-2026-137843 a nemá dosud publikovanou záplatu. Prototypový kód (PoC) pro všech devět odhalení byl publikován na GitHubu.</p>
-                    </div>
-                    <div class="section-block">
-                        <h3>⚙️ Jak to funguje</h3>
-                        <p>Prvotní průnik probíhá přes Stored XSS zranitelnost v kalendářním plánovači Classic Scheduler (CVE-2026-93648) nebo přes podvrženou pozvánku iCalendar. Škodlivý JavaScript se spustí v kontextu webmailu oběti. Tento skript odešle legacy požadavek na zneužití chyby CVE-2026-137843 a přidělí útočníkovu lokálnímu účtu právo `loginAs` k oběti. Protože útočník následně přistupuje do schránky oběti pod svými vlastními přihlašovacími údaji, reset hesla oběti ani zrušení jejích tokenů přístup útočníka nezruší.</p>
-                    </div>
-                    <div class="grid-2col">
-                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Aktualizovat Zimbra Collaboration Suite na verzi 10.1.21/10.1.22 k opravení známých XSS zranitelností.</li><li>Zkontrolovat seznamy řízení přístupu (ACL) u všech poštovních schránek na výskyt oprávnění `loginAs` a neoprávněná práva odebrat.</li><li>V případě podezření na kompromitaci nespoléhat pouze na reset hesla, ale provést kompletní audit delegací a přístupových práv.</li></ul></div>
-                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1059.007</code></li><li><code>T1098</code></li><li><code>T1556</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +2 Remote exploit bez autentizace (Stored XSS v kalendářových pozvánkách), +2 Dopad na enterprise software (poštovní platforma Zimbra Collaboration Suite), +1 Veřejný PoC exploit (kód zveřejněn na GitHubu výzkumníků), +1 Umožňuje Privilege Escalation a trvalý přístup obcházením delegace, +1 Chybí patch (5 zranitelností dosud nemá opravu). Upozornění: Zneužití v praxi nebylo potvrzeno (aktivne_zneuzivano = false).</p></div>
-                    </div>
-                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>Stored XSS:</strong> Uložený Cross-Site Scripting – chyba, při níž je škodlivý kód uložen na serveru (např. v e-mailu) a spustí se v prohlížeči každého uživatele, který si zprávu zobrazí.</div><div class='glossary-item'><strong>Delegation Bypass:</strong> Obcházení pravidel delegování práv, které útočníkovi umožní neoprávněně přivlastnit právo spravovat cizí účet.</div><div class='glossary-item'><strong>Proof-of-Concept:</strong> Ukázkový kód nebo postup prokazující existenci a zneužitelnost bezpečnostní zranitelnosti.</div><div class='glossary-item'><strong>Access Control List:</strong> Seznam řízení přístupu definující, jaká oprávnění mají jednotliví uživatelé k konkrétním objektům či systémům.</div></div>
-                </div>
-            </details>
-            <footer class="card-footer"><span>🔗 Zdroje: <a href="https://thehackernews.com/2026/12/new-unpatched-zimbra-flaw-lets-hackers.html" target="_blank" rel="noopener noreferrer">The Hacker News ↗</a></span></footer>
-        </article>
-        
-        <article class="card sev-medium" style="--sev-color: #ffcc00;">
-            <header class="card-header">
-                <div class="score-box">
-                    <span class="score-num">6<small>/10</small></span>
-                    <span class="score-word">STŘEDNÍ</span>
-                </div>
-                <div class="title-box">
-                    <div class="meta-tags"><span class="badge badge-cat">APT</span><span class="badge badge-itw">🔥 IN THE WILD</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-42980" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-42980</a></div>
-                    <h2>#8 Dva roky trvající kybernetická špionážní kampaň ShadowCloud zneužívala GitHub jako C2 server</h2>
-                </div>
-            </header>
-            <section class="quick-summary">
-                <p><strong>🎯 Cíl:</strong> Vládní instituce, obrana, diplomacie a politické strany ve 23 zemích světa.</p>
-                <p><strong>⚡ Podstata:</strong> Čínsky hovořící špionážní skupina provozovala kampaň Operation ShadowCloud, při níž řídila škodlivý kód (backdoor GitDoor) přes veřejné repozitáře na GitHubu. V historii verzí zanechala přes 80 000 špionážních příkazů.</p>
-                <div class="layman-impact">
-                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Jde o pokročilou státní špionáž zaměřenou na úřady a armádu. Útočníci kradli šifrované databáze zpráv (Signal, Telegram) a e-maily zasažených institucí.</p>
-                </div>
-            </section>
-            <details class="tech-accordion">
-                <summary>Rozbalit přeložený článek a technický rozbor</summary>
-                <div class="accordion-content">
-                    <div class="section-block">
-                        <h3>📄 Překlad článku</h3>
-                        <p class="long-text">Detailní analýza historie verzí (commit history) na platformě GitHub odhalila rozsáhlou kybernetickou špionážní kampaň nazvanou Operation ShadowCloud, která probíhá již více než dva roky. Analytici ze společnosti Apiiro identifikovali 80 409 špionážních příkazů odeslaných prostřednictvím GitHubu obětem ve 23 zemích světa z 104 operátorských repozitářů.
-
-Nejstarší příkazy pocházejí z listopadu 2024 a útočníci z obětí vyžádali 2 902 různých souborů týkajících se vládních orgánů, obrany, diplomacie a komunikace z aplikací LINE, Signal, Telegram a WhatsApp. Zasažené země zahrnují USA, Brazílii, Indii, Filipíny, Taiwan a další státní celky.
-
-Útočníci do systémů nahráli celkem 494 nástrojů pro Windows, z nichž 347 nemělo žádný záznam v databázi VirusTotal. Mezi nimi byl objeven exploit pro zranitelnost jádra Windows CVE-2026-42980 a nástroje pro dešifrování lokálních databází aplikace Signal. Útočníci navíc připravují GitLab jako záložní řídicí kanál pro případ zablokování GitHubu.</p>
-                    </div>
-                    <div class="section-block">
-                        <h3>⚙️ Jak to funguje</h3>
-                        <p>APT skupina využila jako řídicí strukturu (Command-and-Control) veřejnou službu GitHub. Škodlivý kód GitDoor na infikovaných počítačích pravidelně stahoval nové zprávy z repozitářů a výsledky příkazů zapisoval zpět formou verzovacích zpráv (commitů). K lokálnímu zvýšení práv na Microsoft Exchange serveru útočníci použili upravenou verzi veřejného PoC exploitu pro zranitelnost jádra Windows CVE-2026-42980 (`wdiag.exe`), odkud následně dešifrovali databáze Signal a exfiltrovali data.</p>
-                    </div>
-                    <div class="grid-2col">
-                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Aplikovat bezpečnostní opravu Microsoftu z června 2026 řešící zranitelnost jádra CVE-2026-42980.</li><li>Monitorovat a omezit neobvyklý odchozí provoz na domény a API rozhraní `github.com` a `gitlab.com` ze servery s citlivou rolí.</li><li>Provést kontrolu koncových bodů na výskyt neznámých spustitelných souborů a skriptů (`netdiag.ps1`, `gl_proxy_probe.ps1`).</li></ul></div>
-                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1102.002</code></li><li><code>T1068</code></li><li><code>T1005</code></li><li><code>T1567</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +3 Zneužití in the wild (aktivní špionážní operace trvající dva roky), +2 Dopad na enterprise a státní sektor (vládní a vojenské cíle ve 23 zemích), +1 Umožňuje Privilege Escalation (využití exploitu pro zranitelnost jádra Windows CVE-2026-42980).</p></div>
-                    </div>
-                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>APT:</strong> Advanced Persistent Threat – pokročilá a přetrvávající hrozba, obvykle dobře financovaná kybernetická špionážní skupina spojená se státem.</div><div class='glossary-item'><strong>GitDoor:</strong> Označení pro škodlivý kód (backdoor), který využívá platformu GitHub k přijímání příkazů a exfiltraci dat.</div><div class='glossary-item'><strong>Kernel Exploit:</strong> Škodlivý kód zneužívající chybu v jádře operačního systému k získání nejvyšších systémových práv (SYSTEM / Ring 0).</div><div class='glossary-item'><strong>Commit History:</strong> Historie změn a uložení kódu ve verzovacím systému Git/GitHub.</div></div>
-                </div>
-            </details>
-            <footer class="card-footer"><span>🔗 Zdroje: <a href="https://thehackernews.com/2026/12/github-commit-history-exposes-80409.html" target="_blank" rel="noopener noreferrer">The Hacker News ↗</a></span></footer>
-        </article>
-        
-        <article class="card sev-medium" style="--sev-color: #ffcc00;">
-            <header class="card-header">
-                <div class="score-box">
-                    <span class="score-num">5<small>/10</small></span>
-                    <span class="score-word">STŘEDNÍ</span>
-                </div>
-                <div class="title-box">
-                    <div class="meta-tags"><span class="badge badge-cat">DATA-BREACH</span><span class="badge badge-itw">🔥 IN THE WILD</span></div>
-                    <h2>#9 Únik dat australského řetězce Woolworths zasáhl 14 milionů zákazníků</h2>
-                </div>
-            </header>
-            <section class="quick-summary">
-                <p><strong>🎯 Cíl:</strong> Zákaznická databáze věrnostního programu Everyday Rewards společnosti Woolworths Group.</p>
-                <p><strong>⚡ Podstata:</strong> Největší supermarketový řetězec v Austrálii a na Novém Zélandu Woolworths Group oznámil únik zákaznické databáze. Útočníci získali osobní údaje až 14 milionů členů věrnostního programu Everyday Rewards.</p>
-                <div class="layman-impact">
-                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Unikla jména, data narození, e-maily, telefonní čísla a adresy. Údaje o platebních kartách ani hesla zasaženy nebyly. Zákazníci si musí dát pozor na phishing a podvodné zprávy.</p>
-                </div>
-            </section>
-            <details class="tech-accordion">
-                <summary>Rozbalit přeložený článek a technický rozbor</summary>
-                <div class="accordion-content">
-                    <div class="section-block">
-                        <h3>📄 Překlad článku</h3>
-                        <p class="long-text">Společnost Woolworths Group, největší řetězec supermarketů v Austrálii a na Novém Zélandu, oznámila, že neoprávnění útočníci získali přístup k zákaznické databázi obsahující osobní údaje až 14 milionů Australanů.
-
-Obchodní gigant uvedl, že narušení bezpečnosti vystavilo jména a příjmení zákazníků, data narození, fyzické adresy, e-mailové adresy, telefonní čísla a čísla karet věrnostního programu Everyday Rewards. Informace o platebních kartách, bankovní údaje a přihlašovací hesla nebyly podle vyjádření společnosti zasaženy.
-
-Woolworths zasažený systém izoloval a dočasně omezil přístup ke svým webovým stránkám a aplikaci Everyday Rewards, aby ochránil zůstatky bodů a data zákazníků. Na vyšetřování incidentu spolupracuje s Australian Cyber Security Centre a úřadem pro ochranu osobních údajů.</p>
-                    </div>
-                    <div class="section-block">
-                        <h3>⚙️ Jak to funguje</h3>
-                        <p>Detaily technického vektorů průniku nebyly společností zveřejněny (Technické detaily nebyly zveřejněny). Útočníci získali neoprávněný přístup k backendové databázi věrnostního systému Everyday Rewards a exfiltrovali osobní identifikační údaje (PII) milionů uživatelů.</p>
-                    </div>
-                    <div class="grid-2col">
-                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Dočasně izolovat databázové systémy a provést bezpečnostní prověrku přístupových práv.</li><li>Zapnout zvýšený dohled nad věrnostními účty Everyday Rewards a vynutit dodatečné ověření při čerpání bodů.</li><li>Varovat zákazníky před rybářskými kampaňmi (phishing) zneužívajícími uniklá osobní data.</li></ul></div>
-                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1530</code></li><li><code>T1041</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +3 Zneužití in the wild (potvrzený reálný únik databáze), +2 Dopad na enterprise / velký maloobchodní řetězec (dotčeno 14 milionů záznamů australských zákazníků).</p></div>
-                    </div>
-                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>Data Breach:</strong> Únik dat – bezpečnostní incident, při němž dojde k neoprávněnému přístupu, získání nebo zveřejnění citlivých či osobních údajů.</div><div class='glossary-item'><strong>Database:</strong> Strukturované úložiště dat sloužící k efektivnímu ukládání a vyhledávání informací.</div><div class='glossary-item'><strong>Everyday Rewards:</strong> Věrnostní zákaznický program provozovaný společností Woolworths.</div></div>
-                </div>
-            </details>
-            <footer class="card-footer"><span>🔗 Zdroje: <a href="https://www.bleepingcomputer.com/news/security/woolworths-discloses-data-breach-affecting-14-million-australians/" target="_blank" rel="noopener noreferrer">BleepingComputer ↗</a></span></footer>
+            <footer class="card-footer"><span>🔗 Zdroje: <a href="https://thehackernews.com/2026/12/cisa-warns-of-3-critical-pingidm-and.html" target="_blank" rel="noopener noreferrer">The Hacker News ↗</a></span></footer>
         </article>
         </main>
     </div>

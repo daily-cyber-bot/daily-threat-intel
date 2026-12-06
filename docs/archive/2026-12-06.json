@@ -1,0 +1,130 @@
+{
+  "zpravy": [
+    {
+      "poradi": 1,
+      "titulek": "Aktivní zneužívání kritických chyb ve Veeam Service Provider Console a OpenEMR",
+      "kategorie": "zero-day",
+      "zavaznost_skore": 9,
+      "zavaznost_slova": "KRITICKÁ",
+      "zavaznost_zduvodneni": "+3 In the wild, +2 Remote exploit bez autentizace, +2 Dopad na enterprise software / kritickou infrastrukturu, +1 Veřejný PoC exploit, +1 Chybí patch",
+      "aktivne_zneuzivano": true,
+      "cve": [
+        "CVE-2026-124446",
+        "CVE-2026-124450",
+        "CVE-2026-124469",
+        "CVE-2026-124488",
+        "CVE-2026-124490",
+        "CVE-2026-126443",
+        "CVE-2026-24849",
+        "CVE-2026-32238",
+        "CVE-2026-58072",
+        "CVE-2026-58073"
+      ],
+      "zdroje": [
+        {
+          "nazev": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/hackers-exploit-10-veeam-and-openemr.html"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "Útočníci aktivně zneužívají řadu závažných zranitelností v platformě Veeam Service Provider Console a systému OpenEMR k nasazení webshellů a krádeži údajů.",
+        "cil": "Enterprise servery využívající Veeam Service Provider Console a systémy pro správu zdravotnických záznamů OpenEMR.",
+        "dopad_laici": "Firmy a zdravotnická zařízení využívající tyto systémy čelí riziku plného ovládnutí serverů útočníky a úniku citlivých dat, pokud neprovedly okamžitou aktualizaci."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "Kanadské centrum pro kybernetickou bezpečnost varovalo před aktivním zneužíváním dvou dříve opravených chyb v aplikaci Veeam Service Provider Console v reálném světě. Tyto zranitelnosti, označené jako CVE-2026-58072 a CVE-2026-58073, byly opraveny v srpnu 2026 ve verzi 9.3.0.35057 a umožňují neautentizovaným útočníkům zápis libovolných souborů vedoucí k RCE nebo vydávání se za spravovaného agenta s krádeží jeho přihlašovacích údajů. Obě chyby byly zařazeny do evropského katalogu KEV.\n\nKromě toho útočníci v průběhu uplynulého měsíce zneužívali celkem osm zranitelností v OpenEMR hned den poté, co bylo Veřejně odhaleno přes 100 bezpečnostních nedostatků. Podle společnosti VulnCheck zaznamenala síť honeypotů od 9. listopadu 2026 více než 1 000 útoků cílených specificky na OpenEMR z 12 různých IP adres. Mezi zneužívanými chybami figurují CVE-2026-24849 pro čtení libovolných souborů, CVE-2026-32238 pro command injection a řada dalších chyb zahrnující SQL injection či obcházení autentizace.\n\nÚtočníci při těchto kampaních prokázali pokročilé schopnosti. Během necelých čtyř minut dokázali od krádeže databázových údajů přejít k nasazení webshellů, ověření funkčnosti payloadu na disku a nastavení trvalého přístupu přes SSH backdoor. Využívali soukromé exploitovací sady a víceúrovňové útočné řetězce, přičemž některé servery sloužící jako honeypoty byly terčem pokusů o stahování skriptů z vlastní infrastruktury útočníků.\n\nObranná doporučení zahrnují okamžitou aktualizaci OpenEMR na verzi 8.5.0 vydanou 26. října 2026. Pokud okamžitý patch není možný, je nutné omezit přímý přístup z internetu na zranitelné instance a provést audit systému se zaměřením na přítomnost neautorizovaných webshellů a cizích SSH klíčů.",
+        "jak_to_funguje": "Útoky kombinují síťové vektory jako SQL injection a command injection k dosažení počátečního průniku. Následně zneužívají nedostatky v oprávněních a možnost zápisu souborů (Arbitrary File Write) k umístění škodlivých skriptů (webshellů) do kořenového adresáře webového serveru, což útočníkovi zajišťuje trvalou exekuci příkazů a obcházení bezpečnostních mechanismů.",
+        "mitre": [
+          "T1190",
+          "T1059",
+          "T1505.003",
+          "T1078"
+        ],
+        "mitigace": [
+          "Aktualizovat Veeam Service Provider Console a OpenEMR na nejnovější podporované verze.",
+          "Blokovat přímý přístup k citlivým administračním rozhraním z veřejného internetu.",
+          "Pravidelně provádět audit integrity souborového systému za účelem detekce neznámých webshellů.",
+          "Monitorovat databázové logy a neočekávané vytváření SSH klíčů."
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "RCE",
+          "vysvetleni": "Remote Code Execution – schopnost útočníka vzdáleně spouštět libovolný kód na napadeném systému."
+        },
+        {
+          "pojem": "Webshell",
+          "vysvetleni": "Škodlivý skript nahraný na webový server, který útočníkům poskytuje vzdálené grafické nebo příkazové rozhraní přes webový prohlížeč."
+        },
+        {
+          "pojem": "SQL injection",
+          "vysvetleni": "Typ zranitelnosti aplikační logiky umožňující vkládat škodlivé SQL příkazy do databázových dotazů."
+        },
+        {
+          "pojem": "Command injection",
+          "vysvetleni": "Chyba umožňující útočníkovi provádět systémové příkazy operačního systému skrze nedostatečně ošetřený vstup v aplikaci."
+        },
+        {
+          "pojem": "PoC",
+          "vysvetleni": "Proof of Concept – ukázkový kód demonstrující zranitelnost v praxi."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    },
+    {
+      "poradi": 2,
+      "titulek": "CISA varuje před třemi kritickými zranitelnostmi v PingIDM a Azure API Management pod aktivním útokem",
+      "kategorie": "zero-day",
+      "zavaznost_skore": 9,
+      "zavaznost_slova": "KRITICKÁ",
+      "zavaznost_zduvodneni": "+3 In the wild, +2 Remote exploit bez autentizace, +2 Dopad na enterprise software / kritickou infrastrukturu, +1 Veřejný PoC exploit, +1 Chybí patch",
+      "aktivne_zneuzivano": true,
+      "cve": [
+        "CVE-2026-139934",
+        "CVE-2026-80325",
+        "CVE-2026-80326"
+      ],
+      "zdroje": [
+        {
+          "nazev": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/cisa-warns-of-3-critical-pingidm-and.html"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "CISA zařadila tři kritické zranitelnosti v identitním softwaru PingIDM a cloudové službě Azure API Management do katalogu zneužívaných chyb.",
+        "cil": "Podnikové identitní systémy PingIDM a klasická vrstva Azure API Management.",
+        "dopad_laici": "Organizace využívající tyto systémy čelí riziku neoprávněného převzetí kontroly nad identitní platformou a úniku citlivých přihlašovacích údajů."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "Americká agentura CISA přidala do svého katalogu zneužívaných zranitelností (KEV) tři závažné bezpečnostní díry postihující produkty Ping Identity PingIDM (dříve ForgeRock Identity Management) a Microsoft Azure API Management. Federální úřady měly čas na nápravu do 7. prosince 2026. První dvě chyby, CVE-2026-80325 a CVE-2026-80326 se skóre CVSS 9.3, se týkají nesprávného přiřazení oprávnění a obcházení řízení přístupu v PingIDM, což autentizovanému uživateli umožňuje validací objektů politiky spouštět skripty na serveru IDM nebo získat administrátorská práva. Objevil je výzkumník Bruno Mendes.\n\nTřetí zranitelnost, CVE-2026-139934 se skóre CVSS 9.8, spočívá v nesprávné autorizaci v Microsoft Azure API Management (APIM). Neautentizovaný vzdálený útočník může odeslat speciálně crafted požadavky na zasažené instance klasické tier verze APIM a provádět neautorizované administrativní operace včetně správy tajných klíčů a certifikátů. Norsko již dříve varovalo, že tato chyba byla zneužívána k útokům na norské energetické společnosti.\n\nMicrosoft problém vyřešil na straně cloudu 19. novembra 2026, přičemž k dispozici není žádná ke stažení určená záplata. Společnost však varovala, že samotná náprava invaliduje dříve vystavené přihlašovací údaje. Administrátoři proto musí manuálně rotovat tajemství a přihlašovací údaje uložené v APIM i propojeném Azure Key Vaultu a provést forenzní audit systémů.",
+        "jak_to_funguje": "Chyba v Azure APIM (CVE-2026-139934) umožňuje odesílání neautorizovaných API příkazů obcházejících aplikační logiku řízení přístupu, čímž útočník získává administrátorský kontext pro extrakci uložených secrets. V případě PingIDM dochází ke zneužití chybné správy objektů a validace polí k eskalaci práv nebo provádění skriptů na aplikační vrstvě.",
+        "mitre": [
+          "T1078",
+          "T1552",
+          "T1210"
+        ],
+        "mitigace": [
+          "Rotovat veškeré přihlašovací údaje, certifikáty a secrets uložené v Azure APIM a Azure Key Vault.",
+          "Aplikovat oficiální cloudové mitigace poskytnuté společností Microsoft.",
+          "Aktualizovat instance PingIDM dle pokynů výrobce.",
+          "Provést audit logů API volání se zaměřením na neautorizované administrativní úkkony."
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "API Management",
+          "vysvetleni": "Služba sloužící k bezpečnému publikování, řízení a monitorování aplikačních rozhraní (API)."
+        },
+        {
+          "pojem": "Secrets",
+          "vysvetleni": "Citlivá data jako hesla, tokeny, privátní klíče nebo API klíče určená k autentizaci."
+        },
+        {
+          "pojem": "Esakalace práv",
+          "vysvetleni": "Získání vyšších oprávnění v systému, než má uživatel nebo proces standardně povolené."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    }
+  ]
+}
