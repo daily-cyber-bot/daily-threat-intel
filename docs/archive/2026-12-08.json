@@ -1,0 +1,466 @@
+{
+  "zpravy": [
+    {
+      "poradi": 1,
+      "titulek": "Aktivně zneužívaná zero-day zranitelnost v Microsoft Exchange Serveru umožňuje převzetí webmailových relací",
+      "kategorie": "zero-day",
+      "zavaznost_skore": 10,
+      "zavaznost_slova": "KRITICKÁ",
+      "zavaznost_zduvodneni": "+3 Zneužití in the wild (potvrzeno Microsoftem i CISA), +2 Remote exploit bez autentizace (neautentizovaný útočník posílá e-mail), +2 Dopad na enterprise software (Exchange Server SE, 2016, 2019), +1 Veřejný PoC/návod na mitigaci, +1 Umožňuje Privilege Escalation / přístup k účtu oběti, +1 Chybí patch (opravná aktualizace zatím nevyšla).",
+      "aktivne_zneuzivano": true,
+      "cve": [
+        "CVE-2026-145693",
+        "CVE-2026-42897"
+      ],
+      "zdroje": [
+        {
+          "nazev": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/cisa-orders-feds-to-mitigate-exploited-exchange-flaw-by-thursday/"
+        },
+        {
+          "nazev": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/cisa-warns-of-critical-microsoft.html"
+        },
+        {
+          "nazev": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/new-microsoft-exchange-zero-day-cve.html"
+        },
+        {
+          "nazev": "CISA Advisories",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/12/07/cisa-adds-one-known-exploited-vulnerability-catalog"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "Útočníci aktivně zneužívají neopravenou bezpečnostní chybu v rozhraní Outlook Web Access (OWA) lokálních serverů Microsoft Exchange. Odesláním speciálně upraveného e-mailu mohou v prohlížeči oběti spustit škodlivý JavaScript a získat kontrolu nad jejím e-mailovým účtem.",
+        "cil": "On-premises servery Microsoft Exchange Server Subscription Edition (SE) a zastaralé verze Exchange Server 2016 a 2019.",
+        "dopad_laici": "Pokud vaše organizace používá webové rozhraní e-mailu Microsoft Exchange, útočníci mohou po otevření škodlivého e-mailu číst vaše zprávy a odesílat e-maily vaším jménem. Běžní uživatelé by měli být opatrní při otevírání neznámých e-mailů a IT správci musí okamžitě nasadit dočasná ochranná opatření."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "Americká agentura pro kybernetickou bezpečnost CISA v pondělí nařídila federálním orgánům mitigovat aktivně zneužívanou zranitelnost v poštařském serveru Microsoft Exchange Server. Zranitelnost je sledována jako CVE-2026-145693 s CVSS skóre 9.3 a Microsoft ji popisuje jako chybu typu spoofing, která zasahuje systémy běžíci na Exchange Server Subscription Edition (SE) i starších verzích Exchange 2016 a 2019 (které již nemají podporu a bezpečnostní záplaty nedostanou).\n\nAčkoli Microsoft dosud nevydal trvalé bezpečnostní aktualizace, v poradci zveřejněném během víkendu uvedl, že služba Exchange Emergency Mitigation Service (EEMS) automaticky nasadí dočasnou ochranu na servery Exchange SE. Podle Microsoftu je tato nouzová mitigace totožná s tou, která byla použita pro zranitelnost CVE-2026-42897 – další XSS chybu zneužívanou v zero-day útocích a opravenou v červnu.\n\nÚtočník může zranitelnost zneužít zasláním speciálně upraveného e-mailu uživateli. Pokud uživatel otevře e-mail v rozhraní Outlook Web Access (OWA) a jsou splněny určité podmínky interakce, v kontextu prohlížeče se spustí libovolný JavaScript. Využití v reálném světě již bylo detekováno. Společnost však upozorňuje, že nouzová mitigace nepředstavuje trvalou opravu a nechrání relace OWA přistupované přes Internet Explorer nebo Microsoft Edge v režimu IE Mode, protože tyto prohlížeče nepodporují ochranu Content Security Policy (CSP).\n\nPodle dat organizace Shadowserver Foundation existuje více než 5 400 zadaných instancí Exchange Serveru vystavených do internetu, které jsou stále zranitelné vůči předchozí chybě CVE-2026-42897, přičemž celkově je veřejně přístupných přibližně 78 500 instancí. Zranitelnost nahlásil výzkumník Gregory Lesnewich ze společnosti Proofpoint. CISA přidala chybu do katalogu Known Exploited Vulnerabilities (KEV) a stanovila federálním agenturám termín pro mitigaci do čtvrtka 10. prosince 2026.",
+        "jak_to_funguje": "Jedná se o zranitelnost typu Stored Cross-Site Scripting (XSS) neboli nedostatečné sanování vstupu při generování webových stránek v aplikaci Outlook Web Access (OWA). Neautentizovaný útočník odešle na cílovou schránku e-mailovou zprávu obsahující škodlivý skript vložený do HTML struktury e-mailu. Jakmile uživatel zprávu otevře ve webovém prohlížeči přes OWA, aplikační logika nedokáže správně neutralizovat obsažený kód. Prohlížeč oběti spustí útočníkem řízený JavaScript v kontextu důvěryhodné relace (session context) daného uživatele. Tento kód má přístup k objektům DOM a může vykonávat HTTP požadavky na REST API rozhraní Exchange serveru, což útočníkovi umožňuje číst příchozí i odchozí poštu, stahovat přílohy nebo odesílat nové zprávy jménem oběti. Dočasná mitigace vynucuje striktní hlavičku Content Security Policy (CSP), která blokuje spouštění inline skriptů a načítání zdrojů z neautorizovaných domén.",
+        "mitre": [
+          "T1190",
+          "T1059.007",
+          "T1539"
+        ],
+        "mitigace": [
+          "Ujistěte se, že služba Exchange Emergency Mitigation Service (EEMS) běží a stahuje nejnovější mitigace automaticky.",
+          "V izolovaných prostředích bez přístupu k internetu aplikujte skript EOMT.ps1 spuštěním příkazu: .\\EOMT.ps1 -CVE 'CVE-2026-42897' v zvýšené konzoli Exchange Management Shell.",
+          "Vynuťte používání moderních prohlížečů podporujících Content Security Policy (CSP) a zamezte přihlašování do OWA přes Internet Explorer nebo Microsoft Edge v IE Mode.",
+          "Plánujte přechod z nepodporovaných verzí Exchange Server 2016 a 2019 na podporovanou edici Exchange Server SE."
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "Stored Cross-Site Scripting",
+          "vysvetleni": "Typ zranitelnosti webových aplikací, při kterém je škodlivý skript uložen na serveru (např. v e-mailu) a automaticky spuštěn v prohlížeči každého uživatele, který si zprávu zobrazí."
+        },
+        {
+          "pojem": "Outlook Web Access",
+          "vysvetleni": "Webové rozhraní umožňující uživatelům přistupovat ke svým e-mailovým schránkám na poštařském serveru Microsoft Exchange prostřednictvím internetového prohlížeče."
+        },
+        {
+          "pojem": "Content Security Policy",
+          "vysvetleni": "Bezpečnostní standard a hlavička HTTP prohlížeče, která omezuje zdroje (skripty, obrázky), jež může stránka načítat a spouštět, čímž chrání před útoky XSS."
+        },
+        {
+          "pojem": "DOM",
+          "vysvetleni": "Document Object Model – objektové rozhraní, které představuje strukturu HTML dokumentu v prohlížeči a umožňuje skriptům měnit jeho obsah a styl."
+        },
+        {
+          "pojem": "REST API",
+          "vysvetleni": "Programové rozhraní využívající protokol HTTP k přenosu dat a provádění operací mezi klientem a serverem."
+        },
+        {
+          "pojem": "EEMS",
+          "vysvetleni": "Exchange Emergency Mitigation Service – automatická služba od Microsoftu, která na Exchange servery nasazuje dočasná ochranná pravidla před vydáním plnohodnotné opravy."
+        },
+        {
+          "pojem": "EOMT",
+          "vysvetleni": "Exchange on-premises Mitigation Tool – PowerShell skript určený pro manuální nasazení nouzových oprav na servery Exchange bez připojení k internetu."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    },
+    {
+      "poradi": 2,
+      "titulek": "Útoky podporované AI zneužily neopravenou zranitelnost v Apereo CAS a odcizily tisíce tajů pro MFA",
+      "kategorie": "zero-day",
+      "zavaznost_skore": 8,
+      "zavaznost_slova": "VYSOKÁ",
+      "zavaznost_zduvodneni": "+3 Zneužití in the wild (sledováno společností CrowdStrike u tří firem), +2 Remote exploit bez autentizace (SpEL injection přes HTTP hlavičku), +2 Dopad na enterprise software (Apereo CAS SSO v logistických a pojišťovacích podnicích), +1 Privilege Escalation a Lateral Movement (krádež 9 000 TOTP seedů, SAML klíčů a zřízení SSH tunelu).",
+      "aktivne_zneuzivano": true,
+      "cve": [
+        "CVE-2026-52910"
+      ],
+      "zdroje": [
+        {
+          "nazev": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/ai-assisted-hacker-breaches-apereo-cas.html"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "Neznámý útočník využíval velké jazykové modely (LLM) k provádění bleskových útoků na servery jednotného přihlášení Apereo CAS. Získal neoprávněný přístup k enterprise systémům a odcizil přes 9 000 tajných klíčů pro dvoufaktorové ověřování (MFA).",
+        "cil": "Enterprise servery jednotného přihlášení Apereo Central Authentication Service (CAS) využívané v americké logistické a pojišťovacích společnostech.",
+        "dopad_laici": "Útočníci získali zasaženým firmám tajné klíče pro generování jednorázových kódu pro dvoufaktorové ověření. To jim umožňuje obcházet dodatečné zabezpečení účtů zaměstnanců. Dotčené firmy musí resetovat MFA klíče a přihlašovací údaje."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "Neznámý útočník využíval pracovní postup podporovaný velkými jazykovými modely (LLM) k útokům na tři různé entity, přičemž každý útok byl rychlý a technicky složitější než předchozí. Podle zprávy CrowdStrike Counter Adversary Operations došlo k útokům mezi 4. a 9. říjnem 2026 a zahrnovaly kompromitaci open-source SSO řešení Apereo Central Authentication Service (CAS), které je široce využívané v enterprise prostředích.\n\nPři třetím průniku proti tří-uzlovému clusteru dokázal útočník reverzně vyinženýrovat proprietární šifrovací třídu za méně než šest minut za použití nástrojů přítomných na hostiteli. To bylo umožněno využitím autonomního LLM agenta naváděného člověkem pro rychlé vykonávání příkazů. Útoky směřovaly na americkou logistickou společnost a dvě pojišťovací firmy.\n\nPrimárním vektorem útoků byla zranitelnost typu Spring Expression Language (SpEL) injection v Apereo CAS opravená v září 2026, která však neměla přidělený CVE identifikátor. Chyba umožňuje neautentizované spuštění příkazů zasláním upravené hlavičky s motivem vzhledu (theme header) na veřejný přihlašovací endpoint. Útočníci po průniku spustili reverse shell, stáhli Java toolkit a exfiltrovali přibližně 9 000 TOTP seedů z databáze Oracle MFA, Kerberos keytaby, SAML podepisovací klíče a SSH klíče pro trvalý přístup.",
+        "jak_to_funguje": "Útok zneužívá vkládání výrazů v jazyce Spring Expression Language (SpEL) v uživatelském rozhraní Apereo CAS. Zasláním speciálně konstruované HTTP hlavičky (např. Theme) na veřejný přihlašovací endpoint bez nutnosti autentizace vyhodnotí parser prostředí SpEL nepročištěný řetězec jako kód Java. To vede k neautentizovanému Remote Code Execution (RCE) přímo v běhovém prostředí CAS serveru. Útočník následně nawiazal Reverse Shell, spustil Java škodlivé nástroje na dekódování databázových konfigurací a extrahoval TOTP seedy a SAML podepisovací klíče z paměti a databází Oracle. Dále se pokusil o Privilege Escalation na Linux jádře (CVE-2026-52910) a vytvořil šifrované SSH tunely pro udržení přístupu.",
+        "mitre": [
+          "T1190",
+          "T1059.007",
+          "T1552.004",
+          "T1556"
+        ],
+        "mitigace": [
+          "Okamžitě aktualizujte Apereo CAS na verzi zavedenou v září 2026 nebo novější obsahující opravu SpEL injection.",
+          "Proveďte kompletní rotaci všech TOTP seedů, SAML podepisovacích certifikátů, OAuth/JWT tokenů a Kerberos keytabů.",
+          "Zkontrolujte soubory authorized_keys na serverech na přítomnost neautorizovaných SSH klíčů (např. 'root@blackfyre').",
+          "Monitorujte odchozí síťová spojení směřující na neznámé IP adresy přes porty SSH/TLS proxies."
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "Spring Expression Language",
+          "vysvetleni": "SpEL – deklarativní jazyk používaný v rozhraní rámce Spring (Java), který umožňuje vyhodnocovat výrazy za běhu aplikace."
+        },
+        {
+          "pojem": "Remote Code Execution",
+          "vysvetleni": "RCE – kritická zranitelnost umožňující útočníkovi vzdáleně spustit libovolný kód nebo příkazy na cílovém serveru bez fyzického přístupu."
+        },
+        {
+          "pojem": "Reverse Shell",
+          "vysvetleni": "Technika, při které napadený server naváže odchozí spojení zpět na počítač útočníka a předá mu řídicí příkazový řádek."
+        },
+        {
+          "pojem": "TOTP",
+          "vysvetleni": "Time-based One-Time Password – algoritmus pro generování jednorázových časově omezených hesel používaných v dvoufaktorovém ověřování (MFA)."
+        },
+        {
+          "pojem": "SAML",
+          "vysvetleni": "Security Assertion Markup Language – otevřený standard pro výměnu autentizačních a autorizačních dat mezi poskytovatelem identity a službou."
+        },
+        {
+          "pojem": "Privilege Escalation",
+          "vysvetleni": "Proces získání vyšších přístupových práv (např. oprávnění roota nebo administrátora) v systému z prostředí s nižšími právy."
+        },
+        {
+          "pojem": "Lateral Movement",
+          "vysvetleni": "Postup útočníka vnitřní sítí napadené organizace z jednoho kompromitovaného systému na další."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    },
+    {
+      "poradi": 3,
+      "titulek": "Útočníci zneužili zranitelnosti v ovladačích NVIDIA k průniku do hypervisoru cloudového poskytovatele NHN Cloud",
+      "kategorie": "zero-day",
+      "zavaznost_skore": 8,
+      "zavaznost_slova": "VYSOKÁ",
+      "zavaznost_zduvodneni": "+3 Zneužití in the wild (potvrzený průnik do infrastrukturních uzlů NHN Cloud), +2 Remote exploit / privilege escalation v cloudové infrastruktuře, +2 Dopad na enterprise software a cloudovou infrastrukturu, +1 Privilege Escalation (kompromitace hypervisoru a izolovaných kontejnerů).",
+      "aktivne_zneuzivano": true,
+      "cve": [
+        "CVE-2026-47496",
+        "CVE-2026-47501",
+        "CVE-2026-47503",
+        "CVE-2026-47591",
+        "CVE-2026-47597"
+      ],
+      "zdroje": [
+        {
+          "nazev": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-nvidia-driver-flaws-in-nhn-cloud-hypervisor-breach/"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "Jihokorejský cloudový gigant NHN Cloud potvrdil bezpečnostní incident, při němž útočníci zneužili zranitelnosti v ovladačích grafických karet NVIDIA a pronikli do vrstvy hypervisoru a kontejnerů v datovém centru.",
+        "cil": "Cloudová infrastruktura NHN Cloud, konkrétně hypervizory a uzel v regionu Gwangju obsluhující enterprise zákazníky.",
+        "dopad_laici": "Útok na poskytovatele cloudových služeb mohl ohrozit data firem a vládních institucí, které v daném cloudu provozují své systémy. Poskytovatel izoloval zasažené servery a zákazníkům doporučuje prověřit síťové protokoly."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "Jihokorejská cloudová společnost NHN Cloud potvrdila kompromitaci své infrastruktury útočníky, kteří zneužili zranitelnosti v ovladačích GPU NVIDIA. Ve své zprávě uvedla, že útočníci využili tyto chyby k průniku do kontejnerových prostředí v regionu Gwangju. První pokus o průnik byl zaznamenán 29. listopadu 2026.\n\nNHN Cloud je významným poskytovatelem cloudových služeb v Jižní Koreji s více než 7 200 domácími i mezinárodními zákazníky, mezi něž patří Bank of Korea, společnost Coupang, zábavní gigant HYBE a řada vládních organizací. Společnost potvrdila neoprávněný přístup třetí strany a instalaci malwaru na provozovaných hypervizorech.\n\nV reakci na incident společnost zablokovala IP adresy útočníka (84.32.70[.]155 a 66.165.226[.]43), deaktivovala API kompromitovaného správcovského nástroje, izolovala zasažené uzly a odebrala kompromitovaná přístupová práva. Zranitelnosti GPU NVIDIA pro Linux a Windows zahrnují rozsah CVE-2026-47503, CVE-2026-47496, CVE-2026-47597, CVE-2026-47591 a CVE-2026-47501, přičemž většina z nich umožňuje spuštění kódu a Privilege Escalation.",
+        "jak_to_funguje": "Útočníci zneužili zranitelnost v displejovém ovladači NVIDIA GPU na rozhraní kernel-mode. Zranitelnost umožňuje neprivilegovanému kódu běžícímu v kontejneru nebo hostované virtuální instanci posílat speciálně vytvořené ioctl požadavky do ovladače zařízení grafické karty. Chyba způsobuje přetečení paměti (Buffer Overflow) nebo neplatný zápis v jádře OS hypervisoru, což útočníkovi umožňuje únik z kontejneru (Container Escape), Privilege Escalation z běžného uživatele na úroveň jádra hypervisoru a následné spuštění neautorizovaných příkazů nad ostatními tenanty na téže fyzické infrastruktuře.",
+        "mitre": [
+          "T1190",
+          "T1068",
+          "T1611"
+        ],
+        "mitigace": [
+          "Nainstalujte nejnovější bezpečnostní aktualizace ovladačů NVIDIA GPU pro Linux a Windows na všech hypervizorech.",
+          "Zkontrolujte síťové relace a logy na přítomnost komunikace s IP adresami útočníka: 84.32.70[.]155 a 66.165.226[.]43.",
+          "Proveďte revizi a rotaci všech API klíčů a certifikátů správcovských rozhraní v cloudové infrastruktuře."
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "Hypervisor",
+          "vysvetleni": "Základní softwarová nebo hardwarová vrstva, která umožňuje provozovat více virtuálních počítačů současně na jednom fyzickém serveru."
+        },
+        {
+          "pojem": "Buffer Overflow",
+          "vysvetleni": "Přetečení vyrovnávací paměti – stav, kdy kód zapíše více dat do paměťového zásoníku, než kolik byla jeho alokovaná kapacita, což vede k přepsání sousední paměti nebo spuštění kódu."
+        },
+        {
+          "pojem": "Container Escape",
+          "vysvetleni": "Technika, při které se útočníkovi podaří prolomit izolaci kontejneru (např. Docker) a získat přístup k operačnímu systému hostitelského serveru."
+        },
+        {
+          "pojem": "Privilege Escalation",
+          "vysvetleni": "Získání vyšších systémových oprávnění, než k jakým měl útočník původně přístup."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    },
+    {
+      "poradi": 4,
+      "titulek": "Útok na GitHub infrastrukturu HashiCorp vyzradil klíče pro podepisování softwarových vydání",
+      "kategorie": "data-breach",
+      "zavaznost_skore": 7,
+      "zavaznost_slova": "VYSOKÁ",
+      "zavaznost_zduvodneni": "+3 Zneužití in the wild (skutečný útok na CI/CD infrastrukturu podniku), +2 Dopad na enterprise software (Vault, Terraform, Packer), +1 Lateral Movement / Supply chain riziko, +1 Chybí rotace klíčů / nedokončené vyšetřování (doporučeno pozastavit automatické aktualizace).",
+      "aktivne_zneuzivano": true,
+      "cve": [],
+      "zdroje": [
+        {
+          "nazev": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/hashicorp-github-breach-exposes-keys-used-to-publish-software/"
+        },
+        {
+          "nazev": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/hashicorp-urges-users-to-pause.html"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "Útočníci ovládli dva automatizované bot účty v GitHubu společnosti HashiCorp a spustili škodlivé CI/CD skripty v 12 repozitářích. Exfiltrovali tajné klíče používané k podepisování softwarových balíčků produktů Vault a Terraform.",
+        "cil": "CI/CD infrastruktura HashiCorp (IBM), repozitáře projektů Vault, Packer a příslušné rozšiřující moduly Terraform pro AWS, Azure a Google Cloud.",
+        "dopad_laici": "Existuje riziko, že útočníci v budoucnu podepíší podvržené bezpečnostní aktualizace softwaru pro správu cloudů legitimním klíčem. Uživatelé nástrojů Terraform a Vault by měli dočasně pozastavit automatické aktualizace."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "Útočníci kompromitovali dva bota účty společnosti HashiCorp (hc-github-team-secure-vault-core a hashibot-web) a použili je k odeslání větví se škodlivými GitHub Actions workflow do 12 repozitářů, včetně Vaultu a klíčových poskytovatelů Terraformu. Výzkumníci ze společnosti Aikido Security uvedli, že útočník úspěšně exfiltroval přihlašovací údaje z nejméně šesti repozitářů.\n\nOdcizený materiál zahrnuje produkční i stagingové vydavatelské klíče, přihlašovací údaje k podepisovací službě Signore, tokeny Artifactory, synchronizační token pro Terraform Registry a přístupové tokeny pro GitHub a Vercel API. Tyto údaje by mohl útočník teoreticky zneužít k sestavení, podepsání a distribuci škodlivých verzí softwaru prostřednictvím oficiálních kanálů HashiCorp.\n\nÚtok probíhal v sobotu přibližně šest hodin. Škodlivé testovací skripty odesílaly nalezené secrets na vnější servery a webhooky, případně je zapisovaly v kódování Base64 do veřejných protokolu workflow, čímž obcházely maskovací mechanismy GitHubu. HashiCorp i bezpečnostní výzkumníci potvrdili, že dosud nebyl zaznamenán žádný pokus o vydání škodlivé verze softwaru v produkčních větvích, avšak doporučují pozastavit automatické aktualizace.",
+        "jak_to_funguje": "Útočník získal přístup k autentizačním tokenům dvou bot účtů HashiCorp v platformě GitHub. Pomocí těchto účtů vytvořil nové větve v 12 repozitářích a inicioval Pull Requesty. Tyto akce automaticky spustily skripty CI/CD v GitHub Actions. Vložené testovací skripty v jazyce Go obsahovaly kód navržený k prohledávání systémových proměnných prostředí a paměti runneru s cílem získat uložené secrets (API tokeny, privátní klíče pro podepisování). Kód následně zakódoval tyto řetězce do hexadecimálního formátu nebo Base64, aby obešel automatické filtrování tajných údajů v GitHubu, a vygeneroval výstup do veřejných balíčků artefaktů a logů sestavení nebo je odeslal přes odchozí HTTP požadavky na externí C2 servery.",
+        "mitre": [
+          "T1195.001",
+          "T1552.007",
+          "T1071.001"
+        ],
+        "mitigace": [
+          "Dočasně pozastavte všechny automatizované aktualizace softwaru Terraform, Vault, Packer a navazujících modulů.",
+          "Zafixujte používané verze v konfiguračních souborech a zkontrolujte soubory zámků závislostí (Terraform lock files).",
+          "Monitorujte oficiální sdělení HashiCorp ohledně ukončení vyšetřování a provedení rotace podepisovacích certifikátů."
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "CI/CD",
+          "vysvetleni": "Continuous Integration / Continuous Delivery – automatizovaný proces vývoje softwaru pro průběžné testování, sestavování a nasazování kódu."
+        },
+        {
+          "pojem": "GitHub Actions",
+          "vysvetleni": "Služba v platformě GitHub umožňující automatizovat pracovní postupy vývoje softwaru přímo v repozitáři kódu."
+        },
+        {
+          "pojem": "Base64",
+          "vysvetleni": "Způsob kódování binárních dat do textového řetězce zapsaného pomocí 64 tiskových znaků ASCII."
+        },
+        {
+          "pojem": "C2",
+          "vysvetleni": "Command and Control – řídicí server útočníků používaný k vydávání příkazů a sběru odcizených dat z napadených systémů."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    },
+    {
+      "poradi": 5,
+      "titulek": "Skupina Patchwork vedená z Indie útočí na 123 organizací pomocí zadních vrátků BADNEWS",
+      "kategorie": "apt",
+      "zavaznost_skore": 6,
+      "zavaznost_slova": "STŘEDNÍ",
+      "zavaznost_zduvodneni": "+3 Zneužití in the wild (probíhající kybernetická špionáž), +2 Dopad na enterprise a vládní sektor v Asii, +1 Umožňuje Privilege Escalation a Lateral Movement (instalace BADNEWS backdoor a vzdálená kontrola).",
+      "aktivne_zneuzivano": true,
+      "cve": [],
+      "zdroje": [
+        {
+          "nazev": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/patchwork-hackers-target-123.html"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "Pokročilá hrozba Patchwork provádí rozsáhlé kybernetické špionážní kampaně zaměřené na 123 organizací v Pákistánu, Číně a na Srí Lance. K infikování obětí zneužívá kompromitované e-mailové schránky a instaluje škodlivý kód BADNEWS.",
+        "cil": "Vládní instituce, telekomunikační operátoři a poskytovatelé internetu v Jižní Asii.",
+        "dopad_laici": "Špionážní skupina se nabourává do počítačů vládních úřadů a operátorů. Běžným uživatelům hrozí nebezpečí, pokud obdrží podvržený e-mail s nebezpečnou přílohou předstírající pracovní dokument."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "Bezpečnostní výzkumníci odhalili několik kybernetických špionážních kampaní organizovaných aktérem Patchwork (známým také jako Dropping Elephant nebo Quilted Tiger), které cílily na organizace v Pákistánu, Číně a na Srí Lance. Mezi cíle spear-phishingových útoků patří především vládní subjekty a telekomunikační společnosti v Pákistánu.\n\nÚtoky zneužívají kompromitované e-mailové schránky a ukradené legitimní dokumenty jako návnady. V téměř všech případech útok vyvrcholí nasazením škodlivého kódu BADNEWS – zadních vrátků (backdoor) schopných kradení dat a spouštění souborů, které skupina výhradně používá od roku 2015.\n\nInfekční řetězec začíná doručením heslem chráněného archivu RAR s nebezpečným souborem LNK. Po otevření soubor LNK spustí PowerShell příkaz, zobrazí návnadový dokument, stáhne legitimní spustitelný soubor spolu s škodlivou DLL knihovnou a vytvoří plánovanou úlohu (Scheduled Task). Ta provádí zavedení kódu technikou DLL Sideloading a předá útočníkům plnou kontrolu nad systémem.",
+        "jak_to_funguje": "Útočník doručí e-mail s chráněným souborem RAR. Po rozbalení a spuštění zástupce LNK je zavolán PowerShell. Ten vytvoří plánovanou úlohu s názvem předstírajícím aktualizace služeb Google nebo Microsoft Edge. Tato úloha spouští podepsaný legitimní soubor, který automaticky načte škodlivou dynamickou knihovnu umístěnou ve stejném adresáři (DLL Sideloading). Načtená DLL knihovna dešifruje v paměti hlavní payload zadních vrátků BADNEWS. BADNEWS získává příkazy z C2 serverů skrze RSS kanály nebo dynamické DNS a umožňuje provádění příkazové řádky cmd.exe, pořizování snímků obrazovky, odchytávání stisků kláves (keylogging) a stahování dalších modulů.",
+        "mitre": [
+          "T1566.002",
+          "T1574.002",
+          "T1053.005",
+          "T1056.001"
+        ],
+        "mitigace": [
+          "Blokujte spouštění souborů LNK z komprimovaných archivů doručených e-mailem.",
+          "Implementujte striktní pravidla AppLocker nebo Windows Defender Application Control pro zamezení načítání neautorizovaných DLL knihoven z uživatelských adresářů.",
+          "Monitorujte vytváření neobvyklých plánovaných úloh (Scheduled Tasks) předstírajících aktualizační služby."
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "DLL Sideloading",
+          "vysvetleni": "Technika zneužívající způsob, jakým operační systém Windows vyhledává a načítá knihovny DLL; podepsaný legitimní program je přiměn k načtení škodlivé knihovny ze stejného adresáře."
+        },
+        {
+          "pojem": "Scheduled Task",
+          "vysvetleni": "Plánovaná úloha v OS Windows uplatňovaná k automatickému spouštění programů v určeném čase či při startu systému."
+        },
+        {
+          "pojem": "Backdoor",
+          "vysvetleni": "Zadní vrátka – metoda obcházení běžné autentizace, která útočníkovi umožňuje tajný vzdálený přístup do systému."
+        },
+        {
+          "pojem": "Keylogging",
+          "vysvetleni": "Odchytávání stisků kláves na klávesnici za účelem odcizení zadávaných hesel a textu."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    },
+    {
+      "poradi": 6,
+      "titulek": "Rozsáhlý únik dat z doručovací služby DoorDash odhalil 274 milionů e-mailových adres",
+      "kategorie": "data-breach",
+      "zavaznost_skore": 5,
+      "zavaznost_slova": "STŘEDNÍ",
+      "zavaznost_zduvodneni": "+3 Zneužití in the wild (reálný únik potvrzený Have I Been Pwned), +2 Dopad na enterprise službu (274 milionů zasažených záznamů).",
+      "aktivne_zneuzivano": true,
+      "cve": [],
+      "zdroje": [
+        {
+          "nazev": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/doordash-hack-allegedly-exposed-274-million-email-addresses/"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "Služba pro ověřování úniků dat Have I Been Pwned potvrdila pravost rozsáhlé databáze 274 milionů unikátních e-mailových adres odcizených z platformy DoorDash. Za útokem stojí nová kyberzločinecká skupina 'The Cabal'.",
+        "cil": "Databáze uživatelů a zákazníků doručovací platformy DoorDash.",
+        "dopad_laici": "E-mailové adresy zákazníků byly zveřejněny útočníky. Lidé používající DoorDash by si měli dát zvýšený pozor na nevyžadované e-maily a phishingové podvody pokoušející se z nich vylákat hesla či platební údaje."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "Služba pro upozorňování na úniky dat Have I Been Pwned (HIBP) obdržela databázi obsahující 274 milionů unikátních e-mailových adres, které údajně pocházejí z nedávného kybernetického útoku na společnost DoorDash. HIBP potvrdila autentičnost dat s tím, že se nejedná o recyklované informace ze starších úniků.\n\nAmerická platforma pro rozvoz jídla DoorDash dříve oznámila, že útočníci využívající AI nástroje zneužili zranitelnost v jejích systémech a získali neoprávněný přístup. K testování zranitelností docházelo mezi 22. říjnem a 25. listopadem. Útočníci odcizili jména, e-mailové adresy, telefonní čísla a doručovací adresy. Hesla ani údaje o platebních kartách kompromitovány nebyly.\n\nK útoku se přihlásila nová vyděračská skupina 'The Cabal', která na svém portálu zveřejnila vzorek 6,9 milionu řádků a tvrdí, že drží celkový korpus více než 300 milionů záznamů. Analýza HIBP ukázala, že 56 % adres se již v její databázi nacházelo, ale přibližně 120,5 milionu adres se na veřejnosti objevuje vůbec poprvé.",
+        "jak_to_funguje": "Útočníci z přesně nespecifikované skupiny zneužili automatizované nástroje s prvky umělé inteligence k prohledávání veřejných API rozhraní a infrastruktury DoorDash. Identifikovali zranitelnost v aplikační logice, která umožnila neoprávněný export dat bez řádné autorizace. Následně provedli hromadné stažení databázových tabulek (SQL Exfiltration/API Scraping) obsahujících osobní údaje zákazníků včetně hašovaných e-mailových adres (emailmd5), telefonních čísel a fyzických adres doručení.",
+        "mitre": [
+          "T1190",
+          "T1567",
+          "T1530"
+        ],
+        "mitigace": [
+          "Monitorujte své e-mailové účty na přítomnost v databázi HIBP.",
+          "Buďte obezřetní vůči phishingovým e-mailům a SMS zprávám zneužívajícím znalost vašich osobních údajů.",
+          "Změňte si přihlašovací heslo k účtu DoorDash a aktivujte dvoufaktorové ověření, pokud je k dispozici."
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "API Scraping",
+          "vysvetleni": "Automatizovaný proces hromadného stahování dat z rozhraní API webové aplikace."
+        },
+        {
+          "pojem": "Phishing",
+          "vysvetleni": "Podvodná technika sociálního inženýrství sloužící k vylákání citlivých údajů (hesla, karty) předstíráním důvěryhodné identity."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    },
+    {
+      "poradi": 7,
+      "titulek": "Zranitelnost v TeamVieweru s nejvyšším skóre umožňuje vzdálené spuštění kódu",
+      "kategorie": "zero-day",
+      "zavaznost_skore": 5,
+      "zavaznost_slova": "STŘEDNÍ",
+      "zavaznost_zduvodneni": "+2 Remote exploit bez autentizace, +2 Dopad na enterprise software (RMM nástroj TeamViewer Remote/Tensor/ONE), +1 Umožňuje Lateral Movement a spuštění kódu na síti. (0 bodů za in the wild – aktivní útoky nebyly potvrzeny).",
+      "aktivne_zneuzivano": false,
+      "cve": [
+        "CVE-2026-125690"
+      ],
+      "zdroje": [
+        {
+          "nazev": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/teamviewer-warns-of-critical-cvss-100.html"
+        },
+        {
+          "nazev": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/teamviewer-urges-customers-to-patch-max-severity-rce-chain/"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "Společnost TeamViewer vydala neodkladné bezpečnostní aktualizace opravující řetězec zranitelností s CVSS skóre 10.0. Chyba umožňuje neautentizovanému útočníkovi vzdáleně spustit kód na zařízeních přes síť.",
+        "cil": "Klienti a aplikace TeamViewer Remote, TeamViewer Tensor a TeamViewer ONE napříč všemi operačními systémy.",
+        "dopad_laici": "Pokud používáte aplikaci TeamViewer pro vzdálenou správu počítače, je nutné ji ihned aktualizovat. Jinak by mohl útočník převzít kontrolu nad vaším zařízením přes síť."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "Společnost TeamViewer v pondělí vydala bezpečnostní aktualizace pro všechny podporované platformy obsahující opravu kritického řetězce zranitelností, které mohou útočníkovi umožnit spuštění kódu přes síť. Zranitelnost označená jako CVE-2026-125690 dosahuje maximálního hodnocení závažnosti CVSS 10.0.\n\nDetailní technické podrobnosti byly prozatím zadrženy, aby zákazníci získali čas na aplikaci záplat. Společnost uvedla, že neexistují důkazy o tom, že by tato chyba byla zneužívána v reálných útocích před vydáním aktualizací. Jako preventivní opatření zaviedl TeamViewer ochranu na straně svých serverů, která způsobuje, že neaktualizovaní klienti přijímají pouze spojení od partnerů, kteří se k nim úspěšně připojili již v minulosti.\n\nZasaženy jsou produkty TeamViewer Remote, TeamViewer Tensor a TeamViewer ONE. Bezpečnostní analytici zdůrazňují, že RMM nástroje představují primární cíl pro útočníky, protože poskytují rozsáhlý přístup k podnikovým sítím. Pokud není okamžitá aktualizace možná, doporučuje se službu TeamViewer úplně zastavit.",
+        "jak_to_funguje": "Přesný technický mechanizmus řetězce zranitelností nebyl výrobcem z bezpečnostních důvodů detailně publikován. Jedná se o řetězec chyb v síťovém protokolu klienta TeamViewer (vstupní validace a správa paměti při zpracování příchozích packetů na portu 5938). Neautentizovaný vzdálený útočník může poslat speciálně vytvořené síťové zprávy přímo klientovi, způsobit poškození paměti (Memory Corruption) a dosáhnout neomezeného Remote Code Execution (RCE) pod systémovými právy služby TeamViewer.",
+        "mitre": [
+          "T1210",
+          "T1072"
+        ],
+        "mitigace": [
+          "Okamžitě aktualizujte všechny klientské aplikace TeamViewer na nejnovější dostupnou verzi.",
+          "Pokud opravu nelze aplikovat ihned, zastavte a zakžte služby TeamViewer na všech hostitelích.",
+          "Na síťových firewallech blokujte odchozí a příchozí provoz na portu 5938 a zamezte DNS rezoluci subdomén TeamViewer na nepovolených zařízeních."
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "RMM",
+          "vysvetleni": "Remote Monitoring and Management – softwarové nástroje používané IT správci k vzdálenému monitorování a řízení počítačové sítě a koncových bodů."
+        },
+        {
+          "pojem": "Memory Corruption",
+          "vysvetleni": "Narušení paměti – stav, kdy neplatný zápis do paměti naruší integritu dat nebo spustí libovolné instrukce."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    },
+    {
+      "poradi": 8,
+      "titulek": "Fortra po kybernetickém incidentu zneplatnila všechny licenční klíče nástroje Cobalt Strike",
+      "kategorie": "data-breach",
+      "zavaznost_skore": 5,
+      "zavaznost_slova": "STŘEDNÍ",
+      "zavaznost_zduvodneni": "+3 Zneužití in the wild (incident v infrastruktuře Fortra), +2 Dopad na enterprise bezpečnostní software.",
+      "aktivne_zneuzivano": true,
+      "cve": [],
+      "zdroje": [
+        {
+          "nazev": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/fortra-revokes-all-cobalt-strike-license-keys-after-cyberattack/"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "Společnost Fortra odstavila stahovací servery a zrušila všechny licenční klíče penetračního nástroje Cobalt Strike po zjištění kybernetického incidentu využívajícího umělou inteligenci.",
+        "cil": "Interní infrastruktura společnosti Fortra a systém distribučních licencí nástroje Cobalt Strike.",
+        "dopad_laici": "Pro běžné uživatele incident nepředstavuje přímé riziko. Bezpečnostní týmy využívající Cobalt Strike k testování sítě však musí provést migraci na novou verzi 4.13.1."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "Společnost Fortra odebrala stahovací server pro Cobalt Strike z provozu a zrušila všechny licenční klíče po kybernetické události označené jako 'AI-driven cybersecurity event'. Společnost vyšetřuje útok s pomocí externí firmy pro reakci na incidenty a uvedla, že neexistují žádné důkazy o kompromitaci zákaznických dat ani samotných instalačních balíčků.\n\nKromě odstavení serveru Fortra deaktivovala externí služby pro Cobalt Strike, Brand Protection, Suspicious Email Analysis (SEA) a Cloud Email Protection (CEP). Událost byla zjištěna 30. listopadu 2026. Společnost nyní pracuje na vydání verze Cobalt Strike 4.13.1, která bude odmítat starší licence verze 4.13, a vydá nové licence všem platícím zákazníkům do konce týdne.\n\nK odhalení dochází týden poté, co agentury CISA a FBI varovaly před vzrůstajícím využitím agentních AI nástrojů (jako ARTEX či Cyber Strike AI) ze strany útočníků k automatizaci útoků na podnikovou infrastrukturu rychlostí neukončitelnou lidským zásahem.",
+        "jak_to_funguje": "Podrobnosti o přesném vektoru průniku do infrastruktury Fortra nebyly zveřejněny. Útočníci použili automatizované AI nástroje k vyhledání a zneužití zranitelností ve webových službách Fortra. V reakci na to výrobce resetoval licenční infrastrukturu a upravil validační logiku v novém buildu 4.13.1 tak, aby vynutil re-autentizaci všech zákaznických instancí vůči nově zabezpečenému licenčnímu autorizačnímu serveru.",
+        "mitre": [
+          "T1195",
+          "T1078"
+        ],
+        "mitigace": [
+          "Připravte se na migraci vašeho prostředí Cobalt Strike na novou verzi 4.13.1 po obdržení nového klíče.",
+          "Zkontrolujte integritu stažených instalátorů pomocí oficiálních kryptografických hašů z Trust Centra Fortra."
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "Cobalt Strike",
+          "vysvetleni": "Komerční softwarový nástroj pro emulaci hrozeb a penetrační testování, často zneužívaný také reálnými útočníky."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    }
+  ]
+}
