@@ -1,0 +1,128 @@
+{
+  "zpravy": [
+    {
+      "poradi": 1,
+      "titulek": "Kritická RCE zranitelnost NemesIIS v ASP.NET Frameworku čelí masivnímu zneužívání",
+      "kategorie": "zero-day",
+      "zavaznost_skore": 10,
+      "zavaznost_slova": "KRITICKÁ",
+      "zavaznost_zduvodneni": "+3 In the wild zneužívání potvrzeno, +2 Remote exploit bez autentizace, +2 Dopad na enterprise software a IIS, +1 Veřejný PoC exploit, +1 Umožňuje spuštění kódu / eskalaci oprávnění, +1 Chybí patch v době zjištění / aktivní útoky",
+      "aktivne_zneuzivano": true,
+      "cve": [
+        "CVE-2026-142748"
+      ],
+      "zdroje": [
+        {
+          "nazev": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/critical-aspnet-nemesiis-flaw-draws.html"
+        },
+        {
+          "nazev": "SANS ISC",
+          "url": "https://isc.sans.edu/diary/rss/33592"
+        },
+        {
+          "nazev": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/nemesiis-flaw-exposes-microsoft-iis-servers-to-zero-click-attacks/"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "Zranitelnost s kódovým označením NemesIIS v ASP.NET Frameworku umožňuje neautentizovaným útočníkům provádět vzdálené spuštění kódu (RCE) pomocí jediného HTTP požadavku na webové servery IIS.",
+        "cil": "Microsoft Internet Information Services (IIS) a aplikace běžící na ASP.NET Frameworku (včetně Exchange OWA, SharePointu, WSUS a Citrixu).",
+        "dopad_laici": "Útočníci mohou zcela ovládnout nechráněné firemní weby a poštovní servery pouhým odesláním speciálně upravené webové zprávy, aniž by museli znát heslo. Pokud servery okamžitě neaktualizujete, hrozí kompletní převzetí systémů a krádež dat."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "A newly patched critical security flaw impacting classic ASP.NET is already witnessing active exploitation efforts in the wild, less than 24 hours of public disclosure. The vulnerability in question is CVE-2026-142748 (CVSS score: 9.8), a case of unauthenticated remote code execution affecting Microsoft Internet Information Services (IIS) servers that have ASP.NET enabled. .NET 5+ and .NET Core are not impacted. As reported by The Hacker News, the vulnerability has been codenamed NemesIIS by Searchlight Cyber, which discovered and reported the flaw using OpenAI's Daybreak artificial intelligence (AI) models. It was patched by Microsoft as part of its Patch Tuesday updates for December 2026.\n\nAn unauthenticated attacker could send a specially crafted request to an affected ASP.NET application running on .NET Framework that allows runtime compilation. Successful exploitation could allow the executor to run code with the permissions of the affected web application. User interaction is not required. According to data from threat intelligence firms, the shortcoming has rapidly witnessed widespread exploitation attempts from multiple unique IP addresses following the public release of technical details and proof-of-concept exploits.\n\nWhat makes NemesIIS particularly concerning is that the vulnerability exists in the underlying ASP.NET framework and its runtime compilation pipeline rather than an individual application. Since ASP.NET on the .NET Framework powers everything from bespoke internal web applications to massive enterprise software like Microsoft Exchange and SharePoint, the attack surface is extraordinarily broad. On Exchange servers, successful exploitation can directly yield SYSTEM privileges due to default process permissions and SeImpersonatePrivilege.\n\nOrganizations are strongly advised to remediate affected internet-facing IIS servers as quickly as possible by applying Microsoft's December 2026 security updates and restarting the services. For environments where immediate patching is not feasible, temporary mitigations such as configuring custom WAF rules or disabling legacy path handling in .NET can provide a supplementary layer of defense. Security analysts also emphasize the critical need to rotate application machineKeys post-patch to prevent post-exploitation deserialization attacks using previously leaked cryptographic material.",
+        "jak_to_funguje": "Chyba spočívá v logice zpracování cest v ASP.NET runtime compilation pipeline, kde speciálně craftované znaky v URL cestě proklouznou do zdrojového kódu generovaného a kompilovaného během zpracování požadavku. Díky tomu může útočník injektovat libovolný kód (např. VB.NET), který server dynamicky zkompiluje a spustí v kontextu aplikačního fondu IIS (Network Service, případně SYSTEM u Exchange).",
+        "mitre": [
+          "T1190",
+          "T1210",
+          "T1068"
+        ],
+        "mitigace": [
+          "Nainstalovat prosincové bezpečnostní aktualizace .NET Frameworku od Microsoftu.",
+          "Restartovat dotčené servery po aplikaci záplat.",
+          "Změnit a rotovat MachineKey na vystavených serverech v případě podezření na předchozí kompromitaci.",
+          "V případě nemožnosti okamžitého patchování nastavit odpovídající WAF pravidla nebo konfigurovat Switch.System.IO.UseLegacyPathHandling na false."
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "RCE",
+          "vysvetleni": "Remote Code Execution – schopnost útočníka vzdáleně spouštět libovolný kód na napadeném systému."
+        },
+        {
+          "pojem": "IIS",
+          "vysvetleni": "Internet Information Services – rozšiřitelný webový server od společnosti Microsoft určený pro platformu Windows."
+        },
+        {
+          "pojem": "MachineKey",
+          "vysvetleni": "Kryptografický klíč v ASP.NET používaný k ochraně integrity a šifrování dat, jako je např. ViewState nebo stav relace."
+        },
+        {
+          "pojem": "Deserialization",
+          "vysvetleni": "Proces převodu serializovaných dat zpět do objektové struktury v paměti; pokud probíhá nad nedůvěryhodnými daty, může vést ke spuštění kódu."
+        },
+        {
+          "pojem": "SeImpersonatePrivilege",
+          "vysvetleni": "Oprávnění v operačním systému Windows, které procesům umožňuje vydávat se za jiného uživatele (často vedoucí k eskalaci na SYSTEM)."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    },
+    {
+      "poradi": 2,
+      "titulek": "Zranitelnost IIS2Bleed v http.sys umožňuje útočníkům číst paměť serveru a získat citlivá data",
+      "kategorie": "zero-day",
+      "zavaznost_skore": 7,
+      "zavaznost_slova": "VYSOKÁ",
+      "zavaznost_zduvodneni": "+2 Remote exploit bez autentizace, +2 Dopad na enterprise software (Windows Server / IIS), +1 Veřejný PoC exploit, +1 Umožňuje spuštění kódu / čtení paměti, +1 Chybí patch / nutnost okamžité aktualizace",
+      "aktivne_zneuzivano": false,
+      "cve": [
+        "CVE-2026-145705"
+      ],
+      "zdroje": [
+        {
+          "nazev": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/windows-iis2bleed-flaw-lets-hackers-steal-aspnet-keys-gain-rce/"
+        },
+        {
+          "nazev": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/iis2bleed-researchers-turn-75-rated.html"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "Chyba v ovladači http.sys pro protokoly HTTP/2 a HTTP/3 v systému Windows umožňuje neautentizovaným útočníkům číst obsah paměti serveru za koncem vyrovnávací paměti (out-of-bounds read).",
+        "cil": "Microsoft Windows Server, Windows 11 a webové servery IIS hostující ASP.NET aplikace.",
+        "dopad_laici": "Útočníci mohou zasaženého serveru vytáhnout citlivé konfigurační soubory, hesla k databázím nebo šifrovací klíče, což jim umožní následně ovládnout celou aplikaci."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "A new vulnerability dubbed IIS2Bleed (CVE-2026-145705) in Microsoft Windows allows unauthenticated remote attackers to read server memory and steal sensitive data, potentially leading to remote code execution (RCE) under certain IIS/ASP.NET configurations. The flaw is in the HTTP kernel driver (http.sys), which the Microsoft Internet Information Services (IIS) web server uses to receive requests. It can be exploited over the network and consists in a stale range count in the driver, discovered by security researcher Pietro Foroni of HWG Sababa and addressed by Microsoft in the December Patch Tuesday updates.\n\nOn IIS servers, attackers can manipulate file placement in memory caches to retrieve sensitive files, including web.config containing ASP.NET machineKeys and database connection strings. The bug stems from improper handling of HTTP range requests over HTTP/2 and HTTP/3, where http.sys retains the original range count when discarding an unsatisfiable range, resulting in an out-of-bounds memory read past the end of a cached file. The RCE step subsequently occurs when ASP.NET deserializes malicious ViewState data cryptographically signed using the stolen machineKey.\n\nAlthough no exploitation in the wild was reported at release, researchers demonstrated that the flaw can be trivially exploited to obtain secrets and even trigger a Windows blue screen of death with a single request. System administrators are advised to prioritize installing the December 2026 security updates. If patching is not immediately feasible, disabling HTTP/2 and HTTP/3 in http.sys serves as an effective workaround.",
+        "jak_to_funguje": "Chyba spočívá v nesprávném vyhodnocení rozsahu požadavků (HTTP range requests) přes protokoly HTTP/2 a HTTP/3 v ovladači http.sys. Pokud je požadovaný rozsah neplatný, ovladač nesprávně zachová původní čítač rozsahů (stale range count), což při čtení z mezipaměti vyústí v přečtení paměti za hranicemi bufferu (out-of-bounds read) a vrácení citlivých dat uživateli.",
+        "mitre": [
+          "T1210",
+          "T1005"
+        ],
+        "mitigace": [
+          "Nainstalovat prosincové bezpečnostní aktualizace systému Windows.",
+          "V případě nemožnosti okamžitého záplatování dočasně zakázat protokoly HTTP/2 a HTTP/3 v http.sys.",
+          "Po aplikaci záplaty provést rotaci citlivých klíčů (machineKey) a hesel v konfiguračních souborech."
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "http.sys",
+          "vysvetleni": "Jádrový ovladač v operačním systému Windows, který zpracovává HTTP požadavky pro webové služby jako je IIS."
+        },
+        {
+          "pojem": "Out-of-bounds read",
+          "vysvetleni": "Chyba čtení z paměti, kdy program přistupuje k paměťovému prostoru mimo alokovanou oblast, což může vést k úniku citlivých údajů."
+        },
+        {
+          "pojem": "ViewState",
+          "vysvetleni": "Mechanismus v ASP.NET Web Forms sloužící k udržování stavu ovládacích prvků webové stránky mezi jednotlivými požadavky."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    }
+  ]
+}
