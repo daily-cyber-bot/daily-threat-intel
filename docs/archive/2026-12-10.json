@@ -1,0 +1,442 @@
+{
+  "zpravy": [
+    {
+      "poradi": 1,
+      "titulek": "Masivní vlnové útoky na Microsoft IIS a ASP.NET přes zranitelnost NemesIIS a novou zero-day chybu",
+      "kategorie": "zero-day",
+      "zavaznost_skore": 10,
+      "zavaznost_slova": "KRITICKÁ",
+      "zavaznost_zduvodneni": "+3 Aktivní zneužívání v praxi (potvrzeno Microsoftem, CISA KEV, Huntress i GreyNoise), +2 Remote exploit bez autentizace (HTTP GET požadavky), +2 Dopad na enterprise software (IIS, Exchange OWA, SharePoint, WSUS), +1 Veřejný PoC exploit (dostupný a plně zbraňově použitelný), +1 Umožňuje Privilege Escalation / Lateral Movement (získání SYSTEM práv z DefaultAppPool a krádež ASP.NET machine keys), +1 Chybí patch / vydán narychlo mimopásmový patch pro další zero-day (CVE-2026-105519).",
+      "aktivne_zneuzivano": true,
+      "cve": [
+        "CVE-2026-142748",
+        "CVE-2026-105519"
+      ],
+      "zdroje": [
+        {
+          "nazev": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/microsoft-releases-emergency-patch-for-new-iis-zero-day-exploited-in-attacks/"
+        },
+        {
+          "nazev": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/critical-nemesiis-microsoft-flaw-now-widely-exploited-in-attacks/"
+        },
+        {
+          "nazev": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/critical-aspnet-nemesiis-flaw-under.html"
+        },
+        {
+          "nazev": "CISA Advisories",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/12/10/critical-vulnerability-impacting-aspnet-and-net-framework-requires-immediate-patching"
+        },
+        {
+          "nazev": "SANS ISC",
+          "url": "https://isc.sans.edu/diary/rss/33600"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "Útočníci masivně zneužívají kritickou zranitelnost NemesIIS v řetězci správy požadavek webového serveru Microsoft IIS a ASP.NET Framework, která neautentizovanému útočníkovi umožňuje provést Remote Code Execution jediným HTTP GET požadavkem. Microsoft současně narychlo vydal mimopásmové opravy pro další aktivně zneužívanou zero-day zranitelnost v rozhraní IIS.",
+        "cil": "Veškeré servery Windows Server (verze 2012 až 2025) provozující IIS s klasickým ASP.NET na .NET Framework (např. Microsoft Exchange OWA, SharePoint Server, Remote Desktop Web Access a WSUS).",
+        "dopad_laici": "Útočníci mohou zcela ovládnout firemní servery a webové stránky běží na technologii Microsoftu. Běžní uživatelé se nemusí obávat přímo na svých počítačích, ale firemní služby a portály mohou být napadeny a může dojít k úniku dat."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "Společnost Microsoft vydala mimořádné mimopásmové bezpečnostní aktualizace k opravení nové kritické zranitelnosti v Internet Information Services (IIS), kterou útočníci zneužívali v zero-day útocích. Zranitelnost sledovaná jako CVE-2026-105519 má skóre CVSS 8.1 a je způsobena slabinou při vyhodnocování ekvivalence cest v IIS. Útočníci ji mohou zneužít vzdáleně bez autentizace zasláním speciálně vytvořených síťových požadavků bez nutnosti interakce uživatele. Zneužití však vyžaduje, aby cílové aplikace používaly ASP.NET Forms autentizaci a omezení přístupu založená na konfiguraci serveru. Microsoft potvrdil aktivní zneužívání v praxi a doporučil okamžitou instalaci aktualizací.\n\nTato mimořádná aktualizace přichází jen dva dny po tom, co Microsoft v rámci prosincového Patch Tuesday opravil zranitelnost NemesIIS (CVE-2026-142748) se skóre CVSS 9.8. NemesIIS je řetězec tří logických chyb v IIS a dynamické kompilační pipeline ASP.NET na .NET Framework. Umožňuje obcházet kontroly Path Traversal a vkládat škodlivý kód VB.NET zasláním dlouhé URL cesty (přes 259 znaků) s Unicode kódováním a cookieless session tokeny v jediném HTTP GET požadavku.\n\nBezpečnostní analytici z Huntress, GreyNoise i CrowdStrike zaznamenali tisíce útoků během několika hodin od zveřejnění. Útočníci napadají zasažené servery, provádějí izolační i průzkumné příkazy, nasazují Webshell rozhraní, těžební malware a především zcizují šifrovací klíče ASP.NET machineKey. Krádež klíče machineKey umožňuje útočníkům udržet si trvalý přístup k aplikaci prostřednictvím deserializace i poté, co správci nainstalují bezpečnostní záplaty. Americká agentura CISA zařadila zranitelnost na seznam známých zneužívaných zranitelností (KEV) a nařídila federálním orgánům aplikovat záplaty bezodkladně.",
+        "jak_to_funguje": "V případě NemesIIS útočník odesílá speciálně formátovaný HTTP GET požadavek obsahující dlouhou URL cestu přesahující 259 znaků v kombinaci s Unicode kódovanými znaky a strukturou cookieless session tokenu `/(X(A))/`. Řetězec chyb v pipeline dynamické kompilace ASP.NET způsobí, že parser zpracuje vložený řetězec jako zdrojový kód VB.NET v rámci runtime kompilace rozhraní `default.aspx`. Vložený kód se spustí v kontextu fondu aplikací IIS (`w3wp.exe`), typicky pod účtem `DefaultAppPool`. Jelikož tento účet disponuje oprávněním `SeImpersonatePrivilege`, získání SYSTEM práv přes techniky jako GodPotato je triviální. Útočníci navíc z paměti nebo souboru `web.config` extrahují `machineKey`, což jim dává možnost podepisovat falešné stavové objekty ViewState a spouštět kód přes Deserialization i po aplikaci oprav.",
+        "mitre": [
+          "T1190",
+          "T1059.001",
+          "T1505.003",
+          "T1068",
+          "T1098"
+        ],
+        "mitigace": [
+          "Okamžitě nainstalovat prosincové bezpečnostní aktualizace .NET Framework a IIS a provést restart serveru.",
+          "Po instalaci záplat provést rotaci ASP.NET machine keys a opětovně restartovat IIS k zneplatnění případně zcizených klíčů.",
+          "Jako dočasnou mitigaci před nasazením záplat nastavit pravidla Web Application Firewall (WAF), například Azure WAF, k blokování neobvyklých URL cest s Unicode znaky a neobvyklými separátory.",
+          "Zkontrolovat protokoly IIS a HTTPERR na výskyt požadavků obsahujících kódované uvozovky a neobvyklé znázornění cest."
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "IIS",
+          "vysvetleni": "Internet Information Services – webový server od společnosti Microsoft integrovaný v operačních systémech Windows Server."
+        },
+        {
+          "pojem": "ASP.NET",
+          "vysvetleni": "Běhové prostředí a framework od Microsoftu určený k vývoji dynamických webových aplikací a služeb."
+        },
+        {
+          "pojem": "Remote Code Execution",
+          "vysvetleni": "Schopnost útočníka vzdáleně spustit libovolný programový kód nebo příkaz na cílovém serveru bez fyzického přístupu."
+        },
+        {
+          "pojem": "Path Traversal",
+          "vysvetleni": "Technika útoku umožňující přístup k adresářům a souborům mimo určenou složku webového serveru."
+        },
+        {
+          "pojem": "Webshell",
+          "vysvetleni": "Škodlivý skript nahraný na webový server, který útočníkovi poskytuje rozhraní pro vzdálenou správu a spouštění příkazů přes webový prohlížeč."
+        },
+        {
+          "pojem": "machineKey",
+          "vysvetleni": "Kryptografický klíč v ASP.NET používaný k podepisování a šifrování dat relací a stavu stránek (ViewState)."
+        },
+        {
+          "pojem": "Deserialization",
+          "vysvetleni": "Proces převodu strukturovaných dat zpět na objekty v paměti; pokud jsou data manipulována útočníkem, může vést k neoprávněnému spuštění kódu."
+        },
+        {
+          "pojem": "ViewState",
+          "vysvetleni": "Mechanismus v ASP.NET Web Forms uchovávající stav ovládacích prvků stránky mezi jednotlivými požadavky klienta."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    },
+    {
+      "poradi": 2,
+      "titulek": "Zranitelnost v obcházení autentizace Fortinet FortiManager a FortiAnalyzer čelí aktivním útokům",
+      "kategorie": "zero-day",
+      "zavaznost_skore": 9,
+      "zavaznost_slova": "KRITICKÁ",
+      "zavaznost_zduvodneni": "+3 Aktivní zneužívání v praxi (potvrzeno společností Fortinet i zařazením do CISA KEV catalogu), +2 Remote exploit bez autentizace (Authentication Bypass přes HTTP/HTTPS rozhraní), +2 Dopad na enterprise software (nástroje pro centrální správu síťové bezpečnosti), +1 Umožňuje Privilege Escalation a neautentizované spouštění kódu/příkazů, +1 Zveřejněny konkrétní indikátory kompromitace (IoC).",
+      "aktivne_zneuzivano": true,
+      "cve": [
+        "CVE-2026-147577",
+        "CVE-2026-149137",
+        "CVE-2026-142383"
+      ],
+      "zdroje": [
+        {
+          "nazev": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/fortinet-warns-of-critical-fortimanager-flaw-exploited-in-attacks/"
+        },
+        {
+          "nazev": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/critical-fortinet-flaw-allowing.html"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "Společnost Fortinet varuje před kritickou zranitelností v obcházení autentizace (CVE-2026-147577) v systémech centrální správy FortiManager a FortiAnalyzer. Útočníci ji aktivně zneužívají k provádění neoprávněných příkazů a spouštění kódu odesíláním speciálně upravených HTTP/HTTPS požadavků na administrační rozhraní.",
+        "cil": "Systémy centrální správy firewallů a analýzy síťového provozu FortiManager, FortiAnalyzer a jejich cloudové verze.",
+        "dopad_laici": "Vážná hrozba pro organizace používající bezpečnostní prvky Fortinet. Pokud útočníci ovládnou centrální správu firewallů, mohou znefunkčnit zabezpečení celé firemní sítě a získat přístup k citlivým interním datům."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "Společnost Fortinet vydala varování, že útočníci v reálných útocích zneužívají kritickou bezpečnostní zranitelnost spočívající v obcházení autentizace (CVE-2026-147577) v produktech FortiManager a FortiAnalyzer. Zranitelnost se nachází v autentizačním mechanismu správního rozhraní a umožňuje neautentizovanému útočníkovi spustit kód nebo příkazy prostřednictvím speciálně vytvořených požadavků HTTP nebo HTTPS.\n\nChyba obdržela skóre závažnosti CVSS 9.6 a byla odhalena interně bezpečnostním týmem společnosti Fortinet. Zasaženy jsou verze FortiManager a FortiAnalyzer 7.6.8, 8.0.1 a 8.0.2. Opravy jsou k dispozici ve verzích 8.0.3 nebo novějších a 7.6.9 nebo novějších. Americká agentura CISA zařadila zranitelnost do katalogu Known Exploited Vulnerabilities (KEV) a nařídila federálním úřadům provést aktualizaci do 13. prosince 2026.\n\nSpolečnost Fortinet zveřejnila seznam IP adres útočníků a uvedla klíčový indikátor kompromitace: přítomnost souboru `/tmp/a_auth_keys.bak` na napadených zařízeních FortiManager. Administrátorům doporučuje zkontrolovat systém pomocí příkazu `diagnose system filesystem list tmp`. Mimo to Fortinet opravil další kritické chyby CVE-2026-149137 (RCE přes upravené pakety) a CVE-2026-142383 v rozhraní FortiWeb.",
+        "jak_to_funguje": "Chyba pramenící z nesprávné autentizace (CWE-287) v HTTP/HTTPS rozhraní správní konzole dovoluje útočníkovi vynechat ověřovací proces. Zasláním specifické sekvence HTTP požadavků získá útočník přístup ke správy paměti a spouštění interních příkazů operačního systému zařazení bez zadání platných přihlašovacích údajů.",
+        "mitre": [
+          "T1190",
+          "T1068",
+          "T1083"
+        ],
+        "mitigace": [
+          "Aktualizovat FortiManager a FortiAnalyzer na verze 8.0.3+, 7.6.9+ nebo odpovídající opravené sestavení.",
+          "Pokud okamžitá aktualizace není možná, omezit prístup k administračnímu rozhraní pomocí `local-in` politik pouze na důvěryhodné IP adresy správců.",
+          "Nakonfigurovat nastavení `trusted hosts` pro všechny účty administrátorů.",
+          "Zcela zakázat prístup k administračnímu rozhraní přes HTTP/HTTPS z veřejného internetu.",
+          "Spustit diagnostický příkaz `diagnose system filesystem list tmp` a ověřit, zda systém neobsahuje soubor `/tmp/a_auth_keys.bak`."
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "Authentication Bypass",
+          "vysvetleni": "Chyba v návrhu nebo kódu aplikace, která útočníkovi umožňuje obcházet ověření identity a získat prístup do systému bez znalosti hesla."
+        },
+        {
+          "pojem": "CVSS",
+          "vysvetleni": "Common Vulnerability Scoring System – standardizovaný systém pro hodnocení závažnosti bezpečnostních zranitelností na stupnici od 0 do 10."
+        },
+        {
+          "pojem": "KEV",
+          "vysvetleni": "Known Exploited Vulnerabilities – katalog aktivně zneužívaných zranitelností spravovaný americkou agenturou CISA."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    },
+    {
+      "poradi": 3,
+      "titulek": "Zero-day zranitelnost v Cisco Secure Email Gateway umožňuje převzetí kontroly nad zařízením s právy root",
+      "kategorie": "zero-day",
+      "zavaznost_skore": 9,
+      "zavaznost_slova": "KRITICKÁ",
+      "zavaznost_zduvodneni": "+3 Aktivní zneužívání v praxi (potvrzeno přímo Cisco PSIRT a zařazeno do CISA KEV), +2 Remote exploit bez autentizace (zasláním škodlivého e-mailu), +2 Dopad na enterprise software (e-mailová bezpečnostní brána Cisco SEG), +1 Umožňuje Privilege Escalation až na systémovou úroveň root, +1 Chybí patch v momentě zjištění útoků (nepatchovaný zero-day).",
+      "aktivne_zneuzivano": true,
+      "cve": [
+        "CVE-2026-131530"
+      ],
+      "zdroje": [
+        {
+          "nazev": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/cisco-warns-of-new-secure-email-gateway-zero-day-exploited-in-attacks/"
+        },
+        {
+          "nazev": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/hackers-exploit-cisco-secure-email.html"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "Společnost Cisco vydala varování před aktivně zneužívanou zero-day zranitelností v rozhraní Cisco Secure Email Gateway (SEG). Útočníci mohou neautentizovaně získat nejvyšší oprávnění root a provádět libovolné příkazy v operačním systému AsyncOS pouhým zasláním speciálně upravené e-mailové zprávy.",
+        "cil": "Fyzická i virtuální zařízení Cisco Secure Email Gateway běžící na operačním systému Cisco AsyncOS s verzí Anti-Spam engine starší než 3.13.3-118.",
+        "dopad_laici": "Útočníci mohou zachytávat, modifikovat nebo odchytávat firemní e-mailovou komunikaci procházející přes bezpečnostní bránu Cisco a zneužít napadené zařízení k dalším útokům uvnitř organizace."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "Společnost Cisco varovala zákazníky před aktivně zneužívanou zero-day zranitelností v operačním systému AsyncOS, která útočníkům umožňuje získat spouštění příkazů na úrovni root v bezpečnostních branách Secure Email Gateway (SEG). Zranitelnost sledovaná jako CVE-2026-131530 pramení z nedostatečné ochrany v logice zpracování e-mailových hlaviček a lze ji zneužít odesláním škodlivě vytvořeného e-mailu, který skrývá libovolný kód v hlavičkách SMTP.\n\nNeautentizovaní útočníci mohou chybu zneužít v nízkosložitých útocích ke vložení kódu a jeho spuštění s nejvyššími oprávněním root. V prosinci 2026 se bezpečnostní tým Cisco PSIRT dozvěděl o aktivním zneužívání v praxi. Celkový dopad je výsledkem řetězce slabin, které jsou individuálně hodnoceny nejvýše jako střední, ale v kombinaci umožňují útočníkovi zvýšit oprávnění na root. Zranitelnost postihuje systémy SEG používající verze Anti-Spam enginu starší než 3.13.3-118.\n\nAmerická agentura CISA zařadila CVE-2026-131530 do katalogu aktivně zneužívaných zranitelností a přikázala vládním orgánům zabezpečit systémy. Cisco zdůrazňuje, že aktualizace Anti-Spam enginu nevyžaduje restart zařízení ani celkový upgrade systému AsyncOS, u zákazníků s povolenými automatickými aktualizacemi proběhla oprava automaticky.",
+        "jak_to_funguje": "K zneužití dochází v logice rozboru (parsing) SMTP hlaviček přicházejících e-mailových zpráv v modulu Anti-Spam. Útočník do vybraných nesanitovaných hlaviček vloží speciální znaky a skriptovací kód. Při vyhodnocení zprávy zpracovatelským procesem dojde k injektáži příkazů do podkladového shellu operačního systému AsyncOS, jež běží pod účtem s nejvyššími právy (root). Útočník tak získá plnou kontrolu a může smazat stopy v systémových protokolech.",
+        "mitre": [
+          "T1190",
+          "T1059",
+          "T1068",
+          "T1070"
+        ],
+        "mitigace": [
+          "Ověřit, že Anti-Spam engine v Cisco AsyncOS byl aktualizován na verzi 3.13.3-118 nebo novější.",
+          "Zkontrolovat systémové protokoly příkazem `grep \"System Security\" system_logs` a hledat zprávy indikující kompromitaci zařízení.",
+          "V případě potvrzené kompromitace provést obnovu zařízení do bezpečného stavu, obměnit veškeré přihlašovací údaje a kryptografické certifikáty uložené v zařízení.",
+          "Omezit přístup k rozhraní zařízení a analyzovat síťové protokoly na neobvyklá odchozí spojení."
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "Secure Email Gateway",
+          "vysvetleni": "Bezpečnostní brána určená k filtraci příchozích a odchozích e-mailů od spamu, malwaru a phishingových zpráv."
+        },
+        {
+          "pojem": "SMTP",
+          "vysvetleni": "Simple Mail Transfer Protocol – internetový protokol určený k přenosu zpráv elektronické pošty."
+        },
+        {
+          "pojem": "root",
+          "vysvetleni": "Nejvyšší administrátorský účet v operačních systémech Unix/Linux s neomezenými přístupovými právy."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    },
+    {
+      "poradi": 4,
+      "titulek": "Kritická zranitelnost v F5 BIG-IP APM a F5 AI Guardrails čelí aktivním útokům",
+      "kategorie": "zero-day",
+      "zavaznost_skore": 8,
+      "zavaznost_slova": "VYSOKÁ",
+      "zavaznost_zduvodneni": "+3 Aktivní zneužívání v praxi (potvrzeno F5 i zařazením do CISA KEV), +2 Remote exploit bez autentizace (pro chybu v BIG-IP APM), +2 Dopad na enterprise software / kritickou infrastrukturu (aplikativní řadiče a VPN brány), +1 Umožňuje Privilege Escalation / RCE v mikrojádru TMM.",
+      "aktivne_zneuzivano": true,
+      "cve": [
+        "CVE-2026-145717",
+        "CVE-2026-144435"
+      ],
+      "zdroje": [
+        {
+          "nazev": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/f5-warns-of-two-actively-exploited.html"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "Společnost F5 oznámila aktivní zneužívání dvou bezpečnostních zranitelností. Nejkritičtější chyba (CVE-2026-145717 se skóre CVSS 9.8) v F5 BIG-IP Access Policy Manageru umožňuje neautentizovanému vzdálenému útočníkovi spustit libovolný kód v mikrojádru TMM při konfiguraci profilu VDI.",
+        "cil": "Síťová zařízení F5 BIG-IP APM a rozhraní F5 AI Guardrails / AI Red Team.",
+        "dopad_laici": "Útočníci mohou převzít kontrolu nad přístupovými branami firem, zachytávat přihlašovací údaje zaměstnanců přistupujících k vzdálené ploše nebo proniknout do interní sítě."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "Dvě bezpečnostní zranitelnosti postihující F5 BIG-IP Access Policy Manager (APM), AI Guardrails a AI Red Team se staly terčem aktivního zneužívání v praxi, uvedla společnost F5. První chyba CVE-2026-144435 se týká webového rozhraní F5 AI Guardrails. Pokud je možnost `CAI_MODERATOR_ALLOW_WORKFLOW_PRIVATE_URL` nastavena na True, může přihlášený administrátor posílat HTTP požadavky na služby v lokální síti (SSRF).\n\nDruhá zranitelnost CVE-2026-145717 představuje kritický problém spouštění libovolného kódu v BIG-IP APM se skóre CVSS 9.8. Neautentizovaný vzdálený útočník může přimět Traffic Management Microkernel (TMM), aby spustil útočníkem dodaný kód, pokud je zařízení spuštěno a nakonfigurováno s profilem Virtual Desktop Infrastructure (VDI).\n\nSpolečnost F5 potvrdila zachycení útoků a vydala opravné Hotfixy pro dotčené verze 17.1, 17.5 a 21.1. Americká agentura CISA přidala obě chyby do svého katalogu KEV a vyžaduje po federálních orgánech nápravu do 12. prosince 2026.",
+        "jak_to_funguje": "Při zpracování VDI profilu v mikrojádru TMM (Traffic Management Microkernel) u zařízení BIG-IP APM dochází k selhání sanitace při interpretaci síťových dat. Útočník odesláním zákeřného paketu donutí mikrojádro spravující síťový provoz provést podvržený binární kód v privilegovaném kontextu.",
+        "mitre": [
+          "T1190",
+          "T1059"
+        ],
+        "mitigace": [
+          "Nainstalovat příslušné bezpečnostní balíčky (Hotfix) od F5 dle verze BIG-IP APM.",
+          "Zkontrolovat nastavení profilů VDI na zařízeních a dočasně je zakázat, pokud opravu nelze aplikovat ihned."
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "TMM",
+          "vysvetleni": "Traffic Management Microkernel – specializované mikrojádro F5 zodpovědné za vysokorychlostní zpracování síťového provozu."
+        },
+        {
+          "pojem": "VDI",
+          "vysvetleni": "Virtual Desktop Infrastructure – technologie umožňující uživatelům přistupovat k virtuálním plochám vzdáleně."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    },
+    {
+      "poradi": 5,
+      "titulek": "Chyba v SAML autentizaci Palo Alto Networks PAN-OS způsobuje shazování firewallů a čelí útokům",
+      "kategorie": "zero-day",
+      "zavaznost_skore": 8,
+      "zavaznost_slova": "VYSOKÁ",
+      "zavaznost_zduvodneni": "+3 Aktivní zneužívání v praxi (potvrzeno společností Palo Alto Networks a CISA KEV), +2 Remote exploit bez autentizace (zaslání podvržené SAML odpovědi), +2 Enterprise software / firewall infrastruktura (PA-Series, VM-Series, Panorama), +1 Umožňuje opakováný reset zařízení a vyvolání stavu Denial of Service.",
+      "aktivne_zneuzivano": true,
+      "cve": [
+        "CVE-2026-0342"
+      ],
+      "zdroje": [
+        {
+          "nazev": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/palo-alto-networks-warns-of-exploited.html"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "Společnost Palo Alto Networks varuje před zneužívanou zranitelností (CVE-2026-0342) v operačním systému PAN-OS. Neautentizovaný útočník může poslat upravenou SAML odpověď, která způsobí pády firewallu, jeho zacyklení v režimu údržby (DoS) nebo neoprávněné požadavky na interní služby.",
+        "cil": "Firewally Palo Alto Networks řady PA-Series, VM-Series a systémy správy Panorama s aktivním profilem SAML autentizace.",
+        "dopad_laici": "Útočníci mohou opakovaně vyřazovat z provozu klíčové firemní firewally a přerušit tak internetové připojení i fungování firemních poboček."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "Společnost Palo Alto Networks zveřejnila detaily o kritické bezpečnostní chybně v softwaru PAN-OS se skóre CVSS 8.3 (CVE-2026-0342), která čelí aktivnímu zneužívání v reálném prostředí. Problém spočívá v nesprávném ověřování podpisů v modulu SAML autentizace.\n\nNeautentizovaný uživatel může vyvolat stav Denial of Service (DoS) zasláním speciálně upravené SAML odpovědi nebo odesílat neoprávněné požadavky z firewallu na interní služby. Opakované pokusy způsobí restartování firewallu a jeho přechod do servisního režimu údržby (maintenance mode).\n\nZranitelné jsou verze PAN-OS 10.2, 11.1, 11.2, 12.1 a 12.2 s nakonfigurovaným SAML profilem. Agentura CISA zařadila zranitelnost do KEV katalogu a určila termín pro nápravu ve federálních úřadech do 24. prosince 2026.",
+        "jak_to_funguje": "SAML služba v PAN-OS selhává při matematické validaci kryptografického podpisu v XML struktuře SAML Response tokenu. Zpracování poškozeného tokenu vede k havárii autentizačního procesu a pádu klíčových služeb operačního systému firewallu.",
+        "mitre": [
+          "T1190",
+          "T1499"
+        ],
+        "mitigace": [
+          "Nainstalovat opravné verze PAN-OS (např. 12.2.4-h5, 12.1.4-h16 a novější).",
+          "Omezit přístup k administračnímu rozhraní a portálu User-ID Captive Portal pouze z důvěryhodných interních IP adres."
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "SAML",
+          "vysvetleni": "Security Assertion Markup Language – otevřený standard pro výměnu autentizačních a autorizačních dat mezi identitním poskytovatelem a službou."
+        },
+        {
+          "pojem": "Denial of Service",
+          "vysvetleni": "Útok zaměřený na znefunkčnění služby nebo zařízení jeho přetížením nebo vyvoláním havárie."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    },
+    {
+      "poradi": 6,
+      "titulek": "Útočníci zneužívají zranitelnost Deserialization v systému Ivanti ITSM okamžitě po vydání záplat",
+      "kategorie": "zero-day",
+      "zavaznost_skore": 8,
+      "zavaznost_slova": "VYSOKÁ",
+      "zavaznost_zduvodneni": "+3 Aktivní zneužívání v praxi (zachyceno v honeypotech Previdian), +2 Remote exploit bez autentizace (HTTP POST požadavky), +2 Enterprise IT Service Management software, +1 Umožňuje Privilege Escalation / RCE přes PowerShell.",
+      "aktivne_zneuzivano": true,
+      "cve": [
+        "CVE-2026-126124",
+        "CVE-2026-12744",
+        "CVE-2026-12745"
+      ],
+      "zdroje": [
+        {
+          "nazev": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/attackers-target-ivanti-itsm-just-one.html"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "Pouhý den po vydání opravenek společností Ivanti začali útočníci ostřelovat řešení Ivanti IT Service Management (ITSM) zranitelností typu nebezpečná Deserialization dat se skóre CVSS 10.0, která umožňuje spouštět kód vzdáleně.",
+        "cil": "Systémy Ivanti IT Service Management (ITSM) v on-premise i cloudových verzích.",
+        "dopad_laici": "Zneužití systému pro správu IT služeb umožňuje útočníkům ovládnout interní procesy IT podpory a získat přístup k uživatelským účtům ve firmách."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "Bezpečnostní firma Previdian zachytila pokusy o zneužití systémů Ivanti IT Service Management (ITSM) hned následující den po zveřejnění bezpečnostních záplat. Útoky probíhaly ve formě upravených HTTP POST požadavků obsahujících JSON .NET deserializační payload zaměřený na zjištění Remote Code Execution.\n\nZranitelnost CVE-2026-126124 má maximální skóre CVSS 10.0 a jedná se o nebezpečnou deserializaci nedůvěryhodných dat, která neautentizovanému vzdálenému útočníkovi umožňuje provést spuštění příkazů v systému Windows pomocí PowerShellu. Ivanti vydalo opravy pro verze 2025.3, 2025.4, 2026.1, 2026.2 a 2026.3.",
+        "jak_to_funguje": "Aplikace přijímá JSON objekty bez řádné kontroly typu a obsahu. Při procesu deserializace dochází k vytvoření objektů .NET Frameworku, které při své inicializaci spustí systémový příkaz přes rozhraní `powershell.exe`.",
+        "mitre": [
+          "T1190",
+          "T1059.001"
+        ],
+        "mitigace": [
+          "Aplikovat listopadové/prosincové bezpečnostní balíčky pro příslušnou verzi Ivanti ITSM.",
+          "Monitorovat neobvyklá odchozí HTTP spojení ze serverů ITSM."
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "ITSM",
+          "vysvetleni": "IT Service Management – softwarové nástroje používané k řízení a správě IT služeb a požadavků uživatelů."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    },
+    {
+      "poradi": 7,
+      "titulek": "Únik dat v HashiCorp: Útočníci kompromitovali cloudové prostředí HCP Terraform a GitHub systémy",
+      "kategorie": "data-breach",
+      "zavaznost_skore": 5,
+      "zavaznost_slova": "STŘEDNÍ",
+      "zavaznost_zduvodneni": "+3 Aktivní zneužívání v praxi / kompromitace prostředí útočníkem, +2 Dopad na enterprise software a cloudovou infrastrukturu.",
+      "aktivne_zneuzivano": true,
+      "cve": [],
+      "zdroje": [
+        {
+          "nazev": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/hashicorp-confirms-terraform-cloud-breach-suspends-services/"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "Společnost HashiCorp (dceřiná firma IBM) dočasně pozastavila provoz cloudu HCP Terraform po odhalení neoprávněného přístupu útočníků. Incident navazuje na zcizení přístupových údajů z bot účtů na GitHubu.",
+        "cil": "Zákazníci využívající cloudovou platformu HCP Terraform a vývojové repozitáře HashiCorp.",
+        "dopad_laici": "Firmy spravující svou cloudovou infrastrukturu pomocí Terraformu se mohou potýkat s výpadkem služeb nebo únikem konfigurací svých cloudů."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "Společnost HashiCorp pozastavila cloudové služby HCP Terraform poté, co zjistila, že útočníci získali neoprávněný přístup do tohoto prostředí. K incidentu došlo pouhé dva dny poté, co bylo nahlášeno kompromitování dvou bot účtů na GitHubu, které sloužily k automatizaci vývoje v 12 repozitářích.\n\nPodle analytiků z firmy Aikido útočníci ze systémů zcizili přihlašovací údaje pro projekty Vault, Packer a provizorní moduly pro AWS, Google Cloud a Azure. Zcizené údaje obsahovaly produkční klíče a GitHub tokeny. HashiCorp dosud nepotvrdil, zda spolu oba incidenty přímo souvisí, ale doporučuje prověřit veškeré přístupy.",
+        "jak_to_funguje": "Útočníci ovládli přístupové tokeny GitHub botů integrovaných v procesech CI/CD, což jim umožnilo zachytit klíče pro podepisování a přístupy do staging i produkčních prostředí cloudové platformy.",
+        "mitre": [
+          "T1195.001",
+          "T1552.007"
+        ],
+        "mitigace": [
+          "Zkontrolovat protokoly na neobvyklé aktivity v prostředí Terraform Cloud.",
+          "Dočasně pozastavit automatické aktualizace modulů a provést rotaci přístupových tokenů pro cloudové poskytovatele."
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "CI/CD",
+          "vysvetleni": "Continuous Integration / Continuous Deployment – automatizované postupy pro vývoj, testování a nasazování softwaru."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    },
+    {
+      "poradi": 8,
+      "titulek": "Útočníci zneužívají legitimního AI agenta OpenCode k krádežím dat v kampani ClickFix",
+      "kategorie": "malware",
+      "zavaznost_skore": 4,
+      "zavaznost_slova": "STŘEDNÍ",
+      "zavaznost_zduvodneni": "+3 Aktivní útoky v praxi (kampaně zneužívající podvržený reCAPTCHA), +1 Privilege Escalation a persistence přes Windows Scheduled Tasks.",
+      "aktivne_zneuzivano": true,
+      "cve": [],
+      "zdroje": [
+        {
+          "nazev": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/clickfix-attacks-install-opencode-ai-agent-to-steal-victims-data/"
+        },
+        {
+          "nazev": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/hackers-turn-opencode-ai-coding-agent.html"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "Útočníci v kampaňové technice ClickFix přimějí uživatele vložit příkaz do okna Spustit ve Windows přes falešný CAPTCHA test. Příkaz nainstaluje škodlivou extenzi prohlížeče a legitimního AI agenta OpenCode, kterému útočník posílá pokyny v přirozeném jazyce ke krádežím dat.",
+        "cil": "Uživatelé operačního systému Windows navštěvující kryptoměnové a finanční stránky.",
+        "dopad_laici": "Lidé mohou přijít o přihlašovací údaje, uložená hesla a kryptoměnové peněženky, pokud zkopírují a spustí neznámý příkaz podle instrukcí na falešné webové stránce."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "Výzkumníci z Microsoft Threat Intelligence odhalili novou variantu útoků ClickFix zaměřenou na uživatele kryptoměn. Útok začíná na podvržené stránce s cenami kryptoměn, kde je zobrazena falešná ověřovací výzva CAPTCHA. Ta přiměje uživatele zkopírovat a vložit skript PowerShellu do dialogového okna Spustit (Win+R) ve Windows.\n\nSkript stáhne a nainstaluje škodlivé rozšíření prohlížeče (maskované jako 'PDF Viewer 1.0.5') a aplikaci OpenCode. OpenCode je legitimní open-source AI nástroj určený k automatizaci programování. Útočníci jej využívají jako vzdálený spouštěč příkazů: namísto složitého malwaru předávají agentovi prompt v přirozeném jazyce, aby shromáždil databáze cookies z prohlížečů Chrome a Edge, zabalil je do ZIP archivu a odeslal na C2 server. Skript navíc vytváří naplánovanou úlohu 'PDFViewerMaintenance', která každou hodinu obnovuje instalaci.",
+        "jak_to_funguje": "Po spuštění PowerShell skriptu se vytvoří persistentní úloha v plánovači úloh. Útočník předává AI agentovi OpenCode JSON struktury obsahující pokyny v přirozeném jazyce. AI agent na základě těchto pokynů využívá lokální systémová API k vyhledání citlivých souborů na disku, jejich komprimaci a odeslání přes HTTP na vzdálené řídicí servery.",
+        "mitre": [
+          "T1204.001",
+          "T1059.001",
+          "T1053.005",
+          "T1567"
+        ],
+        "mitigace": [
+          "Poučit uživatele, že legitimní CAPTCHA testy nikdy nevyžadují vkládání příkazů do okna Spustit ani do terminálu.",
+          "Odstranit naplánovanou úlohu 'PDFViewerMaintenance' před odinstalací škodlivého rozšíření a nástroje OpenCode.",
+          "Využít PowerShell Constrained Language Mode pro zamezení spouštění neschválených skriptů."
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "ClickFix",
+          "vysvetleni": "Sociálně-inženýrská technika útoku, při které je oběť přiměněna ručně zkopírovat a spustit škodlivý příkaz pod záminkou opravy chyby nebo ověření."
+        },
+        {
+          "pojem": "C2",
+          "vysvetleni": "Command and Control – vzdálený server řízený útočníkem, ze kterého jsou napadenému zařízení zasílány příkazy."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    }
+  ]
+}
