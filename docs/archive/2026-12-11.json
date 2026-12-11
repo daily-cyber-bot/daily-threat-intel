@@ -1,0 +1,562 @@
+{
+  "zpravy": [
+    {
+      "poradi": 1,
+      "titulek": "Masivní vlna útoků na webové servery Microsoft IIS a ASP.NET zneužívá kritické zero-day zranitelnosti",
+      "kategorie": "zero-day",
+      "zavaznost_skore": 9,
+      "zavaznost_slova": "KRITICKÁ",
+      "zavaznost_zduvodneni": "+3 Zneužití in the wild (masové útoky na tisíce serverů po celém světě), +2 Remote exploit bez autentizace (vzdálené spuštění kódu a obcházení omezení přístupu), +2 Dopad na enterprise software (webový server Microsoft IIS / ASP.NET na Windows Serveru), +1 Veřejný PoC exploit (volně dostupné návody a skripty), +1 Umožňuje Privilege Escalation / Lateral Movement (zcizení machineKey, nasazení webshellů a Cobalt Strike).",
+      "aktivne_zneuzivano": true,
+      "cve": [
+        "CVE-2026-142748",
+        "CVE-2026-105519",
+        "CVE-2026-145705"
+      ],
+      "zdroje": [
+        {
+          "nazev": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/microsoft-releases-emergency-patch-for-new-iis-zero-day-exploited-in-attacks/"
+        },
+        {
+          "nazev": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/microsoft-releases-emergency-patch-for.html"
+        },
+        {
+          "nazev": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/hackers-begin-probing-microsoft.html"
+        },
+        {
+          "nazev": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/critical-aspnet-nemesiis-flaw-under.html"
+        },
+        {
+          "nazev": "CISA Advisories",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/12/10/critical-vulnerabilities-impacting-aspnet-and-net-framework-require-immediate-patching"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "Útočníci masivně zneužívají sérii zranitelností v webovém serveru Microsoft IIS a rozhraní ASP.NET. Zranitelnosti umožňují neautentizovaným útočníkům vzdáleně spustit kód, obcházet přístupová omezení nebo zcizit šifrovací klíče machineKey.",
+        "cil": "Serverové operační systémy Windows Server se spuštěným webovým serverem IIS a aplikacemi na platformě ASP.NET v .NET Framework.",
+        "dopad_laici": "Webové stránky a firemní portály běžící na technologiích Microsoftu mohou být plně ovládnuty útočníky. Běžní uživatelé se mohou setkat s výpadky služeb nebo únikem osobních údajů z napadených firemních databází."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "Společnost Microsoft vydala mimořádné bezpečnostní aktualizace pro kritickou zranitelnost v webovém serveru Internet Information Services (IIS), která je aktivně zneužívána v reálných útocích. Chyba označená jako CVE-2026-105519 dosahuje skóre CVSS 8.1 a je způsobena nesprávným zpracováním ekvivalence cest v rozhraní IIS. Útočníci mohou chybu zneužít odesláním speciálně upravených síťových požadavků bez nutnosti jakékoliv autentizace nebo interakce s uživatelem.\n\nK úspěšné exploitaci je vyžadováno, aby cílová aplikace používala ASP.NET Forms authentication a přístupová omezení založená na konfiguraci. V závislosti na nastavení aplikace mohou útočníci obcházet pravidla přístupu, získat citlivé informace, vyvolat stav Denial of Service nebo vzdáleně spustit libovolný kód (RCE). Microsoft potvrdil, že nová chyba byla objevena během vyšetřování předchozí kritické zranitelnosti CVE-2026-142748 (označované jako NemesIIS), která byla opravena jen o dva dny dříve v rámci Patch Tuesday.\n\nBezpečnostní analytici ze společností Huntress, CrowdStrike a Cynet hlásí rozsáhlé automatizované útoky na zranitelné servery. Bezpečnostní společnost Huntress zaznamenala přes 3 200 kompromitovaných serverů napříč 2 900 organizacemi. Útočníci po proniknutí na server extrahují šifrovací klíče ASP.NET machineKey, což jim umožňuje zachovat trvalý přístup k aplikaci i po nainstalování bezpečnostních záplat. Následně nasazují webshelly, využívají techniku GodPotato pro Privilege Escalation, provádějí průzkum databází a instalují loader skripty stahující Cobalt Strike nebo ransomware.\n\nSoučasně s tím bezpečnostní firma Previdian zaznamenala pokusy o skenování a zneužití další zranitelnosti CVE-2026-145705 (známé jako IIS2Bleed) v ovladači HTTP.sys, která umožňuje neautorizované čtení paměti a únik konfigurací web.config. Americká agentura CISA zařadila CVE-2026-105519 i CVE-2026-142748 na seznam známých zneužívaných zranitelností KEV a nařídila všem federálním úřadům neprodlené uplatnění opravení.",
+        "jak_to_funguje": "Chyba CVE-2026-105519 spočívá v nesprávném parsování a normalizaci URL cest (path-equivalence resolution) v IIS serveru. Pokud aplikace využívá Forms authentication, útočník může pomocí speciálně kódovaných znaků nebo separátorů v cestě HTTP požadavku oklamat autorizační modul. Modul vyhodnotí požadavek jako směrovaný na veřejně přístupný zdroj, ale rozhraní ASP.NET jej vnitrně předá chráněnému endpointu. Při zneužití chyby NemesIIS (CVE-2026-142748) v pipeline kompilace runtime ASP.NET odesílá útočník manipulovaný požadavek, který vyvolá Remote Code Execution v kontextu pracovního procesu w3wp.exe. Získáním souboru web.config nebo přečtením paměti získají útočníci ASP.NET machineKey, čímž mohou podvrhovat tokeny ViewState a udržet si v systému zadní vrátka.",
+        "mitre": [
+          "T1190 - Exploit Public-Facing Application",
+          "T1505.003 - Server Software Component: Web Shell",
+          "T1068 - Exploitation for Privilege Escalation",
+          "T1059.001 - Command and Scripting Interpreter: PowerShell"
+        ],
+        "mitigace": [
+          "Okamžitě nainstalovat mimořádné bezpečnostní aktualizace Microsoftu (KB5143578 až KB5143588 dle verze Windows OS) a restartovat systém.",
+          "Pokud se předpokládá kompromitace, provést rotaci šifrovacích klíčů ASP.NET machineKey na dotčených serverech.",
+          "Dočasně nasadit pravidla Web Application Firewall (WAF), např. Azure Front Door WAF, pro blokování požadavků s kódovanými uvozovkami a neobvyklými separátory cest.",
+          "Provést forenzní kontrolu protokolu w3wp.exe a HTTPERR na přítomnost neautorizovaného vykonávání příkazů nebo vytváření souborů webshell."
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "RCE",
+          "vysvetleni": "Vzdálené spuštění kódu (Remote Code Execution). Útočník může spouštět libovolné příkazy na vzdáleném počítači bez fyzického přístupu."
+        },
+        {
+          "pojem": "Denial of Service",
+          "vysvetleni": "Útok zaměřený na znepřístupnění služby nebo serveru jeho přetížením či vyvoláním pádu."
+        },
+        {
+          "pojem": "Forms authentication",
+          "vysvetleni": "Metoda autentizace ve webových aplikacích ASP.NET využívající HTML formulář pro zadání přihlašovacích údajů."
+        },
+        {
+          "pojem": "machineKey",
+          "vysvetleni": "Kryptografický klíč v ASP.NET používaný k šifrování a podepisování dat relací, tokenů a stavů stránek."
+        },
+        {
+          "pojem": "Privilege Escalation",
+          "vysvetleni": "Zvýšení oprávnění z běžného uživatele na správce systému (root/administrator)."
+        },
+        {
+          "pojem": "GodPotato",
+          "vysvetleni": "Nástroj využívající zranitelnosti v protokolu DCOM/RPC v systému Windows k získání systémových práv SYSTEM."
+        },
+        {
+          "pojem": "Cobalt Strike",
+          "vysvetleni": "Komerční nástroj pro simulaci útoků, který útočníci často zneužívají ke vzdálenému řízení napadených sítí."
+        },
+        {
+          "pojem": "Webshell",
+          "vysvetleni": "Skript nahrávaný na webový server, který útočníkovi umožňuje vzdáleně spouštět příkazy přes webový prohlížeč."
+        },
+        {
+          "pojem": "ViewState",
+          "vysvetleni": "Mechanismus v ASP.NET sloužící k uchovávání hodnot prvků webové stránky mezi jednotlivými požadavky klienta."
+        },
+        {
+          "pojem": "w3wp.exe",
+          "vysvetleni": "Pracovní proces webového serveru IIS, v němž běží kód webových aplikací ASP.NET."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    },
+    {
+      "poradi": 2,
+      "titulek": "Kritické zero-day zranitelnosti v produktové řadě F5 BIG-IP umožňují vzdálené spuštění kódu",
+      "kategorie": "zero-day",
+      "zavaznost_skore": 8,
+      "zavaznost_slova": "VYSOKÁ",
+      "zavaznost_zduvodneni": "+3 Zneužití in the wild (potvrzené útoky v reálném světě před vydáním opravy, zařazeno do CISA KEV), +2 Remote exploit bez autentizace (RCE na rozhraní BIG-IP APM), +2 Dopad na enterprise software ( enterprise přístupové brány F5 rozšiřující se ve většině firem z Fortune 500), +1 Umožňuje Privilege Escalation / Lateral Movement (přístup do vnitřní sítě a kompromitace proxy).",
+      "aktivne_zneuzivano": true,
+      "cve": [
+        "CVE-2026-145717",
+        "CVE-2026-144435",
+        "CVE-2026-94127"
+      ],
+      "zdroje": [
+        {
+          "nazev": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/f5-patches-big-ip-apm-ai-security-flaws-exploited-as-zero-days/"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "Společnost F5 opravila kritické zero-day zranitelnosti v bezpečnostním modulu BIG-IP APM a nástrojích AI Guardrails. Chyby umožňují neovereným útočníkům spustit vzdáleně kód na bráně nebo provádět SSRF útoky na interní sítě.",
+        "cil": "Síťová zařízení a přístupové brány F5 BIG-IP APM s konfigurací VDI a systémy F5 AI Guardrails.",
+        "dopad_laici": "Hrozí průnik hackerů do vnitřních sítí velkých společností a úřadů. Běžní uživatelé pracující z domova přes firemní VPN mohou přijít o přístupové údaje."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "Společnost F5 Networks varovala své zákazníky před aktivně zneužívanými zranitelnostmi v produktech BIG-IP APM, AI Guardrails a AI Red Team. Zranitelnost sledovaná pod označením CVE-2026-145717 postihuje instance BIG-IP APM (Access Policy Manager) s nakonfigurovaným profilem Virtual Desktop Infrastructure (VDI) a umožňuje neautentizovaným útočníkům dosáhnout Remote Code Execution.\n\nDalší chyba CVE-2026-144435 v produktové řadě F5 AI Guardrails a Red Team umožňuje útočníkům s vysokými administrátorskými právy provádět nízkosložitostní útoky typu Server-Side Request Forgery (SSRF) a získat přístup k lokálním HTTP službám ve vnitřní síti. Společnost F5 potvrdila, že obě zranitelnosti byly zneužívány v praxi ještě před vydáním záplat.\n\nMonitorovací síť Shadowserver v současnosti eviduje více než 14 600 instancí BIG-IP APM exponovaných do internetu. Americká agentura CISA v reakci na to zařadila obě zranitelnosti na seznam KEV a nařídila federálním orgánům provedení aktualizací do dvou týdnů. Zranitelnosti v produktech F5 bývají častým cílem státem sponzorovaných skupin i ransomwarových gangů pro proražení perimetru enterprise sítí.",
+        "jak_to_funguje": "Chyba CVE-2026-145717 v modulu BIG-IP APM spočívá v nedostatečné validaci vstupních síťových požadavků zpracovávaných službou VDI profilu. Neoverený útočník odešle speciálně upravený síťový balíček na přístupový port APM, což vyvolá paměťovou nestabilitu a spustí polohovaný kód s právy rootu na zařízení. Při zneužití SSRF v AI Guardrails (CVE-2026-144435) útočník zneužije rozhraní pro vyhodnocování AI modelů k přesměrování interních HTTP požadavků na chráněné mikroslužby v lokální síti.",
+        "mitre": [
+          "T1190 - Exploit Public-Facing Application",
+          "T1090 - Proxy",
+          "T1068 - Exploitation for Privilege Escalation"
+        ],
+        "mitigace": [
+          "Aplikovat nejnovější bezpečnostní aktualizace softwaru BIG-IP APM dodávané společností F5.",
+          "Pokud nelze provést aktualizaci ihned, zakázat či omezit expozici profilů VDI na vnějším perimetru internetu.",
+          "Omezit administrátorské rozhraní F5 AI Guardrails pouze na důvěryhodné správy IP adres."
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "BIG-IP APM",
+          "vysvetleni": "Access Policy Manager. Enterprise proxy řešení od společnosti F5 pro řízení přístupu uživatelů k aplikacím a síti."
+        },
+        {
+          "pojem": "VDI",
+          "vysvetleni": "Virtual Desktop Infrastructure. Technologie umožňující uživatelům vzdáleně přistupovat k virtuálním plochám na serveru."
+        },
+        {
+          "pojem": "SSRF",
+          "vysvetleni": "Server-Side Request Forgery. Typ zranitelnosti, při které útočník přiměje server odesílat neoprávněné síťové požadavky na interní cíle."
+        },
+        {
+          "pojem": "CISA KEV",
+          "vysvetleni": "Katalog známých zneužívaných zranitelností spravovaný americkou agenturou pro kybernetickou bezpečnost."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    },
+    {
+      "poradi": 3,
+      "titulek": "Zranitelnost v centrální správě Fortinet FortiManager je masivně zneužívána k převzetí kontroly nad síťovými prvky",
+      "kategorie": "zero-day",
+      "zavaznost_skore": 8,
+      "zavaznost_slova": "VYSOKÁ",
+      "zavaznost_zduvodneni": "+3 Zneužití in the wild (výslovně potvrzeno výrobcem i CISA KEV, zveřejněny IP adresy útočníků), +2 Remote exploit bez autentizace (obcházení autentizace přes HTTP/HTTPS požadavky), +2 Dopad na enterprise software (centrální správci firewallů a analytické nástroje), +1 Umožňuje Privilege Escalation nebo Lateral Movement (vykonání kódu s nejvyššími právy na bezpečnostním prvku).",
+      "aktivne_zneuzivano": true,
+      "cve": [
+        "CVE-2026-147577",
+        "CVE-2026-149137",
+        "CVE-2026-142383"
+      ],
+      "zdroje": [
+        {
+          "nazev": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/critical-fortinet-flaw-allowing.html"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "Kritická zranitelnost v řešeních Fortinet FortiManager a FortiAnalyzer umožňuje neoverenému útočníkovi obejít autentizaci a vykonávat polohovaný kód nebo příkazy přes HTTP/HTTPS požadavky. Chyba je aktivně zneužívána v praxi.",
+        "cil": "Enterprise systémy centrální správy a analýzy sítí Fortinet FortiManager a FortiAnalyzer (verze 7.6 a 8.0).",
+        "dopad_laici": "Pokud organizace používá tyto prvky ke správě svých firewallů, útočníci mohou změnit bezpečnostní pravidla a získat plný přístup k celému firemnímu IT."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "Společnost Fortinet zveřejnila informace o kritické zranitelnosti v produktech FortiManager a FortiAnalyzer, která je v současné době aktivně zneužívána útočníky v reálném prostředí. Zranitelnost je sledována pod identifikátorem CVE-2026-147577 a dosahuje skóre CVSS 9.6. Jedná se o bezpečnostní chybu typu obcházení autentizace (CWE-287) v administrativním rozhraní.\n\nPodle vyjádření společnosti Fortinet umožňuje tato zranitelnost neautentizovanému útočníkovi provádět neoprávněný kód nebo příkazy prostřednictvím speciálně upravených požadavků typu HTTP nebo HTTPS. Výrobce publikoval konkrétní IP adresy útočníků (např. 166.88.100.226, 13.193.195.208) a indikátor kompromitace v podobě vytvořeného souboru '/tmp/a_auth_keys.bak'.\n\nAgentura CISA zařadila zranitelnost na seznam KEV a stanovila federálním úřadům povinnost aplikovat záplaty do 13. prosince 2026. Současně Fortinet vydal opravy pro další kritickou chybu CVE-2026-149137 (CVSS 9.8) umožňující spuštění libovolného kódu přes úpravané pakety a zranitelnost CVE-2026-142383 v rozhraní FortiWeb.",
+        "jak_to_funguje": "Chyba spočívá v nesprávném zpracování autentizačních hlaviček a stavů relace ve webovém správním rozhraní (CWE-287). Útočník odesílá na port HTTP/HTTPS zařízení FortiManager/FortiAnalyzer řetězec požadavků, které vynechávají ověření přístupových práv, avšak aplikační logika je vyhodnotí jako platné administrátorské relace. To útočníkovi zaručí zápis do souborového systému a následné spuštění shell příkazů.",
+        "mitre": [
+          "T1190 - Exploit Public-Facing Application",
+          "T1068 - Exploitation for Privilege Escalation",
+          "T1078 - Valid Accounts"
+        ],
+        "mitigace": [
+          "Neprodleně aktualizovat FortiManager a FortiAnalyzer na verze 8.0.3 nebo 7.6.9 a vyšší.",
+          "Aplikovat pravidla 'local-in policy' pro omezení přístupu k rozhraní pouze z povolených IP adres administrátorů.",
+          "Zkontrolovat přítomnost indikátoru kompromitace příkazem 'diagnose system filesystem list tmp' (hledat soubor a_auth_keys.bak)."
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "FortiManager",
+          "vysvetleni": "Centralizovaný systém správy pro konfigurování a řízení bezpečnostních zařízení Fortinet."
+        },
+        {
+          "pojem": "FortiAnalyzer",
+          "vysvetleni": "Nástroj pro centralizovaný sběr, analýzu a vyhodnocování bezpečnostních logů z prvků Fortinet."
+        },
+        {
+          "pojem": "obcházení autentizace",
+          "vysvetleni": "Způsob útoku, který umožňuje přeskočit fázi ověření jména a hesla a získat přístup do systému."
+        },
+        {
+          "pojem": "local-in policy",
+          "vysvetleni": "Konfigurační pravidlo na firewallu definující, jaký síťový provoz smí přistupovat přímo k samotnému zařízení."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    },
+    {
+      "poradi": 4,
+      "titulek": "Čínští kybernetičtí špioni zneužili zero-day v SharePointu a nasadili neodstranitelný bootkit na Citrix NetScaler",
+      "kategorie": "apt",
+      "zavaznost_skore": 8,
+      "zavaznost_slova": "VYSOKÁ",
+      "zavaznost_zduvodneni": "+3 Zneužití in the wild (dlouhodobá špionážní kampaň čínské APT skupiny Plume Castle proti telekomunikacím a letectví), +2 Remote exploit bez autentizace (zneužití vnějšího rozhraní SharePointu), +2 Dopad na enterprise software (SharePoint Server, Citrix NetScaler Gateway, IIS), +1 Umožňuje Privilege Escalation nebo Lateral Movement (získání šifrovacích klíčů ASP.NET a post-exploitation framework COLDSTART).",
+      "aktivne_zneuzivano": true,
+      "cve": [
+        "CVE-2026-56164"
+      ],
+      "zdroje": [
+        {
+          "nazev": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/sharepoint-0-day-exploited-2-months-pre.html"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "Čínská pokročilá špionážní skupina Plume Castle zneužívala zero-day zranitelnost v Microsoft SharePoint Serveru a na síťových prvcích Citrix NetScaler nasazovala pokročilý bootkit FLASHHILL, který dokáže přežít i celkový upgrade firmwaru.",
+        "cil": "Telekomunikační, letecké a enterprise organizace v Severní Americe a Evropě využívající SharePoint a Citrix NetScaler.",
+        "dopad_laici": "Dlouhodobá kybernetická špionáž zaměřená na krádeže duševního vlastnictví a citlivých dat firem. Standardní restarty ani aktualizace napadených síťových prvků útočníky neodstranily."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "Bezpečnostní výzkumníci ze společností Google Threat Intelligence Group (GTIG) a Mandiant odhalili pokročilou kampaň čínské špionážní skupiny Plume Castle (sledované Microsoftem jako Storm-2562). Útočníci zneužívali zranitelnost CVE-2026-56164 v Microsoft SharePoint Serveru jako zero-day celé dva měsíce předtím, než pro ni Microsoft vydal bezpečnostní záplatu.\n\nKampaň byla zaměřena na dlouhodobou perzistenci v sítích vybraných cílových organizací z oblasti letectví a telekomunikací. Po proražení perimetru přes zranitelné servery SharePoint a brány Citrix NetScaler útočníci nasadili komplexní systém škodlivého softwaru. Jeho klíčovou součástí je bootkit nazvaný FLASHHILL napisovaný v C, který modifikuje zaváděcí sekvenci jádra FreeBSD na zařízeních NetScaler.\n\nFLASHHILL zachytává start systému v paměti RAM a vkládá do něj root shelly a trojanizovaný nástroj SMOKEHILL. SMOKEHILL monitoruje procesy aktualizace firmwaru zařízení Citrix a automaticky zálohuje a obnovuje bootkit FLASHHILL i během upgradu systému. Současně v prostředí Windows útočníci využívali skripty PEATWIRE a FLOATWIRE k odchytávání šifrovacích klíčů v IIS paměti a spouštěli fileless framework COLDSTART.",
+        "jak_to_funguje": "Útočníci zneužili chybu deserializace paměti v SharePointu (CVE-2026-56164) k přímému spuštění kódu v živé paměti IIS serveru bez zápisu na disk. Na zařízení NetScaler (běžícím na OS FreeBSD) modifikovali bootloader v paměti. Bootkit FLASHHILL při každém startu přepisuje runtime paměť jádra a spouští modul WINDHILL v Apache rozhraní, který potlačuje protokoly přístupů (logy) a funguje jako síťový proxy.",
+        "mitre": [
+          "T1542.003 - Pre-OS Boot: Bootkit",
+          "T1190 - Exploit Public-Facing Application",
+          "T1027.004 - Obfuscated Files or Information: Compile After Delivery",
+          "T1556 - Modify Authentication Process"
+        ],
+        "mitigace": [
+          "Spustit aktualizovaný bezpečnostní skener Indicators of Compromise (IoC) vydaný společností Citrix pro detekci bootkitu FLASHHILL.",
+          "Nainstalovat oficiální bezpečnostní záplaty Microsoftu pro SharePoint Server (opravující CVE-2026-56164).",
+          "Provést kontrolu paměti IIS na přítomnost post-exploitation nástrojů jako COLDSTART."
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "bootkit",
+          "vysvetleni": "Druh škodlivého kódu, který se infikuje přímo do zaváděcích sektorů operačního systému a spouští se ještě před samotným jádrem OS."
+        },
+        {
+          "pojem": "FreeBSD",
+          "vysvetleni": "Volně dostupný unixový operační systém, na jehož základu běží například síťová zařízení Citrix NetScaler."
+        },
+        {
+          "pojem": "fileless",
+          "vysvetleni": "Škodlivý kód, který operuje pouze v paměti RAM a nezanechává běžné soubory na pevném disku."
+        },
+        {
+          "pojem": "SharePoint",
+          "vysvetleni": "Enterprise platforma společnosti Microsoft pro sdílení dokumentů a spolupracující webové portály."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    },
+    {
+      "poradi": 5,
+      "titulek": "Útočníci zneužívají kritickou chybu ve vývojářském nástroji Vite k instalaci špionážního implantátu Havoc",
+      "kategorie": "zero-day",
+      "zavaznost_skore": 8,
+      "zavaznost_slova": "VYSOKÁ",
+      "zavaznost_zduvodneni": "+3 Zneužití in the wild (potvrzené útoky zachycené Unit 42 a zařazení na seznam CISA KEV), +2 Remote exploit bez autentizace (odeslání speciálního HTTP požadavku na dev server), +2 Dopad na enterprise / vývojové prostředí, +1 Umožňuje Lateral Movement / C2 (nasazení Havoc Demon implantátu a injectování do procesů).",
+      "aktivne_zneuzivano": true,
+      "cve": [
+        "CVE-2026-140097"
+      ],
+      "zdroje": [
+        {
+          "nazev": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/hackers-exploit-critical-vite-flaw-to.html"
+        },
+        {
+          "nazev": "CISA Advisories",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/12/11/cisa-adds-one-known-exploited-vulnerability-catalog"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "Útočníci aktivně zneužívají zranitelnost v populárním webovém vývojářském serveru Vite (CVE-2026-140097). Útok využívá steganografii v tabulce dat baterií k doručení škodlivého kódu a post-exploitation nástroje Havoc Demon.",
+        "cil": "Vývojářské stanice a servery běží na vývojovém prostředí Vite bez aplikovaných záplat.",
+        "dopad_laici": "Ohroženi jsou vývojáři softwaru. Pokud útočníci ovládnou jejich počítače, mohou vložit škodlivý kód přímo do vytvářených aplikací a webů pro veřejnost."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "Bezpečnostní analytici z týmu Palo Alto Networks Unit 42 zaznamenali aktivní zneužívání kritické zranitelnosti v populárním nástroji Vite pro sestavování frontendových aplikací. Zranitelnost CVE-2026-140097 s hodnocením CVSS 9.1 spočívá v chybějícím ošetření výstupních řetězců (improper escaping) ve vývojovém HTTP serveru a umožňuje vzdálené spuštění kódu (RCE).\n\nÚtočníci napadají volně přístupné Vite dev servery a odesílají HTTP požadavky vyvolávající injektáž virtuálního modulu. Po proniknutí do systému stáhnou binární soubor 'cellbudget.exe', což je loader napsaný v jazyce Rust. Tento loader využívá steganografii a dekóduje šifrovaný shellcode skrytý v tabulkovém souboru s fiktivními daty o chemii baterií.\n\nDekódovaný shellcode následně v paměti spustí implantát Havoc Demon ze známého Command and Control (C2) frameworku Havoc. Tento implantát naváže šifrovanou komunikaci se servery útočníka maskovanou za provoz Kubernetes API a pomocí techniky process hollowing vstříkne škodlivou DLL knihovnu do legitimního systémového procesu 'dllhost.exe'.",
+        "jak_to_funguje": "Vite dev server nedostatečně validuje cesty virtuálních modulů v požadovaných URL. Útočník odesláním manipulovaného HTTP GET požadavku dosáhne nahrání a vykonání kódového fragmentu v Node.js prostředí serveru. Doručený loader v Rustu načte z tabulky TSV zdánlivě neškodná numérická data, převede je z bajtového pole na shellcode a spustí jej přes Windows API volání v paměti RAM.",
+        "mitre": [
+          "T1190 - Exploit Public-Facing Application",
+          "T1027.003 - Steganography",
+          "T1055.012 - Process Injection: Process Hollowing",
+          "T1071.001 - Application Layer Protocol: Web Protocols"
+        ],
+        "mitigace": [
+          "Neprodleně aktualizovat balíček Vite v projektu na nejnovější dostupnou opravnou verzi.",
+          "Zamezit expozici vývojových dev serverů do veřejného internetu (vázat na 127.0.0.1 místo 0.0.0.0).",
+          "Monitorovat podezřelou odchozí síťovou komunikaci směrovanou na neznámá rozhraní API (nástroji EDR)."
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "Vite",
+          "vysvetleni": "Moderní a velmi populární nástroj pro vývoj a sestavování frontendových webových aplikací v JavaScriptu."
+        },
+        {
+          "pojem": "Havoc Demon",
+          "vysvetleni": "Škodlivý implantát post-exploitation frameworku Havoc sloužící k udržení přístupu a vykonávání příkazů v napadeném počítači."
+        },
+        {
+          "pojem": "steganografie",
+          "vysvetleni": "Technika ukrývání tajných dat nebo škodlivého kódu uvnitř jiných neškodných souborů (např. v obrázcích nebo tabulkách)."
+        },
+        {
+          "pojem": "process hollowing",
+          "vysvetleni": "Technika injektáže kódu, při které útočník vyprázdní paměť legitimního spuštěného procesu a nahradí ji svým škodlivým kódem."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    },
+    {
+      "poradi": 6,
+      "titulek": "Bezpečnostní chyba v operačním systému PAN-OS požárových zdí Palo Alto způsobuje selhání a restarty zařízení",
+      "kategorie": "zero-day",
+      "zavaznost_skore": 7,
+      "zavaznost_slova": "VYSOKÁ",
+      "zavaznost_zduvodneni": "+3 Zneužití in the wild (potvrzené pokusy o exploitaci neopravených zařízení v reálném provozu), +2 Remote exploit bez autentizace (chybná validace SAML podpisu bez nutnosti přihlášení), +2 Dopad na enterprise software / kritickou infrastrukturu ( enterprise firewally PA-Series, VM-Series a Panorama).",
+      "aktivne_zneuzivano": true,
+      "cve": [
+        "CVE-2026-0342"
+      ],
+      "zdroje": [
+        {
+          "nazev": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/new-palo-alto-networks-pan-os-flaw-actively-targeted-in-attacks/"
+        },
+        {
+          "nazev": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/palo-alto-networks-warns-of-exploited.html"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "Palo Alto Networks varuje před zranitelností v operačním systému PAN-OS požárových zdí. Chyba v ověřování SAML podpisů umožňuje útočníkům vyvolat pád a restart zařízení do údržbového režimu nebo zasílat neoprávněné požadavky.",
+        "cil": "Hardwarové firewally PA-Series, virtuální firewally VM-Series a prvek Panorama využívající autentizační profil SAML.",
+        "dopad_laici": "Útok může vyřadit firemní internetové připojení a způsobit nedostupnost služeb. V krajním případě může útočník odeslat požadavky do vnitřní sítě."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "Společnost Palo Alto Networks upozornila na vysokou závažnost bezpečnostní zranitelnosti v systému PAN-OS pro firewallová zařízení, která je aktivně terčem útoků. Zranitelnost sledovaná jako CVE-2026-0342 (CVSS 8.3) pramení z nesprávného ověřování kryptografického podpisu ve funkci autentizace protokolu SAML.\n\nÚtočník může tuto chybu zneužít zasláním speciálně upravené SAML odpovědi na zranitelné zařízení bez vyžadování jakýchkoliv přístupových práv nebo interakce uživatele. Opakované pokusy o vyvolání této chyby způsobí restart firewallu a jeho přepnutí do režimu údržby (maintenance mode), čímž dojde k úplnému přerušení síťového provozu.\n\nZasaženy jsou hardwarové firewally PA-Series, virtuální systémy VM-Series a správní konzole Panorama běží na zranitelných verzích PAN-OS 10.2, 11.1, 11.2, 12.1 a 12.2, pokud mají aktivní SAML profil na bráně GlobalProtect, rozhraní správce nebo User-ID portálu. Agentura CISA přidala chybu na seznam KEV s termínem opravy do 24. prosince 2026.",
+        "jak_to_funguje": "Při zpracování příchozí odpovědi protokolu SAML Assertion modul PAN-OS nezkontroluje správně kryptografický podpis XML struktury. Útočník může injektovat manipulovaná tvrzení (assertions). Pokud modul selže při zpracování poškozené struktury, dojde ke zřícení obslužného procesu a následnému tvrdému rebootu zařízení do diagnostického stavu.",
+        "mitre": [
+          "T1190 - Exploit Public-Facing Application",
+          "T1499 - Endpoint Denial of Service"
+        ],
+        "mitigace": [
+          "Nainstalovat opravné verze PAN-OS 12.2.4-h5, 12.1.11-h1, 11.2.16-h4 nebo příslušné opravné balíčky.",
+          "Dočasně nahradit autentizaci SAML jinou metodou (např. RADIUS, LDAP).",
+          "Omezit přístup ke správnímu rozhraní a portálu Captive Portal pouze na důvěryhodné interní IP adresy."
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "PAN-OS",
+          "vysvetleni": "Klíčový operační systém pohánějící firewally a bezpečnostní zařízení značky Palo Alto Networks."
+        },
+        {
+          "pojem": "SAML",
+          "vysvetleni": "Security Assertion Markup Language. Otevřený standard pro výměnu autentizačních a autorizačních dat mezi stranami."
+        },
+        {
+          "pojem": "GlobalProtect",
+          "vysvetleni": "VPN a bezpečnostní řešení od Palo Alto Networks pro bezpečné připojení vzdálených uživatelů."
+        },
+        {
+          "pojem": "Panorama",
+          "vysvetleni": "Systém pro centralizovanou správu více firewallů Palo Alto Networks z jednoho místa."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    },
+    {
+      "poradi": 7,
+      "titulek": "Nový škodlivý kód TurnTag cíleně manipuluje řídicí jednotky ve více než stovce vodárenských zařízení",
+      "kategorie": "malware",
+      "zavaznost_skore": 7,
+      "zavaznost_slova": "VYSOKÁ",
+      "zavaznost_zduvodneni": "+3 Zneužití in the wild (masivní probíhající kampaň zasahující reálné provozní technologie), +2 Remote exploit bez autentizace (přímá manipulace s proměnnými v paměti PLC přes síťové protokoly bez nutnosti přihlášení), +2 Dopad na kritickou infrastrukturu (sektor vodárenství, plynárenství a energetiky).",
+      "aktivne_zneuzivano": true,
+      "cve": [],
+      "zdroje": [
+        {
+          "nazev": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/new-turntag-ics-malware-changed-settings-in-attacks-on-water-utilities/"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "Nový malware TurnTag zneužívá průmyslové řídicí jednotky (PLC) Rockwell Automation v provozní síti. Škodlivý kód přepisuje hodnoty paměťových proměnných, což vedlo k odstávkám vodáren a vydání varování o nezávadnosti vody.",
+        "cil": "Průmyslové řídicí jednotky Rockwell Automation CompactLogix, ControlLogix a MicroLogix v sektoru vodárenství a energetiky.",
+        "dopad_laici": "Útok způsobil reálné výpadky tlaku v čističkách a úpravnách vod v USA. Obyvatelé některých oblastí museli kvůli bezpečnosti vodu před pitím převařovat."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "Bezpečnostní společnost Dragos odhalila nový škodlivý kód určený pro průmyslové řídicí systémy (ICS) nazvaný TurnTag. Malware byl zneužit v masivní kampani neznámé útočné skupiny označené jako STRUVITE, která cílila na americký vodárenský sektor. TurnTag je skript napsaný v Pythonu, který bez potřeby autentizace či zneužití konkrétní zranitelnosti přímo manipuluje s paměťovými proměnnými v regulátorech Rockwell Automation.\n\nKampaň proběhla ve dvou vlnách a zasáhla přes 2 000 průmyslových logických kontrolerů (PLC) ve 24 zemích, přičemž hlavní nápor směřoval na více než 100 vodárenských zařízení v USA. Jedná se o první zdokumentovaný simultánní útok takového rozsahu na vodohospodářskou infrastrukturu.\n\nÚtočníci pomocí TurnTag měnili provozní parametry zařízení, například spouštěli čerpadla a ventily, vypínali poplašné systémy, posouvali bezpečnostní limity a generovali falešné poplachy. V 97 % případů se útočníkům podařilo hodnoty paměťových tagů úspěšně přepsat. Jedna vodárna musela zcela přejít do ručního řízení a v dalších oblastech úřady doporučily převařování vody.",
+        "jak_to_funguje": "Malware TurnTag využívá volně dostupnou knihovnu Pylogic pro komunikaci přes průmyslové protokoly EtherNet/IP a CIP (Common Industrial Protocol). Naváže neautentizované spojení s PLC jednotkou Rockwell na portu 44818. Následně vyčte seznam zavedených proměnných (tagů) z paměti kontroleru, uloží si jejich stav a okamžitě je přepíše hardkódovaným seznamem destruktivních hodnot.",
+        "mitre": [
+          "T0855 - Unauthorized Command Message",
+          "T0836 - Modify Parameter",
+          "T0806 - Loss of Safety"
+        ],
+        "mitigace": [
+          "Okamžitě odebrat všechny průmyslové PLC jednotky a řídicí systémy z přímého přístupu z veřejného internetu.",
+          "Nasadit průmyslové firewally a oddělit síť OT od korporátní sítě IT.",
+          "Zapnout na řídicích jednotkách fyzické přepínače režimu (Mode Switch) do polohy RUN místo REMOTE."
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "ICS",
+          "vysvetleni": "Industrial Control Systems. Souhrnný název pro systémy řízení průmyslových procesů v továrnách či infrastruktuře."
+        },
+        {
+          "pojem": "PLC",
+          "vysvetleni": "Programmable Logic Controller. Odolný počítač používaný pro automatizaci průmyslových procesů (např. řízení čerpadel)."
+        },
+        {
+          "pojem": "EtherNet/IP",
+          "vysvetleni": "Průmyslový ethernetový protokol používaný k přenosu dat mezi řídicími jednotkami a senzory."
+        },
+        {
+          "pojem": "CIP",
+          "vysvetleni": "Common Industrial Protocol. Komunikační protokol používaný v průmyslové automatizaci pro přístup k objektům a proměnným."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    },
+    {
+      "poradi": 8,
+      "titulek": "Neopravené zranitelnosti v populární Python knihovně orjson ohrožují miliony webových aplikací",
+      "kategorie": "zero-day",
+      "zavaznost_skore": 7,
+      "zavaznost_slova": "VYSOKÁ",
+      "zavaznost_zduvodneni": "+2 Remote exploit bez autentizace (předání zákeřného JSON vstupu zpracovávanému aplikací), +2 Dopad na enterprise software (rozšířená knihovna s 238 miliony stažení měsíčně a tisíci závislostí), +1 Veřejný PoC exploit (dostupné funkční ukázky útoku od bezpečnostních výzkumníků), +1 Umožňuje Privilege Escalation (přepsání klíčů v paměti a podvržení admin tokenu), +1 Chybí patch (neopravený zero-day, maintainer nereaguje).",
+      "aktivne_zneuzivano": false,
+      "cve": [
+        "CVE-2026-111182",
+        "CVE-2026-111186",
+        "CVE-2026-111189",
+        "CVE-2026-120505",
+        "CVE-2026-120506"
+      ],
+      "zdroje": [
+        {
+          "nazev": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/unpatched-critical-orjson-python-library-flaws-allow-code-execution/"
+        },
+        {
+          "nazev": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/python-library-with-238-million-monthly.html"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "V populární Python knihovně orjson, která slouží k rychlému zpracování formátu JSON a zaznamenává přes 238 milionů stažení měsíčně, byly objeveny kritické chyby. Vývojář knihovny nekomunikuje a opravné verze neexistují.",
+        "cil": "Webové aplikace, rozhraní API a datové systémy napsané v Pythonu využívající knihovnu orjson.",
+        "dopad_laici": "Bezpečnostní riziko pro tisíce služeb a webů. Útočníci mohou podvrhnout přihlašovací údaje a získat správcovská práva v cizích účtech bez znalosti hesla."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "Bezpečnostní výzkumníci ze společností Trail of Bits a OpenAI zveřejnili informace o pěti neopravených zranitelnostech v knihovně orjson. orjson je vysoce výkonná knihovna v Pythonu pro serializaci a deserializaci dat ve formátu JSON, která dosahuje více než 238 milionů stažení měsíčně a přímo na ní závisí zhruba 3 000 dalších softwarových balíčků.\n\nKlíčová zranitelnost CVE-2026-111182 spočívá v nesprávné validaci kolizí hašovací funkce při deserializaci JSONu. Útočník může do datového toku injektovat speciální klíče a přepsat paměťovou vyhledávací mezipaměť (cache). Výzkumníci demonstrovali útok na přihlašovací token JWT, kde token běžného uživatele byl po zpracování knihovnou vyhodnocen jako token administrátora bez jakékoliv úpravy kryptografického podpisu.\n\nDalší zranitelnosti (CVE-2026-111186, CVE-2026-120505 a CVE-2026-120506) představují chyby typu Heap Buffer Overflow při serializaci polí a matic NumPy, což umožňuje únik dat z paměti i spuštění libovolného kódu (RCE). Přestože výzkumníci i koordinační centrum CERT/CC opakovaně kontaktovali správce projektu od srpna 2026, ten na upozornění nereagoval a nově vydané verze opravy neobsahují.",
+        "jak_to_funguje": "Při volání funkce orjson.loads() si knihovna ukládá dříve viděné řetězcové klíče do interní vyrovnávací paměti pro zrychlení opakového čtení. Hašovací funkce používaná pro klíče trpí slabou odolností vůči kolizím. Pokud útočník pošle požadavek obsahující klíč s kolizním hašem, přepíše se ukazatel v paměti cache. Následný požadavek jiného uživatele pak načte hodnotu podvrženého klíče.",
+        "mitre": [
+          "T1190 - Exploit Public-Facing Application",
+          "T1550 - Use Alternate Authentication Material"
+        ],
+        "mitigace": [
+          "Doporučuje se vývojářům neprodleně nahradit knihovnu orjson standardním vestavěným modulem 'json' nebo knihovnou 'pydantic_core'.",
+          "V případě nutnosti zachování kompatibility API přejít na 'meteorjson' – dočasný fork udržovaný společností Trail of Bits obsahující bezpečnostní opravy."
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "JSON",
+          "vysvetleni": "Textový formát pro výměnu dat používaný webovými aplikacemi a servery."
+        },
+        {
+          "pojem": "deserializace",
+          "vysvetleni": "Proces převodu textového datového formátu (např. JSON) na paměťové objekty v programovacím jazyce."
+        },
+        {
+          "pojem": "JWT",
+          "vysvetleni": "JSON Web Token. Kompaktní a nezávislý způsob pro bezpečný přenos informací mezi stranami jako JSON objekt."
+        },
+        {
+          "pojem": "Heap Buffer Overflow",
+          "vysvetleni": "Zranitelnost, při které program zapíše více dat do paměťové haldy (heap), než pro kolik bylo vyhrazeno místo."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    },
+    {
+      "poradi": 9,
+      "titulek": "Masivní kybernetický útok vynutil odstavení IT systémů Ministerstva vnitra ČR včetně Portálu občana",
+      "kategorie": "apt",
+      "zavaznost_skore": 5,
+      "zavaznost_slova": "STŘEDNÍ",
+      "zavaznost_zduvodneni": "+3 Zneužití in the wild (probíhající rozsáhlý útok na vládní infrastrukturu), +2 Dopad na kritickou infrastrukturu / e-government (odstavení klíčových státních služeb jako eDoklady a registr obyvatel).",
+      "aktivne_zneuzivano": true,
+      "cve": [],
+      "zdroje": [
+        {
+          "nazev": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/czech-government-shuts-down-it-systems-to-contain-cyberattack/"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "Ministerstvo vnitra ČR muselo preventivně odpojit své IT systémy od internetu kvůli silnému kybernetickému útoku. Dočasně nefungují eDoklady, Portál občana ani agendy vydávání dokladů.",
+        "cil": "Systémy e-governmentu a centrální IT infrastruktura Ministerstva vnitra České republiky.",
+        "dopad_laici": "Občané si nemohou vyřídit občanské průkazy, pasy ani řidičské průkazy a nefunguje mobilní aplikace eDoklady pro prokazování totožnosti."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "Ministerstvo vnitra České republiky preventivně odstavilo své IT systémy z provozu po zachycení kybernetického útoku, který oficiální místa popsala jako 'velmi vážný a silný'. V důsledku tohoto kroku jsou dočasně nedostupné klíčové státní digitální služby včetně Portálu občana, Portálu veřejné správy (PVS) a mobilní aplikace eDoklady.\n\nMinisterstvo vnitra potvrdilo, že veškeré agendy spojené s registrací obyvatel, vydáváním občanských průkazů, cestovních dokladů a řidičských průkazů jsou pozastaveny. Ministr vnitra Lubomír Metnar na tiskové konferenci uvedl, že intenzita incidentu si vyžádala odpojení celé sítě ministerstva od veřejného internetu. Podle zástupců rezortu nebyly základní registry přímo kompromitovány a rychlé odpojení zabránilo úniku dat.\n\nVe stejné době oznámilo Řecko rozsáhlou vlnu útoků na své vládní systémy, kde během 15 minut zaznamenali přes 20 000 pokusů o průnik vedených pravděpodobně za pomoci nástrojů umělé inteligence (AI).",
+        "jak_to_funguje": "Útok se vyznačoval neobvykle vysokým objemem požadavků a operací směřovaných na vnější perimetr ministerstva. Vzhledem k probíhající forenzní analýze nebyly přesné technické vektory (např. zda šlo o masivní DDoS útok či pokus o exfiltraci dat) dosud veřejně specifikovány.",
+        "mitre": [
+          "T1498 - Network Denial of Service",
+          "T1190 - Exploit Public-Facing Application"
+        ],
+        "mitigace": [
+          "Provést kompletní izolaci zasažených segmentů sítě od veřejného internetu.",
+          "Provést hloubkovou forenzní analýzu systémových protokolu (logů) a ověřit integritu databáze základních registrů.",
+          "Postupně obnovovat provoz služeb po ověření záplat a posílení filtroidní infrastruktury."
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "eDoklady",
+          "vysvetleni": "Oficiální mobilní aplikace České republiky pro digitální prokazování totožnosti občanů."
+        },
+        {
+          "pojem": "Portál občana",
+          "vysvetleni": "Webové rozhraní státní správy umožňující občanům ČR přístup k digitálním službám a registrům."
+        },
+        {
+          "pojem": "e-government",
+          "vysvetleni": "Využívání informačních technologií ve veřejné správě pro usnadnění komunikace mezi úřady a občany."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    }
+  ]
+}
