@@ -1,0 +1,409 @@
+{
+  "zpravy": [
+    {
+      "poradi": 1,
+      "titulek": "Aktivně zneužívané zero-day zranitelnosti v F5 BIG-IP APM a F5 AI Security",
+      "kategorie": "zero-day",
+      "zavaznost_skore": 8,
+      "zavaznost_slova": "VYSOKÁ",
+      "zavaznost_zduvodneni": "+3 Zneužití in the wild (F5 i CISA KEV potvrzují active exploitation před vydáním oprav), +2 Remote exploit bez autentizace (CVE-2026-145717 umožňuje unauthenticated RCE), +2 Dopad na enterprise software (zasaženo řešení F5 využitelné u 80 % firem z Fortune Global 500), +1 Umožňuje Privilege Escalation nebo Lateral Movement (umožňuje proniknout do interních sítí a mapovat servery).",
+      "aktivne_zneuzivano": true,
+      "cve": [
+        "CVE-2026-145717",
+        "CVE-2026-144435",
+        "CVE-2026-94127"
+      ],
+      "zdroje": [
+        {
+          "nazev": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/f5-patches-big-ip-apm-ai-security-flaws-exploited-as-zero-days/"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "Společnost F5 oznámila opravu zero-day zranitelností v přístupovém řešení BIG-IP APM a produktech F5 AI Guardrails a AI Red Team. Chyby byly v reálném světě zneužívány k neautorizovanému vzdálenému spuštění kódu.",
+        "cil": "Enterprise zákazníci F5 provozující BIG-IP APM s konfigurací VDI a bezpečnostní AI nástroje F5.",
+        "dopad_laici": "Útočníci mohou přes zasaženou bezpečnostní bránu proniknout do vnitřních počítačových sítí velkých firem a ovládnout je. Běžní uživatelé nemusí nic dělat, ale IT správci firem musí okamžitě aktualizovat své systémy F5."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "Společnost F5 Networks varovala zákazníky, aby urychleně oprava zranitelnosti v produktech BIG-IP APM, AI Guardrails a AI Red Team, které byly zneužívány v zero-day útocích.\n\nChyba sledovaná pod označením CVE-2026-145717 se týká instancí BIG-IP APM s nakonfigurovaným profilem VDI (Virtual Desktop Infrastructure) a umožňuje neautentizovaným útočníkům získat remote code execution. BIG-IP APM (Access Policy Manager) je proxy řešení pro řízení přístupu, které pomáhá zabezpečit přístup k sítím, aplikacím, cloudovým prostředím a API rozhraním organizací.\n\nÚtočníci s vysokou úrovní správcovských práv mohou zneužít zranitelnost v F5 AI Guardrails a Red Team (CVE-2026-144435) k získání přístupu k HTTP službám v místní síti prostřednictvím SSRF útoku s nízkou složitostí. AI Guardrails a AI Red Team jsou enterprise produkty F5 pro bezpečnost AI, které pomáhají blokovat runtime útoky, zabraňovat únikům dat a testovat systémy AI proti reálným exploitům.\n\nF5 potvrdila, že obě zranitelnosti byly před vydáním oprav zneužívány in the wild, a doporučila instalaci nejnovějších verzí software. Bezpečnostní služba Shadowserver aktuálně eviduje přes 14 600 veřejně dostupných instancí BIG-IP APM. Americká agentura CISA navíc zařadila chyby CVE-2026-145717 a CVE-2026-144435 do svého katalogu KEV a nařídila federálním úřadům jejich opravu do dvou týdnů.",
+        "jak_to_funguje": "Zranitelnost CVE-2026-145717 vzniká v modulu VDI rozhraní BIG-IP APM, kde chybí správná validace vstupních dat při zpracování uživatelských požadavků. To neautentizovanému útočníkovi umožňuje odeslat speciálně upravený síťový balíček a dosáhnout spuštění kódu v kontextu systému. Zranitelnost CVE-2026-144435 využívá SSRF v AI bezpečnostních modulech, což útočníkovi s vyššími právy umožňuje donutit aplikaci k odesílání požadavků na interní HTTP služby, které nejsou běžně z internetu dostupné.",
+        "mitre": [
+          "T1190",
+          "T1068",
+          "T1210"
+        ],
+        "mitigace": [
+          "Aplikovat oficiální bezpečnostní opravy od F5 pro BIG-IP APM a AI Guardrails.",
+          "Omezit přístup ke správním rozhraním a VDI profilům pouze z důvěryhodných IP adres.",
+          "Provést kontrolu protokolu síťového provozu a indikátorů kompromitace na zařízeních F5."
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "RCE",
+          "vysvetleni": "Remote Code Execution (vzdálené spuštění kódu), kritická zranitelnost umožňující útočníkovi spustit libovolné příkazy na vzdáleném počítači nebo serveru."
+        },
+        {
+          "pojem": "SSRF",
+          "vysvetleni": "Server-Side Request Forgery, typ zranitelnosti, při kterém útočník přinutí server odesílat neoprávněné síťové požadavky do vnitřní sítě."
+        },
+        {
+          "pojem": "VDI",
+          "vysvetleni": "Virtual Desktop Infrastructure, technologie umožňující uživatelům vzdálený přístup k virtuálním plochám spuštěným v centrálním datovém centru."
+        },
+        {
+          "pojem": "CISA KEV",
+          "vysvetleni": "Katalog známých zneužívaných zranitelností vedený americkou agenturou CISA, který vyžaduje přednostní opravu."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    },
+    {
+      "poradi": 2,
+      "titulek": "Masivní zneužívání zranitelností NemesIIS a IIS2Bleed v Microsoft IIS a ASP.NET pomoci AI",
+      "kategorie": "zero-day",
+      "zavaznost_skore": 8,
+      "zavaznost_slova": "VYSOKÁ",
+      "zavaznost_zduvodneni": "+3 Zneužití in the wild (více než 3 200 serverů napadeno, CISA i Sophos potvrzují masivní aktivní útoky), +2 Remote exploit bez autentizace (NemesIIS umožňuje RCE odesláním jediného HTTP požadavku), +2 Dopad na enterprise software (zasaženy servery IIS, Exchange a SharePoint), +1 Umožňuje Privilege Escalation nebo Lateral Movement (kradení machineKey a zneužití nástrojů GodPotato a PrintSpoofer).",
+      "aktivne_zneuzivano": true,
+      "cve": [
+        "CVE-2026-142748",
+        "CVE-2026-145705",
+        "CVE-2026-105519"
+      ],
+      "zdroje": [
+        {
+          "nazev": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/nemesiis-hackers-use-artex-ai-to-hunt.html"
+        },
+        {
+          "nazev": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/hackers-begin-probing-microsoft.html"
+        },
+        {
+          "nazev": "SANS ISC",
+          "url": "https://isc.sans.edu/diary/rss/33616"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "Útočníci masivně zneužívají kritickou RCE zranitelnost NemesIIS (CVE-2026-142748) a skenují zranitelnost IIS2Bleed (CVE-2026-145705) na webových serverech Microsoft IIS s ASP.NET. K automatickému vyhledávání šifrovacích klíčů machineKey využívají útočný agentní AI framework ARTEX.",
+        "cil": "Organizace provozující webové servery Microsoft IIS s aplikacemi v ASP.NET na .NET Frameworku (včetně Exchange Serveru a SharePointu).",
+        "dopad_laici": "Útočníci mohou snadno ovládnout firemní webové servery a získat prístup k interním e-mailům či databázím. Správci IT musejí okamžitě nainstalovat prosincové aktualizace a změnit šifrovací klíče serverů."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "Útočníci využívající autonomní AI framework ARTEX hledají machineKey, databázové údaje a další secret soubory na serverech, které kompromitovali skrze zranitelnost NemesIIS v klasickém ASP.NET. Microsoft potvrdil sledování agentního ofenzivního frameworku ARTEX při útocích na zranitelnost CVE-2026-142748.\n\nZranitelnost CVE-2026-142748 (NemesIIS) umožňuje komukoliv s přístupem k IIS serveru běžíci na ASP.NET s .NET Frameworkem spustit libovolný kód s právy webové aplikace prostřednictvím jediného HTTP požadavku. Týká se to Exchange Serveru i SharePoint Serveru. Bezpečnostní společnost Huntress zaznamenala přes 3 200 zasažených serverů u téměř 3 000 organizací během prvních dvou dnů útoků.\n\nZroveň výzkumníci ze společnosti Previdian zaznamenali pokusy o zneužití zranitelnosti IIS2Bleed (CVE-2026-145705) v ovladači HTTP.sys. Jedná se o zranitelnost typu out-of-bounds read, která neautentizovanému útočníkovi umožňuje přečíst paměť serveru a získat soubor web.config obsahující explicitní machineKey. Pokud útočník získá tyto klíče, zachovává si možnost generovat ViewState a spouštět příkazy i po nainstalování patchů.\n\nSANS Internet Storm Center rovněž zaznamenal specifickou kampaň využívající k doručování příkazů pro NemesIIS vlastní HTTP hlavičku X-Cmd, která zjednodušuje opakované spouštění systémových příkazů na oběti.",
+        "jak_to_funguje": "NemesIIS využívá chybu v deserializaci a kompilaci požadavků v IIS worker procesu w3wp.exe. Útočník odesílá upravenou URL, která přinutí ASP.NET zkompilovat kód předaný v HTTP hlavičce X-Cmd (např. spouštějící WScript.Shell). IIS2Bleed (CVE-2026-145705) vzniká v jaderném ovladači HTTP.sys při zpracování HTTP/2 a HTTP/3 požadavků, kde chybějícíkontrola mezí vyrovnávací paměti umožňuje vyčíst citlivá data z paměti procesu včetně souboru web.config a klíčů machineKey.",
+        "mitre": [
+          "T1190",
+          "T1059.001",
+          "T1552.001",
+          "T1068"
+        ],
+        "mitigace": [
+          "Okamžitě nainstalovat prosincové aktualizace pro .NET Framework a ovladač Windows HTTP.sys.",
+          "Zregenerovat a nahradit všechny machineKey na všech potenciálně kompromitovaných ASP.NET serverech.",
+          "Nasadit pravidla WAF pro blokování podezřelých požadavků obsahujících hlavičku X-Cmd a neobvyklé volání w3wp.exe."
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "IIS",
+          "vysvetleni": "Internet Information Services, webový server vyvíjený společností Microsoft pro operační systémy Windows."
+        },
+        {
+          "pojem": "ASP.NET",
+          "vysvetleni": "Běhové prostředí a webový framework od Microsoftu sloužící k tvorbě dynamických webových aplikací a služeb."
+        },
+        {
+          "pojem": "machineKey",
+          "vysvetleni": "Kryptografický klíč uložený v konfiguraci ASP.NET sloužící k šifrování a ověřování integritních dat relací a ViewState."
+        },
+        {
+          "pojem": "ViewState",
+          "vysvetleni": "Mechanismus v ASP.NET sloužící k ukládání stavu stránek a prvků formuláře mezi jednotlivými HTTP požadavky na straně klienta."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    },
+    {
+      "poradi": 3,
+      "titulek": "Čínská APT skupina Plume Castle zneužila zero-day v SharePointu a instalovala bootkit na NetScaler",
+      "kategorie": "apt",
+      "zavaznost_skore": 8,
+      "zavaznost_slova": "VYSOKÁ",
+      "zavaznost_zduvodneni": "+3 Zneužití in the wild (skupina Plume Castle aktivně zneužívala zero-day dva měsíce před vydáním patchů), +2 Remote exploit bez autentizace (spuštění kódu v paměti SharePointu bez zápisu na disk), +2 Dopad na enterprise software / kritickou infrastrukturu (napaden telekomunikační a letecký sektor v NA a Evropě), +1 Umožňuje Privilege Escalation nebo Lateral Movement (in-memory lateral movement a kradení ASP.NET klíčů).",
+      "aktivne_zneuzivano": true,
+      "cve": [
+        "CVE-2026-56164"
+      ],
+      "zdroje": [
+        {
+          "nazev": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/sharepoint-0-day-exploited-2-months-pre.html"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "Čínská kybernetická špionážní skupina Plume Castle zneužívala zero-day zranitelnost v SharePoint Serveru (CVE-2026-56164) k průniku do sítí organizací. Na síťové brány Citrix NetScaler následně instalovala bootkit FLASHHILL, který přežije i aktualizaci firmwaru.",
+        "cil": "Telekomunikační, letecké a vládní organizace v Severní Americe a Evropě.",
+        "dopad_laici": "Pokročilí útočníci mohou tajně odposlouchávat síťový provoz a krát duševní vlastnictví klíčových firem a veřejné správy. Běžných občanů se týká jako hrozba pro národní infrastrukturu."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "Bezpečnostní zranitelnost v Microsoft SharePoint Serveru byla zneužívána jako zero-day předpokládanou čínskou špionážní skupinou Plume Castle (dříve UNC6851 nebo Storm-2562) celé dva měsíce předtím, než Microsoft vydal bezpečnostní záplatu.\n\nPodle zjištění výzkumníků z Google Threat Intelligence Group (GTIG) a Mandiantu skupina prováděla více měsíců trvající útoky zaměřené na telekomunikace a letecký průmysl. Útoky kombinovaly perimeter exploitation SharePointu pomocí CVE-2026-56164 s kompromitací bran Citrix NetScaler, do kterých útočníci instalovali bootkit FLASHHILL odolný proti aktualizaci firmwaru.\n\nMalware nástroje skupiny zahrnují FLASHHILL (bootkit pro FreeBSD ovlivňující zavádění kernelu NetScaler), SMOKEHILL (trojanizovanou verzi utility tar pro uchování bootkitu během aktualizací), WINDHILL (backdoor modul pro Apache), kradiče ASP.NET klíčů PEATWIRE a FLOATWIRE a post-exploitation framework COLDSTART působící čistě v paměti IIS.",
+        "jak_to_funguje": "Útočníci zneužili neopravenou chybu CVE-2026-56164 k in-memory deserializaci na SharePoint serverech bez zanechání diskových stop a načetli framework COLDSTART. Na zařízeních NetScaler instalovali bootkit FLASHHILL, který zachytává boot sekvenci FreeBSD kernelu v paměti a patchuje ji pro spuštění root shellu. Nástroj SMOKEHILL monitoruje proces upgrade firmwaru a při jeho detekci vytvoří zálohu bootkitu a po dokončení ho znovu obnoví.",
+        "mitre": [
+          "T1190",
+          "T1542.003",
+          "T1055",
+          "T1021.006"
+        ],
+        "mitigace": [
+          "Spustit aktualizovaný Citrix IoC scanner k detekci přítomnosti bootkitu FLASHHILL.",
+          "Nainstalovat červencové a pozdější bezpečnostní záplaty Microsoftu pro SharePoint Server.",
+          "Provést rotaci všech ASP.NET šifrovacích klíčů a certifikátů v celém doménovém prostředí."
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "APT",
+          "vysvetleni": "Advanced Persistent Threat, pokročilá a dlouhodobá kybernetická hrozba, obvykle spojená se státem podporovanými špionážními skupinami."
+        },
+        {
+          "pojem": "Bootkit",
+          "vysvetleni": "Typ malwaru, který se infikuje na úrovni zavádění operačního systému nebo firmwaru, což mu umožňuje skrýt se před OS a přežít jeho reinstalaci."
+        },
+        {
+          "pojem": "Deserializace",
+          "vysvetleni": "Proces převodu strukturovaných dat z formátu pro přenos (např. XML, JSON, binární stream) zpět na objekty v paměti programu."
+        },
+        {
+          "pojem": "WinRM",
+          "vysvetleni": "Windows Remote Management, protokol vyvinutý společností Microsoft pro vzdálenou správu systémů a spouštění příkazů."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    },
+    {
+      "poradi": 4,
+      "titulek": "Aktivní zneužívání kritické zranitelnosti ve vývojovém serveru Vite k nasazení implantátu Havoc",
+      "kategorie": "zero-day",
+      "zavaznost_skore": 8,
+      "zavaznost_slova": "VYSOKÁ",
+      "zavaznost_zduvodneni": "+3 Zneužití in the wild (CISA zařadila chybu do KEV katalogu, aktivní masivní útoky zaznamenány do 24 hodin), +2 Remote exploit bez autentizace (neautentizovaný RCE přes HTTP požadavek na Vite dev server), +2 Dopad na enterprise software (nástroj masivně využívaný vývojářskými týmy, cíl kradení přístupových klíčů AWS, GCP a AI služeb), +1 Umožňuje Privilege Escalation nebo Lateral Movement (pokusy o root eskalaci přes Docker a nasazení SSH klíčů).",
+      "aktivne_zneuzivano": true,
+      "cve": [
+        "CVE-2026-140097"
+      ],
+      "zdroje": [
+        {
+          "nazev": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/hackers-exploit-critical-vite-flaw-to.html"
+        },
+        {
+          "nazev": "CISA Advisories",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/12/11/cisa-adds-one-known-exploited-vulnerability-catalog"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "Útočníci zneužívají kritickou zranitelnost CVE-2026-140097 ve vývojářském serveru Vite. Pomocí steganografie ukryté v souboru s fiktivními daty o bateriích doručují Rust loader, který infikuje systémy post-exploitation implantátem Havoc Demon.",
+        "cil": "Vývojáři a organizace provozující vývojový server Vite přístupný ze sítě (konfigurace `--host`).",
+        "dopad_laici": "Útočníci mohou získat přístup k počítačům vývojářů a ukrást z nich klíče k cloudovým účtům a AI modelům. Vývojáři a firmy musí okamžitě aktualizovat balíček Vite."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "Útočníci zneužívají kritickou bezpečnostní chybu ve frontendovém nástroji a vývojovém serveru Vite k doručení Rust loaderu vytvořeného pro nasazení C2 frameworku Havoc. Zranitelnost CVE-2026-140097 umožňuje čtení libovolných souborů a remote code execution odesláním HTTP požadavku na dev server.\n\nPodle výzkumníků z Unit 42 útočníci použili virtual-module injection ke steganografickému doručení loaderu ukrývajícího shellcode v tabulce dat o chemickém složení baterií. Po úspěšné kompromitaci stahují soubor cellbudget.exe, který dekóduje shellcode a spustí Havoc Demon implantát.\n\nImplantát komunikuje s C2 serverem přes provoz maskovaný jako Kubernetes API traffic a načítá finální DLL payload do legitimního systému Windows (dllhost.exe) pomocí techniky process hollowing. Útočníci primárně zaměřují pozornost na kradení přístupových tokenů k OpenAI, Anthropic, Gemini, AWS, GCP, Kubernetes a GitHubu a pokoušejí se o získání root práv skrze Docker.",
+        "jak_to_funguje": "Nespravné ošetření vstupních řetězců v module identifiers ve Vite dev serveru umožňuje útočníkovi provést injection virtuálního modulu a dosáhnout spuštění příkazů. Loader cellbudget.exe extrahuje šifrovaný shellcode ze souboru TSV v těle aplikace, spustí v paměti Havoc Demon a ten následně využije process hollowing k injektáži knihovny shell.dll do legitimního procesu dllhost.exe.",
+        "mitre": [
+          "T1190",
+          "T1027.003",
+          "T1055.012",
+          "T1552"
+        ],
+        "mitigace": [
+          "Aktualizovat balíček `vite` na opravené verze (např. 8.3.7, 8.2.5, 7.3.8) nebo `vite-plus` na 1.5.1.",
+          "Zamezit vystavení vývojového serveru Vite do veřejné sítě bez autentizace (nepoužívat nepodloženě flag --host).",
+          "Rotovat veškeré API klíče a cloudové tokeny přítomné na vývojářských strojích."
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "Steganografie",
+          "vysvetleni": "Metoda ukrývání tajných zpráv nebo kódů uvnitř jiných nesouvisejících dat (např. v obrázcích nebo textových datových tabulkách)."
+        },
+        {
+          "pojem": "Process Hollowing",
+          "vysvetleni": "Technika obcházení detekce, při které útočník vytvoří legitimní proces, vyprázdní jeho paměť a nahradí ji škodlivým kódem."
+        },
+        {
+          "pojem": "C2",
+          "vysvetleni": "Command and Control, řídící infrastruktura zřízená útočníkem pro komunikaci s infikovanými zařízeními a jejich ovládání."
+        },
+        {
+          "pojem": "Shellcode",
+          "vysvetleni": "Stručný strojový kód používaný jako payload při zneužití paměťových zranitelností pro spuštění příkazového řádku."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    },
+    {
+      "poradi": 5,
+      "titulek": "GitHub potvrdil kompromitaci enterprise dat při úniku z 4 300 interních repozitářů",
+      "kategorie": "data-breach",
+      "zavaznost_skore": 6,
+      "zavaznost_slova": "STŘEDNÍ",
+      "zavaznost_zduvodneni": "+3 Zneužití in the wild (potvrzený únik dat v důsledku útoku na dodavatelský řetězec skupinou TeamPCP), +2 Dopad na enterprise software (zasažena platforma GitHub a podpisy aktualizací GitHub Enterprise Serveru), +1 Umožňuje Privilege Escalation nebo Lateral Movement (útočníci spustili automatizované workflows v 11 repozitářích k exfiltraci secretů).",
+      "aktivne_zneuzivano": true,
+      "cve": [
+        "CVE-2026-48027"
+      ],
+      "zdroje": [
+        {
+          "nazev": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/github-says-hackers-breached-4-300-internal-repos-in-may-incident/"
+        },
+        {
+          "nazev": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/github-confirms-enterprise-customer.html"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "GitHub dokončil vyšetřování májového bezpečnostního incidentu a potvrdil, že útočníci zcizili přibližně 4 300 interních repozitářů. Ty obsahovaly provozní a administrativní data enterprise zákazníků a soukromý klíč k podepisování aktualizací serveru GHES.",
+        "cil": "Enterprise zákazníci platformy GitHub a správci GitHub Enterprise Serveru (GHES).",
+        "dopad_laici": "Došlo k úniku interních správních dat a kontaktů firem využívajících platformu GitHub. Běžní uživatelé nejsou ohroženi, správci firemních serverů museli provést výměnu klíčů."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "V aktualizaci publikované ve čtvrtek společnost GitHub uvedla, že útočníci při majovém incidentu zcizili přibližně 4 300 interních repozitářů. Koncem května společnost informovala, že útočníci použili GitHub CLI OAuth token ukradený z notebooku zaměstnance prostřednictvím škodlivé verze rozšíření Nx Console pro Visual Studio Code kompromitovaného v rámci supply-chain útoku na balíčky TanStack.\n\nCISO společnosti Alexis Wales potvrdila, že zcizené repozitáře obsahovaly administrativní údaje enterprise zákazníků týkající se nastavení účtů a zákaznické podpory. Dále potvrdila, že útočníci spustili neautorizované GitHub Actions workflows v 11 interních repozitářích pro získání systémových secretů.\n\nJeden z kopiovaných repozitářů obsahoval soukromý klíč používaný k podepisování balíčků aktualizací pro GitHub Enterprise Server (GHES). Tento klíč byl v květnu zneplatněn a nahrazen. Odpovědnost za útok je přisuzována kyberzločinecké skupině TeamPCP, jejíž dva členové byli v srpnu zatčeni v Austrálii.",
+        "jak_to_funguje": "Útok započal kompromitací npm balíčků `@tanstack/*`, které obsahovaly kradič přístupových údajů. S jejich pomocí útočníci získali token vývojáře rozšíření Nx Console pro VS Code (CVE-2026-48027). Publikovaný malicious build rozšíření zcizil GitHub CLI OAuth token zaměstnance GitHubu, což útočníkům umožnilo stahovat interní repozitáře a spouštět CI/CD workflow příkazy pro získání šifrovacích klíčů a secretů z paměti.",
+        "mitre": [
+          "T1195.001",
+          "T1528",
+          "T1567"
+        ],
+        "mitigace": [
+          "Ujistit se, že na on-premise instancích GHES byla provedena rotace podpisového klíče dle pokynů.",
+          "Provést revizi a rotaci všech přístupových tokenů, pokud bylo na zařízení použito rozšíření Nx Console verze 18.95.0.",
+          "Zavést vynucený allowlist schválených VS Code rozšíření a omezit oprávnění OAuth tokenů."
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "Supply Chain Attack",
+          "vysvetleni": "Útok na dodavatelský řetězec, při kterém útočníci kompromitují vývojářské nástroje nebo knihovny třetích stran k infikování navazujících systémů."
+        },
+        {
+          "pojem": "OAuth Token",
+          "vysvetleni": "Digitální prístupový klíč umožňující aplikaci přistupovat ke zdrojům uživatelského účtu bez nutnosti znát heslo."
+        },
+        {
+          "pojem": "CI/CD",
+          "vysvetleni": "Continuous Integration / Continuous Deployment, automatizovaný vývojový postup pro pravidelné sestavování, testování a nasazování kódu."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    },
+    {
+      "poradi": 6,
+      "titulek": "Ruská APT skupina Turla nasazuje v paměti kompilovaný backdoor ShadowWraith",
+      "kategorie": "apt",
+      "zavaznost_skore": 6,
+      "zavaznost_slova": "STŘEDNÍ",
+      "zavaznost_zduvodneni": "+3 Zneužití in the wild (aktivní nasazování při špionážních operacích v Asii, na Blízkém východě a Ukrajině), +2 Dopad na enterprise / státní infrastrukturu (zaměřeno na ministerstva zahraničí, ambasády a obranný sektor), +1 Umožňuje Privilege Escalation nebo Lateral Movement (dynamické spouštění modulů a vykonávání příkazů v paměti).",
+      "aktivne_zneuzivano": true,
+      "cve": [],
+      "zdroje": [
+        {
+          "nazev": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/microsoft-details-shadowwraith-windows.html"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "Společnost Microsoft odhalila nový Windows backdoor ShadowWraith, který při špionáži používá podskupina Storm-2453 ruské APT skupiny Turla. Malware přijímá zdrojový kód C# od řídícího serveru a kompiluje jej přímo v paměti.",
+        "cil": "Ministerstva zahraničí, ambasády, vládní úřady a obranné společnosti v Asii, na Blízkém východě a Ukrajině.",
+        "dopad_laici": "Ruská státní špionážní skupina tajně infikuje počítače vládních institucí a obranných firem za účelem krádeže dokumentů a e-mailů. Běžných občanů se týká nepřímo jako bezpečnostní hrozba pro stát."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "Útočníci zjištění jako součást ruské špionážní skupiny Turla používají nový Windows backdoor ShadowWraith, který kompiluje a spouští zdrojový kód v C# zaslaný operátory přímo v paměti infikovaného stroje. Vzhledem k tomu, že kód přichází až od řídícího serveru, je chování škodlivého kódu určováno dynamicky po infekci.\n\nTým Microsoft Threat Intelligence sleduje tyto aktivity pod označením Storm-2453 (podskupina skupiny Secret Blizzard / Turla). Skupina se zaměřuje na ministerstva zahraničí, ambasády, vládní úřady a subjekty z oblasti obrany, kde sbírá dokumenty, PDF soubory a e-maily.\n\nShadowWraith vyniká pokročilou ochranou komunikace. Každá odchozí zpráva je šifrována unikátním 32-bytovým klíčem AES, zabalena pomocí RSA a podepsána. Výsledek prochází ještě druhou obfuskační vrstvou XOR a odesílá se na C2 server v HTTP POST požadavku. Kód využíval knihovnu FrostyMorph (K1MORPHER) pro ukrývání řetězců.",
+        "jak_to_funguje": "Backdoor je 64-bitový .NET spustitelný soubor. Po spuštění načte XML konfiguraci z disku nebo vestavěné paměti. Od C2 serveru přijme blok C# kódu, který vestavěným .NET kompilátorem přeloží přímo do paměti RAM buď pro jednorázové spuštění, nebo jej uloží jako stálý modul. Vzhledem k tomu, že kód nikdy nevzniká jako soubor na disku, obchází běžné antivirové detekce.",
+        "mitre": [
+          "T1027",
+          "T1059.005",
+          "T1132.001"
+        ],
+        "mitigace": [
+          "Nasadit pravidla Microsoft Defender Antivirus pro detekci rodiny `ShadowWraith`.",
+          "Využít oficiální deobfuskátor od Microsoftu pro analýzu zachycených vzorků v izolovaném sandboxu.",
+          "Monitorovat neobvyklou síťovou komunikaci a procesy využívající dynamické spouštění .NET kódů."
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "Backdoor",
+          "vysvetleni": "Zadní vrátka, typ škodlivého softwaru umožňující útočníkovi utajený vzdálený přístup a ovládání infikovaného systému."
+        },
+        {
+          "pojem": "Sandbox",
+          "vysvetleni": "Bezpečně izolované virtuální prostředí určené pro spouštění a analýzu podezřelých souborů bez rizika ohrožení reálné sítě."
+        },
+        {
+          "pojem": "Obfuskace",
+          "vysvetleni": "Záměrné znejasnění a úprava zdrojového kódu nebo dat tak, aby byly obtížně čitelné pro bezpečnostní analytiky a antiviry."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    },
+    {
+      "poradi": 7,
+      "titulek": "Neopravené kritické zranitelnosti v Python knihovně orjson umožňují RCE a bypass autorizace",
+      "kategorie": "zero-day",
+      "zavaznost_skore": 6,
+      "zavaznost_slova": "STŘEDNÍ",
+      "zavaznost_zduvodneni": "+2 Remote exploit bez autentizace (zpracování škodlivého JSON vstupu způsobuje RCE nebo bypass autorizace), +2 Dopad na enterprise software (populární knihovna s 238 miliony stažení měsíčně, na níž závisí tisíce balíčků), +1 Umožňuje Privilege Escalation nebo Lateral Movement (zvýšení oprávnění přes hash kolize), +1 Chybí patch (správce knihovny chyby neopravil, jedná se o unpatched zero-day).",
+      "aktivne_zneuzivano": false,
+      "cve": [
+        "CVE-2026-111182",
+        "CVE-2026-111186",
+        "CVE-2026-111189",
+        "CVE-2026-120505",
+        "CVE-2026-120506"
+      ],
+      "zdroje": [
+        {
+          "nazev": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/unpatched-critical-orjson-python-library-flaws-allow-code-execution/"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "Bezpečnostní výzkumníci z Trail of Bits a OpenAI odhalili pět kritických zranitelností v populární Python knihovně orjson pro zpracování JSON dat. Vzhledem k tomu, že správce knihovny nereagoval, zůstávají chyby v oficiální verzi neopravené.",
+        "cil": "Vývojáři a enterprise aplikace v Pythonu využívající knihovnu orjson pro vysoce výkonné zpracování JSON v API a webových službách.",
+        "dopad_laici": "Chyba v programu používaném tisíci webovými službami může umožnit útočníkům získat přístup k cizím účtům nebo shodit službu. Správci aplikací musejí zranitelnou knihovnu nahradit."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "Několik kritických zranitelností v populární Python knihovně orjson zůstává neopraveno. Útočníci by je mohli zneužít k eskalaci práv, přístupu k citlivým informacím a spuštění libovolného kódu.\n\nVýzkumníci ze společností Trail of Bits a OpenAI se měsíce pokoušeli kontaktovat správce knihovny za účelem koordinovaného zveřejnění, ale nové verze orjson vyšly bez oprav. orjson je open-source knihovna pro serializaci a deserializaci JSON dat s více než 238 miliony stažení měsíčně a závisí na ní přibližně 20 000 balíčků.\n\nZranitelnosti zahrnují CVE-2026-111182 (obcházení autorizace přes hash kolize), CVE-2026-111186 (chyba kontroly mezí paměti vedoucí k RCE), CVE-2026-111189 (Use-After-Free zranitelnost umožňující únik dat mezi požadavky) a CVE-2026-120505 / CVE-2026-120506 (Heap Buffer Overflow). Výzkumníci doporučují přechod na standardní modul json nebo bezpečnou odnož meteorjson.",
+        "jak_to_funguje": "CVE-2026-111182 využívá hash kolize při deserializaci JSON klíčů k záměně hodnot v paměti a obcházení autorizačních kontrol. CVE-2026-111189 způsobuje Use-After-Free přístup k uvolněnému paměťovému bufferu před jeho vyčištěním, což způsobuje únik dat z předchozích HTTP požadavků. Zranitelnosti CVE-2026-120505 a CVE-2026-120506 představují přetečení vyrovnávací paměti na haldě při práci s vnořenými poli a NumPy poli.",
+        "mitre": [
+          "T1190",
+          "T1203",
+          "T1068"
+        ],
+        "mitigace": [
+          "Migrovat z knihovny `orjson` na standardní Python modul `json` nebo `pydantic_core`.",
+          "Dočasně využít bezpečný fork `meteorjson` od Trail of Bits, který zachovává API verzi 3.13 a obsahuje záplaty.",
+          "Provést audit závislostí v CI/CD pipeline a nahradit zranitelné verze `orjson`."
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "Serializace",
+          "vysvetleni": "Proces převodu objektů z paměti programu do formátu vhodného k uložení nebo přenosu po síti (např. JSON textu)."
+        },
+        {
+          "pojem": "Use-After-Free",
+          "vysvetleni": "Kritická chyba správy paměti, kdy program pokračuje v čtení nebo zápisu na paměťové místo, které již bylo dříve uvolněno."
+        },
+        {
+          "pojem": "Heap Buffer Overflow",
+          "vysvetleni": "Přetečení vyrovnávací paměti v dynamické paměti (halde), které umožňuje přepsat sousední paměťové struktury a spustit kód."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    }
+  ]
+}
