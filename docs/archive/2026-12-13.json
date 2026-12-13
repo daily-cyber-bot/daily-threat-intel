@@ -1,0 +1,341 @@
+{
+  "zpravy": [
+    {
+      "poradi": 1,
+      "titulek": "Útočníci zneužívají zranitelnost NemesIIS v ASP.NET pomocí AI frameworku ARTEX k vyhledávání přístupových klíčů",
+      "kategorie": "zero-day",
+      "zavaznost_skore": 9,
+      "zavaznost_slova": "KRITICKÁ",
+      "zavaznost_zduvodneni": "+3 Aktivní zneužívání v reálném světě (potvrzeno společností Microsoft, Sophos a Bitdefender), +2 Vzdálené spuštění kódu bez autentizace, +2 Dopad na enterprise software (IIS, Exchange Server, SharePoint), +1 Umožňuje Privilege Escalation a Lateral Movement, +1 Masový veřejný exploit a AI automatizace.",
+      "aktivne_zneuzivano": true,
+      "cve": [
+        "CVE-2026-142748",
+        "CVE-2026-105519"
+      ],
+      "zdroje": [
+        {
+          "nazev": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/nemesiis-hackers-use-artex-ai-to-hunt.html"
+        },
+        {
+          "nazev": "SANS ISC",
+          "url": "https://isc.sans.edu/diary/rss/33618"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "Útočníci masivně zneužívají kritickou zranitelnost NemesIIS (CVE-2026-142748) v klasickém ASP.NET na serverech IIS k okamžitému vzdálenému spuštění kódu. K provádění průzkumu, krádežím kryptografických MachineKeys a šíření v síti využívají autonomní AI framework ARTEX.",
+        "cil": "Webové servery IIS provozující klasický ASP.NET na .NET Frameworku, včetně poštovních serverů Microsoft Exchange Server a SharePoint Server.",
+        "dopad_laici": "Útočníci mohou díky chybě ve webovém serveru zcela převzít kontrolu nad firemními servery a ukrást z nich tajné přístupové klíče. Pro firmy to znamená riziko úniku dat i poté, co aplikují bezpečnostní opravu."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "Microsoft Threat Intelligence varuje před masovým zneužíváním zranitelnosti CVE-2026-142748, známé jako NemesIIS, v klasickém prostředí ASP.NET spouštěném na .NET Frameworku. Útočníci využívají agentní ofenzivní framework ARTEX (Agentic Offensive Framework) k automatizovanému vyhledávání MachineKeys, databázových přístupových údajů a dalších secrets na kompromitovaných serverech. Na jednom ze zasažených serverů byl první příkaz zachycen pouhou sekundu po kompilaci kódu útočníka a automatizovaný průzkum probíhal dalších 21 minut.\n\nZranitelnost NemesIIS umožňuje neautentizovanému útočníkovi spustit libovolný kód v kontextu oprávnění webové aplikace odesláním jediného speciálně upraveného HTTP požadavku. Zasaženy jsou systémy Exchange Server, SharePoint Server a aplikace třetích stran postavené na klasickém ASP.NET (.NET 5 a novější či ASP.NET Core zasaženy nejsou). Přestože Microsoft vydal opravný balíček v úterý, rozsáhlé zneužívání začalo během následujících 24 hodin.\n\nPodle analýzy Microsoftu autonomní agenti ARTEX prohledávali konfigurační soubory s cílem získat nastavení machineKey, prováděli databázové dotazy na účty a přímo zkoumali identitní endpointy Azure Arc. Dále nasazovali nástroje pro Privilege Escalation jako GodPotato či PrintSpoofer, skenovali sdílené složky SMB a vyhledávali konfigurace HashiCorp Vault. Bezpečnostní analytici upozorňují, že pouhá instalace patche nestačí; pokud útočníci ukradli MachineKeys, udrží si přístup k systému i po záplatování, dokud nebudou klíče regenerovány.",
+        "jak_to_funguje": "Zranitelnost NemesIIS spočívá v nedostatečné validaci vstupních dat v klasickém ASP.NET běhovém prostředí nad rozhraním IIS (w3wp.exe). Jediný unauthenticated HTTP požadavek přinutí pracovní proces IIS skompilovat a spustit škodlivý kód s přístupovými právy daného aplikačního fondu. Framework ARTEX následně přebírá řízení a pomocí velkého jazykového modelu autonomně interpretuje výstupy příkazového řádku. Agenti ARTEX okamžitě extrahují soubory web.config, vyhledávají symetrické klíče MachineKey (využívané pro šifrování ViewState a Form Authentication tokenů) a provádí příkazy pro Lateral Movement přes rozhraní SMB a Active Directory.",
+        "mitre": [
+          "T1190",
+          "T1059",
+          "T1552",
+          "T1068",
+          "T1021.002"
+        ],
+        "mitigace": [
+          "Nainstalovat bezpečnostní aktualizaci .NET Frameworku a IIS z tohoto týdne a provést restart serveru.",
+          "Zregenerovat a nahradit všechny MachineKeys na všech potenciálně zasažených serverech ASP.NET.",
+          "Zkontrolovat protokoly IIS a procesy w3wp.exe na přítomnost spuštěných nástrojů typu GodPotato nebo PrintSpoofer.",
+          "Monitorovat síťové požadavky obsahující řetězce markerů ARTEX (např. 'artex-')."
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "ASP.NET",
+          "vysvetleni": "Webový framework od Microsoftu pro vývoj dynamických webových aplikací a služeb."
+        },
+        {
+          "pojem": "IIS",
+          "vysvetleni": "Internet Information Services - webový server od Microsoftu integrovaný v systému Windows Server."
+        },
+        {
+          "pojem": "MachineKey",
+          "vysvetleni": "Kryptografické klíče v ASP.NET používané k šifrování a podepisování dat relací, tokenů a stavu formulářů (ViewState)."
+        },
+        {
+          "pojem": "Privilege Escalation",
+          "vysvetleni": "Získání vyšších přístupových práv v systému (např. přechod z běžného uživatele na správce)."
+        },
+        {
+          "pojem": "Lateral Movement",
+          "vysvetleni": "Technika, při které se útočník po proniknutí do jednoho počítače posouvá dále do dalších systémů ve vnitřní síti."
+        },
+        {
+          "pojem": "w3wp.exe",
+          "vysvetleni": "Pracovní proces webového serveru IIS, který zpracovává HTTP požadavky pro danou webovou aplikaci."
+        },
+        {
+          "pojem": "GodPotato",
+          "vysvetleni": "Nástroj využívaný k získání nejvyšších systémových práv (SYSTEM) na Windows prostřednictvím zneužití DCOM rozhraní."
+        },
+        {
+          "pojem": "PrintSpoofer",
+          "vysvetleni": "Nástroj pro Privilege Escalation na Windows využívající službu Print Spooler k získání práv SYSTEM."
+        },
+        {
+          "pojem": "ViewState",
+          "vysvetleni": "Mechanismus v ASP.NET uchovávající stav prvků webové stránky mezi jednotlivými HTTP požadavky."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    },
+    {
+      "poradi": 2,
+      "titulek": "Kryptografická chyba v SDK hardwarových peněženek Ledger ohrožuje privátní klíče Taproot účtů",
+      "kategorie": "zero-day",
+      "zavaznost_skore": 8,
+      "zavaznost_slova": "VYSOKÁ",
+      "zavaznost_zduvodneni": "+3 Aktivní zneužívání v reálném světě (potvrzené úniky finančních prostředků a vyprázdněné Taproot adresy), +2 Vzdálené odvození privátního klíče z veřejných podpisů na blockchainu bez autentizace, +2 Ohrožení kryptoměnové infrastruktury a majetku uživatelů, +1 Umožňuje úplné převzetí účtu.",
+      "aktivne_zneuzivano": true,
+      "cve": [],
+      "zdroje": [
+        {
+          "nazev": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/ledger-urges-affected-users-to-move.html"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "Hardwarové peněženky Ledger trpí kryptografickou chybou v knihovně SDK, která při podepisování transakcí generovala nedostatečně náhodné hodnoty. Útočník může z dostatečného počtu veřejných podpisů na blockchainu matematicky vypočítat privátní klíč a ukrást Bitcoin z adres typu Taproot.",
+        "cil": "Hardwarové peněženky Ledger (Nano S Plus, Nano X, Nano Gen5, Flex, Stax, Nano S) využívající aplikaci Bitcoin verze starší než 2.6.0 a dalších 7 aplikací (Kaspa, Qtum, Acre, Babylon Vault, Core, Hashi, Solar).",
+        "dopad_laici": "Pokud vlastníte peněženku Ledger a odesílali jste Bitcoin z Taproot adresy, váš tajný klíč může být prozrazen na internetu a vaše kryptoměna ukradena. Musíte neprodleně aktualizovat aplikaci a převést svoje prostředky na zcela novou adresu."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "Výrobce hardwarových peněženek Ledger varuje před kryptografickou zranitelností, která útočníkovi umožňuje odvodit privátní klíč uživatele, pokud tento klíč podepsal dostatečný počet transakcí. Problém se týká Bitcoin účtů typu Taproot (začínajících na bc1p), ze kterých byly odeslány prostředky pomocí Bitcoin aplikace starší než verze 2.6.0, a dalších sedmi aplikací běžících na zařízeních Ledger.\n\nPříčinou zranitelnosti je chyba v API pro generování náhodných čísel v softwarovém vývojovém balíčku (SDK). Některá podpisová schémata vyžadují tajnou náhodnou hodnotu (nonce) použitou výhradně jednou pro každý podpis. V SDK společnosti Ledger však tyto hodnoty nebyly rovnoměrně rozloženy v požadovaném rozsahu. Sama hardwarová jednotka Secure Element problém nezpůsobila, chyba byla v přepočtu generovaného výstupu v SDK. Pokud útočník shromáždí přibližně 57 podpisů pocházejících z jediné adresy, může matematicky rekonstruovat privátní klíč.\n\nLedger potvrdil podezřelé transakce v hodnotě nejméně 1 BTC, avšak nezávislé analytické firmy uvádějí, že od zveřejnění varování byly vyprázdněny stovky Taproot adres. Pouhá aktualizace aplikace Ledgeru účet neochrání, protože již publikované podpisy zůstávají trvale zaznamenány v blockchainu. Uživatelé tak musí po aktualizaci aplikace přesunout veškeré prostředky na zcela nový účet vytvořený pod novou obnovovací frází (seedem).",
+        "jak_to_funguje": "Algoritmus digitálního podpisu Schnorr/ECDSA vyžaduje pro každý podpis zcela unikátní a kryptograficky rovnoměrně distribuované náhodné číslo (k-nonce). Chyba v konverzním algoritmu SDK Ledger způsobila matematickou odchylku (bias) v distribuci těchto bitů. Pomocí metod mřížkové redukce (Lattice-based attacks) lze z dostatečné množiny veřejně dostupných podpisů dané adresy vyřešit soustavu rovnic a získat soukromý klíč.",
+        "mitre": [
+          "T1552",
+          "T1606"
+        ],
+        "mitigace": [
+          "Aktualizovat aplikaci Bitcoin na verzi 2.6.0 (případně nejprve aktualizovat Ledger OS) v oficiální aplikaci Ledger Wallet.",
+          "Po aktualizaci neprodleně převést všechny Taproot prostředky na nový účet vygenerovaný pod novou obnovovací frází (seedem).",
+          "V případě zařízení Nano S přesunout prostředky na Native SegWit (bc1q) účet a Taproot na starém účtu již nepoužívat.",
+          "Uživatelé Ordinals, inskripcí a Runes musí nejprve bezpečně převést tyto tokeny pomocí peněženky s podporou Ordinals."
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "Taproot",
+          "vysvetleni": "Upgradovaný protokol sítě Bitcoin zavedený v roce 2021, který zlepšuje soukromí a efektivitu chytrých kontraktů a používá adresy začínající na bc1p."
+        },
+        {
+          "pojem": "SDK",
+          "vysvetleni": "Software Development Kit - soubor vývojářských nástrojů a knihoven používaných k tvorbě aplikací pro danou platformu."
+        },
+        {
+          "pojem": "Secure Element",
+          "vysvetleni": "Specializovaný odříznutý hardwarový čip navržený pro bezpečné ukládání kryptografických klíčů a provádění šifrovacích operací."
+        },
+        {
+          "pojem": "Nonce",
+          "vysvetleni": "Kryptografické náhodné číslo použité pouze jednou při podepisování transakce k zajištění bezpečnosti podpisu."
+        },
+        {
+          "pojem": "SegWit",
+          "vysvetleni": "Pay-to-Witness-Public-Key-Hash (Native SegWit) - formát Bitcoin adres začínající na bc1q."
+        },
+        {
+          "pojem": "Seed",
+          "vysvetleni": "Mnemotechnická fráze (obvykle 12-24 slov), ze které se generují všechny privátní klíče kryptoměnové peněženky."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    },
+    {
+      "poradi": 3,
+      "titulek": "Únik dat v cloudové službě HCP Terraform způsobil její kompletní odstávku",
+      "kategorie": "data-breach",
+      "zavaznost_skore": 7,
+      "zavaznost_slova": "VYSOKÁ",
+      "zavaznost_zduvodneni": "+3 Aktivní zneužívání v reálném světě (potvrzený neoprávněný přístup a únik dat zákazníků), +2 Dopad na klíčovou enterprise cloudovou infrastrukturu, +1 Umožňuje Lateral Movement a kompromitaci cloudových prostředí zákazníků prostřednictvím odcizených API tokenů a secrets.",
+      "aktivne_zneuzivano": true,
+      "cve": [],
+      "zdroje": [
+        {
+          "nazev": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/hashicorp-confirms-hcp-terraform-breach.html"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "Společnost HashiCorp potvrdila narušení bezpečnosti své hostované cloudové služby HCP Terraform. Neoprávněný přístup zasáhl skupinu zákazníků a firma musela celou službu preventivně odstavit z provozu.",
+        "cil": "Zákazníci využívající cloudovou platformu HCP Terraform (dříve Terraform Cloud) pro správu infrastruktury jako kódu (IaC).",
+        "dopad_laici": "Pokud vaše firma používá službu HCP Terraform, útočníci mohli získat přístup k tajným klíčům a konfiguracím vaší cloudové infrastruktury. Služba je aktuálně nedostupná a je nutné připravit rotaci všech uložených přístupových údajů."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "Společnost HashiCorp (patřící pod IBM) potvrdila, že bezpečnostní incident v její službě HCP Terraform zasáhl menší skupinu zákazníků, které již přímo kontaktovala. Cloudová služba HCP Terraform, dříve známá jako Terraform Cloud, zůstává zcela odstavena z provozu poté, co společnost v polovině týdne detekovala neoprávněný přístup. Firma službu izolovala za účelem zamezení dalším útočným aktivitám a provádí její celkové zabezpečení.\n\nSlužba HCP Terraform uchovává vysoce citlivá data, včetně stavových souborů Terraformu (state files), systémových proměnných, přístupových údajů cloudových poskytovatelů a uživatelských či organizačních tokenů. Útok se týkal výhradně cloudového prostředí HCP Terraform. On-premise a samo-spravované verze produktů Vault, Terraform, Packer, Boundary, Consul a Nomad zasaženy nebyly a interní kontroly potvrdily integritu jejich vydání i oficiálních pluginů.\n\nIncident navazuje na útok z minulého týdne zaměřený na CI/CD systémy HashiCorp, při kterém byly zneužity dva automatizační účty k nahrání škodlivého kódu kradoucího secrets do 12 GitHub repozitářů. Zatímco šifrovací klíč Signore1 kompromitován nebyl, zákazníkům se důrazně doporučuje projít auditní protokoly a provést inventuru všech tokenů a certifikátů uložených ve Workspace proměnných.",
+        "jak_to_funguje": "Útočníci získali neoprávněný přístup do cloudové infrastruktury HCP Terraform. Stavové soubory .tfstate v Terraformu běžně obsahují v nešifrované nebo dekódovatelné podobě tajné klíče k AWS, Azure, GCP a dalším infrastrukturám. S využitím odcizených API tokenů a secrets mohou útočníci provádět Lateral Movement do produkčních cloudových prostředí jednotlivých zákazníků.",
+        "mitre": [
+          "T1078",
+          "T1552",
+          "T1530",
+          "T1195.002"
+        ],
+        "mitigace": [
+          "Sledovat oficiální oznámení HashiCorp a ověřit, zda společnost vaši organizaci nekontaktovala přímo.",
+          "Provést okamžitou inventuru všech secrets, API klíčů a certifikátů uložených ve Workspace proměnných HCP Terraform.",
+          "Pravidelně kontrolovat cloudové auditní logy (AWS CloudTrail, GCP Audit Logs, Azure Activity Log) na neobvyklé operace.",
+          "Připravit se na kompletní rotaci všech tokenů a přístupových údajů jakmile bude služba obnovena."
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "HCP Terraform",
+          "vysvetleni": "Hostovaná cloudová platforma pro správu infrastruktury jako kódu (IaC) od společnosti HashiCorp."
+        },
+        {
+          "pojem": "State file",
+          "vysvetleni": "Soubor uchovávající aktuální stav infrastruktury spravované Terraformem, který často obsahuje přístupové údaje a tajné klíče."
+        },
+        {
+          "pojem": "CI/CD",
+          "vysvetleni": "Continuous Integration / Continuous Deployment - automatizovaný proces vývoje, testování a nasazování softwaru."
+        },
+        {
+          "pojem": "Secrets",
+          "vysvetleni": "Citlivé přístupové údaje jako hesla, API klíče, SSH klíče nebo kryptografické tokeny."
+        },
+        {
+          "pojem": "On-premise",
+          "vysvetleni": "Software provozovaný přímo na vlastní infrastruktuře a serverech organizace."
+        },
+        {
+          "pojem": "Lateral Movement",
+          "vysvetleni": "Technika, při které se útočník po proniknutí do jednoho počítače posouvá dále do dalších systémů ve vnitřní síti."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    },
+    {
+      "poradi": 4,
+      "titulek": "Ruská APT skupina Turla používá nový backdoor ShadowWraith spouštěný přímo v paměti",
+      "kategorie": "apt",
+      "zavaznost_skore": 6,
+      "zavaznost_slova": "STŘEDNÍ",
+      "zavaznost_zduvodneni": "+3 Aktivní zneužívání v reálném světě (potvrzené špionážní kampaně v Asii, na Blízkém východě a na Ukrajině), +2 Dopad na vládní a obranné enterprise organizace, +1 Umožňuje Privilege Escalation a spouštění libovolného kódu v paměti bez zápisu na disk.",
+      "aktivne_zneuzivano": true,
+      "cve": [],
+      "zdroje": [
+        {
+          "nazev": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/microsoft-details-shadowwraith-windows.html"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "Ruská kyberšpionážní skupina Turla (sledovaná jako Storm-2453 / Secret Blizzard) nasazuje nový pokročilý backdoor ShadowWraith pro operační systém Windows. Škodlivý kód přijímá zdrojový kód C# od útočníků a kompiluje ho přímo v operační paměti oběti.",
+        "cil": "Ministerstva zahraničí, ambasády, vládní úřady, ministerstva obrany a obranné firmy v Asii, na Blízkém východě a na Ukrajině.",
+        "dopad_laici": "Ruská státní hacker skupina napadá vládní a vojenské instituce pomocí neviditelného malwaru. Tento malware nedělá změny na pevném disku, což extrémně ztěžuje jeho odhalení tradičními antiviry."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "Microsoft Threat Intelligence zveřejnil podrobnosti o novém Windows backdooru zvaném ShadowWraith, který využívá útočná skupina Storm-2453 (s vysokou pravděpodobností podskupina ruské státní špionážní skupiny Turla / Secret Blizzard). Škodlivý program je výjimečný tím, že za běhu přijímá zdrojový kód v jazyce C# od řídicího serveru a kompiluje jej přímo v paměti infikovaného počítače.\n\nDíky tomuto přístupu se chování backdooru nedefinuje při jeho překladu, ale až operativně podle potřeb útočníků. Operátoři mohou poslat kód k jednorázovému spuštění, nebo jej nechat zkompilovat do samostatného modulu, který zůstane v paměti pro opakované použití. Backdoor dále umožňuje měnit interval dotazování C2 serverů, stopovat provádění nebo se ze systému kompletně odinstalovat a vymazat po sobě stopy.\n\nKomunikace implantátu je silně šifrována. Každá odchozí zpráva využívá čerstvý 32-bajtový symetrický klíč AES, který je následně zašifrován veřejným RSA klíčem z konfigurace a podepsán. Výsledný balík ještě prochází další vrstvou obfuskace (XOR) a odesílá se přes HTTP POST požadavky. Microsoft zdůrazňuje, že skupina se zaměřuje na krádeže dokumentů, PDF souborů a e-mailové komunikace.",
+        "jak_to_funguje": "ShadowWraith je 64bitová .NET aplikace. Využívá vestavěná rozhraní .NET k dynamické kompilaci přijatých řetězců zdrojového kódu C# do paměťových assemblies. Kód je spouštěn bez zápisu do souborového systému (fileless execution), což obchází statickou detekci tradičních antivirů na disku.",
+        "mitre": [
+          "T1027",
+          "T1059.001",
+          "T1573.002",
+          "T1620"
+        ],
+        "mitigace": [
+          "Nasadit EDR řešení schopné detekovat neobvyklou kompilaci a načítání .NET assemblies v paměti.",
+          "Monitorovat neobvyklé odchozí HTTP POST požadavky směřující na neznámé C2 servery s obfuskovaným obsahem.",
+          "Aplikovat princip minimálních práv a omezit spouštění neschválených .NET aplikací na koncových bodech."
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "Backdoor",
+          "vysvetleni": "Zadní vrátka - typ malwaru umožňující útočníkovi vzdálený utajený přístup a řízení infikovaného počítače."
+        },
+        {
+          "pojem": "Fileless execution",
+          "vysvetleni": "Technika spouštění škodlivého kódu přímo v operační paměti RAM bez ukládání souborů na pevný disk."
+        },
+        {
+          "pojem": "C2 server",
+          "vysvetleni": "Command and Control server - řídicí server, ze kterého útočníci posílají příkazy infikovaným zařízením."
+        },
+        {
+          "pojem": "Obfuskace",
+          "vysvetleni": "Způsob záměrného znečitelnění nebo zamžení kódu a dat za účelem ztížení analýzy a obcházení detekčních systémů."
+        },
+        {
+          "pojem": "EDR",
+          "vysvetleni": "Endpoint Detection and Response - bezpečnostní nástroj monitorující činnost na koncových zařízeních v reálném čase."
+        },
+        {
+          "pojem": "Privilege Escalation",
+          "vysvetleni": "Získání vyšších přístupových práv v systému (např. přechod z běžného uživatele na správce)."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    },
+    {
+      "poradi": 5,
+      "titulek": "Čínská APT skupina StormBamboo zneužívá přírodní katastrofu k šíření implantátu Sliver",
+      "kategorie": "apt",
+      "zavaznost_skore": 6,
+      "zavaznost_slova": "STŘEDNÍ",
+      "zavaznost_zduvodneni": "+3 Aktivní zneužívání v reálném světě (spear-phishingové kampaně na více než 200 cílů), +2 Dopad na vládní, nevládní a mezinárodní organizace, +1 Využití technik pro obcházení bezpečnostních prvků Windows (MoTW bypass).",
+      "aktivne_zneuzivano": true,
+      "cve": [],
+      "zdroje": [
+        {
+          "nazev": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/china-linked-hackers-use-nepal-tibet.html"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "Čínská kyberšpionážní skupina StormBamboo zneužila srpnové záplavy v Nepálu a Tibetu k rozsáhlé spear-phishingové kampani. Zasáhla přes 200 organizací a pomocí dvojitě zabalených archivů obcházela bezpečnostní varování systému Windows, aby doručila implantát Sliver.",
+        "cil": "Vládní úřady, nevládní organizace (NGO) a mezinárodní instituce v Nepálu, Tibetu, Indii, na Taiwanu a v dalších asijských zemích.",
+        "dopad_laici": "Čínští státní hackeři zneužívají lidské neštěstí a posílají podvodné e-maily předstírající pomoc obětem záplav. Stačí otevřít přílohu a útočníci získají plnou kontrolu nad počítačem oběti."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "Čínská hacker skupina StormBamboo (známá též jako Bronze Highland, Daggerfly nebo Evasive Panda) spustila sofistikovanou spear-phishingovou kampaň zaměřenou na tibetské a nepálské organizace. Jako vnadidlo využila zprávy o obětech záplav v Nepálu a Tibetu ze srpna 2026. E-maily byly odesílány z kompromitovaného oficiálního účtu nepálské vlády a obsahovaly odkazy na napadené legitimní indické vládní weby.\n\nPři útoku byl použit archiv typu TAR.GZ obsahující další ZIP archiv. Útočníci tento postup zvolili záměrně: při rozbalení souboru TAR.GZ pomocí Průzkumníka Windows dochází k odstranění příznaku Mark of the Web (MoTW). Systém Microsoft Defender SmartScreen díky tomu nezobrazí bezpečnostní varování při spuštění obsaženého škodlivého souboru.\n\nPo rozbalení dojde ke spuštění loaderu HEADACHE (Roxwrapper), který stahuje a spouští finální implantát Sliver z řídicího doménového serveru. Skupina rovněž používala další techniky jako fiktivní VPN stránky pro distribuci malwaru přes DLL sideloading a zneužívání OLE objektů v dokumentech Microsoft Word.",
+        "jak_to_funguje": "Útok využívá mezeru v zacházení s příznakem MoTW (Zone.Identifier Alternate Data Stream). Při rozbalování archivu TAR.GZ Průzkumník Windows nepřenese ADS příznak na rozbalené soubory uvnitř. Uživatel tak bez varování SmartScreenu spustí loader HEADACHE, který metodou DLL sideloading nebo stažením z C2 serveru spustí otevřený C2 framework Sliver.",
+        "mitre": [
+          "T1566.002",
+          "T1204.002",
+          "T1553.005",
+          "T1574.002"
+        ],
+        "mitigace": [
+          "Zapnout blokování spouštění archivů z neznámých zdrojů na úrovni e-mailové brány a koncových bodů.",
+          "Konfigurovat pravidla Attack Surface Reduction (ASR) v systému Windows pro zabránění spouštění spustitelných souborů z archivů.",
+          "Monitorovat síťovou komunikaci na známé C2 domény frameworku Sliver.",
+          "Školit zaměstnance na rozpoznávání spear-phishingových zpráv zneužívajících aktuální krize."
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "Spear-phishing",
+          "vysvetleni": "Cílený phishingový útok přizpůsobený konkrétním obětem nebo organizacím pro zvýšení věrohodnosti."
+        },
+        {
+          "pojem": "Mark of the Web (MoTW)",
+          "vysvetleni": "Příznak (metadata) přidaný Windows ke staženým souborům z internetu, který spouští varování SmartScreen."
+        },
+        {
+          "pojem": "Sliver",
+          "vysvetleni": "Otevřený, v jazyce Go napsaný testovací a špionážní framework (Command and Control) používaný red týmy i útočníky."
+        },
+        {
+          "pojem": "DLL sideloading",
+          "vysvetleni": "Technika, při které legitimní program načte škodlivou DLL knihovnu ze stejného adresáře namísto systémové."
+        },
+        {
+          "pojem": "OLE objekt",
+          "vysvetleni": "Object Linking and Embedding - technologie v dokumentech Office umožňující vkládat jiné soubory a objekty."
+        },
+        {
+          "pojem": "C2 server",
+          "vysvetleni": "Command and Control server - řídicí server, ze kterého útočníci posílají příkazy infikovaným zařízením."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    }
+  ]
+}
