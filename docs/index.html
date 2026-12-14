@@ -11,7 +11,7 @@
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="CTI Svodka">
-    <title>Threat Intel Svodka | 13.12.2026</title>
+    <title>Threat Intel Svodka | 14.12.2026</title>
     <style>
         :root { --bg-main: #0d1117; --bg-card: #161b22; --bg-acc: #090d13; --border: #30363d; --text-main: #e6edf3; --text-muted: #8b949e; --accent: #58a6ff; }
         * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -58,25 +58,25 @@
     <div class="container">
         <header class="site-header">
             <div><h1>🛡️ Cyber Threat Intelligence</h1></div>
-            <span style="color: var(--accent); font-family: monospace;">13.12.2026 • 5 hrozeb</span>
+            <span style="color: var(--accent); font-family: monospace;">14.12.2026 • 9 hrozeb</span>
         </header>
         <main>
         <article class="card sev-critical" style="--sev-color: #ff3b30;">
             <header class="card-header">
                 <div class="score-box">
-                    <span class="score-num">9<small>/10</small></span>
+                    <span class="score-num">10<small>/10</small></span>
                     <span class="score-word">KRITICKÁ</span>
                 </div>
                 <div class="title-box">
-                    <div class="meta-tags"><span class="badge badge-cat">ZERO-DAY</span><span class="badge badge-itw">🔥 IN THE WILD</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142748" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-142748</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-105519" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-105519</a></div>
-                    <h2>#1 Útočníci zneužívají zranitelnost NemesIIS v ASP.NET pomocí AI frameworku ARTEX k vyhledávání přístupových klíčů</h2>
+                    <div class="meta-tags"><span class="badge badge-cat">ZERO-DAY</span><span class="badge badge-itw">🔥 IN THE WILD</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142748" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-142748</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145705" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-145705</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-105519" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-105519</a></div>
+                    <h2>#1 Aktivní zneužívání kritických chyb v Microsoft ASP.NET a IIS</h2>
                 </div>
             </header>
             <section class="quick-summary">
-                <p><strong>🎯 Cíl:</strong> Webové servery IIS provozující klasický ASP.NET na .NET Frameworku, včetně poštovních serverů Microsoft Exchange Server a SharePoint Server.</p>
-                <p><strong>⚡ Podstata:</strong> Útočníci masivně zneužívají kritickou zranitelnost NemesIIS (CVE-2026-142748) v klasickém ASP.NET na serverech IIS k okamžitému vzdálenému spuštění kódu. K provádění průzkumu, krádežím kryptografických MachineKeys a šíření v síti využívají autonomní AI framework ARTEX.</p>
+                <p><strong>🎯 Cíl:</strong> Microsoft Windows Server, webové servery IIS a aplikace běžící na ASP.NET v enterprise sféře a vládních agenturách.</p>
+                <p><strong>⚡ Podstata:</strong> Útočníci masivně zneužívají závažné zranitelnosti v Microsoft ASP.NET a webovém serveru IIS (označované jako NemesIIS a IIS2Bleed) k RCE útokům, nasazení ransomware a krádežím citlivých údajů.</p>
                 <div class="layman-impact">
-                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Útočníci mohou díky chybě ve webovém serveru zcela převzít kontrolu nad firemními servery a ukrást z nich tajné přístupové klíče. Pro firmy to znamená riziko úniku dat i poté, co aplikují bezpečnostní opravu.</p>
+                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Kritická chyba umožňuje cizím útočníkům ovládnout webové servery důležitých organizací a kradou se skrze ni citlivá data či šíří vydírací software. Administrátoři musí okamžitě aplikovat bezpečnostní záplaty od Microsoftu.</p>
                 </div>
             </section>
             <details class="tech-accordion">
@@ -84,67 +84,28 @@
                 <div class="accordion-content">
                     <div class="section-block">
                         <h3>📄 Překlad článku</h3>
-                        <p class="long-text">Microsoft Threat Intelligence varuje před masovým zneužíváním zranitelnosti CVE-2026-142748, známé jako NemesIIS, v klasickém prostředí ASP.NET spouštěném na .NET Frameworku. Útočníci využívají agentní ofenzivní framework ARTEX (Agentic Offensive Framework) k automatizovanému vyhledávání MachineKeys, databázových přístupových údajů a dalších secrets na kompromitovaných serverech. Na jednom ze zasažených serverů byl první příkaz zachycen pouhou sekundu po kompilaci kódu útočníka a automatizovaný průzkum probíhal dalších 21 minut.
+                        <p class="long-text">Ethereum blockchain explorer and search engine Etherscan disclosed on Monday that some of its servers were compromised by exploiting two recently disclosed security flaws in Microsoft ASP.NET and Internet Information Services (IIS), known as NemesIIS and IIS2Bleed, respectively.
 
-Zranitelnost NemesIIS umožňuje neautentizovanému útočníkovi spustit libovolný kód v kontextu oprávnění webové aplikace odesláním jediného speciálně upraveného HTTP požadavku. Zasaženy jsou systémy Exchange Server, SharePoint Server a aplikace třetích stran postavené na klasickém ASP.NET (.NET 5 a novější či ASP.NET Core zasaženy nejsou). Přestože Microsoft vydal opravný balíček v úterý, rozsáhlé zneužívání začalo během následujících 24 hodin.
+In light of the recently disclosed NemesIIS vulnerability (CVE-2026-142748) and IIS2Bleed (CVE-2026-145705) affecting Microsoft ASP.NET and IIS, we conducted a review of our infrastructure and identified instances of exploitation on some of our servers, Etherscan said in a statement.
 
-Podle analýzy Microsoftu autonomní agenti ARTEX prohledávali konfigurační soubory s cílem získat nastavení machineKey, prováděli databázové dotazy na účty a přímo zkoumali identitní endpointy Azure Arc. Dále nasazovali nástroje pro Privilege Escalation jako GodPotato či PrintSpoofer, skenovali sdílené složky SMB a vyhledávali konfigurace HashiCorp Vault. Bezpečnostní analytici upozorňují, že pouhá instalace patche nestačí; pokud útočníci ukradli MachineKeys, udrží si přístup k systému i po záplatování, dokud nebudou klíče regenerovány.</p>
+In response to the incident, Etherscan said it has initiated remediation steps, including applying the necessary security patches, rotating security keys and credentials, and hardening its infrastructure.
+
+CVE-2026-142748 (CVSS score: 9.8) is a critical ASP.NET remote code execution vulnerability that has come under widespread exploitation since its public disclosure last week. Data from Previdian has recorded over 263,430 exploitation attempts targeting its sensors from 3,504 unique attacker IP addresses spanning 75 countries.
+
+Select cases have also involved attempts to ransomware families like Mallox and Sorry, a cloud credential stealer, or a modular Rust-based backdoor called TdAgent, according to reports from Arctic Wolf Labs, Huntress, and Lupovis.</p>
                     </div>
                     <div class="section-block">
                         <h3>⚙️ Jak to funguje</h3>
-                        <p>Zranitelnost NemesIIS spočívá v nedostatečné validaci vstupních dat v klasickém ASP.NET běhovém prostředí nad rozhraním IIS (w3wp.exe). Jediný unauthenticated HTTP požadavek přinutí pracovní proces IIS skompilovat a spustit škodlivý kód s přístupovými právy daného aplikačního fondu. Framework ARTEX následně přebírá řízení a pomocí velkého jazykového modelu autonomně interpretuje výstupy příkazového řádku. Agenti ARTEX okamžitě extrahují soubory web.config, vyhledávají symetrické klíče MachineKey (využívané pro šifrování ViewState a Form Authentication tokenů) a provádí příkazy pro Lateral Movement přes rozhraní SMB a Active Directory.</p>
+                        <p>Zranitelnosti jako CVE-2026-142748 (NemesIIS) umožňují Remote Code Execution (RCE) bez autentizace, zatímco CVE-2026-145705 (IIS2Bleed) využívá out-of-bounds read v ovladači HTTP.sys k úniku citlivých konfiguračních souborů (např. web.config a machineKey), což útočníkům dává plnou kontrolu nad aplikací a možnost spouštět libovolné příkazy.</p>
                     </div>
                     <div class="grid-2col">
-                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Nainstalovat bezpečnostní aktualizaci .NET Frameworku a IIS z tohoto týdne a provést restart serveru.</li><li>Zregenerovat a nahradit všechny MachineKeys na všech potenciálně zasažených serverech ASP.NET.</li><li>Zkontrolovat protokoly IIS a procesy w3wp.exe na přítomnost spuštěných nástrojů typu GodPotato nebo PrintSpoofer.</li><li>Monitorovat síťové požadavky obsahující řetězce markerů ARTEX (např. &#x27;artex-&#x27;).</li></ul></div>
-                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1190</code></li><li><code>T1059</code></li><li><code>T1552</code></li><li><code>T1068</code></li><li><code>T1021.002</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +3 Aktivní zneužívání v reálném světě (potvrzeno společností Microsoft, Sophos a Bitdefender), +2 Vzdálené spuštění kódu bez autentizace, +2 Dopad na enterprise software (IIS, Exchange Server, SharePoint), +1 Umožňuje Privilege Escalation a Lateral Movement, +1 Masový veřejný exploit a AI automatizace.</p></div>
+                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Okamžitá instalace oficiálních záplat Microsoftu z prosincového Patch Tuesday.</li><li>Rotace ohrožených šifrovacích klíčů (machineKey) a přihlašovacích údajů.</li><li>Monitoring síťového provozu a detekce anomálií na webových serverech IIS.</li></ul></div>
+                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1190</code></li><li><code>T1211</code></li><li><code>T1059</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +3 In the wild zneužívání, +2 Remote exploit bez autentizace, +2 Dopad na enterprise software, +1 Veřejný PoC exploit, +1 Privilege Escalation / Lateral Movement, +1 Chybí patch (resp. masivně zneužívané zero-day/nové zranitelnosti)</p></div>
                     </div>
-                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>ASP.NET:</strong> Webový framework od Microsoftu pro vývoj dynamických webových aplikací a služeb.</div><div class='glossary-item'><strong>IIS:</strong> Internet Information Services - webový server od Microsoftu integrovaný v systému Windows Server.</div><div class='glossary-item'><strong>MachineKey:</strong> Kryptografické klíče v ASP.NET používané k šifrování a podepisování dat relací, tokenů a stavu formulářů (ViewState).</div><div class='glossary-item'><strong>Privilege Escalation:</strong> Získání vyšších přístupových práv v systému (např. přechod z běžného uživatele na správce).</div><div class='glossary-item'><strong>Lateral Movement:</strong> Technika, při které se útočník po proniknutí do jednoho počítače posouvá dále do dalších systémů ve vnitřní síti.</div><div class='glossary-item'><strong>w3wp.exe:</strong> Pracovní proces webového serveru IIS, který zpracovává HTTP požadavky pro danou webovou aplikaci.</div><div class='glossary-item'><strong>GodPotato:</strong> Nástroj využívaný k získání nejvyšších systémových práv (SYSTEM) na Windows prostřednictvím zneužití DCOM rozhraní.</div><div class='glossary-item'><strong>PrintSpoofer:</strong> Nástroj pro Privilege Escalation na Windows využívající službu Print Spooler k získání práv SYSTEM.</div><div class='glossary-item'><strong>ViewState:</strong> Mechanismus v ASP.NET uchovávající stav prvků webové stránky mezi jednotlivými HTTP požadavky.</div></div>
+                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>RCE:</strong> Remote Code Execution – schopnost útočníka vzdáleně spouštět libovolný kód na napadeném systému.</div><div class='glossary-item'><strong>Out-of-bounds read:</strong> Chyba při správě paměti, kdy program čte data za hranicemi alokovaného bufferu, což vede k úniku citlivých informací.</div><div class='glossary-item'><strong>Backdoor:</strong> Zadní vrátka, skrytý mechanismus umožňující obcházet standardní autentizaci a udržet si přístup do systému.</div></div>
                 </div>
             </details>
-            <footer class="card-footer"><span>🔗 Zdroje: <a href="https://thehackernews.com/2026/12/nemesiis-hackers-use-artex-ai-to-hunt.html" target="_blank" rel="noopener noreferrer">The Hacker News ↗</a> • <a href="https://isc.sans.edu/diary/rss/33618" target="_blank" rel="noopener noreferrer">SANS ISC ↗</a></span></footer>
-        </article>
-        
-        <article class="card sev-high" style="--sev-color: #ff9500;">
-            <header class="card-header">
-                <div class="score-box">
-                    <span class="score-num">8<small>/10</small></span>
-                    <span class="score-word">VYSOKÁ</span>
-                </div>
-                <div class="title-box">
-                    <div class="meta-tags"><span class="badge badge-cat">ZERO-DAY</span><span class="badge badge-itw">🔥 IN THE WILD</span></div>
-                    <h2>#2 Kryptografická chyba v SDK hardwarových peněženek Ledger ohrožuje privátní klíče Taproot účtů</h2>
-                </div>
-            </header>
-            <section class="quick-summary">
-                <p><strong>🎯 Cíl:</strong> Hardwarové peněženky Ledger (Nano S Plus, Nano X, Nano Gen5, Flex, Stax, Nano S) využívající aplikaci Bitcoin verze starší než 2.6.0 a dalších 7 aplikací (Kaspa, Qtum, Acre, Babylon Vault, Core, Hashi, Solar).</p>
-                <p><strong>⚡ Podstata:</strong> Hardwarové peněženky Ledger trpí kryptografickou chybou v knihovně SDK, která při podepisování transakcí generovala nedostatečně náhodné hodnoty. Útočník může z dostatečného počtu veřejných podpisů na blockchainu matematicky vypočítat privátní klíč a ukrást Bitcoin z adres typu Taproot.</p>
-                <div class="layman-impact">
-                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Pokud vlastníte peněženku Ledger a odesílali jste Bitcoin z Taproot adresy, váš tajný klíč může být prozrazen na internetu a vaše kryptoměna ukradena. Musíte neprodleně aktualizovat aplikaci a převést svoje prostředky na zcela novou adresu.</p>
-                </div>
-            </section>
-            <details class="tech-accordion">
-                <summary>Rozbalit přeložený článek a technický rozbor</summary>
-                <div class="accordion-content">
-                    <div class="section-block">
-                        <h3>📄 Překlad článku</h3>
-                        <p class="long-text">Výrobce hardwarových peněženek Ledger varuje před kryptografickou zranitelností, která útočníkovi umožňuje odvodit privátní klíč uživatele, pokud tento klíč podepsal dostatečný počet transakcí. Problém se týká Bitcoin účtů typu Taproot (začínajících na bc1p), ze kterých byly odeslány prostředky pomocí Bitcoin aplikace starší než verze 2.6.0, a dalších sedmi aplikací běžících na zařízeních Ledger.
-
-Příčinou zranitelnosti je chyba v API pro generování náhodných čísel v softwarovém vývojovém balíčku (SDK). Některá podpisová schémata vyžadují tajnou náhodnou hodnotu (nonce) použitou výhradně jednou pro každý podpis. V SDK společnosti Ledger však tyto hodnoty nebyly rovnoměrně rozloženy v požadovaném rozsahu. Sama hardwarová jednotka Secure Element problém nezpůsobila, chyba byla v přepočtu generovaného výstupu v SDK. Pokud útočník shromáždí přibližně 57 podpisů pocházejících z jediné adresy, může matematicky rekonstruovat privátní klíč.
-
-Ledger potvrdil podezřelé transakce v hodnotě nejméně 1 BTC, avšak nezávislé analytické firmy uvádějí, že od zveřejnění varování byly vyprázdněny stovky Taproot adres. Pouhá aktualizace aplikace Ledgeru účet neochrání, protože již publikované podpisy zůstávají trvale zaznamenány v blockchainu. Uživatelé tak musí po aktualizaci aplikace přesunout veškeré prostředky na zcela nový účet vytvořený pod novou obnovovací frází (seedem).</p>
-                    </div>
-                    <div class="section-block">
-                        <h3>⚙️ Jak to funguje</h3>
-                        <p>Algoritmus digitálního podpisu Schnorr/ECDSA vyžaduje pro každý podpis zcela unikátní a kryptograficky rovnoměrně distribuované náhodné číslo (k-nonce). Chyba v konverzním algoritmu SDK Ledger způsobila matematickou odchylku (bias) v distribuci těchto bitů. Pomocí metod mřížkové redukce (Lattice-based attacks) lze z dostatečné množiny veřejně dostupných podpisů dané adresy vyřešit soustavu rovnic a získat soukromý klíč.</p>
-                    </div>
-                    <div class="grid-2col">
-                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Aktualizovat aplikaci Bitcoin na verzi 2.6.0 (případně nejprve aktualizovat Ledger OS) v oficiální aplikaci Ledger Wallet.</li><li>Po aktualizaci neprodleně převést všechny Taproot prostředky na nový účet vygenerovaný pod novou obnovovací frází (seedem).</li><li>V případě zařízení Nano S přesunout prostředky na Native SegWit (bc1q) účet a Taproot na starém účtu již nepoužívat.</li><li>Uživatelé Ordinals, inskripcí a Runes musí nejprve bezpečně převést tyto tokeny pomocí peněženky s podporou Ordinals.</li></ul></div>
-                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1552</code></li><li><code>T1606</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +3 Aktivní zneužívání v reálném světě (potvrzené úniky finančních prostředků a vyprázdněné Taproot adresy), +2 Vzdálené odvození privátního klíče z veřejných podpisů na blockchainu bez autentizace, +2 Ohrožení kryptoměnové infrastruktury a majetku uživatelů, +1 Umožňuje úplné převzetí účtu.</p></div>
-                    </div>
-                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>Taproot:</strong> Upgradovaný protokol sítě Bitcoin zavedený v roce 2021, který zlepšuje soukromí a efektivitu chytrých kontraktů a používá adresy začínající na bc1p.</div><div class='glossary-item'><strong>SDK:</strong> Software Development Kit - soubor vývojářských nástrojů a knihoven používaných k tvorbě aplikací pro danou platformu.</div><div class='glossary-item'><strong>Secure Element:</strong> Specializovaný odříznutý hardwarový čip navržený pro bezpečné ukládání kryptografických klíčů a provádění šifrovacích operací.</div><div class='glossary-item'><strong>Nonce:</strong> Kryptografické náhodné číslo použité pouze jednou při podepisování transakce k zajištění bezpečnosti podpisu.</div><div class='glossary-item'><strong>SegWit:</strong> Pay-to-Witness-Public-Key-Hash (Native SegWit) - formát Bitcoin adres začínající na bc1q.</div><div class='glossary-item'><strong>Seed:</strong> Mnemotechnická fráze (obvykle 12-24 slov), ze které se generují všechny privátní klíče kryptoměnové peněženky.</div></div>
-                </div>
-            </details>
-            <footer class="card-footer"><span>🔗 Zdroje: <a href="https://thehackernews.com/2026/12/ledger-urges-affected-users-to-move.html" target="_blank" rel="noopener noreferrer">The Hacker News ↗</a></span></footer>
+            <footer class="card-footer"><span>🔗 Zdroje: <a href="https://thehackernews.com/2026/12/recap-microsoft-iis-0-day-iphone.html" target="_blank" rel="noopener noreferrer">The Hacker News ↗</a> • <a href="https://thehackernews.com/2026/12/etherscan-says-attackers-exploited.html" target="_blank" rel="noopener noreferrer">The Hacker News ↗</a></span></footer>
         </article>
         
         <article class="card sev-high" style="--sev-color: #ff9500;">
@@ -154,15 +115,306 @@ Ledger potvrdil podezřelé transakce v hodnotě nejméně 1 BTC, avšak nezávi
                     <span class="score-word">VYSOKÁ</span>
                 </div>
                 <div class="title-box">
+                    <div class="meta-tags"><span class="badge badge-cat">ZERO-DAY</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-65320" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-65320</a></div>
+                    <h2>#2 Kritická chyba v knihovně fastcore umožňuje Path Traversal útoky</h2>
+                </div>
+            </header>
+            <section class="quick-summary">
+                <p><strong>🎯 Cíl:</strong> Python ekosystém, vývojářské prostředí, cloudové platformy jako Google Colab a Kaggle využívající fastcore.</p>
+                <p><strong>⚡ Podstata:</strong> V široce používané Python knihovně fastcore byla odhalena kritická zranitelnost typu path traversal (CVE-2026-65320), která ani po 5 měsících od nahlášení nemá oficiální opravu.</p>
+                <div class="layman-impact">
+                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Chyba v základním softwarovém nástroji pro Python umožňuje útočníkům přepisovat soubory na systému pomocí zákeřných archivů. Vývojáři a firmy musí dočasně změnit konfiguraci nebo aktualizovat prostředí, protože výrobce dosud nevydal opravu.</p>
+                </div>
+            </section>
+            <details class="tech-accordion">
+                <summary>Rozbalit přeložený článek a technický rozbor</summary>
+                <div class="accordion-content">
+                    <div class="section-block">
+                        <h3>📄 Překlad článku</h3>
+                        <p class="long-text">A critical vulnerability in the widely used Python library fastcore remains unpatched months after it was responsibly disclosed to the maintainer and proof-of-concept exploit code became available.
+
+The security issue is a path traversal vulnerability tracked as CVE-2026-65320 that affects an archive extraction utility in the fastcore.xtras module.
+
+The vulnerability was discovered by researcher Rahul Karne, who privately reported it to VulnCheck on July 20 before releasing an exploit on September 26.
+
+An attacker successfully exploiting the CVE-2026-65320 flaw can provide a crafted TAR archive to write files outside the intended extraction directory.
+
+The exploitation scenarios range from arbitrary file writes and modification of application configuration and data, similar to the Zip-Slip bug in 2018, and tampering with executables, to arbitrary code execution and denial of service.</p>
+                    </div>
+                    <div class="section-block">
+                        <h3>⚙️ Jak to funguje</h3>
+                        <p>Zranitelnost spočívá v nedostatečné validaci cest při rozbalování TAR archivů v modulu fastcore.xtras (podobně jako Zip-Slip). Speciálně upravený archiv může obsahovat cesty s direktivami &#x27;..&#x27;, což umožní zápis souborů mimo určený adresář a následnou RCE při opětovném načtení aplikace.</p>
+                    </div>
+                    <div class="grid-2col">
+                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Upgrade na Python 3.14 či novější, který vynucuje přísnější politiku extrakce TAR archivů.</li><li>Zamezení zpracování nedůvěryhodných TAR archivů pomocí knihovny fastcore.</li></ul></div>
+                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1021</code></li><li><code>T1202</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +2 Remote exploit bez autentizace, +2 Dopad na enterprise software, +1 Veřejný PoC exploit, +1 Privilege Escalation / Lateral Movement, +1 Chybí patch (neopravený zero-day)</p></div>
+                    </div>
+                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>Path Traversal:</strong> Zranitelnost umožňující přístup k souborům a adresářům mimo kořenový adresář webu nebo aplikace pomocí znaků pro navigaci v adresářové struktuře.</div><div class='glossary-item'><strong>Proof-of-Concept (PoC):</strong> Demonstrační kód, který ověřuje existenci zranitelnosti a ukazuje možnost jejího zneužití.</div></div>
+                </div>
+            </details>
+            <footer class="card-footer"><span>🔗 Zdroje: <a href="https://www.bleepingcomputer.com/news/security/critical-python-fastcore-flaw-unpatched-5-months-after-disclosure/" target="_blank" rel="noopener noreferrer">BleepingComputer ↗</a></span></footer>
+        </article>
+        
+        <article class="card sev-high" style="--sev-color: #ff9500;">
+            <header class="card-header">
+                <div class="score-box">
+                    <span class="score-num">7<small>/10</small></span>
+                    <span class="score-word">VYSOKÁ</span>
+                </div>
+                <div class="title-box">
+                    <div class="meta-tags"><span class="badge badge-cat">ZERO-DAY</span><span class="badge badge-itw">🔥 IN THE WILD</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-133275" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-133275</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-133303" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-133303</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-133311" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-133311</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-133323" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-133323</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-133324" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-133324</a></div>
+                    <h2>#3 Závažná zranitelnost v komunikační platformě Mitel MiCollab zneužívaná v praxi</h2>
+                </div>
+            </header>
+            <section class="quick-summary">
+                <p><strong>🎯 Cíl:</strong> Enterprise komunikační systémy Mitel MiCollab a virtuální instance MiVoice Business Solution.</p>
+                <p><strong>⚡ Podstata:</strong> Společnost Mitel vydala aktualizovaný hardening skript pro systémy MiCollab a MiVB SVI, které čelí aktivnímu zneužívání řady kritických zranitelností umožňujících nahrávání souborů a RCE.</p>
+                <div class="layman-impact">
+                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Firemní telefonní a komunikační ústředny jsou terčem útoků, které mohou vést ke krádeži citlivých dat a převzetí kontroly nad firemní sítí. Firmy musí ihned aplikovat ochranná opatření od výrobce.</p>
+                </div>
+            </section>
+            <details class="tech-accordion">
+                <summary>Rozbalit přeložený článek a technický rozbor</summary>
+                <div class="accordion-content">
+                    <div class="section-block">
+                        <h3>📄 Překlad článku</h3>
+                        <p class="long-text">Mitel has released an updated version of a hardening script to assist customers with reducing their exposure following the disclosure of security flaws in MiCollab and MiVoice Business Solution Virtual Instance that it said are being actively exploited.
+
+Partners and customers with MiCollab and MiVB SVI systems, particularly for systems accessible from untrusted networks, should apply the available mitigations to reduce exposure to exploitation without delay.
+
+The vulnerabilities – CVE-2026-133275, CVE-2026-133303, CVE-2026-133311, CVE-2026-133323, and CVE-2026-133324 – could be exploited to upload arbitrary files, execute arbitrary commands, obtain sensitive information, and bypass authentication.
+
+Lupovis identified threat actors exploiting flaws in MiCollab with an aim to harvest domain credentials and data, gaining code execution through the AWV conference scheduling upload interface.</p>
+                    </div>
+                    <div class="section-block">
+                        <h3>⚙️ Jak to funguje</h3>
+                        <p>Útočníci zneužívají nedostatečně zabezpečený endpoint pro plánování konferencí (/awcuser/cgi-bin/vcs_conf_schedule) k nahrávání škodlivých souborů (code execution), následnému čtení systémových tajemství, extrakci přihlašovacích údajů a šíření nástrojů pro lateral movement v síti.</p>
+                    </div>
+                    <div class="grid-2col">
+                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Aplikace aktualizovaného hardening skriptu od Mitelu.</li><li>Zamezení přístupu k Audio, Web and Video Conferencing (AWV) komponentě z internetu na portech 80 a 443.</li><li>Kontrola systémových logů a detekce neautorizovaných PHP skriptů nebo procesů.</li></ul></div>
+                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1190</code></li><li><code>T1505</code></li><li><code>T1078</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +3 In the wild zneužívání, +2 Remote exploit bez autentizace, +2 Dopad na enterprise software, +1 Privilege Escalation / Lateral Movement</p></div>
+                    </div>
+                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>Hardening:</strong> Zabezpečení systému omezením jeho útočné plochy, vypnutím nepotřebných služeb a úpravou konfigurace.</div><div class='glossary-item'><strong>Lateral Movement:</strong> Pohyb útočníka uvnitř napadené firemní sítě s cílem získat přístup k dalším systémům a citlivým datům.</div></div>
+                </div>
+            </details>
+            <footer class="card-footer"><span>🔗 Zdroje: <a href="https://thehackernews.com/2026/12/mitel-issues-revised-micollab-hardening.html" target="_blank" rel="noopener noreferrer">The Hacker News ↗</a></span></footer>
+        </article>
+        
+        <article class="card sev-high" style="--sev-color: #ff9500;">
+            <header class="card-header">
+                <div class="score-box">
+                    <span class="score-num">7<small>/10</small></span>
+                    <span class="score-word">VYSOKÁ</span>
+                </div>
+                <div class="title-box">
+                    <div class="meta-tags"><span class="badge badge-cat">ZERO-DAY</span><span class="badge badge-itw">🔥 IN THE WILD</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-140097" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-140097</a></div>
+                    <h2>#4 Kritická zranitelnost v knihovně Vite zneužívaná k nasazení backdooru pro AI nástroje</h2>
+                </div>
+            </header>
+            <section class="quick-summary">
+                <p><strong>🎯 Cíl:</strong> Vývojářská prostředí, Node.js servery využívající Vite, AI asistenti jako Anthropic Claude Code, OpenAI Codex a Gemini CLI.</p>
+                <p><strong>⚡ Podstata:</strong> Útočníci aktivně zneužívají kritickou chybu CVE-2026-140097 v buildovacím nástroji Vite k napadení vývojářských serverů a krádeži tokenů pro AI programovací nástroje.</p>
+                <div class="layman-impact">
+                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Útočníci cílí na počítače vývojářů a kradou přihlašovací údaje k pokročilým nástrojům umělé inteligence. Pokud vyvíjíte software, musíte neprodleně aktualizovat své vývojářské knihovny.</p>
+                </div>
+            </section>
+            <details class="tech-accordion">
+                <summary>Rozbalit přeložený článek a technický rozbor</summary>
+                <div class="accordion-content">
+                    <div class="section-block">
+                        <h3>📄 Překlad článku</h3>
+                        <p class="long-text">Threat actors are exploiting a recently patched security flaw impacting Vite to deliver a new implant designed to steal credentials and tokens associated with artificial intelligence coding tools like Anthropic Claude Code, OpenAI Codex, Google Antigravity, and Gemini CLI.
+
+The activity has been found to weaponize CVE-2026-140097, a critical improper escaping vulnerability that could be exploited to read sensitive data or execute arbitrary code. Successful exploitation requires Vite dev servers reachable from the network using the --host or server.host config option.
+
+The implant listens on a hidden path, /_sw_rpc, inside the developer&#x27;s own dev server, and it goes after the credentials of AI coding tools before anything else, including macOS Keychain items, OAuth tokens, and environment variables.</p>
+                    </div>
+                    <div class="section-block">
+                        <h3>⚙️ Jak to funguje</h3>
+                        <p>Zranitelnost spočívá v nesprávném ošetření vstupů (improper escaping), které útočníkům umožňuje číst citlivá data nebo spouštět kód přes síť, pokud je vývojářský server spuštěný s veřejnou vazbou (--host). Implantát patchuje Node.js metody a naslouchá na skryté cestě /_sw_rpc, odkud extrahuje konfigurační soubory a klíče.</p>
+                    </div>
+                    <div class="grid-2col">
+                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Aktualizace Vite na opravenou verzi.</li><li>Nezpřístupňování vývojářských serverů z nedůvěryhodných sítí (nepoužívat --host bez silné autentizace).</li><li>Rotace ukradených klíčů a tokenů pro AI nástroje.</li></ul></div>
+                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1190</code></li><li><code>T1552</code></li><li><code>T1059</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +2 Remote exploit bez autentizace, +2 Dopad na enterprise software, +1 Veřejný PoC exploit, +1 Privilege Escalation / Lateral Movement, +1 Chybí patch (aktivně zneužívaný vektor)</p></div>
+                    </div>
+                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>Implant:</strong> Škodlivý kód instalovaný v systému za účelem udržení trvalého přístupu a provádění příkazů.</div><div class='glossary-item'><strong>OAuth token:</strong> Bezpečnostní token sloužící k ověření identity a autorizaci uživatele k přístupu k API a službám.</div></div>
+                </div>
+            </details>
+            <footer class="card-footer"><span>🔗 Zdroje: <a href="https://thehackernews.com/2026/12/recap-microsoft-iis-0-day-iphone.html" target="_blank" rel="noopener noreferrer">The Hacker News ↗</a></span></footer>
+        </article>
+        
+        <article class="card sev-medium" style="--sev-color: #ffcc00;">
+            <header class="card-header">
+                <div class="score-box">
+                    <span class="score-num">6<small>/10</small></span>
+                    <span class="score-word">STŘEDNÍ</span>
+                </div>
+                <div class="title-box">
+                    <div class="meta-tags"><span class="badge badge-cat">ZERO-DAY</span><span class="badge badge-itw">🔥 IN THE WILD</span></div>
+                    <h2>#5 Kompromitace oficiálního notifikačního kanálu pluginu Popup Maker šíří malware na WordPressu</h2>
+                </div>
+            </header>
+            <section class="quick-summary">
+                <p><strong>🎯 Cíl:</strong> Webové stránky na platformě WordPress využívající Popup Maker Core verze 1.17.1 až 1.24.0 (cca 300 000 stránek).</p>
+                <p><strong>⚡ Podstata:</strong> Útočníci zneužili oficiální notifikační feed populárního WordPress pluginu Popup Maker v rámci supply-chain útoku k distribuci škodlivého JavaScriptu a instalaci zadních vratek.</p>
+                <div class="layman-impact">
+                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Hackeři otrávili zdroj aktualizací a oznámení pro známý doplněk webů, čímž mohli ovládnout stovky tisíc stránek. Správci webů musí okamžitě aktualizovat plugin a zkontrolovat své weby na přítomnost neznámých administrátorských účtů.</p>
+                </div>
+            </section>
+            <details class="tech-accordion">
+                <summary>Rozbalit přeložený článek a technický rozbor</summary>
+                <div class="accordion-content">
+                    <div class="section-block">
+                        <h3>📄 Překlad článku</h3>
+                        <p class="long-text">Hackers abused the official notification feed for the Popup Maker WordPress plugin in a supply-chain-style attack to distribute malicious JavaScript. According to researchers at Wordfence, the incident impacted Popup Maker Core versions 1.17.1 through 1.24.0. The attackers poisoned the vendor-controlled notification feed with a malicious global notice, triggering JavaScript execution when an administrator opened a WordPress dashboard page displaying the notice. The JS payload leveraged the administrator’s authenticated session to install and activate a rogue plugin (&#x27;WP Uploads Manager&#x27;) that targets account credentials, adds hidden administrator accounts, and provides PHP code execution.</p>
+                    </div>
+                    <div class="section-block">
+                        <h3>⚙️ Jak to funguje</h3>
+                        <p>Útok využívá zranitelnost v načítání vzdálených notifikací přímo v administrátorském rozhraní WordPressu. Po zobrazení škodlivého oznámení se spustí JavaScript, který zneužije oprávnění přihlášeného administrátora k nahrání falešného pluginu, vytvoření skrytého administrátorského účtu a získání plné kontroly nad webem přes PHP skripty.</p>
+                    </div>
+                    <div class="grid-2col">
+                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Aktualizace pluginu Popup Maker na verzi 1.25.0 nebo vyšší mimo administrátorské rozhraní WordPressu.</li><li>Důkladná revize uživatelských účtů a vyhledání neautorizovaných administrátorů.</li><li>Vymazání mezipaměti (cache) stránek a kontrola souborového systému na přítomnost web shellů.</li></ul></div>
+                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1195</code></li><li><code>T1078</code></li><li><code>T1505</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +2 Dopad na enterprise software / weby, +1 Veřejný PoC / technika útoků, +1 Privilege Escalation / Lateral Movement, +2 Supply-chain vektor</p></div>
+                    </div>
+                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>Supply-chain attack:</strong> Útok na dodavatelský řetězec, kdy je škodlivý kód vpraven do legálního softwaru nebo služby, kterou pak uživatelé důvěřivě nainstalují.</div><div class='glossary-item'><strong>Web shell:</strong> Skript umístěný na webovém serveru, který útočníkovi umožňuje vzdálenou správu a spouštění příkazů přes webový prohlížeč.</div></div>
+                </div>
+            </details>
+            <footer class="card-footer"><span>🔗 Zdroje: <a href="https://www.bleepingcomputer.com/news/security/hackers-poison-popup-maker-plugin-feed-to-backdoor-wordpress-websites/" target="_blank" rel="noopener noreferrer">BleepingComputer ↗</a></span></footer>
+        </article>
+        
+        <article class="card sev-medium" style="--sev-color: #ffcc00;">
+            <header class="card-header">
+                <div class="score-box">
+                    <span class="score-num">6<small>/10</small></span>
+                    <span class="score-word">STŘEDNÍ</span>
+                </div>
+                <div class="title-box">
+                    <div class="meta-tags"><span class="badge badge-cat">MALWARE</span><span class="badge badge-itw">🔥 IN THE WILD</span></div>
+                    <h2>#6 Kompromitace oficiálního instalátoru e-mailového klienta Mailbird šíří malware</h2>
+                </div>
+            </header>
+            <section class="quick-summary">
+                <p><strong>🎯 Cíl:</strong> Uživatelé e-mailového klienta Mailbird Next verze 4.38.2 na operačním systému Windows.</p>
+                <p><strong>⚡ Podstata:</strong> Oficiální instalační balíčky a aktualizace pro e-mailový klient Mailbird Next (verze 4.38.2 pro Windows x64) byly pozměněny tak, aby do systémů uživatelů doručovaly malware.</p>
+                <div class="layman-impact">
+                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Stažení oficiální aktualizace oblíbeného e-mailového programu mohlo do počítače zavléct skrytý malware otevírající útočníkům dveře do systému. Uživatelé musí aktualizovat na novou verzi a provést antivirovou kontrolu.</p>
+                </div>
+            </section>
+            <details class="tech-accordion">
+                <summary>Rozbalit přeložený článek a technický rozbor</summary>
+                <div class="accordion-content">
+                    <div class="section-block">
+                        <h3>📄 Překlad článku</h3>
+                        <p class="long-text">An official installer and update packages for the Mailbird email client were modified in a supply-chain attack to deliver malware that provided attackers with access to Windows systems. The incident affected only Mailbird Next version 4.38.2 and impacted a limited number of users, the vendor said. Windows x64 installation and update packages distributed as version 4.38.2 were modified to include malware, while original and modified packages shared the same version number. The injected malware gave attackers a means to access compromised computers. The vendor recommends upgrading immediately to version 4.39.1, running a full antivirus scan, and changing passwords from a trusted device.</p>
+                    </div>
+                    <div class="section-block">
+                        <h3>⚙️ Jak to funguje</h3>
+                        <p>Útočníci kompromitovali distribuční kanály výrobce a podstrčili do oficiálního instalačního balíčku škodlivý kód se stejným číslem verze. Po spuštění instalace nebo in-app aktualizace se do systému nahraje trojský kůň, který zajišťuje vzdálený přístup k napadenému počítači.</p>
+                    </div>
+                    <div class="grid-2col">
+                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Aktualizace na Mailbird Next verzi 4.39.1, která obsahuje vestavěný skener pro detekci a odstranění malwaru.</li><li>Provedení úplné antivirové kontroly systému.</li><li>Změna hesel k citlivým účtům z důvěryhodného zařízení a aktivace vícefaktorové autentizace (MFA).</li></ul></div>
+                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1195</code></li><li><code>T1204</code></li><li><code>T1078</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +2 Dopad na enterprise software / uživatelské stanice, +1 Supply-chain vektor, +1 Zneužití oficiálních distribučních kanálů, +2 Šíření aktivního malwaru</p></div>
+                    </div>
+                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>Trojský kůň:</strong> Malware, který se vydává za užitečný nebo legitimní program, ale v pozadí provádí škodlivou činnost.</div><div class='glossary-item'><strong>Hash:</strong> Unikátní otisk dat (souboru), který jednoznačně identifikuje jeho obsah a slouží k ověření integrity.</div></div>
+                </div>
+            </details>
+            <footer class="card-footer"><span>🔗 Zdroje: <a href="https://www.bleepingcomputer.com/news/security/official-windows-mailbird-installer-compromised-to-push-malware/" target="_blank" rel="noopener noreferrer">BleepingComputer ↗</a></span></footer>
+        </article>
+        
+        <article class="card sev-medium" style="--sev-color: #ffcc00;">
+            <header class="card-header">
+                <div class="score-box">
+                    <span class="score-num">6<small>/10</small></span>
+                    <span class="score-word">STŘEDNÍ</span>
+                </div>
+                <div class="title-box">
+                    <div class="meta-tags"><span class="badge badge-cat">ZERO-DAY</span><span class="badge badge-itw">🔥 IN THE WILD</span></div>
+                    <h2>#7 Zranitelnost SoftSeal v Microsoft 365 umožňovala obcházení e-mailové autentizace a spoofing značek</h2>
+                </div>
+            </header>
+            <section class="quick-summary">
+                <p><strong>🎯 Cíl:</strong> Uživatelé Microsoft 365, e-mailové schránky firem i veřejnosti.</p>
+                <p><strong>⚡ Podstata:</strong> Útočníci zneužívali zranitelnost v Microsoft 365 označenou jako SoftSeal k odesílání desítek milionů podvržených phishingových e-mailů, které úspěšně prošly bezpečnostními kontrolami (SPF, DMARC) a tvářily se jako oficiální zprávy od více než 100 známých značek.</p>
+                <div class="layman-impact">
+                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Hackeři dokázali posílat e-maily, které se tvářily, že 1000+ známých firem (např. GitHub, Cisco) je skutečně odeslalo, aniž by zabezpečovací systémy varovaly před podvodem. Microsoft už chybu opravil.</p>
+                </div>
+            </section>
+            <details class="tech-accordion">
+                <summary>Rozbalit přeložený článek a technický rozbor</summary>
+                <div class="accordion-content">
+                    <div class="section-block">
+                        <h3>📄 Překlad článku</h3>
+                        <p class="long-text">Attackers impersonated more than 100 well-known brands in phishing messages that passed Microsoft 365 email authentication checks by exploiting a flaw in the service dubbed SoftSeal. Because the messages passed Microsoft&#x27;s legitimate checks (SPF, DMARC, and ARC), they landed in recipients&#x27; inboxes without triggering any alerts. The attacks abused legitimate Microsoft 365 features to relay spoofed emails through an attacker-controlled tenant, manipulating Exchange&#x27;s Enhanced Filtering mechanism by inserting a forged header containing an IP address copied from the impersonated company&#x27;s SPF record. Microsoft deployed an out-of-band fix for the vulnerability on December 6.</p>
+                    </div>
+                    <div class="section-block">
+                        <h3>⚙️ Jak to funguje</h3>
+                        <p>Útočník využil vlastní kontrolovaný M365 tenant a příchozí konektory (inbound connectors) nastavené pro hybridní prostředí. Vložením zfalšované hlavičky s IP adresou zcizenou z SPF záznamu oběti oklamal mechanismus Enhanced Filtering v Exchange, který vyhodnotil e-mail jako ověřený. Následně Microsoft infrastruktura zprávu kryptograficky podepsala přes ARC a odeslala dál, čímž prošla kontrolami i u poskytovatelů jako Gmail.</p>
+                    </div>
+                    <div class="grid-2col">
+                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Aplikace globálního bezpečnostního pravidla v Microsoft Defender for Office 365 nasazeného společností Microsoft.</li><li>Důsledné používání DKIM a nastavení přísných DMARC politik (quarantine/reject).</li><li>Vypnutí nebo přísná kontrola nevyužívaných inbound konektorů.</li></ul></div>
+                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1566</code></li><li><code>T1078</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +2 Dopad na enterprise software (M365), +2 Remote zneužití přes cloudovou infrastrukturu, +1 Aktivní zneužívání v kampani, +1 Chybí patch v původním stavu (vyřešeno mimořádnou záplatou)</p></div>
+                    </div>
+                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>SPF:</strong> Sender Policy Framework – e-mailový standard určující, které servery mohou odesílat zprávy za danou doménu.</div><div class='glossary-item'><strong>DMARC:</strong> Protokol pro ověřování pravosti e-mailů využívající SPF a DKIM k ochraně před falšováním odesílatele.</div></div>
+                </div>
+            </details>
+            <footer class="card-footer"><span>🔗 Zdroje: <a href="https://www.bleepingcomputer.com/news/security/microsoft-365-flaw-let-hackers-spoof-100-plus-brands-in-phishing-emails/" target="_blank" rel="noopener noreferrer">BleepingComputer ↗</a></span></footer>
+        </article>
+        
+        <article class="card sev-medium" style="--sev-color: #ffcc00;">
+            <header class="card-header">
+                <div class="score-box">
+                    <span class="score-num">5<small>/10</small></span>
+                    <span class="score-word">STŘEDNÍ</span>
+                </div>
+                <div class="title-box">
+                    <div class="meta-tags"><span class="badge badge-cat">MALWARE</span><span class="badge badge-itw">🔥 IN THE WILD</span></div>
+                    <h2>#8 Kompromitace Python balíčku zotero-mcp-server šíří malware pro macOS a Windows</h2>
+                </div>
+            </header>
+            <section class="quick-summary">
+                <p><strong>🎯 Cíl:</strong> Vývojáři a uživatelé propojující AI asistenty se správcem bibliografie Zotero (stahováno z PyPI).</p>
+                <p><strong>⚡ Podstata:</strong> Útočníci odcizili přihlašovací údaje správce a zneužili oficiální GitHub release infrastrukturu Python balíčku zotero-mcp-server k distribuci škodlivé verze 0.18.1 obsahující malware pro Windows a macOS.</p>
+                <div class="layman-impact">
+                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Populární knihovna pro propojení umělé inteligence s vědeckou databází byla zneuřita k šíření skrytého viru. Instalace balíčku mohla ohrozit osobní počítače s Windows i macOS.</p>
+                </div>
+            </section>
+            <details class="tech-accordion">
+                <summary>Rozbalit přeložený článek a technický rozbor</summary>
+                <div class="accordion-content">
+                    <div class="section-block">
+                        <h3>📄 Překlad článku</h3>
+                        <p class="long-text">Threat actors compromised &#x27;zotero-mcp-server,&#x27; a Python package used for connecting artificial intelligence assistants to Zotero, to deliver a malware loader targeting Windows and macOS systems. The software supply chain attack involved leveraging the project&#x27;s legitimate GitHub release infrastructure to distribute version 0.18.1 containing a hidden malware downloader. The threat actor used stolen credentials to push the release without the maintainer&#x27;s knowledge. The payload is triggered only when a legitimate zotero-mcp subcommand is executed. On macOS, it unpacks an application that executes arbitrary AppleScript; on Windows, it decodes a payload hidden in a fake TrueType font, disables security defenses like AMSI and ETW, and fingerprints the system.</p>
+                    </div>
+                    <div class="section-block">
+                        <h3>⚙️ Jak to funguje</h3>
+                        <p>Škodlivý kód je zabalen uvnitř oficiálně se tvářícího balíčku na PyPI a GitHubu. Spustí se až při vykonání specifického příkazu rozhraní (např. serve). Na macOS využívá AppleScript k provádění příkazů přes osascript, na Windows dekóduje skrytý payload, deaktivuje systémové bezpečnostní mechanismy (AMSI/ETW) a provádí fingerprinting a krádež dat z schránky či prohlížečů.</p>
+                    </div>
+                    <div class="grid-2col">
+                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Odebrání kompromitované verze a přechod na bezpečnou verzi 0.18.0.</li><li>Důkladná kontrola systémů, blokování síťových indikátorů a změna veškerých přístupových hesel z čistého zařízení.</li></ul></div>
+                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1195</code></li><li><code>T1562</code></li><li><code>T1059</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +2 Dopad na enterprise software / vývojářská prostředí, +1 Supply-chain vektor na PyPI, +2 Distribuce pokročilého malwaru</p></div>
+                    </div>
+                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>PyPI:</strong> Python Package Index – oficiální repozitář pro balíčky programovacího jazyka Python.</div><div class='glossary-item'><strong>AMSI:</strong> Antimalware Scan Interface – rozhraní v systému Windows umožňující antivirovým programům kontrolovat skripty a aplikace za běhu.</div></div>
+                </div>
+            </details>
+            <footer class="card-footer"><span>🔗 Zdroje: <a href="https://thehackernews.com/2026/12/official-zotero-mcp-server-release.html" target="_blank" rel="noopener noreferrer">The Hacker News ↗</a></span></footer>
+        </article>
+        
+        <article class="card sev-medium" style="--sev-color: #ffcc00;">
+            <header class="card-header">
+                <div class="score-box">
+                    <span class="score-num">4<small>/10</small></span>
+                    <span class="score-word">STŘEDNÍ</span>
+                </div>
+                <div class="title-box">
                     <div class="meta-tags"><span class="badge badge-cat">DATA-BREACH</span><span class="badge badge-itw">🔥 IN THE WILD</span></div>
-                    <h2>#3 Únik dat v cloudové službě HCP Terraform způsobil její kompletní odstávku</h2>
+                    <h2>#9 Únik dat v konzultační firmě Deloitte odhalil mzdové záznamy zaměstnanců</h2>
                 </div>
             </header>
             <section class="quick-summary">
-                <p><strong>🎯 Cíl:</strong> Zákazníci využívající cloudovou platformu HCP Terraform (dříve Terraform Cloud) pro správu infrastruktury jako kódu (IaC).</p>
-                <p><strong>⚡ Podstata:</strong> Společnost HashiCorp potvrdila narušení bezpečnosti své hostované cloudové služby HCP Terraform. Neoprávněný přístup zasáhl skupinu zákazníků a firma musela celou službu preventivně odstavit z provozu.</p>
+                <p><strong>🎯 Cíl:</strong> Interní mzdové systémy a personální data americké pobočky společnosti Deloitte.</p>
+                <p><strong>⚡ Podstata:</strong> Poradenská a auditní společnost Deloitte oznámila únik interních mzdových záznamů a osobních údajů amerických zaměstnanců po neoprávněném přístupu třetí strany v září 2026.</p>
                 <div class="layman-impact">
-                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Pokud vaše firma používá službu HCP Terraform, útočníci mohli získat přístup k tajným klíčům a konfiguracím vaší cloudové infrastruktury. Služba je aktuálně nedostupná a je nutné připravit rotaci všech uložených přístupových údajů.</p>
+                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Zaměstnanci velké poradenské firmy čelí úniku citlivých osobních údajů včetně čísel sociálního zabezpečení a finančních informací. Klienti firmy podle vyjádření zasaženi nebyli.</p>
                 </div>
             </section>
             <details class="tech-accordion">
@@ -170,110 +422,20 @@ Ledger potvrdil podezřelé transakce v hodnotě nejméně 1 BTC, avšak nezávi
                 <div class="accordion-content">
                     <div class="section-block">
                         <h3>📄 Překlad článku</h3>
-                        <p class="long-text">Společnost HashiCorp (patřící pod IBM) potvrdila, že bezpečnostní incident v její službě HCP Terraform zasáhl menší skupinu zákazníků, které již přímo kontaktovala. Cloudová služba HCP Terraform, dříve známá jako Terraform Cloud, zůstává zcela odstavena z provozu poté, co společnost v polovině týdne detekovala neoprávněný přístup. Firma službu izolovala za účelem zamezení dalším útočným aktivitám a provádí její celkové zabezpečení.
-
-Služba HCP Terraform uchovává vysoce citlivá data, včetně stavových souborů Terraformu (state files), systémových proměnných, přístupových údajů cloudových poskytovatelů a uživatelských či organizačních tokenů. Útok se týkal výhradně cloudového prostředí HCP Terraform. On-premise a samo-spravované verze produktů Vault, Terraform, Packer, Boundary, Consul a Nomad zasaženy nebyly a interní kontroly potvrdily integritu jejich vydání i oficiálních pluginů.
-
-Incident navazuje na útok z minulého týdne zaměřený na CI/CD systémy HashiCorp, při kterém byly zneužity dva automatizační účty k nahrání škodlivého kódu kradoucího secrets do 12 GitHub repozitářů. Zatímco šifrovací klíč Signore1 kompromitován nebyl, zákazníkům se důrazně doporučuje projít auditní protokoly a provést inventuru všech tokenů a certifikátů uložených ve Workspace proměnných.</p>
+                        <p class="long-text">Accounting and consulting giant Deloitte is notifying employees that attackers accessed their payroll records and personal information in September. In breach notification letters sent to affected employees, Deloitte said it detected the incident on September 21 and found no evidence of online data leaks or misuse. The exposed information includes names, Social Security numbers, dates of birth, financial account and bank routing numbers, or corporate credit card numbers, as well as compensation information. Managing Director Jonathan Gandal stated that no client systems were affected and law enforcement was notified.</p>
                     </div>
                     <div class="section-block">
                         <h3>⚙️ Jak to funguje</h3>
-                        <p>Útočníci získali neoprávněný přístup do cloudové infrastruktury HCP Terraform. Stavové soubory .tfstate v Terraformu běžně obsahují v nešifrované nebo dekódovatelné podobě tajné klíče k AWS, Azure, GCP a dalším infrastrukturám. S využitím odcizených API tokenů a secrets mohou útočníci provádět Lateral Movement do produkčních cloudových prostředí jednotlivých zákazníků.</p>
+                        <p>Neznámý útočník získal neoprávněný přístup do interní sítě a databází obsahujících mzdové záznamy personálu. Společnost incident detekovala, zablokovala další neautorizovanou aktivitu a zahájila forenzní vyšetřování s externími odborníky.</p>
                     </div>
                     <div class="grid-2col">
-                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Sledovat oficiální oznámení HashiCorp a ověřit, zda společnost vaši organizaci nekontaktovala přímo.</li><li>Provést okamžitou inventuru všech secrets, API klíčů a certifikátů uložených ve Workspace proměnných HCP Terraform.</li><li>Pravidelně kontrolovat cloudové auditní logy (AWS CloudTrail, GCP Audit Logs, Azure Activity Log) na neobvyklé operace.</li><li>Připravit se na kompletní rotaci všech tokenů a přístupových údajů jakmile bude služba obnovena.</li></ul></div>
-                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1078</code></li><li><code>T1552</code></li><li><code>T1530</code></li><li><code>T1195.002</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +3 Aktivní zneužívání v reálném světě (potvrzený neoprávněný přístup a únik dat zákazníků), +2 Dopad na klíčovou enterprise cloudovou infrastrukturu, +1 Umožňuje Lateral Movement a kompromitaci cloudových prostředí zákazníků prostřednictvím odcizených API tokenů a secrets.</p></div>
+                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Zavedení dodatečných bezpečnostních opatření a nápravných kroků v interní infrastruktuře.</li><li>Monitorování bankovních účtů a osobních identit dotčených zaměstnanců kvůli riziku zneužití údajů.</li></ul></div>
+                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1078</code></li><li><code>T1110</code></li><li><code>T1530</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +2 Dopad na enterprise organizaci a citlivá data, +2 Únik osobních a finančních záznamů zaměstnanců</p></div>
                     </div>
-                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>HCP Terraform:</strong> Hostovaná cloudová platforma pro správu infrastruktury jako kódu (IaC) od společnosti HashiCorp.</div><div class='glossary-item'><strong>State file:</strong> Soubor uchovávající aktuální stav infrastruktury spravované Terraformem, který často obsahuje přístupové údaje a tajné klíče.</div><div class='glossary-item'><strong>CI/CD:</strong> Continuous Integration / Continuous Deployment - automatizovaný proces vývoje, testování a nasazování softwaru.</div><div class='glossary-item'><strong>Secrets:</strong> Citlivé přístupové údaje jako hesla, API klíče, SSH klíče nebo kryptografické tokeny.</div><div class='glossary-item'><strong>On-premise:</strong> Software provozovaný přímo na vlastní infrastruktuře a serverech organizace.</div><div class='glossary-item'><strong>Lateral Movement:</strong> Technika, při které se útočník po proniknutí do jednoho počítače posouvá dále do dalších systémů ve vnitřní síti.</div></div>
+                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>Data breach:</strong> Bezpečnostní incident, při kterém dochází k neoprávněnému přístupu, úniku nebo krádeži citlivých dat.</div><div class='glossary-item'><strong>Forenzní vyšetřování:</strong> Odborná analýza digitálních stop za účelem zjištění průběhu a rozsahu kybernetického útoku.</div></div>
                 </div>
             </details>
-            <footer class="card-footer"><span>🔗 Zdroje: <a href="https://thehackernews.com/2026/12/hashicorp-confirms-hcp-terraform-breach.html" target="_blank" rel="noopener noreferrer">The Hacker News ↗</a></span></footer>
-        </article>
-        
-        <article class="card sev-medium" style="--sev-color: #ffcc00;">
-            <header class="card-header">
-                <div class="score-box">
-                    <span class="score-num">6<small>/10</small></span>
-                    <span class="score-word">STŘEDNÍ</span>
-                </div>
-                <div class="title-box">
-                    <div class="meta-tags"><span class="badge badge-cat">APT</span><span class="badge badge-itw">🔥 IN THE WILD</span></div>
-                    <h2>#4 Ruská APT skupina Turla používá nový backdoor ShadowWraith spouštěný přímo v paměti</h2>
-                </div>
-            </header>
-            <section class="quick-summary">
-                <p><strong>🎯 Cíl:</strong> Ministerstva zahraničí, ambasády, vládní úřady, ministerstva obrany a obranné firmy v Asii, na Blízkém východě a na Ukrajině.</p>
-                <p><strong>⚡ Podstata:</strong> Ruská kyberšpionážní skupina Turla (sledovaná jako Storm-2453 / Secret Blizzard) nasazuje nový pokročilý backdoor ShadowWraith pro operační systém Windows. Škodlivý kód přijímá zdrojový kód C# od útočníků a kompiluje ho přímo v operační paměti oběti.</p>
-                <div class="layman-impact">
-                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Ruská státní hacker skupina napadá vládní a vojenské instituce pomocí neviditelného malwaru. Tento malware nedělá změny na pevném disku, což extrémně ztěžuje jeho odhalení tradičními antiviry.</p>
-                </div>
-            </section>
-            <details class="tech-accordion">
-                <summary>Rozbalit přeložený článek a technický rozbor</summary>
-                <div class="accordion-content">
-                    <div class="section-block">
-                        <h3>📄 Překlad článku</h3>
-                        <p class="long-text">Microsoft Threat Intelligence zveřejnil podrobnosti o novém Windows backdooru zvaném ShadowWraith, který využívá útočná skupina Storm-2453 (s vysokou pravděpodobností podskupina ruské státní špionážní skupiny Turla / Secret Blizzard). Škodlivý program je výjimečný tím, že za běhu přijímá zdrojový kód v jazyce C# od řídicího serveru a kompiluje jej přímo v paměti infikovaného počítače.
-
-Díky tomuto přístupu se chování backdooru nedefinuje při jeho překladu, ale až operativně podle potřeb útočníků. Operátoři mohou poslat kód k jednorázovému spuštění, nebo jej nechat zkompilovat do samostatného modulu, který zůstane v paměti pro opakované použití. Backdoor dále umožňuje měnit interval dotazování C2 serverů, stopovat provádění nebo se ze systému kompletně odinstalovat a vymazat po sobě stopy.
-
-Komunikace implantátu je silně šifrována. Každá odchozí zpráva využívá čerstvý 32-bajtový symetrický klíč AES, který je následně zašifrován veřejným RSA klíčem z konfigurace a podepsán. Výsledný balík ještě prochází další vrstvou obfuskace (XOR) a odesílá se přes HTTP POST požadavky. Microsoft zdůrazňuje, že skupina se zaměřuje na krádeže dokumentů, PDF souborů a e-mailové komunikace.</p>
-                    </div>
-                    <div class="section-block">
-                        <h3>⚙️ Jak to funguje</h3>
-                        <p>ShadowWraith je 64bitová .NET aplikace. Využívá vestavěná rozhraní .NET k dynamické kompilaci přijatých řetězců zdrojového kódu C# do paměťových assemblies. Kód je spouštěn bez zápisu do souborového systému (fileless execution), což obchází statickou detekci tradičních antivirů na disku.</p>
-                    </div>
-                    <div class="grid-2col">
-                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Nasadit EDR řešení schopné detekovat neobvyklou kompilaci a načítání .NET assemblies v paměti.</li><li>Monitorovat neobvyklé odchozí HTTP POST požadavky směřující na neznámé C2 servery s obfuskovaným obsahem.</li><li>Aplikovat princip minimálních práv a omezit spouštění neschválených .NET aplikací na koncových bodech.</li></ul></div>
-                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1027</code></li><li><code>T1059.001</code></li><li><code>T1573.002</code></li><li><code>T1620</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +3 Aktivní zneužívání v reálném světě (potvrzené špionážní kampaně v Asii, na Blízkém východě a na Ukrajině), +2 Dopad na vládní a obranné enterprise organizace, +1 Umožňuje Privilege Escalation a spouštění libovolného kódu v paměti bez zápisu na disk.</p></div>
-                    </div>
-                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>Backdoor:</strong> Zadní vrátka - typ malwaru umožňující útočníkovi vzdálený utajený přístup a řízení infikovaného počítače.</div><div class='glossary-item'><strong>Fileless execution:</strong> Technika spouštění škodlivého kódu přímo v operační paměti RAM bez ukládání souborů na pevný disk.</div><div class='glossary-item'><strong>C2 server:</strong> Command and Control server - řídicí server, ze kterého útočníci posílají příkazy infikovaným zařízením.</div><div class='glossary-item'><strong>Obfuskace:</strong> Způsob záměrného znečitelnění nebo zamžení kódu a dat za účelem ztížení analýzy a obcházení detekčních systémů.</div><div class='glossary-item'><strong>EDR:</strong> Endpoint Detection and Response - bezpečnostní nástroj monitorující činnost na koncových zařízeních v reálném čase.</div><div class='glossary-item'><strong>Privilege Escalation:</strong> Získání vyšších přístupových práv v systému (např. přechod z běžného uživatele na správce).</div></div>
-                </div>
-            </details>
-            <footer class="card-footer"><span>🔗 Zdroje: <a href="https://thehackernews.com/2026/12/microsoft-details-shadowwraith-windows.html" target="_blank" rel="noopener noreferrer">The Hacker News ↗</a></span></footer>
-        </article>
-        
-        <article class="card sev-medium" style="--sev-color: #ffcc00;">
-            <header class="card-header">
-                <div class="score-box">
-                    <span class="score-num">6<small>/10</small></span>
-                    <span class="score-word">STŘEDNÍ</span>
-                </div>
-                <div class="title-box">
-                    <div class="meta-tags"><span class="badge badge-cat">APT</span><span class="badge badge-itw">🔥 IN THE WILD</span></div>
-                    <h2>#5 Čínská APT skupina StormBamboo zneužívá přírodní katastrofu k šíření implantátu Sliver</h2>
-                </div>
-            </header>
-            <section class="quick-summary">
-                <p><strong>🎯 Cíl:</strong> Vládní úřady, nevládní organizace (NGO) a mezinárodní instituce v Nepálu, Tibetu, Indii, na Taiwanu a v dalších asijských zemích.</p>
-                <p><strong>⚡ Podstata:</strong> Čínská kyberšpionážní skupina StormBamboo zneužila srpnové záplavy v Nepálu a Tibetu k rozsáhlé spear-phishingové kampani. Zasáhla přes 200 organizací a pomocí dvojitě zabalených archivů obcházela bezpečnostní varování systému Windows, aby doručila implantát Sliver.</p>
-                <div class="layman-impact">
-                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Čínští státní hackeři zneužívají lidské neštěstí a posílají podvodné e-maily předstírající pomoc obětem záplav. Stačí otevřít přílohu a útočníci získají plnou kontrolu nad počítačem oběti.</p>
-                </div>
-            </section>
-            <details class="tech-accordion">
-                <summary>Rozbalit přeložený článek a technický rozbor</summary>
-                <div class="accordion-content">
-                    <div class="section-block">
-                        <h3>📄 Překlad článku</h3>
-                        <p class="long-text">Čínská hacker skupina StormBamboo (známá též jako Bronze Highland, Daggerfly nebo Evasive Panda) spustila sofistikovanou spear-phishingovou kampaň zaměřenou na tibetské a nepálské organizace. Jako vnadidlo využila zprávy o obětech záplav v Nepálu a Tibetu ze srpna 2026. E-maily byly odesílány z kompromitovaného oficiálního účtu nepálské vlády a obsahovaly odkazy na napadené legitimní indické vládní weby.
-
-Při útoku byl použit archiv typu TAR.GZ obsahující další ZIP archiv. Útočníci tento postup zvolili záměrně: při rozbalení souboru TAR.GZ pomocí Průzkumníka Windows dochází k odstranění příznaku Mark of the Web (MoTW). Systém Microsoft Defender SmartScreen díky tomu nezobrazí bezpečnostní varování při spuštění obsaženého škodlivého souboru.
-
-Po rozbalení dojde ke spuštění loaderu HEADACHE (Roxwrapper), který stahuje a spouští finální implantát Sliver z řídicího doménového serveru. Skupina rovněž používala další techniky jako fiktivní VPN stránky pro distribuci malwaru přes DLL sideloading a zneužívání OLE objektů v dokumentech Microsoft Word.</p>
-                    </div>
-                    <div class="section-block">
-                        <h3>⚙️ Jak to funguje</h3>
-                        <p>Útok využívá mezeru v zacházení s příznakem MoTW (Zone.Identifier Alternate Data Stream). Při rozbalování archivu TAR.GZ Průzkumník Windows nepřenese ADS příznak na rozbalené soubory uvnitř. Uživatel tak bez varování SmartScreenu spustí loader HEADACHE, který metodou DLL sideloading nebo stažením z C2 serveru spustí otevřený C2 framework Sliver.</p>
-                    </div>
-                    <div class="grid-2col">
-                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Zapnout blokování spouštění archivů z neznámých zdrojů na úrovni e-mailové brány a koncových bodů.</li><li>Konfigurovat pravidla Attack Surface Reduction (ASR) v systému Windows pro zabránění spouštění spustitelných souborů z archivů.</li><li>Monitorovat síťovou komunikaci na známé C2 domény frameworku Sliver.</li><li>Školit zaměstnance na rozpoznávání spear-phishingových zpráv zneužívajících aktuální krize.</li></ul></div>
-                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1566.002</code></li><li><code>T1204.002</code></li><li><code>T1553.005</code></li><li><code>T1574.002</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +3 Aktivní zneužívání v reálném světě (spear-phishingové kampaně na více než 200 cílů), +2 Dopad na vládní, nevládní a mezinárodní organizace, +1 Využití technik pro obcházení bezpečnostních prvků Windows (MoTW bypass).</p></div>
-                    </div>
-                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>Spear-phishing:</strong> Cílený phishingový útok přizpůsobený konkrétním obětem nebo organizacím pro zvýšení věrohodnosti.</div><div class='glossary-item'><strong>Mark of the Web (MoTW):</strong> Příznak (metadata) přidaný Windows ke staženým souborům z internetu, který spouští varování SmartScreen.</div><div class='glossary-item'><strong>Sliver:</strong> Otevřený, v jazyce Go napsaný testovací a špionážní framework (Command and Control) používaný red týmy i útočníky.</div><div class='glossary-item'><strong>DLL sideloading:</strong> Technika, při které legitimní program načte škodlivou DLL knihovnu ze stejného adresáře namísto systémové.</div><div class='glossary-item'><strong>OLE objekt:</strong> Object Linking and Embedding - technologie v dokumentech Office umožňující vkládat jiné soubory a objekty.</div><div class='glossary-item'><strong>C2 server:</strong> Command and Control server - řídicí server, ze kterého útočníci posílají příkazy infikovaným zařízením.</div></div>
-                </div>
-            </details>
-            <footer class="card-footer"><span>🔗 Zdroje: <a href="https://thehackernews.com/2026/12/china-linked-hackers-use-nepal-tibet.html" target="_blank" rel="noopener noreferrer">The Hacker News ↗</a></span></footer>
+            <footer class="card-footer"><span>🔗 Zdroje: <a href="https://www.bleepingcomputer.com/news/security/deloitte-discloses-data-breach-affecting-employee-payroll-info/" target="_blank" rel="noopener noreferrer">BleepingComputer ↗</a></span></footer>
         </article>
         </main>
     </div>

@@ -1,0 +1,435 @@
+{
+  "zpravy": [
+    {
+      "poradi": 1,
+      "titulek": "Aktivní zneužívání kritických chyb v Microsoft ASP.NET a IIS",
+      "kategorie": "zero-day",
+      "zavaznost_skore": 10,
+      "zavaznost_slova": "KRITICKÁ",
+      "zavaznost_zduvodneni": "+3 In the wild zneužívání, +2 Remote exploit bez autentizace, +2 Dopad na enterprise software, +1 Veřejný PoC exploit, +1 Privilege Escalation / Lateral Movement, +1 Chybí patch (resp. masivně zneužívané zero-day/nové zranitelnosti)",
+      "aktivne_zneuzivano": true,
+      "cve": [
+        "CVE-2026-142748",
+        "CVE-2026-145705",
+        "CVE-2026-105519"
+      ],
+      "zdroje": [
+        {
+          "nazev": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/recap-microsoft-iis-0-day-iphone.html"
+        },
+        {
+          "nazev": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/etherscan-says-attackers-exploited.html"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "Útočníci masivně zneužívají závažné zranitelnosti v Microsoft ASP.NET a webovém serveru IIS (označované jako NemesIIS a IIS2Bleed) k RCE útokům, nasazení ransomware a krádežím citlivých údajů.",
+        "cil": "Microsoft Windows Server, webové servery IIS a aplikace běžící na ASP.NET v enterprise sféře a vládních agenturách.",
+        "dopad_laici": "Kritická chyba umožňuje cizím útočníkům ovládnout webové servery důležitých organizací a kradou se skrze ni citlivá data či šíří vydírací software. Administrátoři musí okamžitě aplikovat bezpečnostní záplaty od Microsoftu."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "Ethereum blockchain explorer and search engine Etherscan disclosed on Monday that some of its servers were compromised by exploiting two recently disclosed security flaws in Microsoft ASP.NET and Internet Information Services (IIS), known as NemesIIS and IIS2Bleed, respectively.\n\nIn light of the recently disclosed NemesIIS vulnerability (CVE-2026-142748) and IIS2Bleed (CVE-2026-145705) affecting Microsoft ASP.NET and IIS, we conducted a review of our infrastructure and identified instances of exploitation on some of our servers, Etherscan said in a statement.\n\nIn response to the incident, Etherscan said it has initiated remediation steps, including applying the necessary security patches, rotating security keys and credentials, and hardening its infrastructure.\n\nCVE-2026-142748 (CVSS score: 9.8) is a critical ASP.NET remote code execution vulnerability that has come under widespread exploitation since its public disclosure last week. Data from Previdian has recorded over 263,430 exploitation attempts targeting its sensors from 3,504 unique attacker IP addresses spanning 75 countries.\n\nSelect cases have also involved attempts to ransomware families like Mallox and Sorry, a cloud credential stealer, or a modular Rust-based backdoor called TdAgent, according to reports from Arctic Wolf Labs, Huntress, and Lupovis.",
+        "jak_to_funguje": "Zranitelnosti jako CVE-2026-142748 (NemesIIS) umožňují Remote Code Execution (RCE) bez autentizace, zatímco CVE-2026-145705 (IIS2Bleed) využívá out-of-bounds read v ovladači HTTP.sys k úniku citlivých konfiguračních souborů (např. web.config a machineKey), což útočníkům dává plnou kontrolu nad aplikací a možnost spouštět libovolné příkazy.",
+        "mitre": [
+          "T1190",
+          "T1211",
+          "T1059"
+        ],
+        "mitigace": [
+          "Okamžitá instalace oficiálních záplat Microsoftu z prosincového Patch Tuesday.",
+          "Rotace ohrožených šifrovacích klíčů (machineKey) a přihlašovacích údajů.",
+          "Monitoring síťového provozu a detekce anomálií na webových serverech IIS."
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "RCE",
+          "vysvetleni": "Remote Code Execution – schopnost útočníka vzdáleně spouštět libovolný kód na napadeném systému."
+        },
+        {
+          "pojem": "Out-of-bounds read",
+          "vysvetleni": "Chyba při správě paměti, kdy program čte data za hranicemi alokovaného bufferu, což vede k úniku citlivých informací."
+        },
+        {
+          "pojem": "Backdoor",
+          "vysvetleni": "Zadní vrátka, skrytý mechanismus umožňující obcházet standardní autentizaci a udržet si přístup do systému."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    },
+    {
+      "poradi": 2,
+      "titulek": "Kritická chyba v knihovně fastcore umožňuje Path Traversal útoky",
+      "kategorie": "zero-day",
+      "zavaznost_skore": 7,
+      "zavaznost_slova": "VYSOKÁ",
+      "zavaznost_zduvodneni": "+2 Remote exploit bez autentizace, +2 Dopad na enterprise software, +1 Veřejný PoC exploit, +1 Privilege Escalation / Lateral Movement, +1 Chybí patch (neopravený zero-day)",
+      "aktivne_zneuzivano": false,
+      "cve": [
+        "CVE-2026-65320"
+      ],
+      "zdroje": [
+        {
+          "nazev": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/critical-python-fastcore-flaw-unpatched-5-months-after-disclosure/"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "V široce používané Python knihovně fastcore byla odhalena kritická zranitelnost typu path traversal (CVE-2026-65320), která ani po 5 měsících od nahlášení nemá oficiální opravu.",
+        "cil": "Python ekosystém, vývojářské prostředí, cloudové platformy jako Google Colab a Kaggle využívající fastcore.",
+        "dopad_laici": "Chyba v základním softwarovém nástroji pro Python umožňuje útočníkům přepisovat soubory na systému pomocí zákeřných archivů. Vývojáři a firmy musí dočasně změnit konfiguraci nebo aktualizovat prostředí, protože výrobce dosud nevydal opravu."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "A critical vulnerability in the widely used Python library fastcore remains unpatched months after it was responsibly disclosed to the maintainer and proof-of-concept exploit code became available.\n\nThe security issue is a path traversal vulnerability tracked as CVE-2026-65320 that affects an archive extraction utility in the fastcore.xtras module.\n\nThe vulnerability was discovered by researcher Rahul Karne, who privately reported it to VulnCheck on July 20 before releasing an exploit on September 26.\n\nAn attacker successfully exploiting the CVE-2026-65320 flaw can provide a crafted TAR archive to write files outside the intended extraction directory.\n\nThe exploitation scenarios range from arbitrary file writes and modification of application configuration and data, similar to the Zip-Slip bug in 2018, and tampering with executables, to arbitrary code execution and denial of service.",
+        "jak_to_funguje": "Zranitelnost spočívá v nedostatečné validaci cest při rozbalování TAR archivů v modulu fastcore.xtras (podobně jako Zip-Slip). Speciálně upravený archiv může obsahovat cesty s direktivami '..', což umožní zápis souborů mimo určený adresář a následnou RCE při opětovném načtení aplikace.",
+        "mitre": [
+          "T1021",
+          "T1202"
+        ],
+        "mitigace": [
+          "Upgrade na Python 3.14 či novější, který vynucuje přísnější politiku extrakce TAR archivů.",
+          "Zamezení zpracování nedůvěryhodných TAR archivů pomocí knihovny fastcore."
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "Path Traversal",
+          "vysvetleni": "Zranitelnost umožňující přístup k souborům a adresářům mimo kořenový adresář webu nebo aplikace pomocí znaků pro navigaci v adresářové struktuře."
+        },
+        {
+          "pojem": "Proof-of-Concept (PoC)",
+          "vysvetleni": "Demonstrační kód, který ověřuje existenci zranitelnosti a ukazuje možnost jejího zneužití."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    },
+    {
+      "poradi": 3,
+      "titulek": "Závažná zranitelnost v komunikační platformě Mitel MiCollab zneužívaná v praxi",
+      "kategorie": "zero-day",
+      "zavaznost_skore": 7,
+      "zavaznost_slova": "VYSOKÁ",
+      "zavaznost_zduvodneni": "+3 In the wild zneužívání, +2 Remote exploit bez autentizace, +2 Dopad na enterprise software, +1 Privilege Escalation / Lateral Movement",
+      "aktivne_zneuzivano": true,
+      "cve": [
+        "CVE-2026-133275",
+        "CVE-2026-133303",
+        "CVE-2026-133311",
+        "CVE-2026-133323",
+        "CVE-2026-133324"
+      ],
+      "zdroje": [
+        {
+          "nazev": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/mitel-issues-revised-micollab-hardening.html"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "Společnost Mitel vydala aktualizovaný hardening skript pro systémy MiCollab a MiVB SVI, které čelí aktivnímu zneužívání řady kritických zranitelností umožňujících nahrávání souborů a RCE.",
+        "cil": "Enterprise komunikační systémy Mitel MiCollab a virtuální instance MiVoice Business Solution.",
+        "dopad_laici": "Firemní telefonní a komunikační ústředny jsou terčem útoků, které mohou vést ke krádeži citlivých dat a převzetí kontroly nad firemní sítí. Firmy musí ihned aplikovat ochranná opatření od výrobce."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "Mitel has released an updated version of a hardening script to assist customers with reducing their exposure following the disclosure of security flaws in MiCollab and MiVoice Business Solution Virtual Instance that it said are being actively exploited.\n\nPartners and customers with MiCollab and MiVB SVI systems, particularly for systems accessible from untrusted networks, should apply the available mitigations to reduce exposure to exploitation without delay.\n\nThe vulnerabilities – CVE-2026-133275, CVE-2026-133303, CVE-2026-133311, CVE-2026-133323, and CVE-2026-133324 – could be exploited to upload arbitrary files, execute arbitrary commands, obtain sensitive information, and bypass authentication.\n\nLupovis identified threat actors exploiting flaws in MiCollab with an aim to harvest domain credentials and data, gaining code execution through the AWV conference scheduling upload interface.",
+        "jak_to_funguje": "Útočníci zneužívají nedostatečně zabezpečený endpoint pro plánování konferencí (/awcuser/cgi-bin/vcs_conf_schedule) k nahrávání škodlivých souborů (code execution), následnému čtení systémových tajemství, extrakci přihlašovacích údajů a šíření nástrojů pro lateral movement v síti.",
+        "mitre": [
+          "T1190",
+          "T1505",
+          "T1078"
+        ],
+        "mitigace": [
+          "Aplikace aktualizovaného hardening skriptu od Mitelu.",
+          "Zamezení přístupu k Audio, Web and Video Conferencing (AWV) komponentě z internetu na portech 80 a 443.",
+          "Kontrola systémových logů a detekce neautorizovaných PHP skriptů nebo procesů."
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "Hardening",
+          "vysvetleni": "Zabezpečení systému omezením jeho útočné plochy, vypnutím nepotřebných služeb a úpravou konfigurace."
+        },
+        {
+          "pojem": "Lateral Movement",
+          "vysvetleni": "Pohyb útočníka uvnitř napadené firemní sítě s cílem získat přístup k dalším systémům a citlivým datům."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    },
+    {
+      "poradi": 4,
+      "titulek": "Kritická zranitelnost v knihovně Vite zneužívaná k nasazení backdooru pro AI nástroje",
+      "kategorie": "zero-day",
+      "zavaznost_skore": 7,
+      "zavaznost_slova": "VYSOKÁ",
+      "zavaznost_zduvodneni": "+2 Remote exploit bez autentizace, +2 Dopad na enterprise software, +1 Veřejný PoC exploit, +1 Privilege Escalation / Lateral Movement, +1 Chybí patch (aktivně zneužívaný vektor)",
+      "aktivne_zneuzivano": true,
+      "cve": [
+        "CVE-2026-140097"
+      ],
+      "zdroje": [
+        {
+          "nazev": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/recap-microsoft-iis-0-day-iphone.html"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "Útočníci aktivně zneužívají kritickou chybu CVE-2026-140097 v buildovacím nástroji Vite k napadení vývojářských serverů a krádeži tokenů pro AI programovací nástroje.",
+        "cil": "Vývojářská prostředí, Node.js servery využívající Vite, AI asistenti jako Anthropic Claude Code, OpenAI Codex a Gemini CLI.",
+        "dopad_laici": "Útočníci cílí na počítače vývojářů a kradou přihlašovací údaje k pokročilým nástrojům umělé inteligence. Pokud vyvíjíte software, musíte neprodleně aktualizovat své vývojářské knihovny."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "Threat actors are exploiting a recently patched security flaw impacting Vite to deliver a new implant designed to steal credentials and tokens associated with artificial intelligence coding tools like Anthropic Claude Code, OpenAI Codex, Google Antigravity, and Gemini CLI.\n\nThe activity has been found to weaponize CVE-2026-140097, a critical improper escaping vulnerability that could be exploited to read sensitive data or execute arbitrary code. Successful exploitation requires Vite dev servers reachable from the network using the --host or server.host config option.\n\nThe implant listens on a hidden path, /_sw_rpc, inside the developer's own dev server, and it goes after the credentials of AI coding tools before anything else, including macOS Keychain items, OAuth tokens, and environment variables.",
+        "jak_to_funguje": "Zranitelnost spočívá v nesprávném ošetření vstupů (improper escaping), které útočníkům umožňuje číst citlivá data nebo spouštět kód přes síť, pokud je vývojářský server spuštěný s veřejnou vazbou (--host). Implantát patchuje Node.js metody a naslouchá na skryté cestě /_sw_rpc, odkud extrahuje konfigurační soubory a klíče.",
+        "mitre": [
+          "T1190",
+          "T1552",
+          "T1059"
+        ],
+        "mitigace": [
+          "Aktualizace Vite na opravenou verzi.",
+          "Nezpřístupňování vývojářských serverů z nedůvěryhodných sítí (nepoužívat --host bez silné autentizace).",
+          "Rotace ukradených klíčů a tokenů pro AI nástroje."
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "Implant",
+          "vysvetleni": "Škodlivý kód instalovaný v systému za účelem udržení trvalého přístupu a provádění příkazů."
+        },
+        {
+          "pojem": "OAuth token",
+          "vysvetleni": "Bezpečnostní token sloužící k ověření identity a autorizaci uživatele k přístupu k API a službám."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    },
+    {
+      "poradi": 5,
+      "titulek": "Kompromitace oficiálního notifikačního kanálu pluginu Popup Maker šíří malware na WordPressu",
+      "kategorie": "zero-day",
+      "zavaznost_skore": 6,
+      "zavaznost_slova": "STŘEDNÍ",
+      "zavaznost_zduvodneni": "+2 Dopad na enterprise software / weby, +1 Veřejný PoC / technika útoků, +1 Privilege Escalation / Lateral Movement, +2 Supply-chain vektor",
+      "aktivne_zneuzivano": true,
+      "cve": [],
+      "zdroje": [
+        {
+          "nazev": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/hackers-poison-popup-maker-plugin-feed-to-backdoor-wordpress-websites/"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "Útočníci zneužili oficiální notifikační feed populárního WordPress pluginu Popup Maker v rámci supply-chain útoku k distribuci škodlivého JavaScriptu a instalaci zadních vratek.",
+        "cil": "Webové stránky na platformě WordPress využívající Popup Maker Core verze 1.17.1 až 1.24.0 (cca 300 000 stránek).",
+        "dopad_laici": "Hackeři otrávili zdroj aktualizací a oznámení pro známý doplněk webů, čímž mohli ovládnout stovky tisíc stránek. Správci webů musí okamžitě aktualizovat plugin a zkontrolovat své weby na přítomnost neznámých administrátorských účtů."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "Hackers abused the official notification feed for the Popup Maker WordPress plugin in a supply-chain-style attack to distribute malicious JavaScript. According to researchers at Wordfence, the incident impacted Popup Maker Core versions 1.17.1 through 1.24.0. The attackers poisoned the vendor-controlled notification feed with a malicious global notice, triggering JavaScript execution when an administrator opened a WordPress dashboard page displaying the notice. The JS payload leveraged the administrator’s authenticated session to install and activate a rogue plugin ('WP Uploads Manager') that targets account credentials, adds hidden administrator accounts, and provides PHP code execution.",
+        "jak_to_funguje": "Útok využívá zranitelnost v načítání vzdálených notifikací přímo v administrátorském rozhraní WordPressu. Po zobrazení škodlivého oznámení se spustí JavaScript, který zneužije oprávnění přihlášeného administrátora k nahrání falešného pluginu, vytvoření skrytého administrátorského účtu a získání plné kontroly nad webem přes PHP skripty.",
+        "mitre": [
+          "T1195",
+          "T1078",
+          "T1505"
+        ],
+        "mitigace": [
+          "Aktualizace pluginu Popup Maker na verzi 1.25.0 nebo vyšší mimo administrátorské rozhraní WordPressu.",
+          "Důkladná revize uživatelských účtů a vyhledání neautorizovaných administrátorů.",
+          "Vymazání mezipaměti (cache) stránek a kontrola souborového systému na přítomnost web shellů."
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "Supply-chain attack",
+          "vysvetleni": "Útok na dodavatelský řetězec, kdy je škodlivý kód vpraven do legálního softwaru nebo služby, kterou pak uživatelé důvěřivě nainstalují."
+        },
+        {
+          "pojem": "Web shell",
+          "vysvetleni": "Skript umístěný na webovém serveru, který útočníkovi umožňuje vzdálenou správu a spouštění příkazů přes webový prohlížeč."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    },
+    {
+      "poradi": 6,
+      "titulek": "Kompromitace oficiálního instalátoru e-mailového klienta Mailbird šíří malware",
+      "kategorie": "malware",
+      "zavaznost_skore": 6,
+      "zavaznost_slova": "STŘEDNÍ",
+      "zavaznost_zduvodneni": "+2 Dopad na enterprise software / uživatelské stanice, +1 Supply-chain vektor, +1 Zneužití oficiálních distribučních kanálů, +2 Šíření aktivního malwaru",
+      "aktivne_zneuzivano": true,
+      "cve": [],
+      "zdroje": [
+        {
+          "nazev": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/official-windows-mailbird-installer-compromised-to-push-malware/"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "Oficiální instalační balíčky a aktualizace pro e-mailový klient Mailbird Next (verze 4.38.2 pro Windows x64) byly pozměněny tak, aby do systémů uživatelů doručovaly malware.",
+        "cil": "Uživatelé e-mailového klienta Mailbird Next verze 4.38.2 na operačním systému Windows.",
+        "dopad_laici": "Stažení oficiální aktualizace oblíbeného e-mailového programu mohlo do počítače zavléct skrytý malware otevírající útočníkům dveře do systému. Uživatelé musí aktualizovat na novou verzi a provést antivirovou kontrolu."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "An official installer and update packages for the Mailbird email client were modified in a supply-chain attack to deliver malware that provided attackers with access to Windows systems. The incident affected only Mailbird Next version 4.38.2 and impacted a limited number of users, the vendor said. Windows x64 installation and update packages distributed as version 4.38.2 were modified to include malware, while original and modified packages shared the same version number. The injected malware gave attackers a means to access compromised computers. The vendor recommends upgrading immediately to version 4.39.1, running a full antivirus scan, and changing passwords from a trusted device.",
+        "jak_to_funguje": "Útočníci kompromitovali distribuční kanály výrobce a podstrčili do oficiálního instalačního balíčku škodlivý kód se stejným číslem verze. Po spuštění instalace nebo in-app aktualizace se do systému nahraje trojský kůň, který zajišťuje vzdálený přístup k napadenému počítači.",
+        "mitre": [
+          "T1195",
+          "T1204",
+          "T1078"
+        ],
+        "mitigace": [
+          "Aktualizace na Mailbird Next verzi 4.39.1, která obsahuje vestavěný skener pro detekci a odstranění malwaru.",
+          "Provedení úplné antivirové kontroly systému.",
+          "Změna hesel k citlivým účtům z důvěryhodného zařízení a aktivace vícefaktorové autentizace (MFA)."
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "Trojský kůň",
+          "vysvetleni": "Malware, který se vydává za užitečný nebo legitimní program, ale v pozadí provádí škodlivou činnost."
+        },
+        {
+          "pojem": "Hash",
+          "vysvetleni": "Unikátní otisk dat (souboru), který jednoznačně identifikuje jeho obsah a slouží k ověření integrity."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    },
+    {
+      "poradi": 7,
+      "titulek": "Zranitelnost SoftSeal v Microsoft 365 umožňovala obcházení e-mailové autentizace a spoofing značek",
+      "kategorie": "zero-day",
+      "zavaznost_skore": 6,
+      "zavaznost_slova": "STŘEDNÍ",
+      "zavaznost_zduvodneni": "+2 Dopad na enterprise software (M365), +2 Remote zneužití přes cloudovou infrastrukturu, +1 Aktivní zneužívání v kampani, +1 Chybí patch v původním stavu (vyřešeno mimořádnou záplatou)",
+      "aktivne_zneuzivano": true,
+      "cve": [],
+      "zdroje": [
+        {
+          "nazev": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/microsoft-365-flaw-let-hackers-spoof-100-plus-brands-in-phishing-emails/"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "Útočníci zneužívali zranitelnost v Microsoft 365 označenou jako SoftSeal k odesílání desítek milionů podvržených phishingových e-mailů, které úspěšně prošly bezpečnostními kontrolami (SPF, DMARC) a tvářily se jako oficiální zprávy od více než 100 známých značek.",
+        "cil": "Uživatelé Microsoft 365, e-mailové schránky firem i veřejnosti.",
+        "dopad_laici": "Hackeři dokázali posílat e-maily, které se tvářily, že 1000+ známých firem (např. GitHub, Cisco) je skutečně odeslalo, aniž by zabezpečovací systémy varovaly před podvodem. Microsoft už chybu opravil."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "Attackers impersonated more than 100 well-known brands in phishing messages that passed Microsoft 365 email authentication checks by exploiting a flaw in the service dubbed SoftSeal. Because the messages passed Microsoft's legitimate checks (SPF, DMARC, and ARC), they landed in recipients' inboxes without triggering any alerts. The attacks abused legitimate Microsoft 365 features to relay spoofed emails through an attacker-controlled tenant, manipulating Exchange's Enhanced Filtering mechanism by inserting a forged header containing an IP address copied from the impersonated company's SPF record. Microsoft deployed an out-of-band fix for the vulnerability on December 6.",
+        "jak_to_funguje": "Útočník využil vlastní kontrolovaný M365 tenant a příchozí konektory (inbound connectors) nastavené pro hybridní prostředí. Vložením zfalšované hlavičky s IP adresou zcizenou z SPF záznamu oběti oklamal mechanismus Enhanced Filtering v Exchange, který vyhodnotil e-mail jako ověřený. Následně Microsoft infrastruktura zprávu kryptograficky podepsala přes ARC a odeslala dál, čímž prošla kontrolami i u poskytovatelů jako Gmail.",
+        "mitre": [
+          "T1566",
+          "T1078"
+        ],
+        "mitigace": [
+          "Aplikace globálního bezpečnostního pravidla v Microsoft Defender for Office 365 nasazeného společností Microsoft.",
+          "Důsledné používání DKIM a nastavení přísných DMARC politik (quarantine/reject).",
+          "Vypnutí nebo přísná kontrola nevyužívaných inbound konektorů."
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "SPF",
+          "vysvetleni": "Sender Policy Framework – e-mailový standard určující, které servery mohou odesílat zprávy za danou doménu."
+        },
+        {
+          "pojem": "DMARC",
+          "vysvetleni": "Protokol pro ověřování pravosti e-mailů využívající SPF a DKIM k ochraně před falšováním odesílatele."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    },
+    {
+      "poradi": 8,
+      "titulek": "Kompromitace Python balíčku zotero-mcp-server šíří malware pro macOS a Windows",
+      "kategorie": "malware",
+      "zavaznost_skore": 5,
+      "zavaznost_slova": "STŘEDNÍ",
+      "zavaznost_zduvodneni": "+2 Dopad na enterprise software / vývojářská prostředí, +1 Supply-chain vektor na PyPI, +2 Distribuce pokročilého malwaru",
+      "aktivne_zneuzivano": true,
+      "cve": [],
+      "zdroje": [
+        {
+          "nazev": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/official-zotero-mcp-server-release.html"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "Útočníci odcizili přihlašovací údaje správce a zneužili oficiální GitHub release infrastrukturu Python balíčku zotero-mcp-server k distribuci škodlivé verze 0.18.1 obsahující malware pro Windows a macOS.",
+        "cil": "Vývojáři a uživatelé propojující AI asistenty se správcem bibliografie Zotero (stahováno z PyPI).",
+        "dopad_laici": "Populární knihovna pro propojení umělé inteligence s vědeckou databází byla zneuřita k šíření skrytého viru. Instalace balíčku mohla ohrozit osobní počítače s Windows i macOS."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "Threat actors compromised 'zotero-mcp-server,' a Python package used for connecting artificial intelligence assistants to Zotero, to deliver a malware loader targeting Windows and macOS systems. The software supply chain attack involved leveraging the project's legitimate GitHub release infrastructure to distribute version 0.18.1 containing a hidden malware downloader. The threat actor used stolen credentials to push the release without the maintainer's knowledge. The payload is triggered only when a legitimate zotero-mcp subcommand is executed. On macOS, it unpacks an application that executes arbitrary AppleScript; on Windows, it decodes a payload hidden in a fake TrueType font, disables security defenses like AMSI and ETW, and fingerprints the system.",
+        "jak_to_funguje": "Škodlivý kód je zabalen uvnitř oficiálně se tvářícího balíčku na PyPI a GitHubu. Spustí se až při vykonání specifického příkazu rozhraní (např. serve). Na macOS využívá AppleScript k provádění příkazů přes osascript, na Windows dekóduje skrytý payload, deaktivuje systémové bezpečnostní mechanismy (AMSI/ETW) a provádí fingerprinting a krádež dat z schránky či prohlížečů.",
+        "mitre": [
+          "T1195",
+          "T1562",
+          "T1059"
+        ],
+        "mitigace": [
+          "Odebrání kompromitované verze a přechod na bezpečnou verzi 0.18.0.",
+          "Důkladná kontrola systémů, blokování síťových indikátorů a změna veškerých přístupových hesel z čistého zařízení."
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "PyPI",
+          "vysvetleni": "Python Package Index – oficiální repozitář pro balíčky programovacího jazyka Python."
+        },
+        {
+          "pojem": "AMSI",
+          "vysvetleni": "Antimalware Scan Interface – rozhraní v systému Windows umožňující antivirovým programům kontrolovat skripty a aplikace za běhu."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    },
+    {
+      "poradi": 9,
+      "titulek": "Únik dat v konzultační firmě Deloitte odhalil mzdové záznamy zaměstnanců",
+      "kategorie": "data-breach",
+      "zavaznost_skore": 4,
+      "zavaznost_slova": "STŘEDNÍ",
+      "zavaznost_zduvodneni": "+2 Dopad na enterprise organizaci a citlivá data, +2 Únik osobních a finančních záznamů zaměstnanců",
+      "aktivne_zneuzivano": true,
+      "cve": [],
+      "zdroje": [
+        {
+          "nazev": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/deloitte-discloses-data-breach-affecting-employee-payroll-info/"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "Poradenská a auditní společnost Deloitte oznámila únik interních mzdových záznamů a osobních údajů amerických zaměstnanců po neoprávněném přístupu třetí strany v září 2026.",
+        "cil": "Interní mzdové systémy a personální data americké pobočky společnosti Deloitte.",
+        "dopad_laici": "Zaměstnanci velké poradenské firmy čelí úniku citlivých osobních údajů včetně čísel sociálního zabezpečení a finančních informací. Klienti firmy podle vyjádření zasaženi nebyli."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "Accounting and consulting giant Deloitte is notifying employees that attackers accessed their payroll records and personal information in September. In breach notification letters sent to affected employees, Deloitte said it detected the incident on September 21 and found no evidence of online data leaks or misuse. The exposed information includes names, Social Security numbers, dates of birth, financial account and bank routing numbers, or corporate credit card numbers, as well as compensation information. Managing Director Jonathan Gandal stated that no client systems were affected and law enforcement was notified.",
+        "jak_to_funguje": "Neznámý útočník získal neoprávněný přístup do interní sítě a databází obsahujících mzdové záznamy personálu. Společnost incident detekovala, zablokovala další neautorizovanou aktivitu a zahájila forenzní vyšetřování s externími odborníky.",
+        "mitre": [
+          "T1078",
+          "T1110",
+          "T1530"
+        ],
+        "mitigace": [
+          "Zavedení dodatečných bezpečnostních opatření a nápravných kroků v interní infrastruktuře.",
+          "Monitorování bankovních účtů a osobních identit dotčených zaměstnanců kvůli riziku zneužití údajů."
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "Data breach",
+          "vysvetleni": "Bezpečnostní incident, při kterém dochází k neoprávněnému přístupu, úniku nebo krádeži citlivých dat."
+        },
+        {
+          "pojem": "Forenzní vyšetřování",
+          "vysvetleni": "Odborná analýza digitálních stop za účelem zjištění průběhu a rozsahu kybernetického útoku."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    }
+  ]
+}
