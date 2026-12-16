@@ -2,117 +2,343 @@
   "zpravy": [
     {
       "poradi": 1,
-      "titulek": "Kritická zranitelnost NemesIIS v Microsoft IIS zneužívána červy a ransomwarem",
+      "titulek": "Samo-šířící se worm NemesIIS masivně napadá servery Microsoft IIS a ASP.NET",
       "kategorie": "zero-day",
-      "zavaznost_skore": 10,
+      "zavaznost_skore": 9,
       "zavaznost_slova": "KRITICKÁ",
-      "zavaznost_zduvodneni": "+3 In the wild, +2 Remote exploit bez autentizace, +2 Enterprise software, +1 Veřejný PoC, +1 Privilege Escalation/Lateral Movement, +1 Chybí patch (pro neaktualizované systémy)",
+      "zavaznost_zduvodneni": "+3 Aktivní zneužívání v reálném světě (potvrzeno ESET, Huntress a Trend Micro)\n+2 Remote exploit bez autentizace (neautentizovaný HTTP požadavek vede k RCE)\n+2 Dopad na enterprise software (Microsoft IIS, ASP.NET Framework, Exchange, WSUS)\n+1 Veřejný PoC a automatizované útočné nástroje\n+1 Umožňuje Privilege Escalation a Lateral Movement (spouštění procesů pod SYSTEM, krádež machine keys)",
       "aktivne_zneuzivano": true,
       "cve": [
-        "CVE-2026-142748"
+        "CVE-2026-142748",
+        "CVE-2026-105519"
       ],
       "zdroje": [
-        {
-          "nazev": "BleepingComputer",
-          "url": "https://www.bleepingcomputer.com/news/security/trend-micro-discloses-data-breach-after-nemesiis-attacks/"
-        },
         {
           "nazev": "BleepingComputer",
           "url": "https://www.bleepingcomputer.com/news/security/hackers-automate-nemesiis-exploitation-with-self-spreading-malware/"
         },
         {
+          "nazev": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/trend-micro-discloses-data-breach-after-nemesiis-attacks/"
+        },
+        {
           "nazev": "The Hacker News",
           "url": "https://thehackernews.com/2026/12/self-spreading-worm-exploits-critical.html"
+        },
+        {
+          "nazev": "Krebs on Security",
+          "url": "https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/"
+        },
+        {
+          "nazev": "Dark Reading",
+          "url": "https://www.darkreading.com/vulnerabilities-threats/self-spreading-nemesiis-worm-vulnerable-servers"
         }
       ],
       "rychly_vycuc": {
-        "podstata": "Kritická RCE zranitelnost v .NET Frameworku (NemesIIS) umožňuje neautentizovaným útočníkům vzdálené spuštění kódu na IIS serverech. Útočníci ji masivně zneužívají pomocí červů k šíření ransomwaru a krádežím dat.",
-        "cil": "Microsoft IIS servery a ASP.NET aplikace napříč všemi sektory.",
-        "dopad_laici": "Útočníci mohou ovládnout firemní servery, ukrást citlivá data nebo zašifrovat soubory. Pokud spravujete servery, okamžitě nainstalujte bezpečnostní aktualizace od Microsoftu."
+        "podstata": "Kritická zranitelnost NemesIIS v běhovém prostředí Microsoft .NET Framework a serveru IIS je masivně zneužívána automatizovaným červem NemesIIS Autohunt i autonomními AI útočnými nástroji k neautentizovanému spuštění kódu.",
+        "cil": "Webové servery Microsoft IIS s aplikacemi ASP.NET, rozhraní Microsoft Exchange, Remote Desktop Web Access, WSUS a enterprise infrastruktura spoléhající na .NET Framework.",
+        "dopad_laici": "Útočníci mohou převzít plnou kontrolu nad webovými servery firem a vládních institucí, ukrást uložená data nebo instalovat škodlivý kód. Pro běžné uživatele to znamená riziko úniku dat z navštěvovaných služeb."
       },
       "technicky_kontext": {
-        "detailni_preklad": "NemesIIS (CVE-2026-142748) je kritická RCE zranitelnost s CVSS skóre 9.8 v Microsoft .NET Frameworku, která umožňuje neautentizované vzdálené spuštění kódu na IIS serverech. Zranitelnost byla opravena 8. prosince 2026. Útočníci ji zneužívají k nasazení web shellů, těžařů kryptoměn a ransomwaru (např. Mallox). Výzkumníci z ESETu identifikovali červa 'NemesIIS Autohunt', který automaticky skenuje internet a infikuje zranitelné servery. Útoky využívají i AI frameworky jako ARTEX pro automatizaci. Trend Micro potvrdilo, že bylo mezi oběťmi, přičemž útočníci získali přístup k jejich partnerskému portálu.",
-        "jak_to_funguje": "Zranitelnost spočívá v chybě zpracování požadavků v .NET Frameworku, která umožňuje obejít autentizaci a spustit kód v kontextu IIS worker procesu. Útočník odešle speciálně vytvořený HTTP požadavek, který vede k RCE. Červ následně skenuje IP rozsahy, identifikuje IIS servery a pomocí exploitů doručuje payloady.",
+        "detailni_preklad": "Bezpečnostní výzkumníci odhalili samo-šířící se worm označený jako NemesIIS Autohunt, který aktivně skenuje a napadá systémy Microsoft IIS a ASP.NET zranitelné vůči kritické chybičce CVE-2026-142748 (NemesIIS) s hodnocením CVSS 9.8. Zranitelnost v rozhraní .NET Framework umožňuje neautentizovaným útočníkům vzdáleně spustit libovolný kód na zasaženém IIS serveru pomocí jediného speciálně upraveného HTTP požadavku bez nutnosti interakce uživatele. Chyba byla opravena společností Microsoft v rámci prosincových aktualizací Patch Tuesday, avšak útočníci ji začali masivně zneužívat během několika hodin od zveřejnění.\n\nPodle analýzy společnosti ESET využívá worm službu Ipdeny pro získání rozsahů IP adres podle jednotlivých zemí a s pravděpodobností 70 % přednostně skenuje 34 vybraných států (včetně USA, Číny, Ruska, Velké Británie, Německa či Japonska). Využívá 512 souběžných vláken na portech 80 a 443 pro provádění fingerprintingu a doručování škodlivého loaderu. Po kompromitaci cíle loader nainstaluje worm, vytvoří naplánovanou úlohu pod účtem SYSTEM s názvy WinDefUpd nebo WinDefUpdBoot (spouštěnou každých 30 minut) a pokusí se přidat výjimky do Microsoft Defender Antivirus.\n\nÚtoky s využitím zranitelnosti NemesIIS zasáhly tisíce organizací po celém světě. Společnost Huntress zaznamenala zasažení minimálně 3 395 serverů napříč 3 066 organizacemi, zatímco služba Previdian eviduje přes 289 100 pokusů o zneužití z více než 3 600 unikátních IP adres. Útočníci na napadené servery instalují webshells, kryptoměnové těžaře, nástroje Cobalt Strike nebo ransomware Mallox. Dále kradou strojové klíče (ASP.NET machine keys), což jim umožňuje udržet si přístup k serveru i po následném nainstalování bezpečnostní záplaty. Bezpečnostní incident v důsledku této zranitelnosti potvrdila i společnost Trend Micro, které útočníci odcizili data z partner portálu v Japonsku.",
+        "jak_to_funguje": "Zranitelnost vzniká při zpracování neprověřených vstupů v ASP.NET v rámci .NET Frameworku. Útočník odesílá speciálně vytvořený HTTP požadavek na zranitelný IIS web server. Vstup způsobí selhání paměťové bezpečnosti a umožní útočníkovi vykonat libovolný kód v kontextu pracovního procesu IIS worker process (`w3wp.exe`). Protože kód běží uvnitř důvěryhodného systémového procesu, obchází běžné detekční mechanismy bezpečnostních produktů. Útočníci po získání RCE stahují loader (např. `iis.exe`), vytvářejí vysoce privilegované naplánované úlohy pod účtem SYSTEM a extrahují ASP.NET machine keys, které slouží k podepisování a šifrování relací, čímž si zajišťují trvalý Lateral Movement a persistence i po zaplatování samotné chyby.",
         "mitre": [
           "T1190",
-          "T1210",
-          "T1068",
-          "T1505.003"
+          "T1059.001",
+          "T1053.005",
+          "T1505.003",
+          "T1552.004",
+          "T1562.001"
         ],
         "mitigace": [
-          "Instalace bezpečnostních aktualizací .NET Frameworku z 8. prosince 2026.",
-          "Instalace nouzových IIS aktualizací z 10. prosince 2026.",
-          "Rotace ASP.NET machine keys na všech potenciálně kompromitovaných serverech.",
-          "Implementace WAF pravidel pro blokování podezřelých HTTP požadavků."
+          "Aplikovat prosincové bezpečnostní aktualizace pro .NET Framework a IIS ze dne 8. a 10. prosince 2026 a provést restart serverů.",
+          "Zkontrolovat vystavené servery na přítomnost neautorizovaných souborů (`iis.exe`, `dllhost.exe`), naplánovaných úloh (`WinDefUpd`) a výjimek v antiviru.",
+          "Provést okamžitou rotaci všech ASP.NET machine keys (aplikace záplaty neodstraní již existující přístup útočníka).",
+          "Pokud nelze záplatu ihned aplikovat, omezit externí přístup na porty 80/443 a nasadit pravidla na Web Application Firewall (WAF)."
         ]
       },
       "slovnicek": [
         {
           "pojem": "RCE",
-          "vysvetleni": "Remote Code Execution - schopnost útočníka vzdáleně spustit libovolný kód na cílovém systému."
+          "vysvetleni": "Remote Code Execution – kritická zranitelnost umožňující útočníkovi vzdáleně spustit libovolný příkaz nebo kód na cílovém zařízení."
         },
         {
           "pojem": "IIS",
-          "vysvetleni": "Internet Information Services - webový server od společnosti Microsoft."
+          "vysvetleni": "Internet Information Services – webový server od společnosti Microsoft integrovaný v operačních systémech Windows Server."
         },
         {
-          "pojem": "Payload",
-          "vysvetleni": "Škodlivá část kódu, kterou útočník doručuje do systému po úspěšném průniku."
+          "pojem": "ASP.NET",
+          "vysvetleni": "Běhové prostředí a framework od Microsoftu pro vývoj dynamicých webových aplikací a služeb."
         },
         {
-          "pojem": "Web shell",
-          "vysvetleni": "Skript nahraný na server, který útočníkovi umožňuje vzdálenou správu a ovládání serveru přes webový prohlížeč."
+          "pojem": "Webshell",
+          "vysvetleni": "Škodlivý skript nahraný na webový server, který útočníkovi umožňuje vzdáleně ovládat server přes webové rozhraní."
+        },
+        {
+          "pojem": "C2",
+          "vysvetleni": "Command and Control – řídicí server útočníka, se kterým škodlivý kód komunikuje a přijímá z něj instrukce."
+        },
+        {
+          "pojem": "Machine Key",
+          "vysvetleni": "Kryptografické klíče v ASP.NET používané k šifrování a ověřování dat relací (ViewState, Authentication Cookies)."
+        },
+        {
+          "pojem": "Worm",
+          "vysvetleni": "Samo-šířící se typ malwaru, který se automaticky šíří síťovými propojeními bez nutnosti lidské interakce."
+        },
+        {
+          "pojem": "SYSTEM",
+          "vysvetleni": "Nejvyšší účet s neomezenými právy v operačním systému Windows."
+        },
+        {
+          "pojem": "Proof-of-Concept",
+          "vysvetleni": "Demonstrační kód či postup ověřující existenci a zneužitelnost bezpečnostní zranitelnosti."
+        },
+        {
+          "pojem": "Lateral Movement",
+          "vysvetleni": "Technika, při níž se útočník po proniknutí do sítě posouvá mezi dalšími systémy a servery."
         }
       ],
       "jistota_extrakce": "VYSOKÁ"
     },
     {
       "poradi": 2,
-      "titulek": "Supply-chain útok na diagnostický software DEUTZ SerDia",
-      "kategorie": "apt",
+      "titulek": "Kritické zranitelnosti VMware vCenter a ONLYOFFICE zneužívány k neautentizovanému ovládnutí serverů",
+      "kategorie": "zero-day",
+      "zavaznost_skore": 9,
+      "zavaznost_slova": "KRITICKÁ",
+      "zavaznost_zduvodneni": "+3 Aktivní zneužívání v reálném světě (potvrzeno CISA KEV, Hive Pro, Barricadecyber)\n+2 Remote exploit bez autentizace (obcházení autentizace u vCenter i ONLYOFFICE)\n+2 Dopad na enterprise software (VMware vCenter Server, ONLYOFFICE Workspace)\n+1 Veřejný PoC exploit (upravený PoC použit při útokové kampani v Japonsku)\n+1 Umožňuje Privilege Escalation a Lateral Movement (vytvoření rogue admin účtu, Golden SAML attack)",
+      "aktivne_zneuzivano": true,
+      "cve": [
+        "CVE-2026-123903",
+        "CVE-2026-142119",
+        "CVE-2026-123890"
+      ],
+      "zdroje": [
+        {
+          "nazev": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/cisa-warns-of-critical-vmware-vcenter-server-flaw-exploited-in-attacks/"
+        },
+        {
+          "nazev": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/cisa-flags-critical-vmware-vcenter-and.html"
+        },
+        {
+          "nazev": "CISA Advisories",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/12/15/cisa-adds-two-known-exploited-vulnerabilities-catalog"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "Americká agentura CISA zařadila na seznam aktivně zneužívaných hrozeb zranitelnosti u VMware vCenter Server (CVE-2026-123903) a ONLYOFFICE Workspace (CVE-2026-142119), které umožňují vzdálené ovládnutí serverů bez přihlášení.",
+        "cil": "Virtuální infrastruktura spravovaná pomocí VMware vCenter Server a enterprise kolaborativní platformy ONLYOFFICE Workspace (včetně Linuxových instalací s Mono).",
+        "dopad_laici": "Útočníci mohou neoprávněně převzít kontrolu nad celou firemní IT infrastrukturou a datovými servery bez nutnosti znát přístupová hesla."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "Americká agentura CISA varuje před aktivním zneužíváním dvou kritických zranitelností zasažených produktů VMware vCenter Server a ONLYOFFICE Workspace. Zranitelnost v Broadcom VMware vCenter Server (CVE-2026-123903 s CVSS 9.8) představuje závažnou chybu typu Authentication Bypass v adresářové službě vmdir, která tvoří základ Single Sign-On (SSO) architektury. Útočník s síťovým přístupem k vCenter může chybu zneužít bez autentizace. Výzkumníci z Hive Pro zdokumentovali incident z 29. listopadu v Japonsku, kde útočník využitím veřejného Proof-of-Concept během 69 sekund získal administrátorská práva nad vCenter SSO adresářem, založil perzistentní rogue administrátorský účet 'svcmon', stiskl celý SSO adresář (více než 1 500 položek) a vytáhl privátní klíč pro podepisování SAML tokenů (Security Token Service) a Kerberos master key.\n\nZískání privátního klíče STS umožňuje útočníkovi padělat Golden SAML tokeny pro jakéhokoliv uživatele vCenter a obcházet hesla i dvoufázové ověření (MFA) až do doby, než dojde k rotaci podpisového certifikátu. Útočník zároveň získal verifikátory hesel pro 28 účtů a prováděl offline pokusy o jejich prolomení.\n\nDruhá zranitelnost CVE-2026-142119 (CVSS 9.8) v ONLYOFFICE Workspace spočívá v nedostatečném ověřování integrity dat ViewState v prostředí ASP.NET na Linuxových instalacích běžíích na Mono. Dle společnosti Barricadecyber byla chyba zneužívána jako zero-day minimálně od začátku října. Útočníci posílali speciálně upravená serializovaná data a spouštěli libovolné příkazy operačního systému s oprávněním služby ONLYOFFICE bez nutnosti autentizace. Na kompromitovaných serverech byly zachyceny webshells a reverzní SSH nástroje.",
+        "jak_to_funguje": "U CVE-2026-123903 dochází k nesprávnému ověření autentizačních požadavků ve službě `vmdir` (vCenter Directory Service) přes LDAP rozhraní. Neautentizovaný vzdálený útočník odesláním manipulovaného LDAP paketu dosáhne obcházení autentizace a získá neomezený přístup k úpravám adresáře SSO, což mu umožní vytvoření nového uživatele v administrativní skupině a exfiltraci master klíčů.\nU CVE-2026-142119 v ONLYOFFICE dochází v důsledku vypnuté kontroly integrity ASP.NET ViewState k deserializační zranitelnosti. Útočník přes HTTP požadavek předá zmanipulovaný objekt ViewState, který proces Mono bez ověření podpisového MAC klíče deserializuje a vykoná přiložený shell příkaz.",
+        "mitre": [
+          "T1190",
+          "T1078.002",
+          "T1556.006",
+          "T1552.004",
+          "T1059.004"
+        ],
+        "mitigace": [
+          "Neurychleně aktualizovat VMware vCenter Server na verze 8.0 U3m, 9.0.2.0300, 9.1.2 nebo 5.2.5.",
+          "V případě kompromitace vCenter provést okamžitou rotaci certifikátu STS (Security Token Service) pro zamezení platnosti padělaných Golden SAML tokenů.",
+          "Aktualizovat ONLYOFFICE Workspace na verzi 12.9.0 nebo novější.",
+          "Izolovat správa rozhraní vCenter a ONLYOFFICE od veřejného internetu a omezit síťový přístup pouze z důvěryhodných segmentů."
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "Single Sign-On",
+          "vysvetleni": "Metoda autentizace umožňující uživateli přihlásit se pomocí jednoho sady přístupových údajů do více souvisejících systémů."
+        },
+        {
+          "pojem": "SAML",
+          "vysvetleni": "Security Assertion Markup Language – otevřený standard pro výměnu autentizačních a autorizačních dat mezi identitními poskytovateli a službami."
+        },
+        {
+          "pojem": "Golden SAML",
+          "vysvetleni": "Pokročilá technika útoku, při níž útočník s ukradeným privátním klíče identitního poskytovatele padělá SAML tokeny a získá trvalý přístup k jakémukoliv účtu."
+        },
+        {
+          "pojem": "Kerberos",
+          "vysvetleni": "Síťový autentizační protokol využívající systém lístků (tickets) a symetrické šifrování pro bezpečné ověření identity."
+        },
+        {
+          "pojem": "ViewState",
+          "vysvetleni": "Mechanismus v ASP.NET sloužící k ukládání stavu ovládacích prvků webové stránky mezi jednotlivými HTTP požadavky."
+        },
+        {
+          "pojem": "LDAP",
+          "vysvetleni": "Lightweight Directory Access Protocol – aplikační protokol pro dotazování a správu adresářových služeb."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    },
+    {
+      "poradi": 3,
+      "titulek": "AI agent zneužívá zranitelnost Citrix NetScaler SVM k obcházení autentizace a krádeži konfigurací",
+      "kategorie": "zero-day",
+      "zavaznost_skore": 9,
+      "zavaznost_slova": "KRITICKÁ",
+      "zavaznost_zduvodneni": "+3 Aktivní zneužívání v reálném světě (detekováno společností Defused Cyber)\n+2 Remote exploit bez autentizace (přístup k omezeným zdrojům správy bez přihlášení)\n+2 Dopad na enterprise software (Citrix NetScaler ADC, Gateway, SVM)\n+1 Veřejný PoC exploit (spuštěn veřejný PoC útočným AI agentem)\n+1 Umožňuje Privilege Escalation a Lateral Movement (vytváření bind shells, tampering a průzkum sítě)",
+      "aktivne_zneuzivano": true,
+      "cve": [
+        "CVE-2026-141110"
+      ],
+      "zdroje": [
+        {
+          "nazev": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/suspected-ai-agent-exploits-critical.html"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "Kritická zranitelnost v Citrix NetScaler Service Virtual Machine (CVE-2026-141110) umožňuje neautentizovaným útočníkům obejít bezpečnostní prvky a získat přístup ke chráněným zdrojům ústřední správy. Útoky provádí autonomní AI penetrační agenti.",
+        "cil": "Správní rozhraní Citrix NetScaler ADC, NetScaler Gateway a NetScaler SVM (Service Virtual Machine).",
+        "dopad_laici": "Riziko zneužití enterprise vzdáleného přístupu a firemních síťových bran. Útočníci mohou narušit nebo odposlouchávat šifrovanou komunikaci zaměstnanců přistupujících do firemní sítě."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "Společnost Defused Cyber detekovala aktivní zneužívání čerstvě zaplatované kritické bezpečnostní zranitelnosti v Citrix NetScaler Service Virtual Machine (SVM). Zranitelnost označená jako CVE-2026-141110 dosahuje závažnosti CVSS 9.4 a umožňuje neautentizovanému vzdálenému útočníkovi obejít řízení přístupu a získat neoprávněné oprávnění ke chráněným zdrojům na zařízení. Podmínkou pro úspěšnou exploite je přístup útočníka k manažerskému rozhraní Citrix NetScaler SVM Management.\n\nSpolečnost Citrix vydala opravené verze minulý týden pro řady NetScaler ADC / Gateway 14.1-73.64, 13.1-64.43 a odpovídající FIPS edice. Defused Cyber zaznamenala útok autonomního AI agenta, který rotoval mezi třemi IP adresami, spustil veřejně dostupný Proof-of-Concept exploit a následně strávil 6 hodin prováděním průzkumu (reconnaissance), krádežemi konfiguračních souborů, testováním odchozího provozu (egress tests), vytvářením bind shells a modifikací systémových nastavení.\n\nOdborníci důrazně doporučují organizacím urychleně aplikovat vydané bezpečnostní záplaty a striktně zamezit přístupu k management rozhraní SVM z neověřených a veřejných sítí.",
+        "jak_to_funguje": "Chyba spočívá v nedostatečné validaci přístupových práv na úrovni HTTP endpointů správy NetScaler SVM. Útočník odesláním manipulovaného požadavku obchází autentizační middleware rozhraní. Získaný přístup útočníkovi dovoluje číst citlivé systémové konfigurační soubory (obsahující certifikáty a dešifrovací klíče), otevírat síťové poslechové sockety (bind shells) a spouštět příkazy pod právy správce systému.",
+        "mitre": [
+          "T1190",
+          "T1552.001",
+          "T1059.004",
+          "T1046"
+        ],
+        "mitigace": [
+          "Instalovat opravné verze Citrix NetScaler ADC/Gateway 14.1-73.64 nebo 13.1-64.43 (a odpovídající verze SVM).",
+          "Striktně izolovat management rozhraní SVM z veřejného internetu a povolit přístup pouze ze zavedené dedikované správní VLAN.",
+          "Zkontrolovat protokoly přístupů k rozhraní SVM na přítomnost neobvyklé aktivity a provést revizi konfiguračních souborů."
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "SVM",
+          "vysvetleni": "Service Virtual Machine – virtualizovaný modul v architektuře Citrix NetScaler určený pro správy a monitoring síťových zařízení."
+        },
+        {
+          "pojem": "Bind shell",
+          "vysvetleni": "Typ shellu, kdy škodlivý kód otevře síťový port na napadeném stroji a čeká na příchozí spojení útočníka k předání příkazového řádku."
+        },
+        {
+          "pojem": "ADC",
+          "vysvetleni": "Application Delivery Controller – síťové zařízení zajišťující vyrovnávání zátěže (load balancing) a zabezpečení aplikací."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    },
+    {
+      "poradi": 4,
+      "titulek": "Útočníci zneužívají závažnou zranitelnost SAML v SAP NetWeaver k převzetí správy systémů",
+      "kategorie": "zero-day",
       "zavaznost_skore": 8,
       "zavaznost_slova": "VYSOKÁ",
-      "zavaznost_zduvodneni": "+2 Remote exploit, +2 Enterprise software, +1 Lateral Movement, +1 Chybí patch (v době útoku), +2 Supply-chain útok",
+      "zavaznost_zduvodneni": "+3 Aktivní zneužívání v reálném světě (potvrzeno společností Onapsis)\n+2 Remote exploit bez autentizace (padělání SAML odpovědí bez ověření podpisu)\n+2 Dopad na enterprise software (SAP NetWeaver AS ABAP a ABAP Platform)\n+1 Umožňuje Privilege Escalation (přihlášení pod jakýmkoliv účtem včetně DDIC a SAP*)",
+      "aktivne_zneuzivano": true,
+      "cve": [
+        "CVE-2026-120017",
+        "CVE-2025-42884"
+      ],
+      "zdroje": [
+        {
+          "nazev": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/hackers-exploit-cvss-100-sap-netweaver.html"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "Útočníci v praxi zneužívají kritickou zranitelnost v SAP NetWeaver AS ABAP (CVE-2026-120017 s CVSS 10.0), která umožňuje neautentizovanému útočníkovi padělat SAML odpovědi a přihlásit se pod jakýmkoliv účtem včetně superuživatelů.",
+        "cil": "Enterprise ERP systémy postavené na SAP NetWeaver AS ABAP a ABAP Platform s povolenou autentizací SAML 2.0.",
+        "dopad_laici": "Kritické ohrožení podnikových řídicích a finančních systémů velkých firem. Útočníci mohou získat absolutní kontrolu nad účetními a provozními daty podniku."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "Bezpečnostní společnost Onapsis potvrdila aktivní zneužívání maximálně závažné zranitelnosti v SAP NetWeaver AS ABAP a ABAP Platform v reálných útocích, k nimž dochází přibližně měsíc po vydání opravy společností SAP. Zranitelnost je sledována pod označením CVE-2026-120017 s nejvyšším skóre CVSS 10.0 a spočívá v absenci dostatečného ověřování autentizačních tvrzení v modulu SAML 2.0 Service Provider.\n\nPodstatou problému je chybějící kontrola kryptografického podpisu na příchozích SAML tvrzeních (assertions). Neautentizovaný vzdálený útočník tak může sestavit padělanou SAML odpověď a přihlásit se jako libovolný uživatel rozhraní ABAP, včetně nejvyšších privilegovaných účtů jako DDIC nebo SAP*. Útok nevyžaduje předchozí autentizaci, stačí pouze přístup k rozhraní Assertion Consumer Service (ACS) nebo k jakékoliv službě ICF s povoleným SAML 2.0 a znalost uživatelského jména.\n\nPozorované útoky probíhají plně automatizovaně: útočníci nejprve stáhnou metadata ze `/sap/saml2/sp/metadata`, vyžádají si rozhraní Fiori launchpad (`/sap/bc/ui2/flp`) a vzápětí odesílají série nepodepsaných zmanipulovaných odpovědí SAML Response na endpoint ACS. Společnost Onapsis upozorňuje, že časové okno mezi vydáním záplaty a jejím zbraněním útočníky se dramaticky zkracuje.",
+        "jak_to_funguje": "Při zpracování příchozího HTTP POST požadavku s parametrem `SAMLResponse` na koncovém bodě ACS (`/sap/saml2/sp/acs/<client>`) aplikace SAP selhává při kontrole XML podpisu. Protokolový zásobník přijme nepodepsaný SAML atribut vyjadřující identitu uživatele (User ID) jako legitimní a vytvoří platnou relaci. Útočník do parametru vloží jména systémových správců (`DDIC`, `SAP*`), čímž získá kompletní administrative access nad celou instancí SAP bez nutnosti zadávat heslo.",
+        "mitre": [
+          "T1190",
+          "T1556",
+          "T1078.001"
+        ],
+        "mitigace": [
+          "Aplikovat listopadové bezpečnostní záplaty SAP pro zranitelnost CVE-2026-120017.",
+          "Prověřit auditní protokoly na přítomnost shluků POST požadavků směřujících na rozhraní ACS a neobvyklá přihlášení k účtům DDIC a SAP*.",
+          "Zkontrolovat založení nových uživatelských účtů, změny v rolích a oprávněních a neočekávaná volání RFC služeb."
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "ABAP",
+          "vysvetleni": "Advanced Business Application Programming – vyšší programovací jazyk vytvořený společností SAP pro vývoj podnikových aplikací."
+        },
+        {
+          "pojem": "ACS",
+          "vysvetleni": "Assertion Consumer Service – koncový bod v SAML architektuře, který přijímá a zpracovává SAML odpovědi od poskytovatele identity."
+        },
+        {
+          "pojem": "ERP",
+          "vysvetleni": "Enterprise Resource Planning – integrovaný podnikový informační systém pro správu a řízení klíčových procesů."
+        },
+        {
+          "pojem": "ICF",
+          "vysvetleni": "Internet Communication Framework – komponenta SAP NetWeaveru umožňující zpracování HTTP/HTTPS požadavků."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    },
+    {
+      "poradi": 5,
+      "titulek": "Útok na dodavatelský řetězec diagnostického softwaru DEUTZ zneužil AI k šíření infostealeru",
+      "kategorie": "malware",
+      "zavaznost_skore": 6,
+      "zavaznost_slova": "STŘEDNÍ",
+      "zavaznost_zduvodneni": "+3 Aktivní zneužívání v reálném světě (napadeno přes 1 000 zařízení ve stovkách firem)\n+2 Dopad na enterprise software / průmyslovou infrastrukturu (diagnostický software pro motory DEUTZ AG)\n+1 Umožňuje Lateral Movement a Privilege Escalation (krádeže SSH klíčů, VPN konfigurací a cloudových přístupů)",
       "aktivne_zneuzivano": true,
       "cve": [],
       "zdroje": [
         {
           "nazev": "BleepingComputer",
           "url": "https://www.bleepingcomputer.com/news/security/ai-powered-attack-hijacked-deutz-serdia-updates-to-push-infostealer/"
+        },
+        {
+          "nazev": "Dark Reading",
+          "url": "https://www.darkreading.com/cyber-risk/agentic-attack-german-engine-diagnostics-supply-chain"
         }
       ],
       "rychly_vycuc": {
-        "podstata": "Útočníci kompromitovali aktualizační infrastrukturu diagnostického softwaru SerDia společnosti DEUTZ a distribuovali infostealer malware více než 1 000 zařízením.",
-        "cil": "Technici a firmy využívající diagnostický software DEUTZ SerDia.",
-        "dopad_laici": "Pokud používáte software SerDia, vaše přihlašovací údaje a citlivá data mohla být ukradena. Odpojte zařízení od sítě a kontaktujte IT podporu."
+        "podstata": "Německý výrobce motorů DEUTZ AG se stal terčem útoku na dodavatelský řetězec. Útočníci s využitím autonomního AI útočného nástroje napadli aktualizační kanál diagnostického softwaru SerDia a distribuovali infostealer na více než 1 000 zařízení.",
+        "cil": "Servisní technici, autodílny, průmyslové podniky a distributoři využívající diagnostický software DEUTZ SerDia pro údržbu motorů.",
+        "dopad_laici": "Útočníci infikovali oficiální aktualizace diagnostického softwaru a ukradli hesla i přístupové klíče z počítačů servisních techniků."
       },
       "technicky_kontext": {
-        "detailni_preklad": "Útočníci využili agentní framework (pravděpodobně odvozený od ARTEX) k průniku do aktualizačního kanálu softwaru SerDia. Během necelých dvou hodin nasadili sedm verzí škodlivého skriptu, který exfiltroval přihlašovací údaje z prohlížečů, cloudových služeb, SSH klíče a VPN konfigurace. Malware se šířil prostřednictvím legitimních aktualizací softwaru, což ztížilo detekci. Data byla odesílána na PHP endpoint na kompromitované infrastruktuře.",
-        "jak_to_funguje": "Útočníci kompromitovali hostingovou službu aktualizací. Škodlivý kód byl doručen jako legitimní aktualizace, po spuštění vytvořil persistenci v Windows Startup a pomocí VBScriptu a PowerShellu kradl data, která následně odeslal přes HTTPS.",
+        "detailni_preklad": "Stovky organizací byly zasaženy útokem na dodavatelský řetězec, který kompromitoval aktualizační infrastrukturu softwaru SerDia – oficiálního diagnostického nástroje německého výrobce motorů DEUTZ AG. Útočníci využili autonomní útočný framework (derived z open-source nástroje ARTEX) k prolomení hostingové služby aktualizačního kanálu a distribuovali škodlivé aktualizace určené k exfiltraci přihlašovacích údajů z klientských zařízení.\n\nPodle zjištění Microsoft Threat Intelligence doručila legitimní aktualizační služba škodlivý kód infostealeru na více než 1 000 zařízení napříč stovkami podniků. Software SerDia používají servisní technici po celém světě k diagnostice dieselových a plynových motorů, údržbě a aktualizaci softwaru řídicích jednotek motorů (ECU).\n\nAnalýza ukázala použití AI agentů, což dokládá doručení 7 různých verzí skriptu pro sběr dat během pouhých 1 hodiny a 43 minut. Škodlivý kód získává perzistenci přidáním do složky Windows Startup a pomocí VBScriptu, PowerShellu a DLL modulů kradou hesla a cookies z prohlížečů, SSH klíče, přihlašovací údaje k cloudovým službám, konfigurace VPN, data e-mailových klientů a licenční soubory SerDia. Ukradená data byla odesílána přes HTTPS na kompromitovanou infrastrukturu `deutz-diagnose[.]de`.",
+        "jak_to_funguje": "Útočníci zneužili autonomní AI framework k automatickému vyhledání slabin v hostingu aktualizačního serveru. Po narušení serveru nahradili legitimní balíček aktualizace škodlivým dropperem. Klientská aplikace SerDia při kontrole aktualizací stáhla a spustila podepsaný/důvěryhodný balíček. Ten zřídil záznam v Registry/Startup pro trvalý spuštění a spustil obfuskované skripty, které prohledaly paměť a disk na výskyt citlivých souborů (konfigurace OpenVPN, `.ssh/id_rsa`, tokeny npm a AWS) a odeslaly je na C2 server.",
         "mitre": [
           "T1195.002",
           "T1547.001",
-          "T1003"
+          "T1555",
+          "T1041"
         ],
         "mitigace": [
-          "Izolace zasažených zařízení.",
-          "Deaktivace aktualizátoru SerDia.",
-          "Rotace všech hesel, SSH klíčů a cloudových certifikátů.",
-          "Kontrola Windows Startup a Group Policy na přítomnost malwaru."
+          "Okamžitě izolovat zasažená zařízení a zakázat automatický aktualizátor softwaru DEUTZ SerDia.",
+          "Provést kontrolu složek Windows Startup a Group Policy na výskyt neautorizovaných skriptů a položek.",
+          "Provést kompletní rotaci všech heslem chráněných přístupů, SSH klíčů, certifikátů a VPN tajemství zasažených pracovníků."
         ]
       },
       "slovnicek": [
         {
-          "pojem": "Supply-chain útok",
-          "vysvetleni": "Útok, při kterém je kompromitován dodavatelský řetězec softwaru (např. aktualizační server), aby se malware dostal k cílovým uživatelům."
-        },
-        {
           "pojem": "Infostealer",
-          "vysvetleni": "Typ malwaru navržený k automatickému sběru a exfiltraci citlivých informací z napadeného počítače."
+          "vysvetleni": "Druh malwaru zaměřený na automatizovaný sběr a krádeže uložených hesel, přístupových tokenů, dat z prohlížečů a kryptoměnových peněženek."
         },
         {
-          "pojem": "Persistence",
-          "vysvetleni": "Technika, která zajišťuje, že malware zůstane v systému i po restartu počítače."
+          "pojem": "ECU",
+          "vysvetleni": "Engine Control Unit – elektronická řídicí jednotka odpovědná za řízení provozních parametrů spalovacího motoru."
+        },
+        {
+          "pojem": "Dropper",
+          "vysvetleni": "Škodlivý program navržený k instalaci a spuštění finálního malwaru na cílovém systému."
         }
       ],
       "jistota_extrakce": "VYSOKÁ"
