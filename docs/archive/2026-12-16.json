@@ -1,0 +1,121 @@
+{
+  "zpravy": [
+    {
+      "poradi": 1,
+      "titulek": "Kritická zranitelnost NemesIIS v Microsoft IIS zneužívána červy a ransomwarem",
+      "kategorie": "zero-day",
+      "zavaznost_skore": 10,
+      "zavaznost_slova": "KRITICKÁ",
+      "zavaznost_zduvodneni": "+3 In the wild, +2 Remote exploit bez autentizace, +2 Enterprise software, +1 Veřejný PoC, +1 Privilege Escalation/Lateral Movement, +1 Chybí patch (pro neaktualizované systémy)",
+      "aktivne_zneuzivano": true,
+      "cve": [
+        "CVE-2026-142748"
+      ],
+      "zdroje": [
+        {
+          "nazev": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/trend-micro-discloses-data-breach-after-nemesiis-attacks/"
+        },
+        {
+          "nazev": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/hackers-automate-nemesiis-exploitation-with-self-spreading-malware/"
+        },
+        {
+          "nazev": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/self-spreading-worm-exploits-critical.html"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "Kritická RCE zranitelnost v .NET Frameworku (NemesIIS) umožňuje neautentizovaným útočníkům vzdálené spuštění kódu na IIS serverech. Útočníci ji masivně zneužívají pomocí červů k šíření ransomwaru a krádežím dat.",
+        "cil": "Microsoft IIS servery a ASP.NET aplikace napříč všemi sektory.",
+        "dopad_laici": "Útočníci mohou ovládnout firemní servery, ukrást citlivá data nebo zašifrovat soubory. Pokud spravujete servery, okamžitě nainstalujte bezpečnostní aktualizace od Microsoftu."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "NemesIIS (CVE-2026-142748) je kritická RCE zranitelnost s CVSS skóre 9.8 v Microsoft .NET Frameworku, která umožňuje neautentizované vzdálené spuštění kódu na IIS serverech. Zranitelnost byla opravena 8. prosince 2026. Útočníci ji zneužívají k nasazení web shellů, těžařů kryptoměn a ransomwaru (např. Mallox). Výzkumníci z ESETu identifikovali červa 'NemesIIS Autohunt', který automaticky skenuje internet a infikuje zranitelné servery. Útoky využívají i AI frameworky jako ARTEX pro automatizaci. Trend Micro potvrdilo, že bylo mezi oběťmi, přičemž útočníci získali přístup k jejich partnerskému portálu.",
+        "jak_to_funguje": "Zranitelnost spočívá v chybě zpracování požadavků v .NET Frameworku, která umožňuje obejít autentizaci a spustit kód v kontextu IIS worker procesu. Útočník odešle speciálně vytvořený HTTP požadavek, který vede k RCE. Červ následně skenuje IP rozsahy, identifikuje IIS servery a pomocí exploitů doručuje payloady.",
+        "mitre": [
+          "T1190",
+          "T1210",
+          "T1068",
+          "T1505.003"
+        ],
+        "mitigace": [
+          "Instalace bezpečnostních aktualizací .NET Frameworku z 8. prosince 2026.",
+          "Instalace nouzových IIS aktualizací z 10. prosince 2026.",
+          "Rotace ASP.NET machine keys na všech potenciálně kompromitovaných serverech.",
+          "Implementace WAF pravidel pro blokování podezřelých HTTP požadavků."
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "RCE",
+          "vysvetleni": "Remote Code Execution - schopnost útočníka vzdáleně spustit libovolný kód na cílovém systému."
+        },
+        {
+          "pojem": "IIS",
+          "vysvetleni": "Internet Information Services - webový server od společnosti Microsoft."
+        },
+        {
+          "pojem": "Payload",
+          "vysvetleni": "Škodlivá část kódu, kterou útočník doručuje do systému po úspěšném průniku."
+        },
+        {
+          "pojem": "Web shell",
+          "vysvetleni": "Skript nahraný na server, který útočníkovi umožňuje vzdálenou správu a ovládání serveru přes webový prohlížeč."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    },
+    {
+      "poradi": 2,
+      "titulek": "Supply-chain útok na diagnostický software DEUTZ SerDia",
+      "kategorie": "apt",
+      "zavaznost_skore": 8,
+      "zavaznost_slova": "VYSOKÁ",
+      "zavaznost_zduvodneni": "+2 Remote exploit, +2 Enterprise software, +1 Lateral Movement, +1 Chybí patch (v době útoku), +2 Supply-chain útok",
+      "aktivne_zneuzivano": true,
+      "cve": [],
+      "zdroje": [
+        {
+          "nazev": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/ai-powered-attack-hijacked-deutz-serdia-updates-to-push-infostealer/"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "Útočníci kompromitovali aktualizační infrastrukturu diagnostického softwaru SerDia společnosti DEUTZ a distribuovali infostealer malware více než 1 000 zařízením.",
+        "cil": "Technici a firmy využívající diagnostický software DEUTZ SerDia.",
+        "dopad_laici": "Pokud používáte software SerDia, vaše přihlašovací údaje a citlivá data mohla být ukradena. Odpojte zařízení od sítě a kontaktujte IT podporu."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "Útočníci využili agentní framework (pravděpodobně odvozený od ARTEX) k průniku do aktualizačního kanálu softwaru SerDia. Během necelých dvou hodin nasadili sedm verzí škodlivého skriptu, který exfiltroval přihlašovací údaje z prohlížečů, cloudových služeb, SSH klíče a VPN konfigurace. Malware se šířil prostřednictvím legitimních aktualizací softwaru, což ztížilo detekci. Data byla odesílána na PHP endpoint na kompromitované infrastruktuře.",
+        "jak_to_funguje": "Útočníci kompromitovali hostingovou službu aktualizací. Škodlivý kód byl doručen jako legitimní aktualizace, po spuštění vytvořil persistenci v Windows Startup a pomocí VBScriptu a PowerShellu kradl data, která následně odeslal přes HTTPS.",
+        "mitre": [
+          "T1195.002",
+          "T1547.001",
+          "T1003"
+        ],
+        "mitigace": [
+          "Izolace zasažených zařízení.",
+          "Deaktivace aktualizátoru SerDia.",
+          "Rotace všech hesel, SSH klíčů a cloudových certifikátů.",
+          "Kontrola Windows Startup a Group Policy na přítomnost malwaru."
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "Supply-chain útok",
+          "vysvetleni": "Útok, při kterém je kompromitován dodavatelský řetězec softwaru (např. aktualizační server), aby se malware dostal k cílovým uživatelům."
+        },
+        {
+          "pojem": "Infostealer",
+          "vysvetleni": "Typ malwaru navržený k automatickému sběru a exfiltraci citlivých informací z napadeného počítače."
+        },
+        {
+          "pojem": "Persistence",
+          "vysvetleni": "Technika, která zajišťuje, že malware zůstane v systému i po restartu počítače."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    }
+  ]
+}
