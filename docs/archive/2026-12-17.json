@@ -1,0 +1,432 @@
+{
+  "zpravy": [
+    {
+      "poradi": 1,
+      "titulek": "Kritická zranitelnost v Cisco ASA a FTD firewalech aktivně zneužívaná útočníky",
+      "kategorie": "zero-day",
+      "zavaznost_skore": 9,
+      "zavaznost_slova": "KRITICKÁ",
+      "zavaznost_zduvodneni": "+3 zneužití in the wild, +2 remote exploit bez autentizace, +2 dopad na enterprise software a síťovou infrastrukturu, +1 chybí původní samostatný patch (resp. řešeno až dodatečně), +1 umožňuje úplné ovládnutí zařízení (root).",
+      "aktivne_zneuzivano": true,
+      "cve": [
+        "CVE-2026-131524"
+      ],
+      "zdroje": [
+        {
+          "nazev": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/cisco-discloses-actively-exploited-cvss.html"
+        },
+        {
+          "nazev": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/cisco-warns-of-max-severity-asa-ftd-firewall-flaw-exploited-in-attacks/"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "Závažná chyba v zpracování interního vyrovnávacího paměťového prostoru (Buffer Overflow) v SSL/IKEv2 VPN webovém serveru zařízení Cisco Secure Firewall ASA a FTD umožňuje vzdálené spuštění kódu.",
+        "cil": "Síťové prvky Cisco Secure Firewall ASA a Secure Firewall Threat Defense (FTD).",
+        "dopad_laici": "Útočníci mohou zcela ovládnout podnikové firewally a síťové brány bez nutnosti znalosti přihlašovacích údajů, což ohrožuje bezpečnost celých firemních sítí. Je nutné okamžitě provést aktualizaci systému."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "Cisco varuje před kritickou zranitelností vzdáleného spuštění kódu (RCE) v softwaru Secure Firewall ASA a FTD, která je aktivně zneužívána a umožňuje útočníkům převzít plnou kontrolu nad zasaženými zařízeními. Zranitelnost označená jako CVE-2026-131524 dosahuje maximálního skóre CVSS 10.0 a prýští z nesprávného ošetření interního bufferu ve VPN webovém serveru. Vzdálení, neautentizovaní útočníci mohou chybu zneužít pouhým odesláním speciálně upravených HTTP požadavků na zařízení.\n\nÚspěšné zneužití může vést k pádu zařízení, vyvolání stavu odepření služby (DoS) nebo ke spuštění libovolného kódu s oprávněním uživatele root, což v důsledku znamená úplný kompromis zasaženého hardwarového či virtuálního firewallu. Zranitelnost se týká zařízení se zapnutým IKEv2 Remote Access VPN (s klientskými službami) nebo SSL VPN. Správci mohou ovlivněné konfigurace ověřit v CLI příkazem show running-config.\n\nSpolečnost Cisco uvedla, že o aktivním zneužívání se dozvěděla v listopadu 2026 během řešení případu podpory TAC. Přestože je chyba opravena v bezpečnostních balíčcích z vydání v září 2026, detailní CVE a samostatné varování bylo publikováno teprve nedávno. Americká agentura CISA ji zařadila do katalogu KEV a nařídila federálním úřadům nasadit záplaty.\n\nAktualizace sice odstraní samotnou zranitelnost, ale nedokáže vyčistit případného útočníka, který systém napadl již dříve. Firewallům vystaveným do internetu se doporučuje provést forenzní audit konfigurace a rotovat secrets. K dispozici nejsou žádná náhradní řešení (workarounds), je nutný upgrade softwaru.",
+        "jak_to_funguje": "Chyba typu Heap-based Buffer Overflow vzniká při neopatrném zpracování délky dat v HTTP požadavcích zasílaných na webový server běžeckého prostředí VPN. Odesláním nadměrných nebo speciálně formátovaných dat dojde k přetečení alokované paměti heapu, což umožní přepsat řídicí struktury a eskalovat oprávnění až na úroveň root. Útok probíhá po síti (TCP/UDP) bez jakékoliv předchozí autentizace.",
+        "mitre": [
+          "T1190",
+          "T1210",
+          "T1068"
+        ],
+        "mitigace": [
+          "Okamžitě aktualizovat software Cisco Secure Firewall ASA a FTD na opravené verze specifikované v oficiálním advisory.",
+          "Provést forenzní audit zařízení pro detekci případných neoprávněných přístupů či backdorů, protože pouhý patch neodstraní již existujícího útočníka.",
+          "Omezit přístup k rozhraním pro správu a VPN portům na důvěryhodné sítě."
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "Buffer Overflow",
+          "vysvetleni": "Stav, kdy program zapisuje data za hranice alokovaného paměťového bloku, což může vést k narušení paměti a spuštění škodlivého kódu."
+        },
+        {
+          "pojem": "RCE",
+          "vysvetleni": "Remote Code Execution - schopnost útočníka spouštět libovolný kód na dálku v napadeném systému."
+        },
+        {
+          "pojem": "CVSS",
+          "vysvetleni": "Common Vulnerability Scoring System - standardizovaný číselný systém pro vyjádření závažnosti kybernetických hrozeb od 0 do 10."
+        },
+        {
+          "pojem": "DoS",
+          "vysvetleni": "Denial of Service - útok zaměřený na vyřazení služby, aplikace nebo serveru z provozu."
+        },
+        {
+          "pojem": "root",
+          "vysvetleni": "Hlavní administrátorský účet v unixových operačních systémech s neomezenými právy."
+        },
+        {
+          "pojem": "CLI",
+          "vysvetleni": "Command Line Interface - textové rozhraní pro ovládání systému pomocí příkazů."
+        },
+        {
+          "pojem": "Heap",
+          "vysvetleni": "Oblast operační paměti určená pro dynamickou alokaci dat za běhu programu."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    },
+    {
+      "poradi": 2,
+      "titulek": "Kritická zranitelnost v SAP NetWeaver zneužívaná útočníky k falšování SAML tokenů",
+      "kategorie": "zero-day",
+      "zavaznost_skore": 9,
+      "zavaznost_slova": "KRITICKÁ",
+      "zavaznost_zduvodneni": "+3 zneužití in the wild, +2 remote exploit bez autentizace, +2 dopad na enterprise systémy (SAP), +1 chybí patch v některých nenasazených instalacích (zařazeno do KEV), +1 umožňuje úplný systémový kompromis a eskalaci práv.",
+      "aktivne_zneuzivano": true,
+      "cve": [
+        "CVE-2026-120017"
+      ],
+      "zdroje": [
+        {
+          "nazev": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/hackers-exploit-cvss-100-sap-netweaver.html"
+        },
+        {
+          "nazev": "CISA Advisories",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "Chybějící ověřování podpisů v SAML modulu SAP NetWeaver AS ABAP umožňuje útočníkům obejít přihlášení a vydávat se za libovolného privilegovaného uživatele.",
+        "cil": "Podnikové systémy SAP NetWeaver AS ABAP a ABAP Platform.",
+        "dopad_laici": "Útočníci mohou získat plnou kontrolu nad podnikovým ERP systémem a všemi napojenými databázemi pouhým odesláním podvrženého přihlašovacího požadavku, což představuje fatální riziko pro firemní data."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "Kyberzločinci aktivně zneužívají maximálně závažnou bezpečnostní zranitelnost v platformě SAP NetWeaver AS ABAP a ABAP Platform, označenou jako CVE-2026-120017 s CVSS skóre 10.0. Chyba spočívá v nedostatečném ověřování příchozích autentizačních tvrzení v SAML 2.0 Service Provideru. Neautentizovaný útočník může odeslat speciálně zkonstruovanou odpověď SAML bez platného podpisu a úspěšně se tak vydávat za jakéhokoliv uživatele v systému, včetně vysoce privilegovaných účtů typu DDIC nebo SAP*.\n\nPodle bezpečnostní společnosti Onapsis zahájili útočníci masivní skenování a následné cílené útoky zhruba měsíc poté, co společnost SAP vydala opravné prostředky. K úspěšnému provedení útoku stačí, aby měl útočník síťový přístup k Assertion Consumer Service (ACS) nebo ICF službě se zapnutým SAML přihlášením a znal jméno existujícího uživatele. Automatizované skripty v útocích stahují metadata, ověřují běh SAP systému a masivně odesílají zfalšované SAML požadavky.\n\nVzhledem k rychlosti zneužití a absenci dřívějšího veřejného PoC kódu se jedná o vysoce sofistikovanou kampaň. Agentura CISA proto zařadila zranitelnost do katalogu KEV a nařídila federálním úřadům nápravu. Jediným účinným opatřením je okamžitá instalace oficiálních záplat od SAP.",
+        "jak_to_funguje": "Zranitelnost typu Authentication Bypass se nachází v implementaci SAML 2.0 protokolu. Systém opomíjí ověřit kryptografický podpis (signature verification) v XML struktuře příchozího SAML assertu. Útočník může vytvořit vlastní falešný assertion, který deklaruje úspěšné ověření totožnosti administrátorského účtu, a webová aplikace SAP jej bezhlavě akceptuje jako důvěryhodný.",
+        "mitre": [
+          "T1190",
+          "T1078",
+          "T1556"
+        ],
+        "mitigace": [
+          "Nainstalovat oficiální bezpečnostní záplaty poskytnuté společností SAP.",
+          "Prověřit systémové a auditní logy na přítomnost neobvyklých SAML POST požadavků směrovaných na ACS endpointy.",
+          "Zkontrolovat úspěšná přihlášení pod systémovými účty (DDIC, SAP*) a ověřit, zda nedošlo k vytvoření nových falešných administrátorů."
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "SAML",
+          "vysvetleni": "Security Assertion Markup Language - otevřený standard pro výměnu autentizačních a autorizačních dat mezi identitními providery a službami."
+        },
+        {
+          "pojem": "ERP",
+          "vysvetleni": "Enterprise Resource Planning - komplexní podnikový software pro řízení financí, lidských zdrojů, logistiky a dalších klíčových procesů."
+        },
+        {
+          "pojem": "Authentication Bypass",
+          "vysvetleni": "Způsob obejití ověření totožnosti, který útočníkovi umožňuje vstoupit do systému bez oprávněných přihlašovacích údajů."
+        },
+        {
+          "pojem": "Assertion Consumer Service (ACS)",
+          "vysvetleni": "Koncový bod v SAML architektuře, který přijímá a zpracovává tokeny s ověřenou totožností uživatele."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    },
+    {
+      "poradi": 3,
+      "titulek": "Kritická zranitelnost v FortiWeb umožňující vytváření skrytých administrátorských účtů",
+      "kategorie": "zero-day",
+      "zavaznost_skore": 8,
+      "zavaznost_slova": "VYSOKÁ",
+      "zavaznost_zduvodneni": "+3 zneužití in the wild, +2 remote exploit bez autentizace, +2 dopad na enterprise software (WAF brána), +1 veřejný PoC exploit k dispozici.",
+      "aktivne_zneuzivano": true,
+      "cve": [
+        "CVE-2026-142383"
+      ],
+      "zdroje": [
+        {
+          "nazev": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-fortiweb-flaw-to-create-rogue-admin-accounts/"
+        },
+        {
+          "nazev": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/hackers-exploit-critical-fortiweb-flaw.html"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "Chyba typu Path Traversal v rozhraní GUI zabezpečovacích bran FortiWeb umožňuje neautentizovaným útočníkům obcházet přihlášení a provádět administrativní příkazy.",
+        "cil": "Bezpečnostní brány pro webové aplikace Fortinet FortiWeb.",
+        "dopad_laici": "Útočníci mohou vytvořit skryté administrátorské účty na síťových prvcích chránících firemní weby, odcizit konfigurace i citlivá hesla a proniknout hlouběji do vnitřní podnikové sítě."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "Bezpečnostní výzkumníci varují před aktivním zneužíváním kritické zranitelnosti v zařízeních Fortinet FortiWeb, která nese označení CVE-2026-142383 a má skóre CVSS 9.8. Chyba spočívá v nesprávném omezení přístupu k cestám v adresářové struktuře (Path Traversal, CWE-22) v grafickém administračním rozhraní. Umožňuje vzdálenému, neautentizovanému útočníkovi obejít autentizaci a vykonávat požadavky s právy administrátora.\n\nSpolečnost Fortinet chybu opravila 9. December 2026 po vnitřním objevu za pomoci AI nástroje Claude Mythos. Avšak již krátce po zveřejnění veřejného proof-of-concept (PoC) kódu zaznamenaly bezpečnostní týmy Lava Security pokusy o zneužití proti honeypotům. Útočníci v prvotní fázi vytvářejí záložní administrátorské účty, které přetrvávají i po následném nainstalování bezpečnostní záplaty.\n\nBěhem pozorovaných útoků pachatelé po přihlášení stáhli kompletní zálohu konfigurace obsahující hashe hesel, šifrovací klíče TLS a interní tokeny. Následně upravili konfiguraci WAF tak, aby zpřístupnila dříve chráněné interní webové aplikace, do nichž se úspěšně přihlásili odcizenými údaji. CISA zařadila zranitelnost do KEV katalogu a nařídila rychlou nápravu. Prostá instalace patche neodstraní dříve vytvořené útočníkovy účty, proto je nutná manuální revize.",
+        "jak_to_funguje": "Path Traversal v administračním GUI umožňuje podsunutím speciálně formátovaných HTTP požadavků s tečkovými sekvencemi (../) přistupovat k interním souborům a skriptům bez ověření totožnosti. Útočník tak dokáže volat API endpointy vyhrazené pro správce systému a generovat nové uživatelské účty s nejvyššími právy.",
+        "mitre": [
+          "T1190",
+          "T1078",
+          "T1136",
+          "T1552"
+        ],
+        "mitigace": [
+          "Aktualizovat FortiWeb na pevně stanovené opravené verze (např. 8.0.6+, 7.6.10+, 7.4.14+, 7.2.13+).",
+          "Zkontrolovat zařízení na přítomnost neznámých či podezřelých administrátorských účtů (instalace patche je neodstraní).",
+          "Rotovat kompromitované certifikáty, TLS klíče a hesla uložené v konfiguračním souboru zařízení.",
+          "Omezit přístup k administračnímu rozhraní FortiWeb výhradně na interní a zabezpečenou správcovskou síť."
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "Path Traversal",
+          "vysvetleni": "Zranitelnost umožňující přístup k souborům a složkám mimo zamýšlený kořenový adresář webového serveru."
+        },
+        {
+          "pojem": "CVSS",
+          "vysvetleni": "Common Vulnerability Scoring System - standardizovaný číselný systém pro vyjádření závažnosti kybernetických hrozeb od 0 do 10."
+        },
+        {
+          "pojem": "WAF",
+          "vysvetleni": "Web Application Firewall - bezpečnostní brána filtrující provoz směřující na webové aplikace a blokující běžné typy útoků."
+        },
+        {
+          "pojem": "Honeypot",
+          "vysvetleni": "Úmyslně vystavený systém sloužící k nalákání a monitorování chování útočníků."
+        },
+        {
+          "pojem": "TLS",
+          "vysvetleni": "Transport Layer Security - kryptografický protokol zajišťující bezpečnou komunikaci v síti."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    },
+    {
+      "poradi": 4,
+      "titulek": "Kritická zranitelnost v VMware vCenter Server zneužitá AI asistovaným útočníkem k vytvoření Golden SAML",
+      "kategorie": "zero-day",
+      "zavaznost_skore": 8,
+      "zavaznost_slova": "VYSOKÁ",
+      "zavaznost_zduvodneni": "+3 zneužití in the wild, +2 remote exploit bez autentizace, +2 dopad na virtualizační enterprise infrastrukturu (VMware), +1 chybí patch v době počátečního napadení (zero-day).",
+      "aktivne_zneuzivano": true,
+      "cve": [
+        "CVE-2026-123903"
+      ],
+      "zdroje": [
+        {
+          "nazev": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/cisa-warns-of-critical-vmware-vcenter-server-flaw-exploited-in-attacks/"
+        },
+        {
+          "nazev": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/cisa-flags-critical-vmware-vcenter-and.html"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "Chyba obcházení autentizace ve službě vmdir v produktu VMware vCenter Server umožňuje vzdálený přístup a plnou kontrolu nad adresářovou službou Single Sign-On.",
+        "cil": "Virtualizační platforma VMware vCenter Server.",
+        "dopad_laici": "Útočníci mohou obejít přihlašování do klíčového podnikového softwaru pro správu virtuálních serverů, krást citlivé identifikační klíče a ovládnout celou cloudovou či serverovou infrastrukturu firmy."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "Americká agentura CISA varuje před aktivním zneužíváním kritické zranitelnosti v Broadcom VMware vCenter Serveru, která nese označení CVE-2026-123903 a disponuje maximálním CVSS skóre 9.8. Jedná se o chybu nesprávné autentizace ve službě vmdir, která zajišťuje fungování Single Sign-On (SSO) prostředí. Neautentizovaný útočník mající síťový přístup k vCenter může chybu zneužít a provádět neoprávněné privilegované operace v adresáři.\n\nPodle bezpečnostní firmy Hive Pro zneužil tuto zranitelnost umělou inteligencí asistovaný aktér pouhých pět dnů po zveřejnění v útočné kampani cílící na neopravený server v Japonsku. Útočník využil upravený veřejný PoC kód, získal administrátorská práva za méně než sekundu a během 69 sekund vytvořil trvalý skrytý účet 'svcmon'. Následně vytuneloval celou SSO databázi, odcizil soukromý klíč pro podepisování SAML tokenů a Kerberos hlavní klíč.\n\nZískání SAML podpisového klíče umožňuje tzv. Golden SAML útok, kdy si útočník může falšovat platné identifikační tokeny přetrvávající i po změně hesel či instalaci aktualizací. CISA zařadila chybu do KEV katalogu a nařídila federálním úřadům okamžitou nápravu. Broadcom vyzval k upgrade na opravené verze jako 8.0 U3m a novější.",
+        "jak_to_funguje": "Zranitelnost Authentication Bypass v adresářové službě vmdir umožňuje obejít ověření identity klienta při komunikaci s protokolem LDAP/SSO. Odesláním specifického požadavku útočník přesvědčí server, že požadavek přichází od oprávněného systémového komponentu, což mu okamžitě uděluje plná práva administrátora a přístup k interním kryptografickým materiálům klíčovým pro generování tokenů.",
+        "mitre": [
+          "T1190",
+          "T1078",
+          "T1550",
+          "T1098"
+        ],
+        "mitigace": [
+          "Okamžitě provést aktualizaci VMware vCenter Serveru na nejnovější opravené verze (např. 8.0 U3m, 9.0.2.0300, 9.1.2, 5.2.5).",
+          "Rotovat certifikáty pro podepisování SAML tokenů (STS signing certificates) v případě podezření na kompromis.",
+          "Izolovat rozhraní vCenter ze 100% veřejného internetu a povolit přístup pouze z důvěryhodných správcovských podsítí."
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "Single Sign-On (SSO)",
+          "vysvetleni": "Ověřovací mechanismus, který uživateli umožňuje přihlásit se jednou a získat přístup k mnoha vzájemně propojeným aplikacím."
+        },
+        {
+          "pojem": "Golden SAML",
+          "vysvetleni": "Pokročilá technika útoku, při níž útočník odcizí podpisový klíč identitního systému a může neomezeně generovat platné přihlašovací tokeny za kohokoliv."
+        },
+        {
+          "pojem": "Kerberos",
+          "vysvetleni": "Síťový autentizační protokol určený k ověřování totožnosti uživatelů a služeb v doménách."
+        },
+        {
+          "pojem": "LDAP",
+          "vysvetleni": "Lightweight Directory Access Protocol - síťový protokol pro dotazování a úpravu informací v adresářových službách."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    },
+    {
+      "poradi": 5,
+      "titulek": "Kritická zranitelnost v Oracle Database (Oracle24Shell) umožňující spuštění příkazů bez přihlášení",
+      "kategorie": "zero-day",
+      "zavaznost_skore": 7,
+      "zavaznost_slova": "VYSOKÁ",
+      "zavaznost_zduvodneni": "+2 remote exploit bez autentizace, +2 dopad na enterprise databázové systémy, +1 veřejný PoC / technická analýza publikována, +1 umožňuje spuštění příkazů s právy procesního účtu databáze, +1 chybí okamžitá náprava v nepodporovaných verzích.",
+      "aktivne_zneuzivano": false,
+      "cve": [
+        "CVE-2026-127507"
+      ],
+      "zdroje": [
+        {
+          "nazev": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/24-year-old-oracle24shell-database-flaw-lets-remote-hackers-run-commands/"
+        },
+        {
+          "nazev": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/24-year-old-oracle24shell-database-flaw.html"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "Závažná chyba typu integer underflow v komponentě XML DB v databázovém systému Oracle umožňuje neautentizovaným útočníkům spouštět příkazy operačního systému.",
+        "cil": "Databázové servery Oracle Database napříč podporovanými i staršími verzemi.",
+        "dopad_laici": "Útočníci mající síťový přístup k databázi mohou vzdáleně ovládnout podkladový operační server bez nutnosti znát jakékoliv uživatelské jméno či heslo do databáze."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "Bezpečnostní experti z platformy Xint objevili kritickou zranitelnost typu pre-authentication RCE v databázovém systému Oracle, která v defaultní konfiguraci přetrvávala neodhálena celých 24 let (od verze 9.2.0.1 z roku 2002). Chyba je evidovaná jako CVE-2026-127507 pod názvem „Oracle24Shell“ a má skóre CVSS 9.8.\n\nZranitelnost se nachází v komponentě Oracle XML DB (XDB), která zpracovává webové a WebDAV požadavky. Vzdálení neautentizovaní útočníci odesláním speciálně upraveného požadavku s chybovitými hlavičkami HTTP Authorization mohou vyvolat podtečení celého čísla (integer underflow) při parsování, což vede k zápisu dat mimo alokovanou paměť (out-of-bounds memory write). Výzkumníci demonstrovali, že tuto paměťovou korupci lze využít ke spuštění libovolných příkazů OS pod systémovým uživatelským účtem 'oracle'.\n\nK útoku dochází ještě před jakoukoliv fází ověření totožnosti, přičemž zranitelný port (1521 nebo webový HTTP port XDB) je často vystaven síťovému provozu. Oracle vydal opravné verze 19.33+, 23.26.4+ a prosincové aktualizace pro větev 21c. Vzhledem k tomu, že kód funguje před přihlášením, běžné databázové logy neukazují pokus o přihlášení, což komplikuje detekci.",
+        "jak_to_funguje": "Chyba vzniká při zpracování autorizačních HTTP hlaviček v modulu XML DB. Špatně spočítaná délka vstupu vyústí v zápornou hodnotu, která při následné alokaci způsobí přetečení/podtečení. Následný zápis do paměti umožňuje útočníkovi modifikovat interní struktury procesu a dosáhnout spuštění systémového příkazu s právy účtu, pod nímž běží databázový engine.",
+        "mitre": [
+          "T1190",
+          "T1068",
+          "T1059"
+        ],
+        "mitigace": [
+          "Aplikovat prosincové bezpečnostní aktualizace Oracle CPU (upgrade na verze 19.33+, 23.26.4+ či odpovídající pro 21c).",
+          "Omezit síťový přístup k databázovému listeneru na portu 1521 výhradně na důvěryhodné klientské IP adresy.",
+          "Zablokovat či vypnout nevyužívaný přístup k XML DB přes HTTP porty, pokud není aplikacemi vyžadován."
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "Integer Underflow",
+          "vysvetleni": "Stav, kdy výsledek aritmetické operace s celými čísly klesne pod minimální povolenou hranici, což vede k chybné alokaci paměti."
+        },
+        {
+          "pojem": "Out-of-Bounds Write",
+          "vysvetleni": "Chyba paměti, kdy program zapisuje data mimo vyhrazený paměťový prostor, čímž přepisuje sousední proměnné nebo instrukce."
+        },
+        {
+          "pojem": "WebDAV",
+          "vysvetleni": "Rozšíření HTTP protokolu umožňující uživatelům spravovat soubory na vzdálených serverech."
+        },
+        {
+          "pojem": "Listener",
+          "vysvetleni": "Síťová služba na databázovém serveru, která naslouchá příchozím klientským připojením."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    },
+    {
+      "poradi": 6,
+      "titulek": "Kritická zranitelnost v Drupalu v JSON:API modulu zneužívaná k úniku citlivých dat",
+      "kategorie": "zero-day",
+      "zavaznost_skore": 7,
+      "zavaznost_slova": "VYSOKÁ",
+      "zavaznost_zduvodneni": "+3 zneužití in the wild, +2 remote exploit bez autentizace (informace disclosure), +1 dopad na redakční systémy (Drupal), +1 chybí patch na starších verzích (včetně nedávno ukončené v10).",
+      "aktivne_zneuzivano": true,
+      "cve": [
+        "CVE-2026-154269"
+      ],
+      "zdroje": [
+        {
+          "nazev": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/drupal-warns-of-actively-exploited.html"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "Nedostatečná kontrola oprávnění v jaderném JSON:API modulu redakčního systému Drupal umožňuje neautentizovaným útočníkům číst jinak omezená data stránek.",
+        "cil": "Webové stránky a aplikace postavené na redakčním systému Drupal využívající JSON:API.",
+        "dopad_laici": "Útočníci mohou bez přihlášení stahovat interní a neveřejná data z webových stránek běžeckých na Drupalu, což ohrožuje soukromí a bezpečnost obsahu."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "Tým redakčního systému Drupal vydal varování a nouzové opravy kvůli aktivně zneužívané kritické zranitelnosti v jaderném modulu JSON:API, která umožňuje neoprávněné zobrazení chráněného obsahu. Chyba, evidovaná pod CVE-2026-154269, pramení z nedostatečných kontrol přístupových práv a lze ji zneužít vzdáleně bez jakékoliv autentizace.\n\nZranitelnost je klasifikována jako Information Disclosure. Útočníci skrze ni dokážou získat přístup k datům, která by měla být veřejně nedostupná. Zasaženy jsou verze Drupalu 12, 11 a výjimečně byl vydán jednorázový patch i pro nedávno ukončenou větev Drupal 10 (verze 10.6.24). Drupal výslovně apeluje na správce, aby nepodporované verze co nejdříve opustili. Součástí záplat je také omezení ladicí funkce meta.omitted, která v produkčním prostředí mohla odhalovat interní struktury.\n\nVzhledem k tomu, že modul JSON:API využívají moderní oddělené frontendy (decoupled architectures), doporučuje se v případě neschopnosti okamžitého patchování modul zcela odinstalovat. Bezpečnostní tým Drupal Steward poskytuje pouze částečnou ochranu, a proto je primárním řešením nasazení oficiálních aktualizací (např. 12.0.1, 11.5.1, 11.4.15).",
+        "jak_to_funguje": "Chyba obcházení přístupových kontrol (Access Control Bypass) se projevuje v rozhraní JSON:API, které opomíjí ověřit, zda má volající uživatel (nebo anonymní návštěvník) právo vidět konkrétní entity. Odesláním vhodně sestaveného HTTP dotazu na API endpoint získá útočník serializovaná data skrytých uzlů a uživatelských informací.",
+        "mitre": [
+          "T1190",
+          "T1592",
+          "T1213"
+        ],
+        "mitigace": [
+          "Okamžitě aktualizovat instalace Drupalu na nejnovější opravené verze (12.0.1, 11.5.1, 11.4.15 nebo 10.6.24 pro starší větev).",
+          "V případě nemožnosti okamžitého záplatování dočasně odinstalovat modul JSON:API z webové aplikace.",
+          "Zkontrolovat nastavení proměnné jsonapi.debug v konfiguračním souboru services, aby nebyla v produkci zapnutá."
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "JSON:API",
+          "vysvetleni": "Specifikace pro vytváření API pomocí formátu JSON, která klientům umožňuje číst a upravovat data webové aplikace."
+        },
+        {
+          "pojem": "Information Disclosure",
+          "vysvetleni": "Kategorie zranitelností, při nichž systém nechtěně odhaluje citlivá data neoprávněným osobám."
+        },
+        {
+          "pojem": "Access Control Bypass",
+          "vysvetleni": "Chyba zabezpečení, kdy systém selže v kontrole oprávnění a umožní provést akci uživateli, který k ní nemá právo."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    },
+    {
+      "poradi": 7,
+      "titulek": "Nová linuxová zranitelnost Dirty Wrap (CVE-2026-145930) umožňuje lokální eskalaci práv přes kTLS",
+      "kategorie": "zero-day",
+      "zavaznost_skore": 5,
+      "zavaznost_slova": "STŘEDNÍ",
+      "zavaznost_zduvodneni": "+2 dopad na enterprise linuxové distribuce, +1 veřejný PoC / exploit k dispozici, +1 umožňuje Privilege Escalation (lokální root), +1 chybí okamžitá instalace patche na některých distribucích.",
+      "aktivne_zneuzivano": false,
+      "cve": [
+        "CVE-2026-145930",
+        "CVE-2024-0646"
+      ],
+      "zdroje": [
+        {
+          "nazev": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/new-linux-dirty-wrap-exploit-lets.html"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "Chyba v subsystému kTLS linuxového jádra umožňuje neoprávněným lokálním uživatelům přepisovat mezipaměť souborů a získat administrátorská práva root.",
+        "cil": "Operační systémy Linux (Ubuntu, Debian, RHEL, Fedora) a kontejnerová prostředí Docker/Kubernetes.",
+        "dopad_laici": "Uživatel s omezeným přístupem k počítači nebo útočník uvnitř pronajatého serveru či kontejneru může získat plnou kontrolu nad celým operačním systémem."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "Bezpečnostní výzkumník Juan Agustin Niccolini publikoval podrobnosti a funkční exploit k nové zranitelnosti v linuxovém jádře nazvané 'Dirty Wrap' (CVE-2026-145930). Chyba se nachází v kTLS, což je část jádra určená k urychlení zpracování TLS šifrování pro síťové aplikace. Vulnerabilní kód byl do jádra zavlečen již v prosinci 2018. Exploit úspěšně eskaluje oprávnění na root na 6 hlavních linuxových distribucích v jejich výchozím nastavení.\n\nKromě lokální eskalace práv na hostitelském systému lze exploit pod určitými podmínkami využít také k úniku z kontejnerů (container escape) do hostitelského prostředí, pokud má hostitel načtený modul kTLS. Princip útoku spočívá v tom, že proces s oprávněním číst určitý soubor přiměje jádro přepsat stránkovou mezipaměť (page cache) tohoto souboru v paměti. Pokud je takto přepsán binární soubor jako například /bin/su, další spuštění tohoto nástroje poskytne útočníkovi root shell. Změna se děje pouze v RAM, takže fyzický disk zůstává netknutý a restart systém vrátí do původního stavu, což komplikuje detekci.\n\nProjekt Linux vydal opravy do všech podporovaných větví jádra v prosinci 2026. Red Hat klasifikoval chybu jako Important se skóre 7.8. Jako dočasné řešení lze zakázat načítání modulu tls pomocí modprobe konfigurace.",
+        "jak_to_funguje": "Chyba v kTLS umožňuje manipulaci s mezipamětí stránek stránek souborů (page cache). Program schopen číst soubor dokáže přimět subsystém zpracovávající síťové šifrování k zápisu dat do sdílené mezipaměti příslušného souboru v RAM. Přepsáním kódu spouštěného s právy root (např. binárky setuid) dojde při jejím spuštění k provedení kódu útočníka s nejvyššími právy.",
+        "mitre": [
+          "T1068",
+          "T1611",
+          "T1548"
+        ],
+        "mitigace": [
+          "Aktualizovat linuxové jádro na opravené verze vydané v prosinci 2026 (např. 6.1.195+, 6.6.165+, 6.12.122+ atd.).",
+          "Dočasně zakázat načítání modulu kTLS vytvořením pravidla v /etc/modprobe.d/ a odpojením modulu příkazem modprobe -r tls.",
+          "Omezit přístup nedůvěryhodných uživatelů k lokálnímu spouštění kódu na sdílených serverech."
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "kTLS",
+          "vysvetleni": "Kernel Transport Layer Security - implementace šifrovacího protokolu TLS přímo uvnitř jádra operačního systému pro zvýšení výkonu."
+        },
+        {
+          "pojem": "Page Cache",
+          "vysvetleni": "Mezipaměť v operační paměti RAM, do které jádro ukládá často čtená data z disku pro rychlý přístup."
+        },
+        {
+          "pojem": "Container Escape",
+          "vysvetleni": "Technika, kterou útočník uniká z izolovaného kontejnerového prostředí do hlavního hostitelského operačního systému."
+        },
+        {
+          "pojem": "setuid",
+          "vysvetleni": "Unixový mechanismus, který umožňuje programu běžet s oprávněním vlastníka souboru (často root) bez ohledu na to, kdo jej spustil."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    }
+  ]
+}

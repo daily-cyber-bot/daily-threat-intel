@@ -11,7 +11,7 @@
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="CTI Svodka">
-    <title>Threat Intel Svodka | 16.12.2026</title>
+    <title>Threat Intel Svodka | 17.12.2026</title>
     <style>
         :root { --bg-main: #0d1117; --bg-card: #161b22; --bg-acc: #090d13; --border: #30363d; --text-main: #e6edf3; --text-muted: #8b949e; --accent: #58a6ff; }
         * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -58,7 +58,7 @@
     <div class="container">
         <header class="site-header">
             <div><h1>🛡️ Cyber Threat Intelligence</h1></div>
-            <span style="color: var(--accent); font-family: monospace;">16.12.2026 • 5 hrozeb</span>
+            <span style="color: var(--accent); font-family: monospace;">17.12.2026 • 7 hrozeb</span>
         </header>
         <main>
         <article class="card sev-critical" style="--sev-color: #ff3b30;">
@@ -68,15 +68,15 @@
                     <span class="score-word">KRITICKÁ</span>
                 </div>
                 <div class="title-box">
-                    <div class="meta-tags"><span class="badge badge-cat">ZERO-DAY</span><span class="badge badge-itw">🔥 IN THE WILD</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142748" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-142748</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-105519" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-105519</a></div>
-                    <h2>#1 Samo-šířící se worm NemesIIS masivně napadá servery Microsoft IIS a ASP.NET</h2>
+                    <div class="meta-tags"><span class="badge badge-cat">ZERO-DAY</span><span class="badge badge-itw">🔥 IN THE WILD</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-131524" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-131524</a></div>
+                    <h2>#1 Kritická zranitelnost v Cisco ASA a FTD firewalech aktivně zneužívaná útočníky</h2>
                 </div>
             </header>
             <section class="quick-summary">
-                <p><strong>🎯 Cíl:</strong> Webové servery Microsoft IIS s aplikacemi ASP.NET, rozhraní Microsoft Exchange, Remote Desktop Web Access, WSUS a enterprise infrastruktura spoléhající na .NET Framework.</p>
-                <p><strong>⚡ Podstata:</strong> Kritická zranitelnost NemesIIS v běhovém prostředí Microsoft .NET Framework a serveru IIS je masivně zneužívána automatizovaným červem NemesIIS Autohunt i autonomními AI útočnými nástroji k neautentizovanému spuštění kódu.</p>
+                <p><strong>🎯 Cíl:</strong> Síťové prvky Cisco Secure Firewall ASA a Secure Firewall Threat Defense (FTD).</p>
+                <p><strong>⚡ Podstata:</strong> Závažná chyba v zpracování interního vyrovnávacího paměťového prostoru (Buffer Overflow) v SSL/IKEv2 VPN webovém serveru zařízení Cisco Secure Firewall ASA a FTD umožňuje vzdálené spuštění kódu.</p>
                 <div class="layman-impact">
-                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Útočníci mohou převzít plnou kontrolu nad webovými servery firem a vládních institucí, ukrást uložená data nebo instalovat škodlivý kód. Pro běžné uživatele to znamená riziko úniku dat z navštěvovaných služeb.</p>
+                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Útočníci mohou zcela ovládnout podnikové firewally a síťové brány bez nutnosti znalosti přihlašovacích údajů, což ohrožuje bezpečnost celých firemních sítí. Je nutné okamžitě provést aktualizaci systému.</p>
                 </div>
             </section>
             <details class="tech-accordion">
@@ -84,28 +84,26 @@
                 <div class="accordion-content">
                     <div class="section-block">
                         <h3>📄 Překlad článku</h3>
-                        <p class="long-text">Bezpečnostní výzkumníci odhalili samo-šířící se worm označený jako NemesIIS Autohunt, který aktivně skenuje a napadá systémy Microsoft IIS a ASP.NET zranitelné vůči kritické chybičce CVE-2026-142748 (NemesIIS) s hodnocením CVSS 9.8. Zranitelnost v rozhraní .NET Framework umožňuje neautentizovaným útočníkům vzdáleně spustit libovolný kód na zasaženém IIS serveru pomocí jediného speciálně upraveného HTTP požadavku bez nutnosti interakce uživatele. Chyba byla opravena společností Microsoft v rámci prosincových aktualizací Patch Tuesday, avšak útočníci ji začali masivně zneužívat během několika hodin od zveřejnění.
+                        <p class="long-text">Cisco varuje před kritickou zranitelností vzdáleného spuštění kódu (RCE) v softwaru Secure Firewall ASA a FTD, která je aktivně zneužívána a umožňuje útočníkům převzít plnou kontrolu nad zasaženými zařízeními. Zranitelnost označená jako CVE-2026-131524 dosahuje maximálního skóre CVSS 10.0 a prýští z nesprávného ošetření interního bufferu ve VPN webovém serveru. Vzdálení, neautentizovaní útočníci mohou chybu zneužít pouhým odesláním speciálně upravených HTTP požadavků na zařízení.
 
-Podle analýzy společnosti ESET využívá worm službu Ipdeny pro získání rozsahů IP adres podle jednotlivých zemí a s pravděpodobností 70 % přednostně skenuje 34 vybraných států (včetně USA, Číny, Ruska, Velké Británie, Německa či Japonska). Využívá 512 souběžných vláken na portech 80 a 443 pro provádění fingerprintingu a doručování škodlivého loaderu. Po kompromitaci cíle loader nainstaluje worm, vytvoří naplánovanou úlohu pod účtem SYSTEM s názvy WinDefUpd nebo WinDefUpdBoot (spouštěnou každých 30 minut) a pokusí se přidat výjimky do Microsoft Defender Antivirus.
+Úspěšné zneužití může vést k pádu zařízení, vyvolání stavu odepření služby (DoS) nebo ke spuštění libovolného kódu s oprávněním uživatele root, což v důsledku znamená úplný kompromis zasaženého hardwarového či virtuálního firewallu. Zranitelnost se týká zařízení se zapnutým IKEv2 Remote Access VPN (s klientskými službami) nebo SSL VPN. Správci mohou ovlivněné konfigurace ověřit v CLI příkazem show running-config.
 
-Útoky s využitím zranitelnosti NemesIIS zasáhly tisíce organizací po celém světě. Společnost Huntress zaznamenala zasažení minimálně 3 395 serverů napříč 3 066 organizacemi, zatímco služba Previdian eviduje přes 289 100 pokusů o zneužití z více než 3 600 unikátních IP adres. Útočníci na napadené servery instalují webshells, kryptoměnové těžaře, nástroje Cobalt Strike nebo ransomware Mallox. Dále kradou strojové klíče (ASP.NET machine keys), což jim umožňuje udržet si přístup k serveru i po následném nainstalování bezpečnostní záplaty. Bezpečnostní incident v důsledku této zranitelnosti potvrdila i společnost Trend Micro, které útočníci odcizili data z partner portálu v Japonsku.</p>
+Společnost Cisco uvedla, že o aktivním zneužívání se dozvěděla v listopadu 2026 během řešení případu podpory TAC. Přestože je chyba opravena v bezpečnostních balíčcích z vydání v září 2026, detailní CVE a samostatné varování bylo publikováno teprve nedávno. Americká agentura CISA ji zařadila do katalogu KEV a nařídila federálním úřadům nasadit záplaty.
+
+Aktualizace sice odstraní samotnou zranitelnost, ale nedokáže vyčistit případného útočníka, který systém napadl již dříve. Firewallům vystaveným do internetu se doporučuje provést forenzní audit konfigurace a rotovat secrets. K dispozici nejsou žádná náhradní řešení (workarounds), je nutný upgrade softwaru.</p>
                     </div>
                     <div class="section-block">
                         <h3>⚙️ Jak to funguje</h3>
-                        <p>Zranitelnost vzniká při zpracování neprověřených vstupů v ASP.NET v rámci .NET Frameworku. Útočník odesílá speciálně vytvořený HTTP požadavek na zranitelný IIS web server. Vstup způsobí selhání paměťové bezpečnosti a umožní útočníkovi vykonat libovolný kód v kontextu pracovního procesu IIS worker process (`w3wp.exe`). Protože kód běží uvnitř důvěryhodného systémového procesu, obchází běžné detekční mechanismy bezpečnostních produktů. Útočníci po získání RCE stahují loader (např. `iis.exe`), vytvářejí vysoce privilegované naplánované úlohy pod účtem SYSTEM a extrahují ASP.NET machine keys, které slouží k podepisování a šifrování relací, čímž si zajišťují trvalý Lateral Movement a persistence i po zaplatování samotné chyby.</p>
+                        <p>Chyba typu Heap-based Buffer Overflow vzniká při neopatrném zpracování délky dat v HTTP požadavcích zasílaných na webový server běžeckého prostředí VPN. Odesláním nadměrných nebo speciálně formátovaných dat dojde k přetečení alokované paměti heapu, což umožní přepsat řídicí struktury a eskalovat oprávnění až na úroveň root. Útok probíhá po síti (TCP/UDP) bez jakékoliv předchozí autentizace.</p>
                     </div>
                     <div class="grid-2col">
-                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Aplikovat prosincové bezpečnostní aktualizace pro .NET Framework a IIS ze dne 8. a 10. prosince 2026 a provést restart serverů.</li><li>Zkontrolovat vystavené servery na přítomnost neautorizovaných souborů (`iis.exe`, `dllhost.exe`), naplánovaných úloh (`WinDefUpd`) a výjimek v antiviru.</li><li>Provést okamžitou rotaci všech ASP.NET machine keys (aplikace záplaty neodstraní již existující přístup útočníka).</li><li>Pokud nelze záplatu ihned aplikovat, omezit externí přístup na porty 80/443 a nasadit pravidla na Web Application Firewall (WAF).</li></ul></div>
-                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1190</code></li><li><code>T1059.001</code></li><li><code>T1053.005</code></li><li><code>T1505.003</code></li><li><code>T1552.004</code></li><li><code>T1562.001</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +3 Aktivní zneužívání v reálném světě (potvrzeno ESET, Huntress a Trend Micro)
-+2 Remote exploit bez autentizace (neautentizovaný HTTP požadavek vede k RCE)
-+2 Dopad na enterprise software (Microsoft IIS, ASP.NET Framework, Exchange, WSUS)
-+1 Veřejný PoC a automatizované útočné nástroje
-+1 Umožňuje Privilege Escalation a Lateral Movement (spouštění procesů pod SYSTEM, krádež machine keys)</p></div>
+                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Okamžitě aktualizovat software Cisco Secure Firewall ASA a FTD na opravené verze specifikované v oficiálním advisory.</li><li>Provést forenzní audit zařízení pro detekci případných neoprávněných přístupů či backdorů, protože pouhý patch neodstraní již existujícího útočníka.</li><li>Omezit přístup k rozhraním pro správu a VPN portům na důvěryhodné sítě.</li></ul></div>
+                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1190</code></li><li><code>T1210</code></li><li><code>T1068</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +3 zneužití in the wild, +2 remote exploit bez autentizace, +2 dopad na enterprise software a síťovou infrastrukturu, +1 chybí původní samostatný patch (resp. řešeno až dodatečně), +1 umožňuje úplné ovládnutí zařízení (root).</p></div>
                     </div>
-                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>RCE:</strong> Remote Code Execution – kritická zranitelnost umožňující útočníkovi vzdáleně spustit libovolný příkaz nebo kód na cílovém zařízení.</div><div class='glossary-item'><strong>IIS:</strong> Internet Information Services – webový server od společnosti Microsoft integrovaný v operačních systémech Windows Server.</div><div class='glossary-item'><strong>ASP.NET:</strong> Běhové prostředí a framework od Microsoftu pro vývoj dynamicých webových aplikací a služeb.</div><div class='glossary-item'><strong>Webshell:</strong> Škodlivý skript nahraný na webový server, který útočníkovi umožňuje vzdáleně ovládat server přes webové rozhraní.</div><div class='glossary-item'><strong>C2:</strong> Command and Control – řídicí server útočníka, se kterým škodlivý kód komunikuje a přijímá z něj instrukce.</div><div class='glossary-item'><strong>Machine Key:</strong> Kryptografické klíče v ASP.NET používané k šifrování a ověřování dat relací (ViewState, Authentication Cookies).</div><div class='glossary-item'><strong>Worm:</strong> Samo-šířící se typ malwaru, který se automaticky šíří síťovými propojeními bez nutnosti lidské interakce.</div><div class='glossary-item'><strong>SYSTEM:</strong> Nejvyšší účet s neomezenými právy v operačním systému Windows.</div><div class='glossary-item'><strong>Proof-of-Concept:</strong> Demonstrační kód či postup ověřující existenci a zneužitelnost bezpečnostní zranitelnosti.</div><div class='glossary-item'><strong>Lateral Movement:</strong> Technika, při níž se útočník po proniknutí do sítě posouvá mezi dalšími systémy a servery.</div></div>
+                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>Buffer Overflow:</strong> Stav, kdy program zapisuje data za hranice alokovaného paměťového bloku, což může vést k narušení paměti a spuštění škodlivého kódu.</div><div class='glossary-item'><strong>RCE:</strong> Remote Code Execution - schopnost útočníka spouštět libovolný kód na dálku v napadeném systému.</div><div class='glossary-item'><strong>CVSS:</strong> Common Vulnerability Scoring System - standardizovaný číselný systém pro vyjádření závažnosti kybernetických hrozeb od 0 do 10.</div><div class='glossary-item'><strong>DoS:</strong> Denial of Service - útok zaměřený na vyřazení služby, aplikace nebo serveru z provozu.</div><div class='glossary-item'><strong>root:</strong> Hlavní administrátorský účet v unixových operačních systémech s neomezenými právy.</div><div class='glossary-item'><strong>CLI:</strong> Command Line Interface - textové rozhraní pro ovládání systému pomocí příkazů.</div><div class='glossary-item'><strong>Heap:</strong> Oblast operační paměti určená pro dynamickou alokaci dat za běhu programu.</div></div>
                 </div>
             </details>
-            <footer class="card-footer"><span>🔗 Zdroje: <a href="https://www.bleepingcomputer.com/news/security/hackers-automate-nemesiis-exploitation-with-self-spreading-malware/" target="_blank" rel="noopener noreferrer">BleepingComputer ↗</a> • <a href="https://www.bleepingcomputer.com/news/security/trend-micro-discloses-data-breach-after-nemesiis-attacks/" target="_blank" rel="noopener noreferrer">BleepingComputer ↗</a> • <a href="https://thehackernews.com/2026/12/self-spreading-worm-exploits-critical.html" target="_blank" rel="noopener noreferrer">The Hacker News ↗</a> • <a href="https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/" target="_blank" rel="noopener noreferrer">Krebs on Security ↗</a> • <a href="https://www.darkreading.com/vulnerabilities-threats/self-spreading-nemesiis-worm-vulnerable-servers" target="_blank" rel="noopener noreferrer">Dark Reading ↗</a></span></footer>
+            <footer class="card-footer"><span>🔗 Zdroje: <a href="https://thehackernews.com/2026/12/cisco-discloses-actively-exploited-cvss.html" target="_blank" rel="noopener noreferrer">The Hacker News ↗</a> • <a href="https://www.bleepingcomputer.com/news/security/cisco-warns-of-max-severity-asa-ftd-firewall-flaw-exploited-in-attacks/" target="_blank" rel="noopener noreferrer">BleepingComputer ↗</a></span></footer>
         </article>
         
         <article class="card sev-critical" style="--sev-color: #ff3b30;">
@@ -115,15 +113,15 @@ Podle analýzy společnosti ESET využívá worm službu Ipdeny pro získání r
                     <span class="score-word">KRITICKÁ</span>
                 </div>
                 <div class="title-box">
-                    <div class="meta-tags"><span class="badge badge-cat">ZERO-DAY</span><span class="badge badge-itw">🔥 IN THE WILD</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-123903" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-123903</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142119" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-142119</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-123890" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-123890</a></div>
-                    <h2>#2 Kritické zranitelnosti VMware vCenter a ONLYOFFICE zneužívány k neautentizovanému ovládnutí serverů</h2>
+                    <div class="meta-tags"><span class="badge badge-cat">ZERO-DAY</span><span class="badge badge-itw">🔥 IN THE WILD</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-120017" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-120017</a></div>
+                    <h2>#2 Kritická zranitelnost v SAP NetWeaver zneužívaná útočníky k falšování SAML tokenů</h2>
                 </div>
             </header>
             <section class="quick-summary">
-                <p><strong>🎯 Cíl:</strong> Virtuální infrastruktura spravovaná pomocí VMware vCenter Server a enterprise kolaborativní platformy ONLYOFFICE Workspace (včetně Linuxových instalací s Mono).</p>
-                <p><strong>⚡ Podstata:</strong> Americká agentura CISA zařadila na seznam aktivně zneužívaných hrozeb zranitelnosti u VMware vCenter Server (CVE-2026-123903) a ONLYOFFICE Workspace (CVE-2026-142119), které umožňují vzdálené ovládnutí serverů bez přihlášení.</p>
+                <p><strong>🎯 Cíl:</strong> Podnikové systémy SAP NetWeaver AS ABAP a ABAP Platform.</p>
+                <p><strong>⚡ Podstata:</strong> Chybějící ověřování podpisů v SAML modulu SAP NetWeaver AS ABAP umožňuje útočníkům obejít přihlášení a vydávat se za libovolného privilegovaného uživatele.</p>
                 <div class="layman-impact">
-                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Útočníci mohou neoprávněně převzít kontrolu nad celou firemní IT infrastrukturou a datovými servery bez nutnosti znát přístupová hesla.</p>
+                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Útočníci mohou získat plnou kontrolu nad podnikovým ERP systémem a všemi napojenými databázemi pouhým odesláním podvrženého přihlašovacího požadavku, což představuje fatální riziko pro firemní data.</p>
                 </div>
             </section>
             <details class="tech-accordion">
@@ -131,76 +129,24 @@ Podle analýzy společnosti ESET využívá worm službu Ipdeny pro získání r
                 <div class="accordion-content">
                     <div class="section-block">
                         <h3>📄 Překlad článku</h3>
-                        <p class="long-text">Americká agentura CISA varuje před aktivním zneužíváním dvou kritických zranitelností zasažených produktů VMware vCenter Server a ONLYOFFICE Workspace. Zranitelnost v Broadcom VMware vCenter Server (CVE-2026-123903 s CVSS 9.8) představuje závažnou chybu typu Authentication Bypass v adresářové službě vmdir, která tvoří základ Single Sign-On (SSO) architektury. Útočník s síťovým přístupem k vCenter může chybu zneužít bez autentizace. Výzkumníci z Hive Pro zdokumentovali incident z 29. listopadu v Japonsku, kde útočník využitím veřejného Proof-of-Concept během 69 sekund získal administrátorská práva nad vCenter SSO adresářem, založil perzistentní rogue administrátorský účet &#x27;svcmon&#x27;, stiskl celý SSO adresář (více než 1 500 položek) a vytáhl privátní klíč pro podepisování SAML tokenů (Security Token Service) a Kerberos master key.
+                        <p class="long-text">Kyberzločinci aktivně zneužívají maximálně závažnou bezpečnostní zranitelnost v platformě SAP NetWeaver AS ABAP a ABAP Platform, označenou jako CVE-2026-120017 s CVSS skóre 10.0. Chyba spočívá v nedostatečném ověřování příchozích autentizačních tvrzení v SAML 2.0 Service Provideru. Neautentizovaný útočník může odeslat speciálně zkonstruovanou odpověď SAML bez platného podpisu a úspěšně se tak vydávat za jakéhokoliv uživatele v systému, včetně vysoce privilegovaných účtů typu DDIC nebo SAP*.
 
-Získání privátního klíče STS umožňuje útočníkovi padělat Golden SAML tokeny pro jakéhokoliv uživatele vCenter a obcházet hesla i dvoufázové ověření (MFA) až do doby, než dojde k rotaci podpisového certifikátu. Útočník zároveň získal verifikátory hesel pro 28 účtů a prováděl offline pokusy o jejich prolomení.
+Podle bezpečnostní společnosti Onapsis zahájili útočníci masivní skenování a následné cílené útoky zhruba měsíc poté, co společnost SAP vydala opravné prostředky. K úspěšnému provedení útoku stačí, aby měl útočník síťový přístup k Assertion Consumer Service (ACS) nebo ICF službě se zapnutým SAML přihlášením a znal jméno existujícího uživatele. Automatizované skripty v útocích stahují metadata, ověřují běh SAP systému a masivně odesílají zfalšované SAML požadavky.
 
-Druhá zranitelnost CVE-2026-142119 (CVSS 9.8) v ONLYOFFICE Workspace spočívá v nedostatečném ověřování integrity dat ViewState v prostředí ASP.NET na Linuxových instalacích běžíích na Mono. Dle společnosti Barricadecyber byla chyba zneužívána jako zero-day minimálně od začátku října. Útočníci posílali speciálně upravená serializovaná data a spouštěli libovolné příkazy operačního systému s oprávněním služby ONLYOFFICE bez nutnosti autentizace. Na kompromitovaných serverech byly zachyceny webshells a reverzní SSH nástroje.</p>
+Vzhledem k rychlosti zneužití a absenci dřívějšího veřejného PoC kódu se jedná o vysoce sofistikovanou kampaň. Agentura CISA proto zařadila zranitelnost do katalogu KEV a nařídila federálním úřadům nápravu. Jediným účinným opatřením je okamžitá instalace oficiálních záplat od SAP.</p>
                     </div>
                     <div class="section-block">
                         <h3>⚙️ Jak to funguje</h3>
-                        <p>U CVE-2026-123903 dochází k nesprávnému ověření autentizačních požadavků ve službě `vmdir` (vCenter Directory Service) přes LDAP rozhraní. Neautentizovaný vzdálený útočník odesláním manipulovaného LDAP paketu dosáhne obcházení autentizace a získá neomezený přístup k úpravám adresáře SSO, což mu umožní vytvoření nového uživatele v administrativní skupině a exfiltraci master klíčů.
-U CVE-2026-142119 v ONLYOFFICE dochází v důsledku vypnuté kontroly integrity ASP.NET ViewState k deserializační zranitelnosti. Útočník přes HTTP požadavek předá zmanipulovaný objekt ViewState, který proces Mono bez ověření podpisového MAC klíče deserializuje a vykoná přiložený shell příkaz.</p>
+                        <p>Zranitelnost typu Authentication Bypass se nachází v implementaci SAML 2.0 protokolu. Systém opomíjí ověřit kryptografický podpis (signature verification) v XML struktuře příchozího SAML assertu. Útočník může vytvořit vlastní falešný assertion, který deklaruje úspěšné ověření totožnosti administrátorského účtu, a webová aplikace SAP jej bezhlavě akceptuje jako důvěryhodný.</p>
                     </div>
                     <div class="grid-2col">
-                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Neurychleně aktualizovat VMware vCenter Server na verze 8.0 U3m, 9.0.2.0300, 9.1.2 nebo 5.2.5.</li><li>V případě kompromitace vCenter provést okamžitou rotaci certifikátu STS (Security Token Service) pro zamezení platnosti padělaných Golden SAML tokenů.</li><li>Aktualizovat ONLYOFFICE Workspace na verzi 12.9.0 nebo novější.</li><li>Izolovat správa rozhraní vCenter a ONLYOFFICE od veřejného internetu a omezit síťový přístup pouze z důvěryhodných segmentů.</li></ul></div>
-                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1190</code></li><li><code>T1078.002</code></li><li><code>T1556.006</code></li><li><code>T1552.004</code></li><li><code>T1059.004</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +3 Aktivní zneužívání v reálném světě (potvrzeno CISA KEV, Hive Pro, Barricadecyber)
-+2 Remote exploit bez autentizace (obcházení autentizace u vCenter i ONLYOFFICE)
-+2 Dopad na enterprise software (VMware vCenter Server, ONLYOFFICE Workspace)
-+1 Veřejný PoC exploit (upravený PoC použit při útokové kampani v Japonsku)
-+1 Umožňuje Privilege Escalation a Lateral Movement (vytvoření rogue admin účtu, Golden SAML attack)</p></div>
+                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Nainstalovat oficiální bezpečnostní záplaty poskytnuté společností SAP.</li><li>Prověřit systémové a auditní logy na přítomnost neobvyklých SAML POST požadavků směrovaných na ACS endpointy.</li><li>Zkontrolovat úspěšná přihlášení pod systémovými účty (DDIC, SAP*) a ověřit, zda nedošlo k vytvoření nových falešných administrátorů.</li></ul></div>
+                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1190</code></li><li><code>T1078</code></li><li><code>T1556</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +3 zneužití in the wild, +2 remote exploit bez autentizace, +2 dopad na enterprise systémy (SAP), +1 chybí patch v některých nenasazených instalacích (zařazeno do KEV), +1 umožňuje úplný systémový kompromis a eskalaci práv.</p></div>
                     </div>
-                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>Single Sign-On:</strong> Metoda autentizace umožňující uživateli přihlásit se pomocí jednoho sady přístupových údajů do více souvisejících systémů.</div><div class='glossary-item'><strong>SAML:</strong> Security Assertion Markup Language – otevřený standard pro výměnu autentizačních a autorizačních dat mezi identitními poskytovateli a službami.</div><div class='glossary-item'><strong>Golden SAML:</strong> Pokročilá technika útoku, při níž útočník s ukradeným privátním klíče identitního poskytovatele padělá SAML tokeny a získá trvalý přístup k jakémukoliv účtu.</div><div class='glossary-item'><strong>Kerberos:</strong> Síťový autentizační protokol využívající systém lístků (tickets) a symetrické šifrování pro bezpečné ověření identity.</div><div class='glossary-item'><strong>ViewState:</strong> Mechanismus v ASP.NET sloužící k ukládání stavu ovládacích prvků webové stránky mezi jednotlivými HTTP požadavky.</div><div class='glossary-item'><strong>LDAP:</strong> Lightweight Directory Access Protocol – aplikační protokol pro dotazování a správu adresářových služeb.</div></div>
+                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>SAML:</strong> Security Assertion Markup Language - otevřený standard pro výměnu autentizačních a autorizačních dat mezi identitními providery a službami.</div><div class='glossary-item'><strong>ERP:</strong> Enterprise Resource Planning - komplexní podnikový software pro řízení financí, lidských zdrojů, logistiky a dalších klíčových procesů.</div><div class='glossary-item'><strong>Authentication Bypass:</strong> Způsob obejití ověření totožnosti, který útočníkovi umožňuje vstoupit do systému bez oprávněných přihlašovacích údajů.</div><div class='glossary-item'><strong>Assertion Consumer Service (ACS):</strong> Koncový bod v SAML architektuře, který přijímá a zpracovává tokeny s ověřenou totožností uživatele.</div></div>
                 </div>
             </details>
-            <footer class="card-footer"><span>🔗 Zdroje: <a href="https://www.bleepingcomputer.com/news/security/cisa-warns-of-critical-vmware-vcenter-server-flaw-exploited-in-attacks/" target="_blank" rel="noopener noreferrer">BleepingComputer ↗</a> • <a href="https://thehackernews.com/2026/12/cisa-flags-critical-vmware-vcenter-and.html" target="_blank" rel="noopener noreferrer">The Hacker News ↗</a> • <a href="https://www.cisa.gov/news-events/alerts/2026/12/15/cisa-adds-two-known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener noreferrer">CISA Advisories ↗</a></span></footer>
-        </article>
-        
-        <article class="card sev-critical" style="--sev-color: #ff3b30;">
-            <header class="card-header">
-                <div class="score-box">
-                    <span class="score-num">9<small>/10</small></span>
-                    <span class="score-word">KRITICKÁ</span>
-                </div>
-                <div class="title-box">
-                    <div class="meta-tags"><span class="badge badge-cat">ZERO-DAY</span><span class="badge badge-itw">🔥 IN THE WILD</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-141110" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-141110</a></div>
-                    <h2>#3 AI agent zneužívá zranitelnost Citrix NetScaler SVM k obcházení autentizace a krádeži konfigurací</h2>
-                </div>
-            </header>
-            <section class="quick-summary">
-                <p><strong>🎯 Cíl:</strong> Správní rozhraní Citrix NetScaler ADC, NetScaler Gateway a NetScaler SVM (Service Virtual Machine).</p>
-                <p><strong>⚡ Podstata:</strong> Kritická zranitelnost v Citrix NetScaler Service Virtual Machine (CVE-2026-141110) umožňuje neautentizovaným útočníkům obejít bezpečnostní prvky a získat přístup ke chráněným zdrojům ústřední správy. Útoky provádí autonomní AI penetrační agenti.</p>
-                <div class="layman-impact">
-                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Riziko zneužití enterprise vzdáleného přístupu a firemních síťových bran. Útočníci mohou narušit nebo odposlouchávat šifrovanou komunikaci zaměstnanců přistupujících do firemní sítě.</p>
-                </div>
-            </section>
-            <details class="tech-accordion">
-                <summary>Rozbalit přeložený článek a technický rozbor</summary>
-                <div class="accordion-content">
-                    <div class="section-block">
-                        <h3>📄 Překlad článku</h3>
-                        <p class="long-text">Společnost Defused Cyber detekovala aktivní zneužívání čerstvě zaplatované kritické bezpečnostní zranitelnosti v Citrix NetScaler Service Virtual Machine (SVM). Zranitelnost označená jako CVE-2026-141110 dosahuje závažnosti CVSS 9.4 a umožňuje neautentizovanému vzdálenému útočníkovi obejít řízení přístupu a získat neoprávněné oprávnění ke chráněným zdrojům na zařízení. Podmínkou pro úspěšnou exploite je přístup útočníka k manažerskému rozhraní Citrix NetScaler SVM Management.
-
-Společnost Citrix vydala opravené verze minulý týden pro řady NetScaler ADC / Gateway 14.1-73.64, 13.1-64.43 a odpovídající FIPS edice. Defused Cyber zaznamenala útok autonomního AI agenta, který rotoval mezi třemi IP adresami, spustil veřejně dostupný Proof-of-Concept exploit a následně strávil 6 hodin prováděním průzkumu (reconnaissance), krádežemi konfiguračních souborů, testováním odchozího provozu (egress tests), vytvářením bind shells a modifikací systémových nastavení.
-
-Odborníci důrazně doporučují organizacím urychleně aplikovat vydané bezpečnostní záplaty a striktně zamezit přístupu k management rozhraní SVM z neověřených a veřejných sítí.</p>
-                    </div>
-                    <div class="section-block">
-                        <h3>⚙️ Jak to funguje</h3>
-                        <p>Chyba spočívá v nedostatečné validaci přístupových práv na úrovni HTTP endpointů správy NetScaler SVM. Útočník odesláním manipulovaného požadavku obchází autentizační middleware rozhraní. Získaný přístup útočníkovi dovoluje číst citlivé systémové konfigurační soubory (obsahující certifikáty a dešifrovací klíče), otevírat síťové poslechové sockety (bind shells) a spouštět příkazy pod právy správce systému.</p>
-                    </div>
-                    <div class="grid-2col">
-                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Instalovat opravné verze Citrix NetScaler ADC/Gateway 14.1-73.64 nebo 13.1-64.43 (a odpovídající verze SVM).</li><li>Striktně izolovat management rozhraní SVM z veřejného internetu a povolit přístup pouze ze zavedené dedikované správní VLAN.</li><li>Zkontrolovat protokoly přístupů k rozhraní SVM na přítomnost neobvyklé aktivity a provést revizi konfiguračních souborů.</li></ul></div>
-                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1190</code></li><li><code>T1552.001</code></li><li><code>T1059.004</code></li><li><code>T1046</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +3 Aktivní zneužívání v reálném světě (detekováno společností Defused Cyber)
-+2 Remote exploit bez autentizace (přístup k omezeným zdrojům správy bez přihlášení)
-+2 Dopad na enterprise software (Citrix NetScaler ADC, Gateway, SVM)
-+1 Veřejný PoC exploit (spuštěn veřejný PoC útočným AI agentem)
-+1 Umožňuje Privilege Escalation a Lateral Movement (vytváření bind shells, tampering a průzkum sítě)</p></div>
-                    </div>
-                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>SVM:</strong> Service Virtual Machine – virtualizovaný modul v architektuře Citrix NetScaler určený pro správy a monitoring síťových zařízení.</div><div class='glossary-item'><strong>Bind shell:</strong> Typ shellu, kdy škodlivý kód otevře síťový port na napadeném stroji a čeká na příchozí spojení útočníka k předání příkazového řádku.</div><div class='glossary-item'><strong>ADC:</strong> Application Delivery Controller – síťové zařízení zajišťující vyrovnávání zátěže (load balancing) a zabezpečení aplikací.</div></div>
-                </div>
-            </details>
-            <footer class="card-footer"><span>🔗 Zdroje: <a href="https://thehackernews.com/2026/12/suspected-ai-agent-exploits-critical.html" target="_blank" rel="noopener noreferrer">The Hacker News ↗</a></span></footer>
+            <footer class="card-footer"><span>🔗 Zdroje: <a href="https://thehackernews.com/2026/12/hackers-exploit-cvss-100-sap-netweaver.html" target="_blank" rel="noopener noreferrer">The Hacker News ↗</a> • <a href="https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener noreferrer">CISA Advisories ↗</a></span></footer>
         </article>
         
         <article class="card sev-high" style="--sev-color: #ff9500;">
@@ -210,15 +156,15 @@ Odborníci důrazně doporučují organizacím urychleně aplikovat vydané bezp
                     <span class="score-word">VYSOKÁ</span>
                 </div>
                 <div class="title-box">
-                    <div class="meta-tags"><span class="badge badge-cat">ZERO-DAY</span><span class="badge badge-itw">🔥 IN THE WILD</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-120017" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-120017</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-42884" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2025-42884</a></div>
-                    <h2>#4 Útočníci zneužívají závažnou zranitelnost SAML v SAP NetWeaver k převzetí správy systémů</h2>
+                    <div class="meta-tags"><span class="badge badge-cat">ZERO-DAY</span><span class="badge badge-itw">🔥 IN THE WILD</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142383" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-142383</a></div>
+                    <h2>#3 Kritická zranitelnost v FortiWeb umožňující vytváření skrytých administrátorských účtů</h2>
                 </div>
             </header>
             <section class="quick-summary">
-                <p><strong>🎯 Cíl:</strong> Enterprise ERP systémy postavené na SAP NetWeaver AS ABAP a ABAP Platform s povolenou autentizací SAML 2.0.</p>
-                <p><strong>⚡ Podstata:</strong> Útočníci v praxi zneužívají kritickou zranitelnost v SAP NetWeaver AS ABAP (CVE-2026-120017 s CVSS 10.0), která umožňuje neautentizovanému útočníkovi padělat SAML odpovědi a přihlásit se pod jakýmkoliv účtem včetně superuživatelů.</p>
+                <p><strong>🎯 Cíl:</strong> Bezpečnostní brány pro webové aplikace Fortinet FortiWeb.</p>
+                <p><strong>⚡ Podstata:</strong> Chyba typu Path Traversal v rozhraní GUI zabezpečovacích bran FortiWeb umožňuje neautentizovaným útočníkům obcházet přihlášení a provádět administrativní příkazy.</p>
                 <div class="layman-impact">
-                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Kritické ohrožení podnikových řídicích a finančních systémů velkých firem. Útočníci mohou získat absolutní kontrolu nad účetními a provozními daty podniku.</p>
+                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Útočníci mohou vytvořit skryté administrátorské účty na síťových prvcích chránících firemní weby, odcizit konfigurace i citlivá hesla a proniknout hlouběji do vnitřní podnikové sítě.</p>
                 </div>
             </section>
             <details class="tech-accordion">
@@ -226,45 +172,171 @@ Odborníci důrazně doporučují organizacím urychleně aplikovat vydané bezp
                 <div class="accordion-content">
                     <div class="section-block">
                         <h3>📄 Překlad článku</h3>
-                        <p class="long-text">Bezpečnostní společnost Onapsis potvrdila aktivní zneužívání maximálně závažné zranitelnosti v SAP NetWeaver AS ABAP a ABAP Platform v reálných útocích, k nimž dochází přibližně měsíc po vydání opravy společností SAP. Zranitelnost je sledována pod označením CVE-2026-120017 s nejvyšším skóre CVSS 10.0 a spočívá v absenci dostatečného ověřování autentizačních tvrzení v modulu SAML 2.0 Service Provider.
+                        <p class="long-text">Bezpečnostní výzkumníci varují před aktivním zneužíváním kritické zranitelnosti v zařízeních Fortinet FortiWeb, která nese označení CVE-2026-142383 a má skóre CVSS 9.8. Chyba spočívá v nesprávném omezení přístupu k cestám v adresářové struktuře (Path Traversal, CWE-22) v grafickém administračním rozhraní. Umožňuje vzdálenému, neautentizovanému útočníkovi obejít autentizaci a vykonávat požadavky s právy administrátora.
 
-Podstatou problému je chybějící kontrola kryptografického podpisu na příchozích SAML tvrzeních (assertions). Neautentizovaný vzdálený útočník tak může sestavit padělanou SAML odpověď a přihlásit se jako libovolný uživatel rozhraní ABAP, včetně nejvyšších privilegovaných účtů jako DDIC nebo SAP*. Útok nevyžaduje předchozí autentizaci, stačí pouze přístup k rozhraní Assertion Consumer Service (ACS) nebo k jakékoliv službě ICF s povoleným SAML 2.0 a znalost uživatelského jména.
+Společnost Fortinet chybu opravila 9. December 2026 po vnitřním objevu za pomoci AI nástroje Claude Mythos. Avšak již krátce po zveřejnění veřejného proof-of-concept (PoC) kódu zaznamenaly bezpečnostní týmy Lava Security pokusy o zneužití proti honeypotům. Útočníci v prvotní fázi vytvářejí záložní administrátorské účty, které přetrvávají i po následném nainstalování bezpečnostní záplaty.
 
-Pozorované útoky probíhají plně automatizovaně: útočníci nejprve stáhnou metadata ze `/sap/saml2/sp/metadata`, vyžádají si rozhraní Fiori launchpad (`/sap/bc/ui2/flp`) a vzápětí odesílají série nepodepsaných zmanipulovaných odpovědí SAML Response na endpoint ACS. Společnost Onapsis upozorňuje, že časové okno mezi vydáním záplaty a jejím zbraněním útočníky se dramaticky zkracuje.</p>
+Během pozorovaných útoků pachatelé po přihlášení stáhli kompletní zálohu konfigurace obsahující hashe hesel, šifrovací klíče TLS a interní tokeny. Následně upravili konfiguraci WAF tak, aby zpřístupnila dříve chráněné interní webové aplikace, do nichž se úspěšně přihlásili odcizenými údaji. CISA zařadila zranitelnost do KEV katalogu a nařídila rychlou nápravu. Prostá instalace patche neodstraní dříve vytvořené útočníkovy účty, proto je nutná manuální revize.</p>
                     </div>
                     <div class="section-block">
                         <h3>⚙️ Jak to funguje</h3>
-                        <p>Při zpracování příchozího HTTP POST požadavku s parametrem `SAMLResponse` na koncovém bodě ACS (`/sap/saml2/sp/acs/&lt;client&gt;`) aplikace SAP selhává při kontrole XML podpisu. Protokolový zásobník přijme nepodepsaný SAML atribut vyjadřující identitu uživatele (User ID) jako legitimní a vytvoří platnou relaci. Útočník do parametru vloží jména systémových správců (`DDIC`, `SAP*`), čímž získá kompletní administrative access nad celou instancí SAP bez nutnosti zadávat heslo.</p>
+                        <p>Path Traversal v administračním GUI umožňuje podsunutím speciálně formátovaných HTTP požadavků s tečkovými sekvencemi (../) přistupovat k interním souborům a skriptům bez ověření totožnosti. Útočník tak dokáže volat API endpointy vyhrazené pro správce systému a generovat nové uživatelské účty s nejvyššími právy.</p>
                     </div>
                     <div class="grid-2col">
-                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Aplikovat listopadové bezpečnostní záplaty SAP pro zranitelnost CVE-2026-120017.</li><li>Prověřit auditní protokoly na přítomnost shluků POST požadavků směřujících na rozhraní ACS a neobvyklá přihlášení k účtům DDIC a SAP*.</li><li>Zkontrolovat založení nových uživatelských účtů, změny v rolích a oprávněních a neočekávaná volání RFC služeb.</li></ul></div>
-                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1190</code></li><li><code>T1556</code></li><li><code>T1078.001</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +3 Aktivní zneužívání v reálném světě (potvrzeno společností Onapsis)
-+2 Remote exploit bez autentizace (padělání SAML odpovědí bez ověření podpisu)
-+2 Dopad na enterprise software (SAP NetWeaver AS ABAP a ABAP Platform)
-+1 Umožňuje Privilege Escalation (přihlášení pod jakýmkoliv účtem včetně DDIC a SAP*)</p></div>
+                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Aktualizovat FortiWeb na pevně stanovené opravené verze (např. 8.0.6+, 7.6.10+, 7.4.14+, 7.2.13+).</li><li>Zkontrolovat zařízení na přítomnost neznámých či podezřelých administrátorských účtů (instalace patche je neodstraní).</li><li>Rotovat kompromitované certifikáty, TLS klíče a hesla uložené v konfiguračním souboru zařízení.</li><li>Omezit přístup k administračnímu rozhraní FortiWeb výhradně na interní a zabezpečenou správcovskou síť.</li></ul></div>
+                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1190</code></li><li><code>T1078</code></li><li><code>T1136</code></li><li><code>T1552</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +3 zneužití in the wild, +2 remote exploit bez autentizace, +2 dopad na enterprise software (WAF brána), +1 veřejný PoC exploit k dispozici.</p></div>
                     </div>
-                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>ABAP:</strong> Advanced Business Application Programming – vyšší programovací jazyk vytvořený společností SAP pro vývoj podnikových aplikací.</div><div class='glossary-item'><strong>ACS:</strong> Assertion Consumer Service – koncový bod v SAML architektuře, který přijímá a zpracovává SAML odpovědi od poskytovatele identity.</div><div class='glossary-item'><strong>ERP:</strong> Enterprise Resource Planning – integrovaný podnikový informační systém pro správu a řízení klíčových procesů.</div><div class='glossary-item'><strong>ICF:</strong> Internet Communication Framework – komponenta SAP NetWeaveru umožňující zpracování HTTP/HTTPS požadavků.</div></div>
+                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>Path Traversal:</strong> Zranitelnost umožňující přístup k souborům a složkám mimo zamýšlený kořenový adresář webového serveru.</div><div class='glossary-item'><strong>CVSS:</strong> Common Vulnerability Scoring System - standardizovaný číselný systém pro vyjádření závažnosti kybernetických hrozeb od 0 do 10.</div><div class='glossary-item'><strong>WAF:</strong> Web Application Firewall - bezpečnostní brána filtrující provoz směřující na webové aplikace a blokující běžné typy útoků.</div><div class='glossary-item'><strong>Honeypot:</strong> Úmyslně vystavený systém sloužící k nalákání a monitorování chování útočníků.</div><div class='glossary-item'><strong>TLS:</strong> Transport Layer Security - kryptografický protokol zajišťující bezpečnou komunikaci v síti.</div></div>
                 </div>
             </details>
-            <footer class="card-footer"><span>🔗 Zdroje: <a href="https://thehackernews.com/2026/12/hackers-exploit-cvss-100-sap-netweaver.html" target="_blank" rel="noopener noreferrer">The Hacker News ↗</a></span></footer>
+            <footer class="card-footer"><span>🔗 Zdroje: <a href="https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-fortiweb-flaw-to-create-rogue-admin-accounts/" target="_blank" rel="noopener noreferrer">BleepingComputer ↗</a> • <a href="https://thehackernews.com/2026/12/hackers-exploit-critical-fortiweb-flaw.html" target="_blank" rel="noopener noreferrer">The Hacker News ↗</a></span></footer>
+        </article>
+        
+        <article class="card sev-high" style="--sev-color: #ff9500;">
+            <header class="card-header">
+                <div class="score-box">
+                    <span class="score-num">8<small>/10</small></span>
+                    <span class="score-word">VYSOKÁ</span>
+                </div>
+                <div class="title-box">
+                    <div class="meta-tags"><span class="badge badge-cat">ZERO-DAY</span><span class="badge badge-itw">🔥 IN THE WILD</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-123903" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-123903</a></div>
+                    <h2>#4 Kritická zranitelnost v VMware vCenter Server zneužitá AI asistovaným útočníkem k vytvoření Golden SAML</h2>
+                </div>
+            </header>
+            <section class="quick-summary">
+                <p><strong>🎯 Cíl:</strong> Virtualizační platforma VMware vCenter Server.</p>
+                <p><strong>⚡ Podstata:</strong> Chyba obcházení autentizace ve službě vmdir v produktu VMware vCenter Server umožňuje vzdálený přístup a plnou kontrolu nad adresářovou službou Single Sign-On.</p>
+                <div class="layman-impact">
+                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Útočníci mohou obejít přihlašování do klíčového podnikového softwaru pro správu virtuálních serverů, krást citlivé identifikační klíče a ovládnout celou cloudovou či serverovou infrastrukturu firmy.</p>
+                </div>
+            </section>
+            <details class="tech-accordion">
+                <summary>Rozbalit přeložený článek a technický rozbor</summary>
+                <div class="accordion-content">
+                    <div class="section-block">
+                        <h3>📄 Překlad článku</h3>
+                        <p class="long-text">Americká agentura CISA varuje před aktivním zneužíváním kritické zranitelnosti v Broadcom VMware vCenter Serveru, která nese označení CVE-2026-123903 a disponuje maximálním CVSS skóre 9.8. Jedná se o chybu nesprávné autentizace ve službě vmdir, která zajišťuje fungování Single Sign-On (SSO) prostředí. Neautentizovaný útočník mající síťový přístup k vCenter může chybu zneužít a provádět neoprávněné privilegované operace v adresáři.
+
+Podle bezpečnostní firmy Hive Pro zneužil tuto zranitelnost umělou inteligencí asistovaný aktér pouhých pět dnů po zveřejnění v útočné kampani cílící na neopravený server v Japonsku. Útočník využil upravený veřejný PoC kód, získal administrátorská práva za méně než sekundu a během 69 sekund vytvořil trvalý skrytý účet &#x27;svcmon&#x27;. Následně vytuneloval celou SSO databázi, odcizil soukromý klíč pro podepisování SAML tokenů a Kerberos hlavní klíč.
+
+Získání SAML podpisového klíče umožňuje tzv. Golden SAML útok, kdy si útočník může falšovat platné identifikační tokeny přetrvávající i po změně hesel či instalaci aktualizací. CISA zařadila chybu do KEV katalogu a nařídila federálním úřadům okamžitou nápravu. Broadcom vyzval k upgrade na opravené verze jako 8.0 U3m a novější.</p>
+                    </div>
+                    <div class="section-block">
+                        <h3>⚙️ Jak to funguje</h3>
+                        <p>Zranitelnost Authentication Bypass v adresářové službě vmdir umožňuje obejít ověření identity klienta při komunikaci s protokolem LDAP/SSO. Odesláním specifického požadavku útočník přesvědčí server, že požadavek přichází od oprávněného systémového komponentu, což mu okamžitě uděluje plná práva administrátora a přístup k interním kryptografickým materiálům klíčovým pro generování tokenů.</p>
+                    </div>
+                    <div class="grid-2col">
+                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Okamžitě provést aktualizaci VMware vCenter Serveru na nejnovější opravené verze (např. 8.0 U3m, 9.0.2.0300, 9.1.2, 5.2.5).</li><li>Rotovat certifikáty pro podepisování SAML tokenů (STS signing certificates) v případě podezření na kompromis.</li><li>Izolovat rozhraní vCenter ze 100% veřejného internetu a povolit přístup pouze z důvěryhodných správcovských podsítí.</li></ul></div>
+                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1190</code></li><li><code>T1078</code></li><li><code>T1550</code></li><li><code>T1098</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +3 zneužití in the wild, +2 remote exploit bez autentizace, +2 dopad na virtualizační enterprise infrastrukturu (VMware), +1 chybí patch v době počátečního napadení (zero-day).</p></div>
+                    </div>
+                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>Single Sign-On (SSO):</strong> Ověřovací mechanismus, který uživateli umožňuje přihlásit se jednou a získat přístup k mnoha vzájemně propojeným aplikacím.</div><div class='glossary-item'><strong>Golden SAML:</strong> Pokročilá technika útoku, při níž útočník odcizí podpisový klíč identitního systému a může neomezeně generovat platné přihlašovací tokeny za kohokoliv.</div><div class='glossary-item'><strong>Kerberos:</strong> Síťový autentizační protokol určený k ověřování totožnosti uživatelů a služeb v doménách.</div><div class='glossary-item'><strong>LDAP:</strong> Lightweight Directory Access Protocol - síťový protokol pro dotazování a úpravu informací v adresářových službách.</div></div>
+                </div>
+            </details>
+            <footer class="card-footer"><span>🔗 Zdroje: <a href="https://www.bleepingcomputer.com/news/security/cisa-warns-of-critical-vmware-vcenter-server-flaw-exploited-in-attacks/" target="_blank" rel="noopener noreferrer">BleepingComputer ↗</a> • <a href="https://thehackernews.com/2026/12/cisa-flags-critical-vmware-vcenter-and.html" target="_blank" rel="noopener noreferrer">The Hacker News ↗</a></span></footer>
+        </article>
+        
+        <article class="card sev-high" style="--sev-color: #ff9500;">
+            <header class="card-header">
+                <div class="score-box">
+                    <span class="score-num">7<small>/10</small></span>
+                    <span class="score-word">VYSOKÁ</span>
+                </div>
+                <div class="title-box">
+                    <div class="meta-tags"><span class="badge badge-cat">ZERO-DAY</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-127507" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-127507</a></div>
+                    <h2>#5 Kritická zranitelnost v Oracle Database (Oracle24Shell) umožňující spuštění příkazů bez přihlášení</h2>
+                </div>
+            </header>
+            <section class="quick-summary">
+                <p><strong>🎯 Cíl:</strong> Databázové servery Oracle Database napříč podporovanými i staršími verzemi.</p>
+                <p><strong>⚡ Podstata:</strong> Závažná chyba typu integer underflow v komponentě XML DB v databázovém systému Oracle umožňuje neautentizovaným útočníkům spouštět příkazy operačního systému.</p>
+                <div class="layman-impact">
+                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Útočníci mající síťový přístup k databázi mohou vzdáleně ovládnout podkladový operační server bez nutnosti znát jakékoliv uživatelské jméno či heslo do databáze.</p>
+                </div>
+            </section>
+            <details class="tech-accordion">
+                <summary>Rozbalit přeložený článek a technický rozbor</summary>
+                <div class="accordion-content">
+                    <div class="section-block">
+                        <h3>📄 Překlad článku</h3>
+                        <p class="long-text">Bezpečnostní experti z platformy Xint objevili kritickou zranitelnost typu pre-authentication RCE v databázovém systému Oracle, která v defaultní konfiguraci přetrvávala neodhálena celých 24 let (od verze 9.2.0.1 z roku 2002). Chyba je evidovaná jako CVE-2026-127507 pod názvem „Oracle24Shell“ a má skóre CVSS 9.8.
+
+Zranitelnost se nachází v komponentě Oracle XML DB (XDB), která zpracovává webové a WebDAV požadavky. Vzdálení neautentizovaní útočníci odesláním speciálně upraveného požadavku s chybovitými hlavičkami HTTP Authorization mohou vyvolat podtečení celého čísla (integer underflow) při parsování, což vede k zápisu dat mimo alokovanou paměť (out-of-bounds memory write). Výzkumníci demonstrovali, že tuto paměťovou korupci lze využít ke spuštění libovolných příkazů OS pod systémovým uživatelským účtem &#x27;oracle&#x27;.
+
+K útoku dochází ještě před jakoukoliv fází ověření totožnosti, přičemž zranitelný port (1521 nebo webový HTTP port XDB) je často vystaven síťovému provozu. Oracle vydal opravné verze 19.33+, 23.26.4+ a prosincové aktualizace pro větev 21c. Vzhledem k tomu, že kód funguje před přihlášením, běžné databázové logy neukazují pokus o přihlášení, což komplikuje detekci.</p>
+                    </div>
+                    <div class="section-block">
+                        <h3>⚙️ Jak to funguje</h3>
+                        <p>Chyba vzniká při zpracování autorizačních HTTP hlaviček v modulu XML DB. Špatně spočítaná délka vstupu vyústí v zápornou hodnotu, která při následné alokaci způsobí přetečení/podtečení. Následný zápis do paměti umožňuje útočníkovi modifikovat interní struktury procesu a dosáhnout spuštění systémového příkazu s právy účtu, pod nímž běží databázový engine.</p>
+                    </div>
+                    <div class="grid-2col">
+                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Aplikovat prosincové bezpečnostní aktualizace Oracle CPU (upgrade na verze 19.33+, 23.26.4+ či odpovídající pro 21c).</li><li>Omezit síťový přístup k databázovému listeneru na portu 1521 výhradně na důvěryhodné klientské IP adresy.</li><li>Zablokovat či vypnout nevyužívaný přístup k XML DB přes HTTP porty, pokud není aplikacemi vyžadován.</li></ul></div>
+                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1190</code></li><li><code>T1068</code></li><li><code>T1059</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +2 remote exploit bez autentizace, +2 dopad na enterprise databázové systémy, +1 veřejný PoC / technická analýza publikována, +1 umožňuje spuštění příkazů s právy procesního účtu databáze, +1 chybí okamžitá náprava v nepodporovaných verzích.</p></div>
+                    </div>
+                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>Integer Underflow:</strong> Stav, kdy výsledek aritmetické operace s celými čísly klesne pod minimální povolenou hranici, což vede k chybné alokaci paměti.</div><div class='glossary-item'><strong>Out-of-Bounds Write:</strong> Chyba paměti, kdy program zapisuje data mimo vyhrazený paměťový prostor, čímž přepisuje sousední proměnné nebo instrukce.</div><div class='glossary-item'><strong>WebDAV:</strong> Rozšíření HTTP protokolu umožňující uživatelům spravovat soubory na vzdálených serverech.</div><div class='glossary-item'><strong>Listener:</strong> Síťová služba na databázovém serveru, která naslouchá příchozím klientským připojením.</div></div>
+                </div>
+            </details>
+            <footer class="card-footer"><span>🔗 Zdroje: <a href="https://www.bleepingcomputer.com/news/security/24-year-old-oracle24shell-database-flaw-lets-remote-hackers-run-commands/" target="_blank" rel="noopener noreferrer">BleepingComputer ↗</a> • <a href="https://thehackernews.com/2026/12/24-year-old-oracle24shell-database-flaw.html" target="_blank" rel="noopener noreferrer">The Hacker News ↗</a></span></footer>
+        </article>
+        
+        <article class="card sev-high" style="--sev-color: #ff9500;">
+            <header class="card-header">
+                <div class="score-box">
+                    <span class="score-num">7<small>/10</small></span>
+                    <span class="score-word">VYSOKÁ</span>
+                </div>
+                <div class="title-box">
+                    <div class="meta-tags"><span class="badge badge-cat">ZERO-DAY</span><span class="badge badge-itw">🔥 IN THE WILD</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-154269" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-154269</a></div>
+                    <h2>#6 Kritická zranitelnost v Drupalu v JSON:API modulu zneužívaná k úniku citlivých dat</h2>
+                </div>
+            </header>
+            <section class="quick-summary">
+                <p><strong>🎯 Cíl:</strong> Webové stránky a aplikace postavené na redakčním systému Drupal využívající JSON:API.</p>
+                <p><strong>⚡ Podstata:</strong> Nedostatečná kontrola oprávnění v jaderném JSON:API modulu redakčního systému Drupal umožňuje neautentizovaným útočníkům číst jinak omezená data stránek.</p>
+                <div class="layman-impact">
+                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Útočníci mohou bez přihlášení stahovat interní a neveřejná data z webových stránek běžeckých na Drupalu, což ohrožuje soukromí a bezpečnost obsahu.</p>
+                </div>
+            </section>
+            <details class="tech-accordion">
+                <summary>Rozbalit přeložený článek a technický rozbor</summary>
+                <div class="accordion-content">
+                    <div class="section-block">
+                        <h3>📄 Překlad článku</h3>
+                        <p class="long-text">Tým redakčního systému Drupal vydal varování a nouzové opravy kvůli aktivně zneužívané kritické zranitelnosti v jaderném modulu JSON:API, která umožňuje neoprávněné zobrazení chráněného obsahu. Chyba, evidovaná pod CVE-2026-154269, pramení z nedostatečných kontrol přístupových práv a lze ji zneužít vzdáleně bez jakékoliv autentizace.
+
+Zranitelnost je klasifikována jako Information Disclosure. Útočníci skrze ni dokážou získat přístup k datům, která by měla být veřejně nedostupná. Zasaženy jsou verze Drupalu 12, 11 a výjimečně byl vydán jednorázový patch i pro nedávno ukončenou větev Drupal 10 (verze 10.6.24). Drupal výslovně apeluje na správce, aby nepodporované verze co nejdříve opustili. Součástí záplat je také omezení ladicí funkce meta.omitted, která v produkčním prostředí mohla odhalovat interní struktury.
+
+Vzhledem k tomu, že modul JSON:API využívají moderní oddělené frontendy (decoupled architectures), doporučuje se v případě neschopnosti okamžitého patchování modul zcela odinstalovat. Bezpečnostní tým Drupal Steward poskytuje pouze částečnou ochranu, a proto je primárním řešením nasazení oficiálních aktualizací (např. 12.0.1, 11.5.1, 11.4.15).</p>
+                    </div>
+                    <div class="section-block">
+                        <h3>⚙️ Jak to funguje</h3>
+                        <p>Chyba obcházení přístupových kontrol (Access Control Bypass) se projevuje v rozhraní JSON:API, které opomíjí ověřit, zda má volající uživatel (nebo anonymní návštěvník) právo vidět konkrétní entity. Odesláním vhodně sestaveného HTTP dotazu na API endpoint získá útočník serializovaná data skrytých uzlů a uživatelských informací.</p>
+                    </div>
+                    <div class="grid-2col">
+                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Okamžitě aktualizovat instalace Drupalu na nejnovější opravené verze (12.0.1, 11.5.1, 11.4.15 nebo 10.6.24 pro starší větev).</li><li>V případě nemožnosti okamžitého záplatování dočasně odinstalovat modul JSON:API z webové aplikace.</li><li>Zkontrolovat nastavení proměnné jsonapi.debug v konfiguračním souboru services, aby nebyla v produkci zapnutá.</li></ul></div>
+                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1190</code></li><li><code>T1592</code></li><li><code>T1213</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +3 zneužití in the wild, +2 remote exploit bez autentizace (informace disclosure), +1 dopad na redakční systémy (Drupal), +1 chybí patch na starších verzích (včetně nedávno ukončené v10).</p></div>
+                    </div>
+                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>JSON:API:</strong> Specifikace pro vytváření API pomocí formátu JSON, která klientům umožňuje číst a upravovat data webové aplikace.</div><div class='glossary-item'><strong>Information Disclosure:</strong> Kategorie zranitelností, při nichž systém nechtěně odhaluje citlivá data neoprávněným osobám.</div><div class='glossary-item'><strong>Access Control Bypass:</strong> Chyba zabezpečení, kdy systém selže v kontrole oprávnění a umožní provést akci uživateli, který k ní nemá právo.</div></div>
+                </div>
+            </details>
+            <footer class="card-footer"><span>🔗 Zdroje: <a href="https://thehackernews.com/2026/12/drupal-warns-of-actively-exploited.html" target="_blank" rel="noopener noreferrer">The Hacker News ↗</a></span></footer>
         </article>
         
         <article class="card sev-medium" style="--sev-color: #ffcc00;">
             <header class="card-header">
                 <div class="score-box">
-                    <span class="score-num">6<small>/10</small></span>
+                    <span class="score-num">5<small>/10</small></span>
                     <span class="score-word">STŘEDNÍ</span>
                 </div>
                 <div class="title-box">
-                    <div class="meta-tags"><span class="badge badge-cat">MALWARE</span><span class="badge badge-itw">🔥 IN THE WILD</span></div>
-                    <h2>#5 Útok na dodavatelský řetězec diagnostického softwaru DEUTZ zneužil AI k šíření infostealeru</h2>
+                    <div class="meta-tags"><span class="badge badge-cat">ZERO-DAY</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145930" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-145930</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2024-0646" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2024-0646</a></div>
+                    <h2>#7 Nová linuxová zranitelnost Dirty Wrap (CVE-2026-145930) umožňuje lokální eskalaci práv přes kTLS</h2>
                 </div>
             </header>
             <section class="quick-summary">
-                <p><strong>🎯 Cíl:</strong> Servisní technici, autodílny, průmyslové podniky a distributoři využívající diagnostický software DEUTZ SerDia pro údržbu motorů.</p>
-                <p><strong>⚡ Podstata:</strong> Německý výrobce motorů DEUTZ AG se stal terčem útoku na dodavatelský řetězec. Útočníci s využitím autonomního AI útočného nástroje napadli aktualizační kanál diagnostického softwaru SerDia a distribuovali infostealer na více než 1 000 zařízení.</p>
+                <p><strong>🎯 Cíl:</strong> Operační systémy Linux (Ubuntu, Debian, RHEL, Fedora) a kontejnerová prostředí Docker/Kubernetes.</p>
+                <p><strong>⚡ Podstata:</strong> Chyba v subsystému kTLS linuxového jádra umožňuje neoprávněným lokálním uživatelům přepisovat mezipaměť souborů a získat administrátorská práva root.</p>
                 <div class="layman-impact">
-                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Útočníci infikovali oficiální aktualizace diagnostického softwaru a ukradli hesla i přístupové klíče z počítačů servisních techniků.</p>
+                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Uživatel s omezeným přístupem k počítači nebo útočník uvnitř pronajatého serveru či kontejneru může získat plnou kontrolu nad celým operačním systémem.</p>
                 </div>
             </section>
             <details class="tech-accordion">
@@ -272,26 +344,24 @@ Pozorované útoky probíhají plně automatizovaně: útočníci nejprve stáhn
                 <div class="accordion-content">
                     <div class="section-block">
                         <h3>📄 Překlad článku</h3>
-                        <p class="long-text">Stovky organizací byly zasaženy útokem na dodavatelský řetězec, který kompromitoval aktualizační infrastrukturu softwaru SerDia – oficiálního diagnostického nástroje německého výrobce motorů DEUTZ AG. Útočníci využili autonomní útočný framework (derived z open-source nástroje ARTEX) k prolomení hostingové služby aktualizačního kanálu a distribuovali škodlivé aktualizace určené k exfiltraci přihlašovacích údajů z klientských zařízení.
+                        <p class="long-text">Bezpečnostní výzkumník Juan Agustin Niccolini publikoval podrobnosti a funkční exploit k nové zranitelnosti v linuxovém jádře nazvané &#x27;Dirty Wrap&#x27; (CVE-2026-145930). Chyba se nachází v kTLS, což je část jádra určená k urychlení zpracování TLS šifrování pro síťové aplikace. Vulnerabilní kód byl do jádra zavlečen již v prosinci 2018. Exploit úspěšně eskaluje oprávnění na root na 6 hlavních linuxových distribucích v jejich výchozím nastavení.
 
-Podle zjištění Microsoft Threat Intelligence doručila legitimní aktualizační služba škodlivý kód infostealeru na více než 1 000 zařízení napříč stovkami podniků. Software SerDia používají servisní technici po celém světě k diagnostice dieselových a plynových motorů, údržbě a aktualizaci softwaru řídicích jednotek motorů (ECU).
+Kromě lokální eskalace práv na hostitelském systému lze exploit pod určitými podmínkami využít také k úniku z kontejnerů (container escape) do hostitelského prostředí, pokud má hostitel načtený modul kTLS. Princip útoku spočívá v tom, že proces s oprávněním číst určitý soubor přiměje jádro přepsat stránkovou mezipaměť (page cache) tohoto souboru v paměti. Pokud je takto přepsán binární soubor jako například /bin/su, další spuštění tohoto nástroje poskytne útočníkovi root shell. Změna se děje pouze v RAM, takže fyzický disk zůstává netknutý a restart systém vrátí do původního stavu, což komplikuje detekci.
 
-Analýza ukázala použití AI agentů, což dokládá doručení 7 různých verzí skriptu pro sběr dat během pouhých 1 hodiny a 43 minut. Škodlivý kód získává perzistenci přidáním do složky Windows Startup a pomocí VBScriptu, PowerShellu a DLL modulů kradou hesla a cookies z prohlížečů, SSH klíče, přihlašovací údaje k cloudovým službám, konfigurace VPN, data e-mailových klientů a licenční soubory SerDia. Ukradená data byla odesílána přes HTTPS na kompromitovanou infrastrukturu `deutz-diagnose[.]de`.</p>
+Projekt Linux vydal opravy do všech podporovaných větví jádra v prosinci 2026. Red Hat klasifikoval chybu jako Important se skóre 7.8. Jako dočasné řešení lze zakázat načítání modulu tls pomocí modprobe konfigurace.</p>
                     </div>
                     <div class="section-block">
                         <h3>⚙️ Jak to funguje</h3>
-                        <p>Útočníci zneužili autonomní AI framework k automatickému vyhledání slabin v hostingu aktualizačního serveru. Po narušení serveru nahradili legitimní balíček aktualizace škodlivým dropperem. Klientská aplikace SerDia při kontrole aktualizací stáhla a spustila podepsaný/důvěryhodný balíček. Ten zřídil záznam v Registry/Startup pro trvalý spuštění a spustil obfuskované skripty, které prohledaly paměť a disk na výskyt citlivých souborů (konfigurace OpenVPN, `.ssh/id_rsa`, tokeny npm a AWS) a odeslaly je na C2 server.</p>
+                        <p>Chyba v kTLS umožňuje manipulaci s mezipamětí stránek stránek souborů (page cache). Program schopen číst soubor dokáže přimět subsystém zpracovávající síťové šifrování k zápisu dat do sdílené mezipaměti příslušného souboru v RAM. Přepsáním kódu spouštěného s právy root (např. binárky setuid) dojde při jejím spuštění k provedení kódu útočníka s nejvyššími právy.</p>
                     </div>
                     <div class="grid-2col">
-                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Okamžitě izolovat zasažená zařízení a zakázat automatický aktualizátor softwaru DEUTZ SerDia.</li><li>Provést kontrolu složek Windows Startup a Group Policy na výskyt neautorizovaných skriptů a položek.</li><li>Provést kompletní rotaci všech heslem chráněných přístupů, SSH klíčů, certifikátů a VPN tajemství zasažených pracovníků.</li></ul></div>
-                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1195.002</code></li><li><code>T1547.001</code></li><li><code>T1555</code></li><li><code>T1041</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +3 Aktivní zneužívání v reálném světě (napadeno přes 1 000 zařízení ve stovkách firem)
-+2 Dopad na enterprise software / průmyslovou infrastrukturu (diagnostický software pro motory DEUTZ AG)
-+1 Umožňuje Lateral Movement a Privilege Escalation (krádeže SSH klíčů, VPN konfigurací a cloudových přístupů)</p></div>
+                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Aktualizovat linuxové jádro na opravené verze vydané v prosinci 2026 (např. 6.1.195+, 6.6.165+, 6.12.122+ atd.).</li><li>Dočasně zakázat načítání modulu kTLS vytvořením pravidla v /etc/modprobe.d/ a odpojením modulu příkazem modprobe -r tls.</li><li>Omezit přístup nedůvěryhodných uživatelů k lokálnímu spouštění kódu na sdílených serverech.</li></ul></div>
+                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1068</code></li><li><code>T1611</code></li><li><code>T1548</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +2 dopad na enterprise linuxové distribuce, +1 veřejný PoC / exploit k dispozici, +1 umožňuje Privilege Escalation (lokální root), +1 chybí okamžitá instalace patche na některých distribucích.</p></div>
                     </div>
-                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>Infostealer:</strong> Druh malwaru zaměřený na automatizovaný sběr a krádeže uložených hesel, přístupových tokenů, dat z prohlížečů a kryptoměnových peněženek.</div><div class='glossary-item'><strong>ECU:</strong> Engine Control Unit – elektronická řídicí jednotka odpovědná za řízení provozních parametrů spalovacího motoru.</div><div class='glossary-item'><strong>Dropper:</strong> Škodlivý program navržený k instalaci a spuštění finálního malwaru na cílovém systému.</div></div>
+                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>kTLS:</strong> Kernel Transport Layer Security - implementace šifrovacího protokolu TLS přímo uvnitř jádra operačního systému pro zvýšení výkonu.</div><div class='glossary-item'><strong>Page Cache:</strong> Mezipaměť v operační paměti RAM, do které jádro ukládá často čtená data z disku pro rychlý přístup.</div><div class='glossary-item'><strong>Container Escape:</strong> Technika, kterou útočník uniká z izolovaného kontejnerového prostředí do hlavního hostitelského operačního systému.</div><div class='glossary-item'><strong>setuid:</strong> Unixový mechanismus, který umožňuje programu běžet s oprávněním vlastníka souboru (často root) bez ohledu na to, kdo jej spustil.</div></div>
                 </div>
             </details>
-            <footer class="card-footer"><span>🔗 Zdroje: <a href="https://www.bleepingcomputer.com/news/security/ai-powered-attack-hijacked-deutz-serdia-updates-to-push-infostealer/" target="_blank" rel="noopener noreferrer">BleepingComputer ↗</a> • <a href="https://www.darkreading.com/cyber-risk/agentic-attack-german-engine-diagnostics-supply-chain" target="_blank" rel="noopener noreferrer">Dark Reading ↗</a></span></footer>
+            <footer class="card-footer"><span>🔗 Zdroje: <a href="https://thehackernews.com/2026/12/new-linux-dirty-wrap-exploit-lets.html" target="_blank" rel="noopener noreferrer">The Hacker News ↗</a></span></footer>
         </article>
         </main>
     </div>
