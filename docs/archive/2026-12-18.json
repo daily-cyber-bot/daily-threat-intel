@@ -1,0 +1,65 @@
+{
+  "zpravy": [
+    {
+      "poradi": 1,
+      "titulek": "Kritická zranitelnost v Barracuda Email Security Gateway zneužívaná v útocích",
+      "kategorie": "zero-day",
+      "zavaznost_skore": 10,
+      "zavaznost_slova": "KRITICKÁ",
+      "zavaznost_zduvodneni": "+3 In the wild, +2 Remote exploit bez autentizace, +2 Enterprise software, +1 PoC exploit, +1 Privilege Escalation, +1 Chybí patch (pro starší verze)",
+      "aktivne_zneuzivano": true,
+      "cve": [
+        "CVE-2026-151754"
+      ],
+      "zdroje": [
+        {
+          "nazev": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/barracuda-patches-security-gateway-zero-day-exploited-in-attacks/"
+        },
+        {
+          "nazev": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/hackers-exploit-critical-barracuda-flaw.html"
+        },
+        {
+          "nazev": "CISA Advisories",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/12/17/cisa-adds-three-known-exploited-vulnerabilities-catalog"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "Zranitelnost typu command injection v Barracuda Email Security Gateway umožňuje neautentizovaným útočníkům vzdáleně spustit libovolné příkazy pod právy roota.",
+        "cil": "Barracuda Email Security Gateway (ESG) verze 9.4.0.033 a starší.",
+        "dopad_laici": "Útočníci mohou převzít kontrolu nad vaším e-mailovým zabezpečením, číst e-maily nebo instalovat škodlivý software. Pokud používáte toto zařízení, okamžitě nainstalujte bezpečnostní záplatu."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "Společnost Barracuda Networks vydala bezpečnostní záplaty pro zranitelnost v Email Security Gateway (ESG), která je zneužívána v útocích typu command injection. Zranitelnost, evidovaná jako CVE-2026-151754, umožňuje neautentizovaným útočníkům injektovat příkazy operačního systému prostřednictvím webového rozhraní, které postrádá autentizaci. Útočníci mohou do logovacích souborů vložit upravený obsah, který následně spustí zranitelnou komponentu a provede libovolné příkazy.\n\nBarracuda opravila tuto chybu ve verzi 9.4.0.033 a varovala zákazníky, že útočníci již aktivně zneužívají tuto zranitelnost k napadení neopravených zařízení. Úspěšné zneužití umožňuje útočníkům získat root přístup k zařízení, instalovat perzistentní malware a mazat záznamy v logu pro zahlazení stop. Společnost automaticky nasadila záplatu BNSF-40690 na zařízení s povolenými automatickými aktualizacemi.\n\nAdministrátorům, kteří nemohou okamžitě aplikovat záplatu, se doporučuje omezit přístup k webovému rozhraní pouze na důvěryhodné sítě. CISA zařadila tuto zranitelnost do katalogu známých zneužívaných zranitelností (KEV) a nařídila federálním agenturám její opravu do neděle.",
+        "jak_to_funguje": "Zranitelnost spočívá v nedostatečné validaci vstupů v komponentě webového rozhraní, která zpracovává logy e-mailové brány. Útočník může do logu vložit speciálně vytvořený řetězec, který je následně interpretován jako příkaz operačního systému a spuštěn s právy webového workeru, což vede k eskalaci na root.",
+        "mitre": [
+          "T1203",
+          "T1068",
+          "T1505.002"
+        ],
+        "mitigace": [
+          "Aktualizovat firmware na verzi 9.4.0.033 nebo vyšší.",
+          "Aplikovat záplatu BNSF-40690.",
+          "Omezit přístup k webovému rozhraní na důvěryhodné IP adresy.",
+          "Prověřit zařízení na přítomnost neobvyklých souborů nebo naplánovaných úloh."
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "Command Injection",
+          "vysvetleni": "Typ útoku, při kterém útočník vloží vlastní příkazy do aplikace, které jsou následně spuštěny operačním systémem."
+        },
+        {
+          "pojem": "Root access",
+          "vysvetleni": "Nejvyšší úroveň oprávnění v operačním systému Linux/Unix, umožňující plnou kontrolu nad zařízením."
+        },
+        {
+          "pojem": "KEV",
+          "vysvetleni": "Known Exploited Vulnerabilities - katalog zranitelností, u kterých bylo potvrzeno aktivní zneužívání v reálném světě."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    }
+  ]
+}
