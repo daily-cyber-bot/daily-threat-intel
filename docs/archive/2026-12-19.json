@@ -1,0 +1,102 @@
+{
+  "zpravy": [
+    {
+      "poradi": 1,
+      "titulek": "Kritická zranitelnost v Barracuda Email Security Gateway zneužívána v útocích",
+      "kategorie": "zero-day",
+      "zavaznost_skore": 10,
+      "zavaznost_slova": "KRITICKÁ",
+      "zavaznost_zduvodneni": "+3 In the wild, +2 Remote exploit bez autentizace, +2 Dopad na enterprise software, +1 Veřejný PoC exploit, +1 Privilege Escalation, +1 Chybí patch (pro starší verze)",
+      "aktivne_zneuzivano": true,
+      "cve": [
+        "CVE-2026-151754"
+      ],
+      "zdroje": [
+        {
+          "nazev": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/barracuda-patches-security-gateway-zero-day-exploited-in-attacks/"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "Zranitelnost typu command injection v Barracuda ESG umožňuje neautentizovaným útočníkům vzdálené spuštění kódu s právy roota.",
+        "cil": "Barracuda Email Security Gateway (ESG).",
+        "dopad_laici": "Útočníci mohou převzít kontrolu nad zařízením, které chrání firemní e-maily, a získat přístup k citlivé komunikaci. Firmy musí okamžitě aktualizovat firmware."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "Společnost Barracuda Networks vydala bezpečnostní záplaty pro zranitelnost v Email Security Gateway (ESG), která je zneužívána v útocích typu command injection. Zranitelnost, evidovaná jako CVE-2026-151754, umožňuje neautentizovaným útočníkům injektovat příkazy operačního systému prostřednictvím webového rozhraní, které postrádá řádné ověření. Útočníci mohou manipulovat s logy zařízení a následně spustit libovolný kód s právy roota. Barracuda již vydala opravu BNSF-40690 pro verze 9.4.x, 9.3.x a 9.2.x. Pro verze 9.1.x a starší není záplata dostupná a je nutný upgrade na verzi 9.4.0.033. CISA zařadila tuto chybu do katalogu aktivně zneužívaných zranitelností (KEV).",
+        "jak_to_funguje": "Zranitelnost spočívá v nedostatečném ošetření dat z logovacích souborů v komponentě webového rozhraní. Útočník vloží škodlivý obsah do logů, který je následně zpracován zranitelnou komponentou, což vede k přímému spuštění příkazů v kontextu webového workeru s oprávněním roota.",
+        "mitre": [
+          "T1190",
+          "T1068",
+          "T1505.002"
+        ],
+        "mitigace": [
+          "Okamžitá aktualizace na firmware v. 9.4.0.033 nebo aplikování záplaty BNSF-40690.",
+          "Omezení přístupu k webovému rozhraní pouze na důvěryhodné sítě."
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "Command Injection",
+          "vysvetleni": "Typ útoku, při kterém útočník vloží vlastní příkazy do aplikace, které jsou následně vykonány operačním systémem."
+        },
+        {
+          "pojem": "Root",
+          "vysvetleni": "Uživatelský účet s nejvyššími možnými oprávněními v operačních systémech typu Unix/Linux."
+        },
+        {
+          "pojem": "Firmware",
+          "vysvetleni": "Software pevně zabudovaný v hardwarovém zařízení, který řídí jeho základní funkce."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    },
+    {
+      "poradi": 2,
+      "titulek": "Kritické zranitelnosti v SonicWall SMA 1000 zneužívány v útocích",
+      "kategorie": "zero-day",
+      "zavaznost_skore": 10,
+      "zavaznost_slova": "KRITICKÁ",
+      "zavaznost_zduvodneni": "+3 In the wild, +2 Remote exploit bez autentizace, +2 Dopad na enterprise VPN, +1 Veřejný PoC exploit, +1 Privilege Escalation, +1 Chybí patch (pro starší verze)",
+      "aktivne_zneuzivano": true,
+      "cve": [
+        "CVE-2026-152654"
+      ],
+      "zdroje": [
+        {
+          "nazev": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/sonicwall-warns-of-critical-sma1000-flaw-targeted-in-attacks/"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "Zranitelnost typu authentication bypass v REST API zařízení SonicWall SMA 1000 umožňuje neautentizovaným útočníkům převzít kontrolu nad systémem.",
+        "cil": "SonicWall SMA 1000 Series (6210, 7210, 8200v).",
+        "dopad_laici": "Útočníci mohou získat přístup k VPN bráně, což jim umožní proniknout do vnitřní firemní sítě. Je nutná okamžitá aktualizace."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "SonicWall varuje před kritickou zranitelností CVE-2026-152654 v management konzoli REST API u zařízení SMA 1000 Series. Chyba umožňuje neautentizovanému útočníkovi obejít autentizaci, číst konfiguraci zařízení a v případě dostupnosti SSH převzít kontrolu nad operačním systémem. Zranitelnost se týká verzí 12.4.3-03670 a starších. SonicWall potvrdil podezření na aktivní zneužívání v reálném světě. Záplaty jsou dostupné ve verzi 12.4.3-04052 a vyšších.",
+        "jak_to_funguje": "Authentication bypass v REST API umožňuje útočníkovi přistupovat k citlivým funkcím správy bez platných přihlašovacích údajů. Pokud je aktivní SSH služba, útočník může využít získaný přístup k eskalaci privilegií a plnému ovládnutí systému.",
+        "mitre": [
+          "T1190",
+          "T1068",
+          "T1552"
+        ],
+        "mitigace": [
+          "Aktualizace na verzi 12.4.3-04052 nebo vyšší.",
+          "Omezení přístupu k management rozhraní a SSH pouze na důvěryhodné IP adresy."
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "Authentication Bypass",
+          "vysvetleni": "Zranitelnost, která umožňuje útočníkovi obejít mechanismus ověření identity a získat přístup k systému."
+        },
+        {
+          "pojem": "REST API",
+          "vysvetleni": "Rozhraní pro komunikaci mezi aplikacemi, které využívá standardní HTTP metody."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    }
+  ]
+}

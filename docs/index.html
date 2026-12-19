@@ -11,7 +11,7 @@
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="CTI Svodka">
-    <title>Threat Intel Svodka | 18.12.2026</title>
+    <title>Threat Intel Svodka | 19.12.2026</title>
     <style>
         :root { --bg-main: #0d1117; --bg-card: #161b22; --bg-acc: #090d13; --border: #30363d; --text-main: #e6edf3; --text-muted: #8b949e; --accent: #58a6ff; }
         * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -58,7 +58,7 @@
     <div class="container">
         <header class="site-header">
             <div><h1>🛡️ Cyber Threat Intelligence</h1></div>
-            <span style="color: var(--accent); font-family: monospace;">18.12.2026 • 1 hrozeb</span>
+            <span style="color: var(--accent); font-family: monospace;">19.12.2026 • 2 hrozeb</span>
         </header>
         <main>
         <article class="card sev-critical" style="--sev-color: #ff3b30;">
@@ -69,14 +69,14 @@
                 </div>
                 <div class="title-box">
                     <div class="meta-tags"><span class="badge badge-cat">ZERO-DAY</span><span class="badge badge-itw">🔥 IN THE WILD</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-151754" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-151754</a></div>
-                    <h2>#1 Kritická zranitelnost v Barracuda Email Security Gateway zneužívaná v útocích</h2>
+                    <h2>#1 Kritická zranitelnost v Barracuda Email Security Gateway zneužívána v útocích</h2>
                 </div>
             </header>
             <section class="quick-summary">
-                <p><strong>🎯 Cíl:</strong> Barracuda Email Security Gateway (ESG) verze 9.4.0.033 a starší.</p>
-                <p><strong>⚡ Podstata:</strong> Zranitelnost typu command injection v Barracuda Email Security Gateway umožňuje neautentizovaným útočníkům vzdáleně spustit libovolné příkazy pod právy roota.</p>
+                <p><strong>🎯 Cíl:</strong> Barracuda Email Security Gateway (ESG).</p>
+                <p><strong>⚡ Podstata:</strong> Zranitelnost typu command injection v Barracuda ESG umožňuje neautentizovaným útočníkům vzdálené spuštění kódu s právy roota.</p>
                 <div class="layman-impact">
-                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Útočníci mohou převzít kontrolu nad vaším e-mailovým zabezpečením, číst e-maily nebo instalovat škodlivý software. Pokud používáte toto zařízení, okamžitě nainstalujte bezpečnostní záplatu.</p>
+                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Útočníci mohou převzít kontrolu nad zařízením, které chrání firemní e-maily, a získat přístup k citlivé komunikaci. Firmy musí okamžitě aktualizovat firmware.</p>
                 </div>
             </section>
             <details class="tech-accordion">
@@ -84,24 +84,59 @@
                 <div class="accordion-content">
                     <div class="section-block">
                         <h3>📄 Překlad článku</h3>
-                        <p class="long-text">Společnost Barracuda Networks vydala bezpečnostní záplaty pro zranitelnost v Email Security Gateway (ESG), která je zneužívána v útocích typu command injection. Zranitelnost, evidovaná jako CVE-2026-151754, umožňuje neautentizovaným útočníkům injektovat příkazy operačního systému prostřednictvím webového rozhraní, které postrádá autentizaci. Útočníci mohou do logovacích souborů vložit upravený obsah, který následně spustí zranitelnou komponentu a provede libovolné příkazy.
-
-Barracuda opravila tuto chybu ve verzi 9.4.0.033 a varovala zákazníky, že útočníci již aktivně zneužívají tuto zranitelnost k napadení neopravených zařízení. Úspěšné zneužití umožňuje útočníkům získat root přístup k zařízení, instalovat perzistentní malware a mazat záznamy v logu pro zahlazení stop. Společnost automaticky nasadila záplatu BNSF-40690 na zařízení s povolenými automatickými aktualizacemi.
-
-Administrátorům, kteří nemohou okamžitě aplikovat záplatu, se doporučuje omezit přístup k webovému rozhraní pouze na důvěryhodné sítě. CISA zařadila tuto zranitelnost do katalogu známých zneužívaných zranitelností (KEV) a nařídila federálním agenturám její opravu do neděle.</p>
+                        <p class="long-text">Společnost Barracuda Networks vydala bezpečnostní záplaty pro zranitelnost v Email Security Gateway (ESG), která je zneužívána v útocích typu command injection. Zranitelnost, evidovaná jako CVE-2026-151754, umožňuje neautentizovaným útočníkům injektovat příkazy operačního systému prostřednictvím webového rozhraní, které postrádá řádné ověření. Útočníci mohou manipulovat s logy zařízení a následně spustit libovolný kód s právy roota. Barracuda již vydala opravu BNSF-40690 pro verze 9.4.x, 9.3.x a 9.2.x. Pro verze 9.1.x a starší není záplata dostupná a je nutný upgrade na verzi 9.4.0.033. CISA zařadila tuto chybu do katalogu aktivně zneužívaných zranitelností (KEV).</p>
                     </div>
                     <div class="section-block">
                         <h3>⚙️ Jak to funguje</h3>
-                        <p>Zranitelnost spočívá v nedostatečné validaci vstupů v komponentě webového rozhraní, která zpracovává logy e-mailové brány. Útočník může do logu vložit speciálně vytvořený řetězec, který je následně interpretován jako příkaz operačního systému a spuštěn s právy webového workeru, což vede k eskalaci na root.</p>
+                        <p>Zranitelnost spočívá v nedostatečném ošetření dat z logovacích souborů v komponentě webového rozhraní. Útočník vloží škodlivý obsah do logů, který je následně zpracován zranitelnou komponentou, což vede k přímému spuštění příkazů v kontextu webového workeru s oprávněním roota.</p>
                     </div>
                     <div class="grid-2col">
-                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Aktualizovat firmware na verzi 9.4.0.033 nebo vyšší.</li><li>Aplikovat záplatu BNSF-40690.</li><li>Omezit přístup k webovému rozhraní na důvěryhodné IP adresy.</li><li>Prověřit zařízení na přítomnost neobvyklých souborů nebo naplánovaných úloh.</li></ul></div>
-                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1203</code></li><li><code>T1068</code></li><li><code>T1505.002</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +3 In the wild, +2 Remote exploit bez autentizace, +2 Enterprise software, +1 PoC exploit, +1 Privilege Escalation, +1 Chybí patch (pro starší verze)</p></div>
+                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Okamžitá aktualizace na firmware v. 9.4.0.033 nebo aplikování záplaty BNSF-40690.</li><li>Omezení přístupu k webovému rozhraní pouze na důvěryhodné sítě.</li></ul></div>
+                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1190</code></li><li><code>T1068</code></li><li><code>T1505.002</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +3 In the wild, +2 Remote exploit bez autentizace, +2 Dopad na enterprise software, +1 Veřejný PoC exploit, +1 Privilege Escalation, +1 Chybí patch (pro starší verze)</p></div>
                     </div>
-                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>Command Injection:</strong> Typ útoku, při kterém útočník vloží vlastní příkazy do aplikace, které jsou následně spuštěny operačním systémem.</div><div class='glossary-item'><strong>Root access:</strong> Nejvyšší úroveň oprávnění v operačním systému Linux/Unix, umožňující plnou kontrolu nad zařízením.</div><div class='glossary-item'><strong>KEV:</strong> Known Exploited Vulnerabilities - katalog zranitelností, u kterých bylo potvrzeno aktivní zneužívání v reálném světě.</div></div>
+                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>Command Injection:</strong> Typ útoku, při kterém útočník vloží vlastní příkazy do aplikace, které jsou následně vykonány operačním systémem.</div><div class='glossary-item'><strong>Root:</strong> Uživatelský účet s nejvyššími možnými oprávněními v operačních systémech typu Unix/Linux.</div><div class='glossary-item'><strong>Firmware:</strong> Software pevně zabudovaný v hardwarovém zařízení, který řídí jeho základní funkce.</div></div>
                 </div>
             </details>
-            <footer class="card-footer"><span>🔗 Zdroje: <a href="https://www.bleepingcomputer.com/news/security/barracuda-patches-security-gateway-zero-day-exploited-in-attacks/" target="_blank" rel="noopener noreferrer">BleepingComputer ↗</a> • <a href="https://thehackernews.com/2026/12/hackers-exploit-critical-barracuda-flaw.html" target="_blank" rel="noopener noreferrer">The Hacker News ↗</a> • <a href="https://www.cisa.gov/news-events/alerts/2026/12/17/cisa-adds-three-known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener noreferrer">CISA Advisories ↗</a></span></footer>
+            <footer class="card-footer"><span>🔗 Zdroje: <a href="https://www.bleepingcomputer.com/news/security/barracuda-patches-security-gateway-zero-day-exploited-in-attacks/" target="_blank" rel="noopener noreferrer">BleepingComputer ↗</a></span></footer>
+        </article>
+        
+        <article class="card sev-critical" style="--sev-color: #ff3b30;">
+            <header class="card-header">
+                <div class="score-box">
+                    <span class="score-num">10<small>/10</small></span>
+                    <span class="score-word">KRITICKÁ</span>
+                </div>
+                <div class="title-box">
+                    <div class="meta-tags"><span class="badge badge-cat">ZERO-DAY</span><span class="badge badge-itw">🔥 IN THE WILD</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-152654" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-152654</a></div>
+                    <h2>#2 Kritické zranitelnosti v SonicWall SMA 1000 zneužívány v útocích</h2>
+                </div>
+            </header>
+            <section class="quick-summary">
+                <p><strong>🎯 Cíl:</strong> SonicWall SMA 1000 Series (6210, 7210, 8200v).</p>
+                <p><strong>⚡ Podstata:</strong> Zranitelnost typu authentication bypass v REST API zařízení SonicWall SMA 1000 umožňuje neautentizovaným útočníkům převzít kontrolu nad systémem.</p>
+                <div class="layman-impact">
+                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Útočníci mohou získat přístup k VPN bráně, což jim umožní proniknout do vnitřní firemní sítě. Je nutná okamžitá aktualizace.</p>
+                </div>
+            </section>
+            <details class="tech-accordion">
+                <summary>Rozbalit přeložený článek a technický rozbor</summary>
+                <div class="accordion-content">
+                    <div class="section-block">
+                        <h3>📄 Překlad článku</h3>
+                        <p class="long-text">SonicWall varuje před kritickou zranitelností CVE-2026-152654 v management konzoli REST API u zařízení SMA 1000 Series. Chyba umožňuje neautentizovanému útočníkovi obejít autentizaci, číst konfiguraci zařízení a v případě dostupnosti SSH převzít kontrolu nad operačním systémem. Zranitelnost se týká verzí 12.4.3-03670 a starších. SonicWall potvrdil podezření na aktivní zneužívání v reálném světě. Záplaty jsou dostupné ve verzi 12.4.3-04052 a vyšších.</p>
+                    </div>
+                    <div class="section-block">
+                        <h3>⚙️ Jak to funguje</h3>
+                        <p>Authentication bypass v REST API umožňuje útočníkovi přistupovat k citlivým funkcím správy bez platných přihlašovacích údajů. Pokud je aktivní SSH služba, útočník může využít získaný přístup k eskalaci privilegií a plnému ovládnutí systému.</p>
+                    </div>
+                    <div class="grid-2col">
+                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Aktualizace na verzi 12.4.3-04052 nebo vyšší.</li><li>Omezení přístupu k management rozhraní a SSH pouze na důvěryhodné IP adresy.</li></ul></div>
+                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1190</code></li><li><code>T1068</code></li><li><code>T1552</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +3 In the wild, +2 Remote exploit bez autentizace, +2 Dopad na enterprise VPN, +1 Veřejný PoC exploit, +1 Privilege Escalation, +1 Chybí patch (pro starší verze)</p></div>
+                    </div>
+                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>Authentication Bypass:</strong> Zranitelnost, která umožňuje útočníkovi obejít mechanismus ověření identity a získat přístup k systému.</div><div class='glossary-item'><strong>REST API:</strong> Rozhraní pro komunikaci mezi aplikacemi, které využívá standardní HTTP metody.</div></div>
+                </div>
+            </details>
+            <footer class="card-footer"><span>🔗 Zdroje: <a href="https://www.bleepingcomputer.com/news/security/sonicwall-warns-of-critical-sma1000-flaw-targeted-in-attacks/" target="_blank" rel="noopener noreferrer">BleepingComputer ↗</a></span></footer>
         </article>
         </main>
     </div>
