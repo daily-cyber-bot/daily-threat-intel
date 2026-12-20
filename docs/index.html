@@ -11,7 +11,7 @@
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="CTI Svodka">
-    <title>Threat Intel Svodka | 19.12.2026</title>
+    <title>Threat Intel Svodka | 20.12.2026</title>
     <style>
         :root { --bg-main: #0d1117; --bg-card: #161b22; --bg-acc: #090d13; --border: #30363d; --text-main: #e6edf3; --text-muted: #8b949e; --accent: #58a6ff; }
         * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -58,25 +58,25 @@
     <div class="container">
         <header class="site-header">
             <div><h1>🛡️ Cyber Threat Intelligence</h1></div>
-            <span style="color: var(--accent); font-family: monospace;">19.12.2026 • 2 hrozeb</span>
+            <span style="color: var(--accent); font-family: monospace;">20.12.2026 • 5 hrozeb</span>
         </header>
         <main>
-        <article class="card sev-critical" style="--sev-color: #ff3b30;">
+        <article class="card sev-high" style="--sev-color: #ff9500;">
             <header class="card-header">
                 <div class="score-box">
-                    <span class="score-num">10<small>/10</small></span>
-                    <span class="score-word">KRITICKÁ</span>
+                    <span class="score-num">7<small>/10</small></span>
+                    <span class="score-word">VYSOKÁ</span>
                 </div>
                 <div class="title-box">
-                    <div class="meta-tags"><span class="badge badge-cat">ZERO-DAY</span><span class="badge badge-itw">🔥 IN THE WILD</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-151754" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-151754</a></div>
-                    <h2>#1 Kritická zranitelnost v Barracuda Email Security Gateway zneužívána v útocích</h2>
+                    <div class="meta-tags"><span class="badge badge-cat">ZERO-DAY</span><span class="badge badge-itw">🔥 IN THE WILD</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-152070" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-152070</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-152079" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-152079</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-152080" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-152080</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-155513" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-155513</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-155514" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-155514</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-87886" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-87886</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-87887" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-87887</a></div>
+                    <h2>#1 Aktivně zneužívané zranitelnosti v Acronis Backup pluginu pro Linux hostingové servery</h2>
                 </div>
             </header>
             <section class="quick-summary">
-                <p><strong>🎯 Cíl:</strong> Barracuda Email Security Gateway (ESG).</p>
-                <p><strong>⚡ Podstata:</strong> Zranitelnost typu command injection v Barracuda ESG umožňuje neautentizovaným útočníkům vzdálené spuštění kódu s právy roota.</p>
+                <p><strong>🎯 Cíl:</strong> Linuxové webhostingové servery používající cPanel a WHM s nainstalovaným pluginem Acronis Backup starším než build 1.9.3.1039.</p>
+                <p><strong>⚡ Podstata:</strong> Útočníci aktivně zneužívají závažné zranitelnosti v pluginu Acronis Backup pro cPanel a WHM na linuxových serverech, které umožňují lokální eskalaci oprávnění a injekci příkazů.</p>
                 <div class="layman-impact">
-                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Útočníci mohou převzít kontrolu nad zařízením, které chrání firemní e-maily, a získat přístup k citlivé komunikaci. Firmy musí okamžitě aktualizovat firmware.</p>
+                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Hackerům se daří získat plnou kontrolu nad napadenými webhostingovými servery, což ohrožuje data všech webů na nich hostovaných. Provozovatelé serverů musí okamžitě nainstalovat bezpečnostní aktualizaci.</p>
                 </div>
             </section>
             <details class="tech-accordion">
@@ -84,38 +84,44 @@
                 <div class="accordion-content">
                     <div class="section-block">
                         <h3>📄 Překlad článku</h3>
-                        <p class="long-text">Společnost Barracuda Networks vydala bezpečnostní záplaty pro zranitelnost v Email Security Gateway (ESG), která je zneužívána v útocích typu command injection. Zranitelnost, evidovaná jako CVE-2026-151754, umožňuje neautentizovaným útočníkům injektovat příkazy operačního systému prostřednictvím webového rozhraní, které postrádá řádné ověření. Útočníci mohou manipulovat s logy zařízení a následně spustit libovolný kód s právy roota. Barracuda již vydala opravu BNSF-40690 pro verze 9.4.x, 9.3.x a 9.2.x. Pro verze 9.1.x a starší není záplata dostupná a je nutný upgrade na verzi 9.4.0.033. CISA zařadila tuto chybu do katalogu aktivně zneužívaných zranitelností (KEV).</p>
+                        <p class="long-text">Americká agentura CISA zařadila do svého katalogu aktivně zneužívaných zranitelností (KEV) dvě závažné bezpečnostní díry dopadající na plugin Acronis Backup pro cPanel a WebHost Manager (WHM) na Linuxu před buidem 1.9.3.1039. Tyto nedostatky byly opraveny ve verzích 1.9.3 HF5 a novějších. Konkrétně CVE-2026-152070 představuje nesprávnou autorizaci v komponentě pro sbírání systémových logů vedoucí k lokální eskalaci oprávnění, zatímco CVE-2026-152079 je bug typu OS command injection, který taktéž umožňuje lokální Privilege Escalation.
+
+Zařazení do katalogu KEV následovalo po varování Kanadského centra pro kybernetickou bezpečnost, které potvrdilo, že obě zmíněné zranitelnosti jsou aktivně zneužívány v reálném světě (in the wild). Detaily o samotných útočnících či metodách zneužití dosud nebyly zveřejněny. Od září 2026 jde již o čtveřici chyb z tohoto produktu zařazených do KEV, přičemž předchozí dvě nesly označení CVE-2026-87886 a CVE-2026-87887.
+
+Zákazníci využívající verzi 1.9.4 jsou vyzváni k dočasnému downgrade na verzi 1.9.3 s aplikací hotfixu. Vládní agentury v USA mají nařízeno aplikovat opravy do 1. ledna 2027 v souladu s direktivou BOD 26-04.
+
+Současně Acronis vydal opravy pro další chyby v tomtéž pluginu ve verzi 1.9.3 HF6 (build 1.9.3.1040). Mezi ně patří CVE-2026-155513 a CVE-2026-152080 způsobující lokální eskalaci oprávnění kvůli chybějící autorizaci či injekci příkazů, a CVE-2026-155514 představující lokální únik informací kvůli časovému závodu typu TOCTOU (time-of-check to time-of-use). Před touto aktualizací je nutné nejprve aktualizovat Acronis Cyber Cloud a ochranou komponentu na verzi C26.11.</p>
                     </div>
                     <div class="section-block">
                         <h3>⚙️ Jak to funguje</h3>
-                        <p>Zranitelnost spočívá v nedostatečném ošetření dat z logovacích souborů v komponentě webového rozhraní. Útočník vloží škodlivý obsah do logů, který je následně zpracován zranitelnou komponentou, což vede k přímému spuštění příkazů v kontextu webového workeru s oprávněním roota.</p>
+                        <p>Zranitelnosti typu OS command injection umožňují útočníkovi, který již disponuje nějakou formou přístupu k systému, předat speciálně crafted vstup do systémového shellu (např. přes chybějící validaci parametrů v logovacích skriptech), čímž dojde k jeho spuštění s právy administrátora (root). Chyby typu improper authorization zase obcházejí bezpečnostní kontroly komponent, což v kombinaci s časovými závody typu TOCTOU (kdy se stav prostředku změní mezi okamžikem kontroly a použitím) vede k neoprávněnému přístupu k citlivým souborům a systémovým privilegiím.</p>
                     </div>
                     <div class="grid-2col">
-                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Okamžitá aktualizace na firmware v. 9.4.0.033 nebo aplikování záplaty BNSF-40690.</li><li>Omezení přístupu k webovému rozhraní pouze na důvěryhodné sítě.</li></ul></div>
-                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1190</code></li><li><code>T1068</code></li><li><code>T1505.002</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +3 In the wild, +2 Remote exploit bez autentizace, +2 Dopad na enterprise software, +1 Veřejný PoC exploit, +1 Privilege Escalation, +1 Chybí patch (pro starší verze)</p></div>
+                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Okamžitě aktualizovat Acronis Backup plugin pro cPanel a WHM na verzi 1.9.3 HF5, případně HF6 (build 1.9.3.1040).</li><li>Před instalací aktualizací nejprve povýšit Acronis Cyber Cloud a ochranné agenty na verzi C26.11.</li><li>Provést audit systémových logů a procesů na přítomnost neautorizované eskalace práv.</li></ul></div>
+                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1059</code></li><li><code>T1548</code></li><li><code>T1068</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +3 zneužití in the wild, +2 dopad na enterprise software, +1 umožňuje Privilege Escalation, +1 chybí patch (původně neopravený zero-day, nyní dostupné opravy)</p></div>
                     </div>
-                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>Command Injection:</strong> Typ útoku, při kterém útočník vloží vlastní příkazy do aplikace, které jsou následně vykonány operačním systémem.</div><div class='glossary-item'><strong>Root:</strong> Uživatelský účet s nejvyššími možnými oprávněními v operačních systémech typu Unix/Linux.</div><div class='glossary-item'><strong>Firmware:</strong> Software pevně zabudovaný v hardwarovém zařízení, který řídí jeho základní funkce.</div></div>
+                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>cPanel:</strong> Populární webhostingový kontrolní panel pro správu linuxových serverů přes webové rozhraní.</div><div class='glossary-item'><strong>WebHost Manager (WHM):</strong> Administrativní rozhraní pro správu cPanel serverů, určené pro správce a hostingové partnery.</div><div class='glossary-item'><strong>Privilege Escalation:</strong> Technika, kterou útočník zneužije k získání vyšších oprávnění v systému (např. z běžného uživatele na administrátora/root).</div><div class='glossary-item'><strong>OS command injection:</strong> Zranitelnost umožňující spouštění libovolných příkazů operačního systému skrz nedostatečně ošetřený vstup aplikace.</div><div class='glossary-item'><strong>TOCTOU (Time-of-Check to Time-of-Use):</strong> Typ softwarové chyby typu race condition, kdy se bezpečnostní kontrola provede v jiném čase, než je zdrojový objekt reálně použit, čehož lze využít k podvržení dat.</div></div>
                 </div>
             </details>
-            <footer class="card-footer"><span>🔗 Zdroje: <a href="https://www.bleepingcomputer.com/news/security/barracuda-patches-security-gateway-zero-day-exploited-in-attacks/" target="_blank" rel="noopener noreferrer">BleepingComputer ↗</a></span></footer>
+            <footer class="card-footer"><span>🔗 Zdroje: <a href="https://thehackernews.com/2026/12/hackers-exploit-two-acronis-backup.html" target="_blank" rel="noopener noreferrer">The Hacker News ↗</a></span></footer>
         </article>
         
-        <article class="card sev-critical" style="--sev-color: #ff3b30;">
+        <article class="card sev-high" style="--sev-color: #ff9500;">
             <header class="card-header">
                 <div class="score-box">
-                    <span class="score-num">10<small>/10</small></span>
-                    <span class="score-word">KRITICKÁ</span>
+                    <span class="score-num">7<small>/10</small></span>
+                    <span class="score-word">VYSOKÁ</span>
                 </div>
                 <div class="title-box">
-                    <div class="meta-tags"><span class="badge badge-cat">ZERO-DAY</span><span class="badge badge-itw">🔥 IN THE WILD</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-152654" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-152654</a></div>
-                    <h2>#2 Kritické zranitelnosti v SonicWall SMA 1000 zneužívány v útocích</h2>
+                    <div class="meta-tags"><span class="badge badge-cat">ZERO-DAY</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-98432" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-98432</a></div>
+                    <h2>#2 Nová technika spouštění kritické zranitelnosti v Linux kernelu i bez Multipath TCP</h2>
                 </div>
             </header>
             <section class="quick-summary">
-                <p><strong>🎯 Cíl:</strong> SonicWall SMA 1000 Series (6210, 7210, 8200v).</p>
-                <p><strong>⚡ Podstata:</strong> Zranitelnost typu authentication bypass v REST API zařízení SonicWall SMA 1000 umožňuje neautentizovaným útočníkům převzít kontrolu nad systémem.</p>
+                <p><strong>🎯 Cíl:</strong> Linuxové servery s verzemi jádra od 4.4, které přijímají příchozí IPv4 TCP spojení.</p>
+                <p><strong>⚡ Podstata:</strong> Výzkumníci z Google Project Zero objevili způsob, jak spustit kritickou zranitelnost typu use-after-free v TCP kódu Linux kernelu skrze běžné spojení bez nutnosti zapnutého Multipath TCP.</p>
                 <div class="layman-impact">
-                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Útočníci mohou získat přístup k VPN bráně, což jim umožní proniknout do vnitřní firemní sítě. Je nutná okamžitá aktualizace.</p>
+                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Chyba ohrožuje drtivou většinu linuxových serverů na internetu. V nejhorším případě může vzdálený útočník získat plnou kontrolu nad serverem. Administrátoři musí aktualizovat jádro systému a provést restart.</p>
                 </div>
             </section>
             <details class="tech-accordion">
@@ -123,20 +129,155 @@
                 <div class="accordion-content">
                     <div class="section-block">
                         <h3>📄 Překlad článku</h3>
-                        <p class="long-text">SonicWall varuje před kritickou zranitelností CVE-2026-152654 v management konzoli REST API u zařízení SMA 1000 Series. Chyba umožňuje neautentizovanému útočníkovi obejít autentizaci, číst konfiguraci zařízení a v případě dostupnosti SSH převzít kontrolu nad operačním systémem. Zranitelnost se týká verzí 12.4.3-03670 a starších. SonicWall potvrdil podezření na aktivní zneužívání v reálném světě. Záplaty jsou dostupné ve verzi 12.4.3-04052 a vyšších.</p>
+                        <p class="long-text">Kritická zranitelnost v TCP kódu Linux kernelu, evidovaná jako CVE-2026-98432 s CVSS skóre 9.8 z 10, byla úspěšně vyvolána přes jediné běžné TCP spojení v laboratorním testu publikovaném Jannem Hornem z Google Project Zero. Výsledek vyvrací dřívější předpoklady, že servery jsou v bezpečí, pokud mají vypnutou funkci Multipath TCP (MPTCP).
+
+Jde o chybu typu race condition při ustavování nových IPv4 TCP spojení. Jádro předává IP volby (IP options) z požadavku na spojení novému socketu bez jejich zkopírování. Časově nešťastně načasovaná retransmise může způsobit, že jedno procesorové jádro čte tyto volby poté, co je jiné jádro již uvolnilo z paměti, což představuje klasický use-after-free bug. Chyba je přítomna od verze jádra 4.4.
+
+Zatímco dříve se mělo za to, že k útoku je nutný MPTCP listener (jak ukázala říjnová demonstrace Anthropicu, kde model vytvořil exploit pro spuštění příkazů jako root), Horn demonstroval, že k vyvolání stavu stačí síťová karta rozdělující příchozí paketové fragmenty (které nenesou porty a jsou tříděny pouze dle adresy) na jiná procesorová jádra pomocí RSS (receive-side scaling). Otevřením SSH spojení a zasláním duplicitního fragmentovaného požadavku dokázal donutit dvě jádra k souběžné manipulaci se stejným spojením, což detektor KASAN zaznamenal jako čtení uvolněné paměti.
+
+Nutnou obranou je instalace opraveného jádra a následný restart systému. Mezi první opravené stabilní větve patří 5.10.272, 5.15.223, 6.1.190, 6.6.159, 6.12.113, 6.18.56 a 7.2.10 (hlavní větev v 7.3). Distribuce jako Ubuntu, Debian či Red Hat vydaly odpovídající bezpečnostní aktualizace.</p>
                     </div>
                     <div class="section-block">
                         <h3>⚙️ Jak to funguje</h3>
-                        <p>Authentication bypass v REST API umožňuje útočníkovi přistupovat k citlivým funkcím správy bez platných přihlašovacích údajů. Pokud je aktivní SSH služba, útočník může využít získaný přístup k eskalaci privilegií a plnému ovládnutí systému.</p>
+                        <p>Zranitelnost vzniká v logice správy paměti linuxového jádra při zpracování IPv4 option polí v TCP handshaku. Síťová karta (NIC) distribuuje pakety na různé procesorové thready/jádra pomocí RSS. Pokud fragmentovaný paket postrádající porty přistane na jiném jádře v momentě, kdy proces v uživatelském prostoru nebo předchozí vlákno končí a uvolňuje socketovou strukturu (např. ukončení dceřiného procesu SSH serveru), dochází k race condition. Jádro přistupuje k paměti, která již byla dealokována (use-after-free), což při pokročilé exploataci umožňuje přepsání ukazatelů a dosažení libovolného spuštění kódu (RCE) v kontextu jádra (root).</p>
                     </div>
                     <div class="grid-2col">
-                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Aktualizace na verzi 12.4.3-04052 nebo vyšší.</li><li>Omezení přístupu k management rozhraní a SSH pouze na důvěryhodné IP adresy.</li></ul></div>
-                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1190</code></li><li><code>T1068</code></li><li><code>T1552</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +3 In the wild, +2 Remote exploit bez autentizace, +2 Dopad na enterprise VPN, +1 Veřejný PoC exploit, +1 Privilege Escalation, +1 Chybí patch (pro starší verze)</p></div>
+                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Aktualizovat linuxové jádro na opravenou verzi (např. 7.2.10+, 6.12.113+, dle používané linuxové distribuce).</li><li>Po instalaci balíčku s novým jádrem provést povinný restart serveru (reboot).</li><li>Zrevidovat a případně rekompilovat externí moduly jádra (DKMS), pokud to distribuce nevyřeší automaticky.</li></ul></div>
+                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1068</code></li><li><code>T1211</code></li><li><code>T1499</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +2 remote exploit bez autentizace, +2 dopad na enterprise software / kritickou infrastrukturu, +1 veřejný PoC exploit, +1 umožňuje Privilege Escalation, +1 chybí patch na mnoha systémech (případně nutný reboot)</p></div>
                     </div>
-                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>Authentication Bypass:</strong> Zranitelnost, která umožňuje útočníkovi obejít mechanismus ověření identity a získat přístup k systému.</div><div class='glossary-item'><strong>REST API:</strong> Rozhraní pro komunikaci mezi aplikacemi, které využívá standardní HTTP metody.</div></div>
+                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>Use-After-Free:</strong> Chyba správy paměti, kdy program pokračuje v přístupu k paměti i poté, co byla uvolněna, což umožňuje její zneužití k podvržení dat nebo spuštění kódu.</div><div class='glossary-item'><strong>Multipath TCP (MPTCP):</strong> Síťový protokol umožňující navázat jediné TCP spojení využívající současně více síťových cest či rozhraní.</div><div class='glossary-item'><strong>Race condition:</strong> Chyba souběhu, kdy výsledek operace závisí na přesném a nekontrolovaném načasování běhu jednotlivých vláken či procesů.</div><div class='glossary-item'><strong>KASAN (Kernel Address Sanitizer):</strong> Nástroj pro detekci paměťových chyb v linuxovém jádře, používající se primárně při výzkumu a ladění.</div></div>
                 </div>
             </details>
-            <footer class="card-footer"><span>🔗 Zdroje: <a href="https://www.bleepingcomputer.com/news/security/sonicwall-warns-of-critical-sma1000-flaw-targeted-in-attacks/" target="_blank" rel="noopener noreferrer">BleepingComputer ↗</a></span></footer>
+            <footer class="card-footer"><span>🔗 Zdroje: <a href="https://thehackernews.com/2026/12/google-finds-new-way-to-trigger.html" target="_blank" rel="noopener noreferrer">The Hacker News ↗</a></span></footer>
+        </article>
+        
+        <article class="card sev-medium" style="--sev-color: #ffcc00;">
+            <header class="card-header">
+                <div class="score-box">
+                    <span class="score-num">4<small>/10</small></span>
+                    <span class="score-word">STŘEDNÍ</span>
+                </div>
+                <div class="title-box">
+                    <div class="meta-tags"><span class="badge badge-cat">MALWARE</span></div>
+                    <h2>#3 Útočníci zneužívají GitHub Issues k šíření malwaru prostřednictvím falešných oprav pro AI nástroje</h2>
+                </div>
+            </header>
+            <section class="quick-summary">
+                <p><strong>🎯 Cíl:</strong> Vývojáři a uživatelé open-source repozitářů na GitHubu (např. OpenAI Codex, Claude Code, Bambu Studio, v2rayN).</p>
+                <p><strong>⚡ Podstata:</strong> Kyberzločinci odpovídají na hlášení chyb (GitHub Issues) v populárních projektech včetně OpenAI Codex a Claude Code personalizovanými falešnými opravami, které uživatele nutí spouštět škodlivé PowerShell příkazy.</p>
+                <div class="layman-impact">
+                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Vývojáři hledající řešení chyb ve svém softwaru mohou být oklamáni a spustit příkaz, který do jejich počítače tajně stáhne malware. Pokud jste takový příkaz spustili, považujte zařízení za kompromitované.</p>
+                </div>
+            </section>
+            <details class="tech-accordion">
+                <summary>Rozbalit přeložený článek a technický rozbor</summary>
+                <div class="accordion-content">
+                    <div class="section-block">
+                        <h3>📄 Překlad článku</h3>
+                        <p class="long-text">Skupiny útočníků masově zneužívají sekci hlášení chyb (GitHub Issues) na platformě GitHub. Odpovídají na legitimní bug reporty personalizovanými komentáři, které se vydávají za funkční opravy. Tyto komentáře, pravděpodobně generované pomocí umělé inteligence, přesně přebírají chybová hlášení, čísla verzí a kontext z původního hlášení a tvrdí, že nabízejí ověřené řešení.
+
+Komentáře instruují oběť, aby otevřela PowerShell a vložila jednorádkový příkaz. Tento příkaz skládá doménu syslog[.]sbs z fragmentů, čímž obchází statické filtry. Příkaz se stahuje a spouští přímo v operační paměti (in-memory execution). Doména reaguje pouze na specifický PowerShell User-Agent a vrací base64 a XOR kódovaný loader, který stahuje ZIP archiv z IP adresy 135.126.63[.]96. Archiv obsahuje spustitelný soubor runtime.exe maskovaný jako užitečný nástroj Microsoft Sysinternals WinObj, který slouží jako neznámý loader (ThreatFox klasifikace).
+
+Útok byl zaznamenán v repozitářích jako jsou OpenAI Codex, Claude Code, Bambu Studio či v2rayN. V některých případech autoři původních hlášení chyb příkazy skutečně spustili, protože falešná doporučení radila po provedení příkazu aplikaci restartovat, což vytvářelo iluzi úspěšné nápravy problému. Některé komentáře byly smazány moderátory nebo zablokovány, avšak kampaň nadále pokračuje i na jiných platformách, jako jsou diskuzní fóra či herní repozitáře.</p>
+                    </div>
+                    <div class="section-block">
+                        <h3>⚙️ Jak to funguje</h3>
+                        <p>Útok využívá sociálního inženýrství kombinovaného s automatizací přes AI. Oběť je navedena k lokálnímu spuštění PowerShell skriptu. Skript dynamicky sestaví URL adresu a stáhne payload do paměti bez zápisu na disk (fileless / in-memory techniky), čímž ztěžuje detekci běžnými antivirovými programy. Stažený loader následně dešifruje a spustí binární soubor maskovaný za legitimní správcovský nástroj Windows Sysinternals.</p>
+                    </div>
+                    <div class="grid-2col">
+                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Nikdy nespouštějte neověřené skripty a příkazy z komentářů na GitHubu nebo diskuzních fór.</li><li>V případě spuštění podezřelého příkazu okamžitě izolujte zařízení, proveďte forenzní analýzu a změňte všechna hesla a tokeny z čistého stroje.</li><li>Využívejte code review a omezujte práva spouštění shell skriptů na vývojářských stanicích.</li></ul></div>
+                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1204</code></li><li><code>T1059</code></li><li><code>T1027</code></li><li><code>T1140</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +1 veřejný PoC / funkční distribuční vektor malwaru, +2 dopad na vývojářské nástroje a prostředí, +1 sociální inženýrství cílící na code repository</p></div>
+                    </div>
+                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>PowerShell:</strong> Objektově orientovaný skriptovací jazyk a příkazový řádek od Microsoftu určený pro správu systému a automatizaci.</div><div class='glossary-item'><strong>Loader:</strong> Škodlivý program, jehož hlavním úkolem je stáhnout, dešifrovat a spustit další fázi malwaru (payload) v napadeném systému.</div><div class='glossary-item'><strong>Base64:</strong> Metoda kódování binárních dat do textové podoby, často využívaná útočníky k zakrytí skutečného obsahu skriptů.</div><div class='glossary-item'><strong>XOR:</strong> Základní logická operace (exkluzivní disjunkce) používaná v malwaru k jednoduchému šifrování či obfuskaci řetězců a dat.</div></div>
+                </div>
+            </details>
+            <footer class="card-footer"><span>🔗 Zdroje: <a href="https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/" target="_blank" rel="noopener noreferrer">BleepingComputer ↗</a></span></footer>
+        </article>
+        
+        <article class="card sev-medium" style="--sev-color: #ffcc00;">
+            <header class="card-header">
+                <div class="score-box">
+                    <span class="score-num">4<small>/10</small></span>
+                    <span class="score-word">STŘEDNÍ</span>
+                </div>
+                <div class="title-box">
+                    <div class="meta-tags"><span class="badge badge-cat">DATA-BREACH</span></div>
+                    <h2>#4 Únik dat z online obchodu Konami Style odhalil miliony zákaznických záznamů</h2>
+                </div>
+            </header>
+            <section class="quick-summary">
+                <p><strong>🎯 Cíl:</strong> Zákaznická databáze a systémy japonského obchodu Konami Style společnosti Konami.</p>
+                <p><strong>⚡ Podstata:</strong> Japonská herní společnost Konami oznámila neoprávněný přístup do systémů jejího oficiálního online obchodu Konami Style, kde unikly záznamy sahající až do roku 2003.</p>
+                <div class="layman-impact">
+                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Unikla jména, data narození, telefonní čísla, adresy, e-maily a nákupní historie milionů zákazníků. Hesla a platební karty však ohroženy nebyly. Zákazníci by si měli dát pozor na podvodné e-maily, které se mohou za Konami vydávat.</p>
+                </div>
+            </section>
+            <details class="tech-accordion">
+                <summary>Rozbalit přeložený článek a technický rozbor</summary>
+                <div class="accordion-content">
+                    <div class="section-block">
+                        <h3>📄 Překlad článku</h3>
+                        <p class="long-text">Japonský herní konglomerát Konami zveřejnil informaci, že neznámí útočníci pronikli do systémů uchovávajících data uživatelů jejího oficiálního japonského obchodu Konami Style. Incident se týká až 2,24 milionu záznamů o zákaznických registracích a až 6 milionů záznamů o přepravních transakcích datovaných od 24. července 2003 do 16. decembra 2026. Útočníci mohli rovněž získat platné digitální herní kódy a kódy pro stahovatelný obsah (DLC).
+
+Mezi uniklé položky v registračních záznamech patří jméno, datum narození, telefonní číslo, adresa, e-mailová adresa, historie nákupů (ID produktu, částka, datum) a přihlašovací ID. Samotná hesla v ohrožených záznamech nebyla obsažena a Konami výslovně potvrdila, že nedošlo k úniku údajů o kreditních kartách. Dalších 6 milionů záznamů o přepravě obsahovalo pouze jména, telefonní čísla a doručovací adresy.
+
+Po detekci neoprávněného přístupu společnost okamžitě zablokovala útočníkům přístup k síti, pozastavila provoz dotčené služby a zahájila nouzovou údržbu. O incidentu byla informována japonská komise pro ochranu osobních údajů (PPC). Konami plánuje individuálně obeslat dotčené zákazníky a varuje veřejnost před možnými pokusy o phishing ze strany podvodníků využívajících uniklé informace.</p>
+                    </div>
+                    <div class="section-block">
+                        <h3>⚙️ Jak to funguje</h3>
+                        <p>Detailní technická vektorová analýza průniku nebyla společností Konami v tiskovém prohlášení specifikována. Incident představuje klasické narušení perimetru webové aplikace nebo backendové databáze e-commerce platformy, jejímž následkem bylo neoprávněné exfiltrování velkého objemu citlivých osobních dat zákazníků.</p>
+                    </div>
+                    <div class="grid-2col">
+                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Individualizované informování dotčených uživatelů ze strany provozovatele.</li><li>Zvýšená ostražitost uživatelů vůči phishingovým zprávám a nevyžádané komunikaci zneužívající jméno značky.</li><li>Komplexní forenzní audit e-commerce infrastruktury a zabezpečení přístupových bodů databáze.</li></ul></div>
+                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1530</code></li><li><code>T1078</code></li><li><code>T1190</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +2 dopad na enterprise subjekt / herního giganta, +2 masivní rozsah uniklých osobních záznamů (miliony účtů)</p></div>
+                    </div>
+                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>Exfiltrace:</strong> Neoprávněné stažení nebo přenos dat z napadeného systému ven pod kontrolu útočníka.</div><div class='glossary-item'><strong>Phishing:</strong> Metoda sociálního inženýrství, při které se útočníci snažit vylákat z lidí citlivé údaje pomocí důvěryhodně vypadajících zpráv.</div></div>
+                </div>
+            </details>
+            <footer class="card-footer"><span>🔗 Zdroje: <a href="https://www.bleepingcomputer.com/news/security/konami-breach-impacts-up-to-224-million-accounts-dating-back-to-2003/" target="_blank" rel="noopener noreferrer">BleepingComputer ↗</a></span></footer>
+        </article>
+        
+        <article class="card sev-low" style="--sev-color: #34c759;">
+            <header class="card-header">
+                <div class="score-box">
+                    <span class="score-num">3<small>/10</small></span>
+                    <span class="score-word">NÍZKÁ</span>
+                </div>
+                <div class="title-box">
+                    <div class="meta-tags"><span class="badge badge-cat">MALWARE</span></div>
+                    <h2>#5 Falešné aplikace Meta Muse na Apple App Store kradou facebookové účty přes vzdálenou konfiguraci</h2>
+                </div>
+            </header>
+            <section class="quick-summary">
+                <p><strong>🎯 Cíl:</strong> Uživatelé operačního systému iOS a jejich účty na sociální síti Facebook včetně reklamních a firemních stránek.</p>
+                <p><strong>⚡ Podstata:</strong> Na Apple App Store bylo odhaleno pět škodlivých aplikací vydávajících se za umělou inteligenci Meta Muse, které po stažení načítají podvržené přihlašovací obrazovky k Facebooku a odcizují uživatelské relace.</p>
+                <div class="layman-impact">
+                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Falešné aplikace se tváří jako užitečné nástroje s umělou inteligencí, ale po spuštění vyžadují přihlášení k Facebooku, čímž útočníkům ukradnou přístup k účtu. Dvoufázové ověření v tomto případě nepomůže, protože útočníci zneužijí již vytvořenou relaci. Tyto aplikace již byly z obchodu odstraněny.</p>
+                </div>
+            </section>
+            <details class="tech-accordion">
+                <summary>Rozbalit přeložený článek a technický rozbor</summary>
+                <div class="accordion-content">
+                    <div class="section-block">
+                        <h3>📄 Překlad článku</h3>
+                        <p class="long-text">Bezpečnostní výzkumník Hussein Saleh objevil pět falešných aplikací na Apple App Store zneužívajících nedávné představení AI asistenta Meta Muse. Aplikace byly publikovány pod různými názvy a balíčky (např. Muse Agent - Advertisers, Agen AI – Profit Tracker, Business Manager Pilot AI, Muse: AI Agent - AI Assistant a Muse Ai Prompt Helper: Agent). Všechny tyto aplikace byly následně z App Storu odstraněny.
+
+Aplikace úspěšně prošly schvalovacím procesem Apple tím, že se zpočátku chovaly jako neškodné AI nástroje. Po instalaci však skrze vzdálenou konfiguraci (napojenou na backendovou službu na doméně support-url[.]fly.dev) přepnuly své chování a načetly falešnou přihlašovací vrstvu napodobující rozhraní Facebooku. Když uživatel kliknul na přihlášení, aplikace otevřela interní prohlížeč s legitimní přihlašovací stránkou. Jakmile uživatel zadal své údaje a prošel případným dvoufázovým ověřením (2FA), aplikace okamžitě zachytila platný přihlašovací token (session) a odeslala jej na server útočníků.
+
+Díky získané aktivní relaci získali útočníci okamžitý přístup k facebookovému profilu oběti, spravovaným stránkám, reklamním účtům s rozpočty a propojeným službám jako Instagram či WhatsApp skrze Accounts Center, aniž by potřebovali znát heslo nebo obcházet 2FA. Infrastruktura aplikací ukazovala na průmyslovou phishingovou službu provozovanou vovietnamštině s centrálním ovládacím panelem.</p>
+                    </div>
+                    <div class="section-block">
+                        <h3>⚙️ Jak to funguje</h3>
+                        <p>Útok využívá techniku dynamického přepínání chování aplikace (dynamic payload loading / remote configuration) po úspěšném průchodu revizí v app store. Aplikace funguje jako trojský kůň, který vnitropodnikově načítá externě hostované webové rozhraní. Uvnitř integrovaného prohlížeče (WebView) útočníci zachytávají HTTP soubory cookie a autorizační tokeny ihned po jejich úspěšném vygenerování a autentizaci, čímž efektivně klonují relaci oběti (session hijacking).</p>
+                    </div>
+                    <div class="grid-2col">
+                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Okamžitě odinstalovat jakékoliv podezřelé aplikace třetích stran spojené s AI asistenty Meta Muse z iOS zařízení.</li><li>Odpojit neznámá zařízení a relace v nastavení zabezpečení Facebooku / Accounts Center.</li><li>Pravidelně kontrolovat oprávnění aplikací třetích stran k propojeným reklamním a firemním účtům.</li></ul></div>
+                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1539</code></li><li><code>T1185</code></li><li><code>T1566</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +2 dopad na uživatele mobilních platforem a sociálních sítí, +1 obcházení aplikačního review obchodu</p></div>
+                    </div>
+                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>Session Hijacking:</strong> Technika, při které útočník odcizí platný přihlašovací token nebo relaci uživatele, aby se mohl vydávat za něj bez znalosti hesla.</div><div class='glossary-item'><strong>App Store Review:</strong> Schvalovací proces společnosti Apple, jehož cílem je kontrolovat aplikace před jejich zveřejněním v oficiálním obchodu.</div><div class='glossary-item'><strong>WebView:</strong> Komponenta v mobilní aplikaci, která umožňuje zobrazovat webové stránky přímo uvnitř rozhraní aplikace.</div></div>
+                </div>
+            </details>
+            <footer class="card-footer"><span>🔗 Zdroje: <a href="https://thehackernews.com/2026/12/five-fake-meta-muse-apps-on-apples-app.html" target="_blank" rel="noopener noreferrer">The Hacker News ↗</a></span></footer>
         </article>
         </main>
     </div>
