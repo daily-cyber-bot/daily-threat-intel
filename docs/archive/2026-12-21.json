@@ -1,0 +1,121 @@
+{
+  "zpravy": [
+    {
+      "poradi": 1,
+      "titulek": "Kritická zranitelnost v Keycloak zneužívána k převzetí účtů",
+      "kategorie": "zero-day",
+      "zavaznost_skore": 9,
+      "zavaznost_slova": "KRITICKÁ",
+      "zavaznost_zduvodneni": "+3 In the wild, +2 Remote exploit bez autentizace, +2 Dopad na enterprise software, +1 Veřejný PoC exploit, +1 Chybí patch (v době zjištění)",
+      "aktivne_zneuzivano": true,
+      "cve": [
+        "CVE-2026-127227"
+      ],
+      "zdroje": [
+        {
+          "nazev": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/critical-keycloak-flaw-reportedly-exploited-to-hijack-accounts/"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "Zranitelnost v platformě Keycloak umožňuje útočníkům obejít autentizaci a převzít kontrolu nad uživatelskými i administrátorskými účty bez znalosti hesla.",
+        "cil": "Enterprise platformy využívající Keycloak pro správu identit a SSO.",
+        "dopad_laici": "Útočníci mohou získat neoprávněný přístup k vašim firemním systémům a datům. Pokud vaše firma používá Keycloak, je nutné okamžitě nainstalovat bezpečnostní aktualizace."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "Kritická zranitelnost v platformě Keycloak, sledovaná jako CVE-2026-127227, umožňuje útočníkům obejít autentizaci a převzít kontrolu nad účty, včetně těch s administrátorskými právy. K útoku není potřeba znát heslo oběti ani mít přístup k jejímu MFA zařízení. Chyba spočívá ve způsobu, jakým Keycloak zpracovává přihlášení přes externí identity providery. Systém sice zaznamená úspěšnou autentizaci, ale nedokáže správně přiřadit identitu konkrétního uživatele, což útočníkovi umožňuje přihlásit se pod vlastním účtem a následně se vydávat za jiného uživatele.\n\nZranitelnost byla nahlášena 12. listopadu a veřejně odhalena 15. prosince spolu s vydáním oprav. Existuje veřejně dostupný PoC exploit, který demonstruje převzetí účtu. Incident respondeři již vyšetřují útoky, kde byla tato zranitelnost pravděpodobně využita k počátečnímu průniku do organizací, ačkoliv omezené logování v Keycloak ztěžuje potvrzení těchto incidentů.\n\nCERT-EU vydal varování pro nasazení využívající externí identity brokering, konkrétně pro Red Hat verze Keycloak 26.4 a 26.6 a Red Hat Single Sign-On 7.6. Oprava je dostupná v upstream verzi Keycloak 26.8.3. Vzhledem k existenci exploit kódu a hlášením o zneužití je doporučeno okamžité nasazení záplat.",
+        "jak_to_funguje": "Zranitelnost typu Authentication Bypass v logice identity brokeringu. Keycloak po úspěšné externí autentizaci (např. přes Google/Entra ID) správně nevaliduje vazbu mezi autentizačním tokenem a cílovým uživatelským objektem v rámci interní relace. Útočník manipuluje s požadavkem tak, aby systém přiřadil jeho autentizovanou relaci k identitě oběti.",
+        "mitre": [
+          "T1133",
+          "T1550"
+        ],
+        "mitigace": [
+          "Aktualizovat Keycloak na verzi 26.8.3 nebo novější.",
+          "Prověřit logy autentizačních služeb na podezřelé vzorce přihlášení.",
+          "Omezit přístup k externím identity providerům pouze na důvěryhodné zdroje."
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "Keycloak",
+          "vysvetleni": "Open-source platforma pro správu identit a přístupů (IAM), která zajišťuje přihlašování uživatelů do různých aplikací."
+        },
+        {
+          "pojem": "SSO",
+          "vysvetleni": "Single Sign-On, technologie umožňující uživateli přihlásit se jednou sadou přihlašovacích údajů do více nezávislých systémů."
+        },
+        {
+          "pojem": "MFA",
+          "vysvetleni": "Multi-Factor Authentication, vícefaktorové ověření vyžadující kromě hesla i další potvrzení (např. kód z aplikace)."
+        },
+        {
+          "pojem": "PoC",
+          "vysvetleni": "Proof-of-Concept, funkční ukázka kódu, která dokazuje, že zranitelnost je reálně zneužitelná."
+        },
+        {
+          "pojem": "Identity brokering",
+          "vysvetleni": "Funkce, kdy Keycloak funguje jako prostředník mezi uživatelem a externím poskytovatelem identity (např. Google)."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    },
+    {
+      "poradi": 2,
+      "titulek": "Mobilní malware GhostBroker a DarkSwordBroker cílí na kryptoměnové peněženky",
+      "kategorie": "malware",
+      "zavaznost_skore": 7,
+      "zavaznost_slova": "VYSOKÁ",
+      "zavaznost_zduvodneni": "+3 In the wild, +2 Dopad na enterprise/mobilní ekosystém, +1 Privilege Escalation, +1 Veřejný PoC exploit (v rámci malwaru)",
+      "aktivne_zneuzivano": true,
+      "cve": [
+        "CVE-2025-43520",
+        "CVE-2026-43284",
+        "CVE-2026-43499"
+      ],
+      "zdroje": [
+        {
+          "nazev": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/investment-scam-spreads-android-rooting.html"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "Podvodná investiční platforma AuroraEx šíří malware pro Android a iOS, který získává root přístup k zařízením a krade data z více než 150 kryptoměnových peněženek.",
+        "cil": "Uživatelé mobilních zařízení (Android a iOS) investující do kryptoměn.",
+        "dopad_laici": "Pokud jste si nainstalovali aplikaci z neoficiálního zdroje související s investicemi, vaše zařízení může být plně pod kontrolou útočníků, kteří mohou krást vaše kryptoměny a osobní data."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "Výzkumníci odhalili dvě rodiny mobilního malwaru šířené skrze podvodnou investiční platformu AuroraEx. Malware GhostBroker pro Android a DarkSwordBroker pro iOS jsou součástí sofistikovaného podvodu typu 'pig butchering'. GhostBroker obsahuje 133 exploit profilů pro různé verze kernelu a modely telefonů, přičemž využívá zranitelnosti CVE-2026-43499 (GhostLock) a CVE-2026-43284 (Dirty Frag) k získání root oprávnění. Po získání přístupu aktivuje usnadnění přístupu (accessibility services) a umožňuje vzdálené ovládání zařízení.\n\nVerze pro iOS, DarkSwordBroker, se maskuje jako VPN aplikace AuraTunnel. Využívá exploit CVE-2025-43520 k úniku ze sandboxu a dešifrování klíčenky (keychain). Cílem je extrakce dat z více než 150 kryptoměnových peněženek, jako jsou MetaMask, Coinbase nebo Trust Wallet. Útočníci využívají čínské lokalizační prvky, což naznačuje primární cílení na čínsky mluvící uživatele.\n\nPlatforma AuroraEx byla aktivní od května 2025 a v říjnu 2026 přešla z webové verze na nativní aplikace, aby obešla bezpečnostní omezení prohlížečů. Uživatelé jsou k instalaci lákáni pod záminkou správy investičních účtů.",
+        "jak_to_funguje": "Malware využívá kernel exploity k eskalaci privilegií (root na Androidu, sandbox escape na iOS). Následně zneužívá legitimní funkce OS (Accessibility Services na Androidu) k interakci s aplikacemi peněženek a extrakci citlivých dat z paměti nebo úložiště klíčů.",
+        "mitre": [
+          "T1497",
+          "T1611",
+          "T1552"
+        ],
+        "mitigace": [
+          "Instalovat aplikace pouze z oficiálních obchodů (Google Play, App Store).",
+          "Pravidelně aktualizovat operační systém zařízení.",
+          "Nepovolovat instalaci aplikací z neznámých zdrojů (sideloading)."
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "Root",
+          "vysvetleni": "Nejvyšší úroveň oprávnění v systému Android, která umožňuje plnou kontrolu nad zařízením."
+        },
+        {
+          "pojem": "Sandbox escape",
+          "vysvetleni": "Technika, při které útočník překoná bezpečnostní izolaci aplikace (sandbox) a získá přístup k datům jiných aplikací."
+        },
+        {
+          "pojem": "Kernel",
+          "vysvetleni": "Jádro operačního systému, které má přímý přístup k hardwaru a paměti."
+        },
+        {
+          "pojem": "Keychain",
+          "vysvetleni": "Bezpečné úložiště hesel a šifrovacích klíčů v operačním systému iOS."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    }
+  ]
+}
