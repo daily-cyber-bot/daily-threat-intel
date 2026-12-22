@@ -11,7 +11,7 @@
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="CTI Svodka">
-    <title>Threat Intel Svodka | 21.12.2026</title>
+    <title>Threat Intel Svodka | 22.12.2026</title>
     <style>
         :root { --bg-main: #0d1117; --bg-card: #161b22; --bg-acc: #090d13; --border: #30363d; --text-main: #e6edf3; --text-muted: #8b949e; --accent: #58a6ff; }
         * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -58,13 +58,13 @@
     <div class="container">
         <header class="site-header">
             <div><h1>🛡️ Cyber Threat Intelligence</h1></div>
-            <span style="color: var(--accent); font-family: monospace;">21.12.2026 • 2 hrozeb</span>
+            <span style="color: var(--accent); font-family: monospace;">22.12.2026 • 3 hrozeb</span>
         </header>
         <main>
         <article class="card sev-critical" style="--sev-color: #ff3b30;">
             <header class="card-header">
                 <div class="score-box">
-                    <span class="score-num">9<small>/10</small></span>
+                    <span class="score-num">10<small>/10</small></span>
                     <span class="score-word">KRITICKÁ</span>
                 </div>
                 <div class="title-box">
@@ -73,10 +73,10 @@
                 </div>
             </header>
             <section class="quick-summary">
-                <p><strong>🎯 Cíl:</strong> Enterprise platformy využívající Keycloak pro správu identit a SSO.</p>
-                <p><strong>⚡ Podstata:</strong> Zranitelnost v platformě Keycloak umožňuje útočníkům obejít autentizaci a převzít kontrolu nad uživatelskými i administrátorskými účty bez znalosti hesla.</p>
+                <p><strong>🎯 Cíl:</strong> Enterprise IAM platforma Keycloak.</p>
+                <p><strong>⚡ Podstata:</strong> Kritická zranitelnost v platformě Keycloak umožňuje útočníkům obejít autentizaci a převzít kontrolu nad libovolným účtem, včetně administrátorských.</p>
                 <div class="layman-impact">
-                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Útočníci mohou získat neoprávněný přístup k vašim firemním systémům a datům. Pokud vaše firma používá Keycloak, je nutné okamžitě nainstalovat bezpečnostní aktualizace.</p>
+                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Útočníci mohou získat plný přístup k firemním systémům, které používají Keycloak pro přihlašování, bez nutnosti znát heslo nebo mít přístup k druhému faktoru.</p>
                 </div>
             </section>
             <details class="tech-accordion">
@@ -84,42 +84,38 @@
                 <div class="accordion-content">
                     <div class="section-block">
                         <h3>📄 Překlad článku</h3>
-                        <p class="long-text">Kritická zranitelnost v platformě Keycloak, sledovaná jako CVE-2026-127227, umožňuje útočníkům obejít autentizaci a převzít kontrolu nad účty, včetně těch s administrátorskými právy. K útoku není potřeba znát heslo oběti ani mít přístup k jejímu MFA zařízení. Chyba spočívá ve způsobu, jakým Keycloak zpracovává přihlášení přes externí identity providery. Systém sice zaznamená úspěšnou autentizaci, ale nedokáže správně přiřadit identitu konkrétního uživatele, což útočníkovi umožňuje přihlásit se pod vlastním účtem a následně se vydávat za jiného uživatele.
-
-Zranitelnost byla nahlášena 12. listopadu a veřejně odhalena 15. prosince spolu s vydáním oprav. Existuje veřejně dostupný PoC exploit, který demonstruje převzetí účtu. Incident respondeři již vyšetřují útoky, kde byla tato zranitelnost pravděpodobně využita k počátečnímu průniku do organizací, ačkoliv omezené logování v Keycloak ztěžuje potvrzení těchto incidentů.
-
-CERT-EU vydal varování pro nasazení využívající externí identity brokering, konkrétně pro Red Hat verze Keycloak 26.4 a 26.6 a Red Hat Single Sign-On 7.6. Oprava je dostupná v upstream verzi Keycloak 26.8.3. Vzhledem k existenci exploit kódu a hlášením o zneužití je doporučeno okamžité nasazení záplat.</p>
+                        <p class="long-text">Zranitelnost CVE-2026-127227 (skóre 9.6) v platformě Keycloak umožňuje útočníkům obejít autentizaci při použití externích poskytovatelů identity. Keycloak po úspěšném přihlášení zaznamená, že proces proběhl, ale nedokáže správně přiřadit identitu uživatele. Útočník se tak může přihlásit vlastním účtem a následně zmanipulovat Keycloak, aby jej přihlásil jako jiného uživatele, například administrátora. K útoku není potřeba interakce oběti ani znalost jejího hesla. Incident respondéři potvrzují, že zranitelnost je aktivně zneužívána k počátečnímu průniku do organizací. Oprava je dostupná ve verzi 26.8.3.</p>
                     </div>
                     <div class="section-block">
                         <h3>⚙️ Jak to funguje</h3>
-                        <p>Zranitelnost typu Authentication Bypass v logice identity brokeringu. Keycloak po úspěšné externí autentizaci (např. přes Google/Entra ID) správně nevaliduje vazbu mezi autentizačním tokenem a cílovým uživatelským objektem v rámci interní relace. Útočník manipuluje s požadavkem tak, aby systém přiřadil jeho autentizovanou relaci k identitě oběti.</p>
+                        <p>Zranitelnost spočívá v chybě logiky při zpracování identity brokeringu. Systém nedokáže validovat vazbu mezi autentizačním procesem a výsledným uživatelským objektem, což umožňuje &#x27;identity confusion&#x27; útok.</p>
                     </div>
                     <div class="grid-2col">
-                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Aktualizovat Keycloak na verzi 26.8.3 nebo novější.</li><li>Prověřit logy autentizačních služeb na podezřelé vzorce přihlášení.</li><li>Omezit přístup k externím identity providerům pouze na důvěryhodné zdroje.</li></ul></div>
-                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1133</code></li><li><code>T1550</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +3 In the wild, +2 Remote exploit bez autentizace, +2 Dopad na enterprise software, +1 Veřejný PoC exploit, +1 Chybí patch (v době zjištění)</p></div>
+                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Aktualizovat Keycloak na verzi 26.8.3 nebo novější.</li><li>Omezit přístup k externím identity providerům.</li><li>Zvýšit úroveň logování a monitoringu autentizačních událostí.</li></ul></div>
+                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1133</code></li><li><code>T1550</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +3 In the wild, +2 Remote exploit bez autentizace, +2 Enterprise software, +1 Veřejný PoC, +1 Privilege Escalation, +1 Chybí patch (v době zjištění)</p></div>
                     </div>
-                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>Keycloak:</strong> Open-source platforma pro správu identit a přístupů (IAM), která zajišťuje přihlašování uživatelů do různých aplikací.</div><div class='glossary-item'><strong>SSO:</strong> Single Sign-On, technologie umožňující uživateli přihlásit se jednou sadou přihlašovacích údajů do více nezávislých systémů.</div><div class='glossary-item'><strong>MFA:</strong> Multi-Factor Authentication, vícefaktorové ověření vyžadující kromě hesla i další potvrzení (např. kód z aplikace).</div><div class='glossary-item'><strong>PoC:</strong> Proof-of-Concept, funkční ukázka kódu, která dokazuje, že zranitelnost je reálně zneužitelná.</div><div class='glossary-item'><strong>Identity brokering:</strong> Funkce, kdy Keycloak funguje jako prostředník mezi uživatelem a externím poskytovatelem identity (např. Google).</div></div>
+                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>IAM:</strong> Identity and Access Management – systémy pro správu digitálních identit a řízení přístupů uživatelů k aplikacím.</div><div class='glossary-item'><strong>Identity brokering:</strong> Funkce, která umožňuje uživatelům přihlašovat se do systému pomocí účtů z jiných služeb (např. Google, GitHub).</div><div class='glossary-item'><strong>PoC:</strong> Proof of Concept – kód nebo postup demonstrující, že zranitelnost je reálně zneužitelná.</div></div>
                 </div>
             </details>
             <footer class="card-footer"><span>🔗 Zdroje: <a href="https://www.bleepingcomputer.com/news/security/critical-keycloak-flaw-reportedly-exploited-to-hijack-accounts/" target="_blank" rel="noopener noreferrer">BleepingComputer ↗</a></span></footer>
         </article>
         
-        <article class="card sev-high" style="--sev-color: #ff9500;">
+        <article class="card sev-critical" style="--sev-color: #ff3b30;">
             <header class="card-header">
                 <div class="score-box">
-                    <span class="score-num">7<small>/10</small></span>
-                    <span class="score-word">VYSOKÁ</span>
+                    <span class="score-num">9<small>/10</small></span>
+                    <span class="score-word">KRITICKÁ</span>
                 </div>
                 <div class="title-box">
-                    <div class="meta-tags"><span class="badge badge-cat">MALWARE</span><span class="badge badge-itw">🔥 IN THE WILD</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-43520" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2025-43520</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-43284" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-43284</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-43499" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-43499</a></div>
-                    <h2>#2 Mobilní malware GhostBroker a DarkSwordBroker cílí na kryptoměnové peněženky</h2>
+                    <div class="meta-tags"><span class="badge badge-cat">ZERO-DAY</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-53921" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-53921</a></div>
+                    <h2>#2 Kritická zranitelnost v OpenWrt umožňuje vzdálené ovládnutí routeru</h2>
                 </div>
             </header>
             <section class="quick-summary">
-                <p><strong>🎯 Cíl:</strong> Uživatelé mobilních zařízení (Android a iOS) investující do kryptoměn.</p>
-                <p><strong>⚡ Podstata:</strong> Podvodná investiční platforma AuroraEx šíří malware pro Android a iOS, který získává root přístup k zařízením a krade data z více než 150 kryptoměnových peněženek.</p>
+                <p><strong>🎯 Cíl:</strong> Routery s operačním systémem OpenWrt.</p>
+                <p><strong>⚡ Podstata:</strong> Zranitelnost ve webovém rozhraní routerů OpenWrt umožňuje neautentizovanému útočníkovi spustit příkazy s právy roota.</p>
                 <div class="layman-impact">
-                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Pokud jste si nainstalovali aplikaci z neoficiálního zdroje související s investicemi, vaše zařízení může být plně pod kontrolou útočníků, kteří mohou krást vaše kryptoměny a osobní data.</p>
+                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Útočník může převzít plnou kontrolu nad vaším domácím nebo firemním routerem, pokud je webové rozhraní dostupné z lokální sítě.</p>
                 </div>
             </section>
             <details class="tech-accordion">
@@ -127,24 +123,59 @@ CERT-EU vydal varování pro nasazení využívající externí identity brokeri
                 <div class="accordion-content">
                     <div class="section-block">
                         <h3>📄 Překlad článku</h3>
-                        <p class="long-text">Výzkumníci odhalili dvě rodiny mobilního malwaru šířené skrze podvodnou investiční platformu AuroraEx. Malware GhostBroker pro Android a DarkSwordBroker pro iOS jsou součástí sofistikovaného podvodu typu &#x27;pig butchering&#x27;. GhostBroker obsahuje 133 exploit profilů pro různé verze kernelu a modely telefonů, přičemž využívá zranitelnosti CVE-2026-43499 (GhostLock) a CVE-2026-43284 (Dirty Frag) k získání root oprávnění. Po získání přístupu aktivuje usnadnění přístupu (accessibility services) a umožňuje vzdálené ovládání zařízení.
-
-Verze pro iOS, DarkSwordBroker, se maskuje jako VPN aplikace AuraTunnel. Využívá exploit CVE-2025-43520 k úniku ze sandboxu a dešifrování klíčenky (keychain). Cílem je extrakce dat z více než 150 kryptoměnových peněženek, jako jsou MetaMask, Coinbase nebo Trust Wallet. Útočníci využívají čínské lokalizační prvky, což naznačuje primární cílení na čínsky mluvící uživatele.
-
-Platforma AuroraEx byla aktivní od května 2025 a v říjnu 2026 přešla z webové verze na nativní aplikace, aby obešla bezpečnostní omezení prohlížečů. Uživatelé jsou k instalaci lákáni pod záminkou správy investičních účtů.</p>
+                        <p class="long-text">Zranitelnost v uhttpd (webový server v OpenWrt) umožňuje neautentizovaným útočníkům spustit příkazy s právy roota. Chyba spočívá v nesprávném zpracování požadavků na /ubus endpoint, kde dochází k přetečení paměti při zpracování vnořených sekcí. Kód je zranitelný od roku 2013. Oprava byla vydána ve verzi 25.12.7. Útočník musí mít přístup k webovému rozhraní, což je standardně blokováno z internetu, ale zranitelnost je zneužitelná z lokální sítě.</p>
                     </div>
                     <div class="section-block">
                         <h3>⚙️ Jak to funguje</h3>
-                        <p>Malware využívá kernel exploity k eskalaci privilegií (root na Androidu, sandbox escape na iOS). Následně zneužívá legitimní funkce OS (Accessibility Services na Androidu) k interakci s aplikacemi peněženek a extrakci citlivých dat z paměti nebo úložiště klíčů.</p>
+                        <p>Chyba typu heap buffer overflow při zpracování JSON-RPC požadavků v modulu uhttpd-mod-ubus. Útočník může zaslat speciálně vytvořený požadavek, který způsobí zápis mimo vyhrazenou paměť.</p>
                     </div>
                     <div class="grid-2col">
-                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Instalovat aplikace pouze z oficiálních obchodů (Google Play, App Store).</li><li>Pravidelně aktualizovat operační systém zařízení.</li><li>Nepovolovat instalaci aplikací z neznámých zdrojů (sideloading).</li></ul></div>
-                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1497</code></li><li><code>T1611</code></li><li><code>T1552</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +3 In the wild, +2 Dopad na enterprise/mobilní ekosystém, +1 Privilege Escalation, +1 Veřejný PoC exploit (v rámci malwaru)</p></div>
+                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Aktualizovat na OpenWrt 25.12.7.</li><li>Zakázat přístup k webovému rozhraní z nedůvěryhodných sítí.</li><li>Vypnout uhttpd, pokud není vyžadováno.</li></ul></div>
+                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1068</code></li><li><code>T1210</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +2 Remote exploit bez autentizace, +2 Enterprise/SOHO infrastruktura, +1 Veřejný PoC, +1 Privilege Escalation, +1 Chybí patch (pro starší verze), +2 Kritická zranitelnost</p></div>
                     </div>
-                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>Root:</strong> Nejvyšší úroveň oprávnění v systému Android, která umožňuje plnou kontrolu nad zařízením.</div><div class='glossary-item'><strong>Sandbox escape:</strong> Technika, při které útočník překoná bezpečnostní izolaci aplikace (sandbox) a získá přístup k datům jiných aplikací.</div><div class='glossary-item'><strong>Kernel:</strong> Jádro operačního systému, které má přímý přístup k hardwaru a paměti.</div><div class='glossary-item'><strong>Keychain:</strong> Bezpečné úložiště hesel a šifrovacích klíčů v operačním systému iOS.</div></div>
+                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>Root:</strong> Nejvyšší administrátorské oprávnění v operačních systémech typu Unix/Linux.</div><div class='glossary-item'><strong>Heap buffer overflow:</strong> Typ zranitelnosti, kdy program zapíše data mimo vyhrazenou oblast paměti (heap), což může vést k pádu nebo spuštění kódu.</div></div>
                 </div>
             </details>
-            <footer class="card-footer"><span>🔗 Zdroje: <a href="https://thehackernews.com/2026/12/investment-scam-spreads-android-rooting.html" target="_blank" rel="noopener noreferrer">The Hacker News ↗</a></span></footer>
+            <footer class="card-footer"><span>🔗 Zdroje: <a href="https://thehackernews.com/2026/12/openwrt-patches-13-year-old-router-web.html" target="_blank" rel="noopener noreferrer">The Hacker News ↗</a></span></footer>
+        </article>
+        
+        <article class="card sev-high" style="--sev-color: #ff9500;">
+            <header class="card-header">
+                <div class="score-box">
+                    <span class="score-num">8<small>/10</small></span>
+                    <span class="score-word">VYSOKÁ</span>
+                </div>
+                <div class="title-box">
+                    <div class="meta-tags"><span class="badge badge-cat">ZERO-DAY</span><span class="badge badge-itw">🔥 IN THE WILD</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145459" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-145459</a></div>
+                    <h2>#3 Apple opravil zero-day zranitelnost v MobileBackup zneužívanou v útocích</h2>
+                </div>
+            </header>
+            <section class="quick-summary">
+                <p><strong>🎯 Cíl:</strong> iPhone a iPad (iOS/iPadOS).</p>
+                <p><strong>⚡ Podstata:</strong> Apple opravil kritickou zranitelnost v systému MobileBackup, která byla zneužívána k cíleným útokům na iOS zařízení.</p>
+                <div class="layman-impact">
+                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Útočníci mohli pomocí speciálně vytvořeného souboru ovládnout zařízení. Uživatelé by měli okamžitě aktualizovat systém.</p>
+                </div>
+            </section>
+            <details class="tech-accordion">
+                <summary>Rozbalit přeložený článek a technický rozbor</summary>
+                <div class="accordion-content">
+                    <div class="section-block">
+                        <h3>📄 Překlad článku</h3>
+                        <p class="long-text">Zranitelnost CVE-2026-145459 v MobileBackup umožňuje vzdálené spuštění kódu při zpracování škodlivé SQLite databáze. Apple potvrdil, že zranitelnost byla zneužita v sofistikovaných útocích proti konkrétním jednotlivcům. Oprava spočívá v omezení složek, ve kterých jsou SQLite databáze během zálohování zpracovávány. Zranitelnost byla objevena výzkumníky z OpenAI a The Citizen Lab.</p>
+                    </div>
+                    <div class="section-block">
+                        <h3>⚙️ Jak to funguje</h3>
+                        <p>SQL injection v rámci MobileBackup frameworku, která umožňuje útočníkovi manipulovat s SQL dotazy a následně spustit libovolný kód v kontextu systému.</p>
+                    </div>
+                    <div class="grid-2col">
+                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Aktualizovat na iOS 27.3.1 a iPadOS 27.3.1.</li></ul></div>
+                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1203</code></li><li><code>T1190</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +3 In the wild, +2 Enterprise/Mobile, +1 Privilege Escalation, +1 Chybí patch (před opravou), +1 Veřejný PoC</p></div>
+                    </div>
+                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>SQL injection:</strong> Technika útoku, při které útočník vkládá škodlivé SQL příkazy do vstupních polí aplikace.</div><div class='glossary-item'><strong>Zero-day:</strong> Zranitelnost, pro kterou v době objevení neexistovala žádná oprava.</div></div>
+                </div>
+            </details>
+            <footer class="card-footer"><span>🔗 Zdroje: <a href="https://www.bleepingcomputer.com/news/security/apple-patches-mobilebackup-zero-day-flaw-exploited-in-attacks/" target="_blank" rel="noopener noreferrer">BleepingComputer ↗</a></span></footer>
         </article>
         </main>
     </div>
