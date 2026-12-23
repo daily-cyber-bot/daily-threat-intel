@@ -1,0 +1,110 @@
+{
+  "zpravy": [
+    {
+      "poradi": 1,
+      "titulek": "Zneužití zero-day zranitelnosti v ServiceNow AI Platform",
+      "kategorie": "zero-day",
+      "zavaznost_skore": 10,
+      "zavaznost_slova": "KRITICKÁ",
+      "zavaznost_zduvodneni": "+3 In the wild, +2 Remote exploit bez autentizace, +2 Dopad na enterprise software, +1 Veřejný PoC exploit, +1 Privilege Escalation, +1 Chybí patch (pro některé systémy)",
+      "aktivne_zneuzivano": true,
+      "cve": [
+        "CVE-2026-138442"
+      ],
+      "zdroje": [
+        {
+          "nazev": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/servicenow-warns-of-ai-platform-zero-day-exploited-in-attacks/"
+        },
+        {
+          "nazev": "CISA Advisories",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/12/22/cisa-adds-two-known-exploited-vulnerabilities-catalog"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "Kritická zranitelnost typu sandbox escape v platformě ServiceNow AI umožňuje neautentizovaným útočníkům spustit libovolný kód na zasažených instancích.",
+        "cil": "Enterprise platforma ServiceNow AI používaná v 85 % firem z žebříčku Fortune 500.",
+        "dopad_laici": "Útočníci mohou získat plnou kontrolu nad firemními systémy, které využívají tuto platformu. Firmy musí okamžitě nainstalovat bezpečnostní aktualizace."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "Společnost ServiceNow varovala zákazníky před kritickou zero-day zranitelností ve své AI platformě, která je aktivně zneužívána v reálných útocích. Platforma, dříve známá jako Now Platform, je enterprise řešení typu PaaS, které integruje generativní AI do klíčových pracovních postupů a pohání více než 100 000 aplikací. Zranitelnost, sledovaná jako CVE-2026-138442, umožňuje sandbox escape, díky čemuž mohou neautentizovaní útočníci obejít omezení skriptovacího sandboxu a spustit libovolný kód. ServiceNow již vydala aktualizaci pro hostované instance a poskytla ji partnerům i zákazníkům s vlastním hostingem. CISA zařadila tuto zranitelnost do katalogu KEV a nařídila federálním agenturám její nápravu do pátku.",
+        "jak_to_funguje": "Zranitelnost typu sandbox escape umožňuje útočníkovi vystoupit z izolovaného prostředí (sandboxu), ve kterém běží skripty platformy, a získat přístup k hostitelskému operačnímu systému nebo jiným privilegovaným částem aplikace. V tomto případě jde o unsafe reflection, která dovoluje manipulaci s objekty v paměti a následné spuštění kódu s právy aplikace.",
+        "mitre": [
+          "T1190",
+          "T1068",
+          "T1203"
+        ],
+        "mitigace": [
+          "Okamžitá instalace bezpečnostní aktualizace od ServiceNow.",
+          "Prioritizace nápravy dle pokynů CISA KEV.",
+          "Audit logů pro detekci neobvyklé aktivity v instancích."
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "Sandbox escape",
+          "vysvetleni": "Technika, při které útočník překoná bezpečnostní bariéry izolovaného prostředí (sandboxu) a získá přístup k širšímu systému."
+        },
+        {
+          "pojem": "PaaS",
+          "vysvetleni": "Platform-as-a-Service, model cloudových služeb poskytující platformu pro vývoj a provoz aplikací."
+        },
+        {
+          "pojem": "Unsafe reflection",
+          "vysvetleni": "Programovací technika, která umožňuje programu zkoumat a měnit vlastní strukturu za běhu; pokud není správně ošetřena, může vést k RCE."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    },
+    {
+      "poradi": 2,
+      "titulek": "Zero-day zranitelnost v Apple MobileBackup zneužitá v cílených útocích",
+      "kategorie": "zero-day",
+      "zavaznost_skore": 9,
+      "zavaznost_slova": "KRITICKÁ",
+      "zavaznost_zduvodneni": "+3 In the wild, +2 Remote exploit, +1 Privilege Escalation, +1 Chybí patch (pro starší verze), +2 Dopad na enterprise/mobilní zařízení",
+      "aktivne_zneuzivano": true,
+      "cve": [
+        "CVE-2026-145459"
+      ],
+      "zdroje": [
+        {
+          "nazev": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/apple-patches-mobilebackup-zero-day-flaw-exploited-in-attacks/"
+        },
+        {
+          "nazev": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "Zranitelnost typu SQL injection v systému MobileBackup umožňuje útočníkům spustit libovolný kód na zařízeních iPhone a iPad.",
+        "cil": "Operační systémy iOS a iPadOS.",
+        "dopad_laici": "Útočníci mohou ovládnout vaše zařízení prostřednictvím škodlivé zálohy. Uživatelé by měli okamžitě aktualizovat na nejnovější verzi iOS/iPadOS."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "Apple vydal bezpečnostní aktualizace pro iOS a iPadOS, které opravují kritickou zero-day zranitelnost CVE-2026-145459, zneužívanou v cílených útocích. Chyba spočívá v SQL injection v systému MobileBackup, který spravuje zálohy zařízení. Útočník může pomocí speciálně vytvořené SQLite databáze spustit libovolný kód. Apple opravil chybu omezením složek, ve kterých jsou tyto databáze zpracovávány. Zranitelnost objevili Maddie Stone z OpenAI a Bill Marczak z Citizen Lab.",
+        "jak_to_funguje": "SQL injection v MobileBackup umožňuje útočníkovi manipulovat s dotazy do SQLite databáze, které systém provádí při zpracování záloh. Tím lze obejít bezpečnostní mechanismy a dosáhnout RCE (Remote Code Execution) v kontextu procesu zálohování, což vede k plnému ovládnutí zařízení.",
+        "mitre": [
+          "T1190",
+          "T1068"
+        ],
+        "mitigace": [
+          "Aktualizace na iOS 27.3.1 a iPadOS 27.3.1.",
+          "Omezení instalace aplikací z nedůvěryhodných zdrojů."
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "SQL injection",
+          "vysvetleni": "Technika útoku, při které útočník vkládá škodlivé SQL příkazy do vstupních polí, které jsou následně vykonány databází."
+        },
+        {
+          "pojem": "RCE",
+          "vysvetleni": "Remote Code Execution, schopnost útočníka spustit libovolný kód na vzdáleném systému."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    }
+  ]
+}
