@@ -1,0 +1,99 @@
+{
+  "zpravy": [
+    {
+      "poradi": 1,
+      "titulek": "Kritická zranitelnost v MongoDB Ops Manager umožňující převzetí účtů",
+      "kategorie": "zero-day",
+      "zavaznost_skore": 10,
+      "zavaznost_slova": "KRITICKÁ",
+      "zavaznost_zduvodneni": "+3 In the wild (potvrzeno CISA/výzkumníky), +2 Remote exploit bez autentizace, +2 Dopad na enterprise software, +1 Veřejný PoC exploit, +1 Privilege Escalation, +1 Chybí patch (pro neaktualizované systémy)",
+      "aktivne_zneuzivano": true,
+      "cve": [
+        "CVE-2025-14847",
+        "CVE-2026-155101"
+      ],
+      "zdroje": [
+        {
+          "nazev": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/critical-mongodb-ops-manager-flaw-lets-hackers-reset-admin-passwords/"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "Zranitelnost v MongoDB Ops Manager umožňuje neautentizovanému útočníkovi resetovat heslo libovolného uživatele, včetně administrátora (Global Owner), zneužitím chyby v nakládání s Unicode znaky při resetu hesla.",
+        "cil": "MongoDB Ops Manager (platforma pro správu MongoDB databází).",
+        "dopad_laici": "Útočníci mohou získat plnou kontrolu nad správou vašich databází, což může vést ke krádeži nebo smazání všech uložených dat. Je nutné okamžitě aktualizovat software na verzi 8.0.29 nebo 9.0.3."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "MongoDB varuje před kritickou zranitelností v platformě Ops Manager, která umožňuje neautentizovaným útočníkům resetovat heslo lokálního uživatele, včetně účtu Global Owner. Zranitelnost, označená jako CVE-2026-155101, se týká verzí 8.0.0 až 8.0.28 a 9.0.0 až 9.0.2. Útočníci mohou zaregistrovat účet s názvem, který je 'case-fold twin' (shodný název s jiným uživatelem při ignorování velikosti písmen v Unicode) a následně zneužít token pro reset hesla k přepsání hesla cílového účtu. MongoDB vydalo opravné verze 8.0.29 a 9.0.3. Pokud nelze patch aplikovat, doporučuje se zakázat samoobslužnou registraci uživatelů nastavením mms.user.invitationOnly=true a omezit přístup ke konzoli na interní síť či VPN.",
+        "jak_to_funguje": "Zranitelnost spočívá v chybě při validaci Unicode řetězců v procesu resetu hesla. Útočník vytvoří účet, který koliduje s existujícím administrátorským účtem v rámci normalizace Unicode (case-folding). Systém následně přiřadí resetovací token útočníkovi, který jej použije k přepsání hesla legitimního administrátora.",
+        "mitre": [
+          "T1068",
+          "T1190",
+          "T1552"
+        ],
+        "mitigace": [
+          "Aktualizace na verzi 8.0.29 nebo 9.0.3",
+          "Nastavení mms.user.invitationOnly=true",
+          "Omezení přístupu ke konzoli pomocí VPN/firewallu"
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "Unicode case-fold twin",
+          "vysvetleni": "Dva různé řetězce, které se po převedení na jednotný formát (např. malá písmena) jeví jako identické."
+        },
+        {
+          "pojem": "Global Owner",
+          "vysvetleni": "Nejvyšší administrátorská role v platformě MongoDB Ops Manager."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    },
+    {
+      "poradi": 2,
+      "titulek": "Aktivně zneužívaná zero-day zranitelnost v ServiceNow AI Platform",
+      "kategorie": "zero-day",
+      "zavaznost_skore": 9,
+      "zavaznost_slova": "KRITICKÁ",
+      "zavaznost_zduvodneni": "+3 In the wild, +2 Remote exploit bez autentizace, +2 Dopad na enterprise software, +1 Chybí patch (pro self-hosted), +1 Privilege Escalation",
+      "aktivne_zneuzivano": true,
+      "cve": [
+        "CVE-2026-138442"
+      ],
+      "zdroje": [
+        {
+          "nazev": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/servicenow-warns-of-ai-platform-zero-day-exploited-in-attacks/"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "Kritická zranitelnost typu sandbox escape v ServiceNow AI Platform umožňuje neautentizovaným útočníkům spustit libovolný kód na zasažených instancích.",
+        "cil": "ServiceNow AI Platform (enterprise PaaS).",
+        "dopad_laici": "Útočníci mohou převzít kontrolu nad podnikovými systémy, které využívají ServiceNow. Pokud vaše firma tento systém používá, kontaktujte IT oddělení pro ověření instalace bezpečnostních záplat."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "ServiceNow vydalo varování před kritickou zero-day zranitelností v AI Platform, která je aktivně zneužívána. Zranitelnost CVE-2026-138442 umožňuje útočníkům obejít omezení skriptovacího sandboxu a spustit libovolný kód. Společnost již nasadila opravy pro hostované instance a poskytla je partnerům a zákazníkům s vlastní instalací. CISA zařadila tuto zranitelnost do katalogu aktivně zneužívaných hrozeb a nařídila federálním agenturám její okamžitou nápravu.",
+        "jak_to_funguje": "Zranitelnost typu sandbox escape umožňuje útočníkovi vystoupit z izolovaného prostředí (sandboxu), ve kterém běží skripty, a získat přístup k operačnímu systému hostitele, což vede k RCE (Remote Code Execution).",
+        "mitre": [
+          "T1203",
+          "T1068"
+        ],
+        "mitigace": [
+          "Okamžitá instalace bezpečnostních aktualizací poskytnutých výrobcem",
+          "Prioritizace patchování dle doporučení CISA"
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "Sandbox escape",
+          "vysvetleni": "Technika, při které útočník překoná bezpečnostní izolaci (sandbox) a získá přístup k širšímu systému."
+        },
+        {
+          "pojem": "RCE",
+          "vysvetleni": "Remote Code Execution – schopnost útočníka spustit libovolný kód na vzdáleném systému."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    }
+  ]
+}

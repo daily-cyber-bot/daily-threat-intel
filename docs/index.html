@@ -11,7 +11,7 @@
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="CTI Svodka">
-    <title>Threat Intel Svodka | 23.12.2026</title>
+    <title>Threat Intel Svodka | 24.12.2026</title>
     <style>
         :root { --bg-main: #0d1117; --bg-card: #161b22; --bg-acc: #090d13; --border: #30363d; --text-main: #e6edf3; --text-muted: #8b949e; --accent: #58a6ff; }
         * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -58,7 +58,7 @@
     <div class="container">
         <header class="site-header">
             <div><h1>🛡️ Cyber Threat Intelligence</h1></div>
-            <span style="color: var(--accent); font-family: monospace;">23.12.2026 • 2 hrozeb</span>
+            <span style="color: var(--accent); font-family: monospace;">24.12.2026 • 2 hrozeb</span>
         </header>
         <main>
         <article class="card sev-critical" style="--sev-color: #ff3b30;">
@@ -68,15 +68,15 @@
                     <span class="score-word">KRITICKÁ</span>
                 </div>
                 <div class="title-box">
-                    <div class="meta-tags"><span class="badge badge-cat">ZERO-DAY</span><span class="badge badge-itw">🔥 IN THE WILD</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-138442" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-138442</a></div>
-                    <h2>#1 Zneužití zero-day zranitelnosti v ServiceNow AI Platform</h2>
+                    <div class="meta-tags"><span class="badge badge-cat">ZERO-DAY</span><span class="badge badge-itw">🔥 IN THE WILD</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-14847" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2025-14847</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-155101" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-155101</a></div>
+                    <h2>#1 Kritická zranitelnost v MongoDB Ops Manager umožňující převzetí účtů</h2>
                 </div>
             </header>
             <section class="quick-summary">
-                <p><strong>🎯 Cíl:</strong> Enterprise platforma ServiceNow AI používaná v 85 % firem z žebříčku Fortune 500.</p>
-                <p><strong>⚡ Podstata:</strong> Kritická zranitelnost typu sandbox escape v platformě ServiceNow AI umožňuje neautentizovaným útočníkům spustit libovolný kód na zasažených instancích.</p>
+                <p><strong>🎯 Cíl:</strong> MongoDB Ops Manager (platforma pro správu MongoDB databází).</p>
+                <p><strong>⚡ Podstata:</strong> Zranitelnost v MongoDB Ops Manager umožňuje neautentizovanému útočníkovi resetovat heslo libovolného uživatele, včetně administrátora (Global Owner), zneužitím chyby v nakládání s Unicode znaky při resetu hesla.</p>
                 <div class="layman-impact">
-                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Útočníci mohou získat plnou kontrolu nad firemními systémy, které využívají tuto platformu. Firmy musí okamžitě nainstalovat bezpečnostní aktualizace.</p>
+                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Útočníci mohou získat plnou kontrolu nad správou vašich databází, což může vést ke krádeži nebo smazání všech uložených dat. Je nutné okamžitě aktualizovat software na verzi 8.0.29 nebo 9.0.3.</p>
                 </div>
             </section>
             <details class="tech-accordion">
@@ -84,20 +84,20 @@
                 <div class="accordion-content">
                     <div class="section-block">
                         <h3>📄 Překlad článku</h3>
-                        <p class="long-text">Společnost ServiceNow varovala zákazníky před kritickou zero-day zranitelností ve své AI platformě, která je aktivně zneužívána v reálných útocích. Platforma, dříve známá jako Now Platform, je enterprise řešení typu PaaS, které integruje generativní AI do klíčových pracovních postupů a pohání více než 100 000 aplikací. Zranitelnost, sledovaná jako CVE-2026-138442, umožňuje sandbox escape, díky čemuž mohou neautentizovaní útočníci obejít omezení skriptovacího sandboxu a spustit libovolný kód. ServiceNow již vydala aktualizaci pro hostované instance a poskytla ji partnerům i zákazníkům s vlastním hostingem. CISA zařadila tuto zranitelnost do katalogu KEV a nařídila federálním agenturám její nápravu do pátku.</p>
+                        <p class="long-text">MongoDB varuje před kritickou zranitelností v platformě Ops Manager, která umožňuje neautentizovaným útočníkům resetovat heslo lokálního uživatele, včetně účtu Global Owner. Zranitelnost, označená jako CVE-2026-155101, se týká verzí 8.0.0 až 8.0.28 a 9.0.0 až 9.0.2. Útočníci mohou zaregistrovat účet s názvem, který je &#x27;case-fold twin&#x27; (shodný název s jiným uživatelem při ignorování velikosti písmen v Unicode) a následně zneužít token pro reset hesla k přepsání hesla cílového účtu. MongoDB vydalo opravné verze 8.0.29 a 9.0.3. Pokud nelze patch aplikovat, doporučuje se zakázat samoobslužnou registraci uživatelů nastavením mms.user.invitationOnly=true a omezit přístup ke konzoli na interní síť či VPN.</p>
                     </div>
                     <div class="section-block">
                         <h3>⚙️ Jak to funguje</h3>
-                        <p>Zranitelnost typu sandbox escape umožňuje útočníkovi vystoupit z izolovaného prostředí (sandboxu), ve kterém běží skripty platformy, a získat přístup k hostitelskému operačnímu systému nebo jiným privilegovaným částem aplikace. V tomto případě jde o unsafe reflection, která dovoluje manipulaci s objekty v paměti a následné spuštění kódu s právy aplikace.</p>
+                        <p>Zranitelnost spočívá v chybě při validaci Unicode řetězců v procesu resetu hesla. Útočník vytvoří účet, který koliduje s existujícím administrátorským účtem v rámci normalizace Unicode (case-folding). Systém následně přiřadí resetovací token útočníkovi, který jej použije k přepsání hesla legitimního administrátora.</p>
                     </div>
                     <div class="grid-2col">
-                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Okamžitá instalace bezpečnostní aktualizace od ServiceNow.</li><li>Prioritizace nápravy dle pokynů CISA KEV.</li><li>Audit logů pro detekci neobvyklé aktivity v instancích.</li></ul></div>
-                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1190</code></li><li><code>T1068</code></li><li><code>T1203</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +3 In the wild, +2 Remote exploit bez autentizace, +2 Dopad na enterprise software, +1 Veřejný PoC exploit, +1 Privilege Escalation, +1 Chybí patch (pro některé systémy)</p></div>
+                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Aktualizace na verzi 8.0.29 nebo 9.0.3</li><li>Nastavení mms.user.invitationOnly=true</li><li>Omezení přístupu ke konzoli pomocí VPN/firewallu</li></ul></div>
+                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1068</code></li><li><code>T1190</code></li><li><code>T1552</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +3 In the wild (potvrzeno CISA/výzkumníky), +2 Remote exploit bez autentizace, +2 Dopad na enterprise software, +1 Veřejný PoC exploit, +1 Privilege Escalation, +1 Chybí patch (pro neaktualizované systémy)</p></div>
                     </div>
-                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>Sandbox escape:</strong> Technika, při které útočník překoná bezpečnostní bariéry izolovaného prostředí (sandboxu) a získá přístup k širšímu systému.</div><div class='glossary-item'><strong>PaaS:</strong> Platform-as-a-Service, model cloudových služeb poskytující platformu pro vývoj a provoz aplikací.</div><div class='glossary-item'><strong>Unsafe reflection:</strong> Programovací technika, která umožňuje programu zkoumat a měnit vlastní strukturu za běhu; pokud není správně ošetřena, může vést k RCE.</div></div>
+                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>Unicode case-fold twin:</strong> Dva různé řetězce, které se po převedení na jednotný formát (např. malá písmena) jeví jako identické.</div><div class='glossary-item'><strong>Global Owner:</strong> Nejvyšší administrátorská role v platformě MongoDB Ops Manager.</div></div>
                 </div>
             </details>
-            <footer class="card-footer"><span>🔗 Zdroje: <a href="https://www.bleepingcomputer.com/news/security/servicenow-warns-of-ai-platform-zero-day-exploited-in-attacks/" target="_blank" rel="noopener noreferrer">BleepingComputer ↗</a> • <a href="https://www.cisa.gov/news-events/alerts/2026/12/22/cisa-adds-two-known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener noreferrer">CISA Advisories ↗</a></span></footer>
+            <footer class="card-footer"><span>🔗 Zdroje: <a href="https://www.bleepingcomputer.com/news/security/critical-mongodb-ops-manager-flaw-lets-hackers-reset-admin-passwords/" target="_blank" rel="noopener noreferrer">BleepingComputer ↗</a></span></footer>
         </article>
         
         <article class="card sev-critical" style="--sev-color: #ff3b30;">
@@ -107,15 +107,15 @@
                     <span class="score-word">KRITICKÁ</span>
                 </div>
                 <div class="title-box">
-                    <div class="meta-tags"><span class="badge badge-cat">ZERO-DAY</span><span class="badge badge-itw">🔥 IN THE WILD</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145459" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-145459</a></div>
-                    <h2>#2 Zero-day zranitelnost v Apple MobileBackup zneužitá v cílených útocích</h2>
+                    <div class="meta-tags"><span class="badge badge-cat">ZERO-DAY</span><span class="badge badge-itw">🔥 IN THE WILD</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-138442" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-138442</a></div>
+                    <h2>#2 Aktivně zneužívaná zero-day zranitelnost v ServiceNow AI Platform</h2>
                 </div>
             </header>
             <section class="quick-summary">
-                <p><strong>🎯 Cíl:</strong> Operační systémy iOS a iPadOS.</p>
-                <p><strong>⚡ Podstata:</strong> Zranitelnost typu SQL injection v systému MobileBackup umožňuje útočníkům spustit libovolný kód na zařízeních iPhone a iPad.</p>
+                <p><strong>🎯 Cíl:</strong> ServiceNow AI Platform (enterprise PaaS).</p>
+                <p><strong>⚡ Podstata:</strong> Kritická zranitelnost typu sandbox escape v ServiceNow AI Platform umožňuje neautentizovaným útočníkům spustit libovolný kód na zasažených instancích.</p>
                 <div class="layman-impact">
-                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Útočníci mohou ovládnout vaše zařízení prostřednictvím škodlivé zálohy. Uživatelé by měli okamžitě aktualizovat na nejnovější verzi iOS/iPadOS.</p>
+                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Útočníci mohou převzít kontrolu nad podnikovými systémy, které využívají ServiceNow. Pokud vaše firma tento systém používá, kontaktujte IT oddělení pro ověření instalace bezpečnostních záplat.</p>
                 </div>
             </section>
             <details class="tech-accordion">
@@ -123,20 +123,20 @@
                 <div class="accordion-content">
                     <div class="section-block">
                         <h3>📄 Překlad článku</h3>
-                        <p class="long-text">Apple vydal bezpečnostní aktualizace pro iOS a iPadOS, které opravují kritickou zero-day zranitelnost CVE-2026-145459, zneužívanou v cílených útocích. Chyba spočívá v SQL injection v systému MobileBackup, který spravuje zálohy zařízení. Útočník může pomocí speciálně vytvořené SQLite databáze spustit libovolný kód. Apple opravil chybu omezením složek, ve kterých jsou tyto databáze zpracovávány. Zranitelnost objevili Maddie Stone z OpenAI a Bill Marczak z Citizen Lab.</p>
+                        <p class="long-text">ServiceNow vydalo varování před kritickou zero-day zranitelností v AI Platform, která je aktivně zneužívána. Zranitelnost CVE-2026-138442 umožňuje útočníkům obejít omezení skriptovacího sandboxu a spustit libovolný kód. Společnost již nasadila opravy pro hostované instance a poskytla je partnerům a zákazníkům s vlastní instalací. CISA zařadila tuto zranitelnost do katalogu aktivně zneužívaných hrozeb a nařídila federálním agenturám její okamžitou nápravu.</p>
                     </div>
                     <div class="section-block">
                         <h3>⚙️ Jak to funguje</h3>
-                        <p>SQL injection v MobileBackup umožňuje útočníkovi manipulovat s dotazy do SQLite databáze, které systém provádí při zpracování záloh. Tím lze obejít bezpečnostní mechanismy a dosáhnout RCE (Remote Code Execution) v kontextu procesu zálohování, což vede k plnému ovládnutí zařízení.</p>
+                        <p>Zranitelnost typu sandbox escape umožňuje útočníkovi vystoupit z izolovaného prostředí (sandboxu), ve kterém běží skripty, a získat přístup k operačnímu systému hostitele, což vede k RCE (Remote Code Execution).</p>
                     </div>
                     <div class="grid-2col">
-                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Aktualizace na iOS 27.3.1 a iPadOS 27.3.1.</li><li>Omezení instalace aplikací z nedůvěryhodných zdrojů.</li></ul></div>
-                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1190</code></li><li><code>T1068</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +3 In the wild, +2 Remote exploit, +1 Privilege Escalation, +1 Chybí patch (pro starší verze), +2 Dopad na enterprise/mobilní zařízení</p></div>
+                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Okamžitá instalace bezpečnostních aktualizací poskytnutých výrobcem</li><li>Prioritizace patchování dle doporučení CISA</li></ul></div>
+                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1203</code></li><li><code>T1068</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +3 In the wild, +2 Remote exploit bez autentizace, +2 Dopad na enterprise software, +1 Chybí patch (pro self-hosted), +1 Privilege Escalation</p></div>
                     </div>
-                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>SQL injection:</strong> Technika útoku, při které útočník vkládá škodlivé SQL příkazy do vstupních polí, které jsou následně vykonány databází.</div><div class='glossary-item'><strong>RCE:</strong> Remote Code Execution, schopnost útočníka spustit libovolný kód na vzdáleném systému.</div></div>
+                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>Sandbox escape:</strong> Technika, při které útočník překoná bezpečnostní izolaci (sandbox) a získá přístup k širšímu systému.</div><div class='glossary-item'><strong>RCE:</strong> Remote Code Execution – schopnost útočníka spustit libovolný kód na vzdáleném systému.</div></div>
                 </div>
             </details>
-            <footer class="card-footer"><span>🔗 Zdroje: <a href="https://www.bleepingcomputer.com/news/security/apple-patches-mobilebackup-zero-day-flaw-exploited-in-attacks/" target="_blank" rel="noopener noreferrer">BleepingComputer ↗</a> • <a href="https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html" target="_blank" rel="noopener noreferrer">The Hacker News ↗</a></span></footer>
+            <footer class="card-footer"><span>🔗 Zdroje: <a href="https://www.bleepingcomputer.com/news/security/servicenow-warns-of-ai-platform-zero-day-exploited-in-attacks/" target="_blank" rel="noopener noreferrer">BleepingComputer ↗</a></span></footer>
         </article>
         </main>
     </div>
