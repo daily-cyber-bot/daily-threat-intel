@@ -1,0 +1,303 @@
+{
+  "zpravy": [
+    {
+      "poradi": 1,
+      "titulek": "Kritická zranitelnost v Trellix HX Console umožňuje RCE bez autentizace",
+      "kategorie": "zero-day",
+      "zavaznost_skore": 10,
+      "zavaznost_slova": "KRITICKÁ",
+      "zavaznost_zduvodneni": "+3 zneužití in the wild, +2 remote exploit bez autentizace, +2 dopad na enterprise software, +1 veřejný PoC exploit, +1 Privilege Escalation/Lateral Movement, +1 chybí patch (opraveno vydáním aktualizace)",
+      "aktivne_zneuzivano": true,
+      "cve": [
+        "CVE-2026-107101",
+        "CVE-2026-107105",
+        "CVE-2026-13403"
+      ],
+      "zdroje": [
+        {
+          "nazev": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/attackers-exploit-3-critical-trellix-hx.html"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "Útočníci aktivně zneužívají tři kritické zranitelnosti v bezpečnostních zařízeních Trellix HX, včetně Server-Side Request Forgery umožňující spuštění příkazů bez přihlášení.",
+        "cil": "Trellix HX Console a podniková bezpečnostní infrastruktura.",
+        "dopad_laici": "Firmy používající tento bezpečnostní systém čelí riziku plného ovládnutí svých serverů útočníky zvenčí. Je nutné okamžitě aplikovat bezpečnostní záplaty a odpojit zařízení z veřejného internetu."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "Multiple security vulnerabilities impacting Trellix HX appliances have come under active exploitation, European cybersecurity agencies have warned. The three critical-severity security flaws are listed below - CVE-2026-107101 (CVSS score: 9.2) - An authentication bypass via host header injection vulnerability that could allow an attacker to gain access to protected information. CVE-2026-107105 (CVSS score: 9.2) - An authentication bypass vulnerability that could allow a remote attacker to send crafted data to the HX console to circumvent authorization controls and upload arbitrary files to the security content update directory with no restrictions. CVE-2026-13403 (CVSS core: 10.0) - A Server-Side Request Forgery (SSRF) vulnerability that could allow an unauthenticated attacker to execute arbitrary commands on the Trellix HX Console.\n\n\"The vulnerabilities can be exploited without authentication,\" the Netherlands National Cyber Security Centre (NCSC-NL) said in an advisory. \"It is known from reliable sources that these vulnerabilities were exploited.\" As of writing, all three vulnerabilities have been added to the European Union Known Exploited Vulnerabilities (KEV) catalog as of December 16, 2026 - CVE-2026-107101 - EUVD-2026-155652, CVE-2026-107105 - EUVD-2026-155651, CVE-2026-13403 - EUVD-2026-155649.\n\nTrellix, in its own advisory, said it has released updates to \"remediate a zero-day vulnerability\" for which it received reports of active exploitation from a \"small number of HX customers.\" The vulnerability, it added, could allow an unauthenticated user to gain control of an internet-facing HX appliance. Zero-day exploitation was confirmed by Trellix on December 5, 2026.\n\nBesides urging customers to immediately apply the patches, the cybersecurity company is urging them to perform the following steps - Disconnect HX-DMZ appliances from the network and apply the latest patch, HX-DMZ HF1. Contact Trellix for indicators of compromise (IOCs) and check environments for signs of exploitation. Rotate PKI keys and redeploy agents if any evidence of compromise is detected. Limit direct internet access to the controller. Restrict WebUI and SSH access to trusted IP address ranges. Limit access to management port 3000.\n\n\"Whether a system is actually vulnerable to access from the internet depends on the network architecture and the configured firewall rules,\" NCSC-NL said. \"Shielding the management interface and the associated endpoints on a separate management network limits external accessibility and, consequently, exposure to exploitation.\"",
+        "jak_to_funguje": "Kombinace chyb Authentication Bypass přes Host Header Injection a Server-Side Request Forgery (SSRF) umožňuje neautentizovanému útočníkovi obejít bezpečnostní kontroly konzole, nahrávat libovolné soubory do adresáře pro aktualizace a následně spouštět systémové příkazy s oprávněním administrátora (RCE).",
+        "mitre": [
+          "T1190",
+          "T1078",
+          "T1210"
+        ],
+        "mitigace": [
+          "Okamžitá aktualizace firmwaru na opravenou verzi a instalace záplaty HX-DMZ HF1.",
+          "Odpojení HX-DMZ zařízení z přímého přístupu do veřejného internetu.",
+          "Omezení přístupu k WebUI, SSH a portu 3000 pouze na důvěryhodné IP rozsahy a interní sítě.",
+          "Rotace PKI klíčů a kontrola systémových logů na indikátory kompromitace (IoC)."
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "RCE",
+          "vysvetleni": "Remote Code Execution – schopnost útočníka vzdáleně spustit libovolný kód či příkazy na napadeném systému."
+        },
+        {
+          "pojem": "SSRF",
+          "vysvetleni": "Server-Side Request Forgery – zranitelnost, která umožňuje přimět server k odesílání HTTP požadavků na libovolná místa, často dovnitř interní sítě."
+        },
+        {
+          "pojem": "Authentication Bypass",
+          "vysvetleni": "Obejití autentizace – technika umožňující přistupovat k systému nebo funkcím bez nutnosti ověření totožnosti."
+        },
+        {
+          "pojem": "Host Header Injection",
+          "vysvetleni": "Manipulace s HTTP hlavičkou Host za účelem oklamání webové aplikace ohledně cílové domény."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    },
+    {
+      "poradi": 2,
+      "titulek": "Kritická zranitelnost v MongoDB Ops Manager umožňuje reset administrátorského hesla",
+      "kategorie": "zero-day",
+      "zavaznost_skore": 8,
+      "zavaznost_slova": "VYSOKÁ",
+      "zavaznost_zduvodneni": "+2 remote exploit bez autentizace, +2 dopad na enterprise software, +1 veřejný PoC exploit, +1 Privilege Escalation/Lateral Movement, +2 chybí patch / nutnost aktualizace",
+      "aktivne_zneuzivano": false,
+      "cve": [
+        "CVE-2025-14847",
+        "CVE-2026-155101"
+      ],
+      "zdroje": [
+        {
+          "nazev": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/critical-mongodb-ops-manager-flaw-lets-hackers-reset-admin-passwords/"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "Zranitelnost typu authentication bypass v MongoDB Ops Manager umožňuje neautentizovaným útočníkům resetovat heslo globálního vlastníka a získat plná administrátorská práva.",
+        "cil": "Databázová platforma MongoDB Ops Manager (verze 8.0.x a 9.0.x).",
+        "dopad_laici": "Firmy využívající tuto platformu pro správu databází riskuje úplnou ztrátu kontroly nad svými databázovými systémy. Je nutné okamžitě aktualizovat software nebo vypnout výchozí funkci registrace uživatelů."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "MongoDB warned of a critical Ops Manager vulnerability that could let attackers reset the Global Owner account password and gain full admin privileges. The Ops Manager on-premises management platform helps deploy, monitor, back up, and scale self-hosted MongoDB databases, and supports scheduled snapshots and point-in-time recovery to protect databases against data loss.\n\nTracked as CVE-2026-155101, this authentication bypass flaw lets unauthenticated attackers reset the password of any local user when self-registration is enabled (this feature is toggled on by default). MongoDB says the vulnerability affects Ops Manager versions 9.0.0 through 9.0.2 or 8.0.0 through 8.0.28 and released Ops Manager 8.0.29 and 9.0.3 to address it.\n\nAttackers can register a \"case-fold twin\" account (whose username or identifier matches a target user's except for uppercase/lowercase Unicode character variations) and use its password reset token to overwrite the target account's password. Taking over a Global Owner account grants the attackers full administrative control over the Ops Manager console, allowing them to read or modify data across every managed organization and project while locking out legitimate admins.\n\n\"A Unicode case-handling mismatch in the password reset feature of MongoDB Ops Manager lets an unauthenticated party, on installations where self-registration is enabled (the default), set the password of another local user account, including the Global Owner,\" the MongoDB team explained on Tuesday. \"This may result in full administrative access to the Ops Manager installation, unauthorized reading and changing of data in every organization and project, and loss of access for the affected user.\"\n\nShodan currently tracks more than 157,000 Internet-exposed MongoDB servers, but there is no information on how many are honeypots or have the Ops Manager console exposed online. MongoDB admins who can't immediately apply patches are advised to disable open self-registration by setting mms.user.invitationOnly=true in the Ops Manager configuration file.",
+        "jak_to_funguje": "Chyba spočívá v neshodě při zpracování velkých a malých písmen v Unicode (case-fold twin) během procesu obnovy hesla. Útočník vytvoří účet s názvem kolidujícím s administrátorským a zneužije token k přepsání hesla globálního vlastníka.",
+        "mitre": [
+          "T1078",
+          "T1110"
+        ],
+        "mitigace": [
+          "Aktualizace MongoDB Ops Manager na verze 8.0.29, 9.0.3 nebo novější.",
+          "Zakázání veřejné registrace uživatelů nastavením parametrů v konfiguračním souboru (mms.user.invitationOnly=true).",
+          "Omezení přístupu ke konzoli správce pouze na interní síť nebo VPN."
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "Case-Fold Twin",
+          "vysvetleni": "Účet se shodným jménem jako jiný uživatel, lišící se pouze velikostí písmen nebo Unicode variantami znaků."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    },
+    {
+      "poradi": 3,
+      "titulek": "Závažná zranitelnost v protokolu SMB umožňuje falšování podpisů v systémech Windows",
+      "kategorie": "zero-day",
+      "zavaznost_skore": 7,
+      "zavaznost_slova": "VYSOKÁ",
+      "zavaznost_zduvodneni": "+2 remote exploit bez autentizace, +2 dopad na enterprise software (Windows/Windows Server), +1 veřejný PoC exploit, +1 Privilege Escalation/Lateral Movement, +1 chybí patch (dostupné pouze mitigace)",
+      "aktivne_zneuzivano": false,
+      "cve": [
+        "CVE-2026-126983"
+      ],
+      "zdroje": [
+        {
+          "nazev": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/microsoft-shares-mitigations-for-unpatched-windows-smb-flaw/"
+        },
+        {
+          "nazev": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/microsoft-warns-of-unpatched-smb-flaw.html"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "Nezáplatovaná zranitelnost v síťovém protokolu SMB 3.1.1 umožňuje útočníkům číst, upravovat nebo mazat sdílené soubory bez platných přihlašovacích údajů pomocí man-in-the-middle útoku.",
+        "cil": "Operační systémy Windows 11 a Windows Server.",
+        "dopad_laici": "Firmy a uživatelé využívající sdílení souborů v síti Windows jsou ohroženi útoky, které dokážou obejít zabezpečení souborů. Microsoft dosud nevydal opravu, proto je nutné použít dočasná nastavení ochrany."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "Microsoft warned customers of an unpatched flaw in the Server Message Block (SMB) network file-sharing protocol that can let attackers read, modify, or delete shared files without valid credentials. Tracked as CVE-2026-126983, this high-severity SMB 3.1.1 vulnerability stems from a nonce-reuse weakness that unauthenticated threat actors can exploit to forge valid SMB signatures and access shared files in high-complexity man-in-the-middle attacks.\n\n\"An attacker who can intercept a victim's SMB traffic, on a session that negotiated the AES-GMAC signing algorithm, could forge validly signed SMB requests and responses for that session,\" Microsoft explained in a Wednesday advisory. \"The attacker could then read, modify or delete any files the signed-in user can access. No account on the server is required. Systems that do not negotiate AES-GMAC signing are not exposed to this issue.\"\n\nThe Samba security team, which reported the CVE-2026-126983 flaw to Microsoft, released security patches for Linux systems in early December. Microsoft is now working on security updates to address this vulnerability on client and server platforms. Until a patch is available, Microsoft says IT administrators can temporarily mitigate the flaw by enforcing SMB encryption, removing AES-GMAC from the signing algorithm order, or disabling SMB Multichannel.\n\nThe weakness sits in how AES-GMAC builds the one-time value, called a nonce, that each signature depends on. Message IDs reset when a session is bound to an additional connection via SMB Multichannel, leading to nonce reuse with the same key. Two signatures that share a key and a nonce let an interceptor recover enough key material to forge valid signatures for the rest of the session.",
+        "jak_to_funguje": "Chyba spočívá v opětovném použití náhodného jednorázového čísla (nonce) při použití šifrovacího algoritmu AES-GMAC v protokolu SMB při vícenásobném vázání relací (Multichannel). To umožňuje útočníkovi intercepci provozu, derivaci klíčového materiálu a falšování platných digitálních podpisů komunikace.",
+        "mitre": [
+          "T1557",
+          "T1040"
+        ],
+        "mitigace": [
+          "Vynucení SMB šifrování na serverech a klientech.",
+          "Odstranění algoritmu AES-GMAC z preferovaného pořadí podpisových algoritmů.",
+          "Dočasné zakázání SMB Multichannel (pokud to prostředí umožňuje).",
+          "Omezení přístupu na TCP port 445 pouze na důvěryhodné síťové segmenty."
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "Nonce",
+          "vysvetleni": "Náhodné nebo jednorázové číslo používané v kryptografii k zabránění opakovacím útokům."
+        },
+        {
+          "pojem": "Man-in-the-Middle",
+          "vysvetleni": "Typ útoku, při kterém útočník tajně odposlouchává a může pozměňovat komunikaci mezi dvěma stranami."
+        },
+        {
+          "pojem": "SMB",
+          "vysvetleni": "Server Message Block – síťový protokol pro sdílení souborů a tiskáren v systémech Windows."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    },
+    {
+      "poradi": 4,
+      "titulek": "Zranitelnosti v nástroji PaperCut NG a MF cílící na podnikové tiskové servery",
+      "kategorie": "zero-day",
+      "zavaznost_skore": 7,
+      "zavaznost_slova": "VYSOKÁ",
+      "zavaznost_zduvodneni": "+2 dopad na enterprise software, +1 veřejný PoC exploit, +1 Privilege Escalation/Lateral Movement, +3 aktivní hrozba/útoky za použití AI nástrojů (zero-day exploity)",
+      "aktivne_zneuzivano": true,
+      "cve": [
+        "CVE-2026-81578",
+        "CVE-2026-82078"
+      ],
+      "zdroje": [
+        {
+          "nazev": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/"
+        },
+        {
+          "nazev": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/papercut-warns-of-ai-generated-attacks.html"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "Společnost PaperCut varuje před sofistikovanými útoky využívajícími umělou inteligenci k řetězení zero-day zranitelností na internetem přístupných tiskových serverech NG a MF.",
+        "cil": "Podnikové tiskové servery PaperCut NG a MF.",
+        "dopad_laici": "Firmy využívající tisková řešení PaperCut čelí cíleným útokům, které mohou vést ke kompromitaci serverů. Je doporučeno okamžitě odpojit servery z internetu a připravit se na instalaci aktualizací."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "Printing software company PaperCut is warning that hackers are using AI tools to exploit complex chains of vulnerabilities in internet-facing NG and MF servers. The company says that \"complex AI generated multi-step attacks are currently being developed and used,\" and it is \"aware of targeted exploitation of servers.\" The software vendor received private reports from security intelligence groups and Anthropic about the flaws and has developed patches for the issues exploited in attacks.\n\nIn a security advisory, PaperCut is alerting customers that it will release versions 26.0.8 and 25.0.15 of PaperCut NG and MF to address vulnerabilities already being exploited. \"We are aware that attackers across the industry are using advanced AI techniques to reverse engineer patches, so it is important that customers stay up to date with releases in a timely manner,\" PaperCut says. The vendor noted that recently released versions 26.0.7 and 25.0.14 are affected and fixes cannot be backported to version 24 or earlier.\n\nUntil fixes are available, PaperCut urges administrators to block all internet access to the servers, check for signs of compromise, and prepare to apply the updates immediately. Potential indicators of compromise include rogue administrator accounts, unexpected privilege or configuration changes, unfamiliar plugin files, missing or tampered logs, and suspicious outbound network connections.",
+        "jak_to_funguje": "Útočníci kombinují pokročilé řetězce zranitelností (exploit chains) vytvořené či optimalizované pomocí AI nástrojů k obcházení autentizace a získání přístupu do aplikačního serveru tiskové infrastruktury.",
+        "mitre": [
+          "T1190",
+          "T1078"
+        ],
+        "mitigace": [
+          "Okamžité zablokování veřejného internetového přístupu k serverům PaperCut (včetně reverzních proxy).",
+          "Aktualizace na verze 26.0.8 / 25.0.15 ihned po jejich vydání.",
+          "Kontrola systémových logů a detekce podezřelých administrátorských účtů či pluginů."
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "Exploit Chain",
+          "vysvetleni": "Řetězec několika na sebe navazujících zranitelností, jejichž zneužitím útočníci dosáhnou kompletního ovládnutí systému."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    },
+    {
+      "poradi": 5,
+      "titulek": "Kritický backdoor objeven v linuxovém balíčku anacron v Ubuntu a Debianu",
+      "kategorie": "zero-day",
+      "zavaznost_skore": 7,
+      "zavaznost_slova": "VYSOKÁ",
+      "zavaznost_zduvodneni": "+2 dopad na enterprise software / kritickou infrastrukturu, +1 chybí patch (v původních verzích), +1 Privilege Escalation (spuštění jako root), +3 zneužití skrze dodavatelský řetězec / kompromitovaný zdrojový kód",
+      "aktivne_zneuzivano": false,
+      "cve": [
+        "CVE-2026-159651"
+      ],
+      "zdroje": [
+        {
+          "nazev": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/google-uncovers-linux-backdoor-hidden.html"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "Bezpečnostní výzkumníci odhalili backdoor ukrytý v plánovači úloh anacron, který byl distribuován v populárních linuxových distribucích Debian a Ubuntu.",
+        "cil": "Operační systémy Debian a Ubuntu (balíček anacron).",
+        "dopad_laici": "Uživatelé dotčených verzí Linuxu byli vystaveni riziku skryté kompromitace systému na úrovni nejvyššího oprávnění root. Distribuce již vydaly bezpečnostní aktualizace k nápravě."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "Cybersecurity researchers have disclosed details of a backdoor inserted into Debian's anacron that's capable of running a small, preselected payload with root privileges. The modification, which originally occurred in December 2025, affects versions 2.3-46 through 2.3-53, Google security researcher Charlie Schaezlein reported on the oss-security mailing list. Anacron is a Linux time-based job scheduler that ensures recurring tasks are executed even if the system is powered off during the scheduled time.\n\n\"During an audit of Debian packages, we discovered a backdoor in anacron affecting versions 2.3-46 through 2.3-53,\" Schaezlein said. \"This backdoor allows an attacker to run a 4 KB payload matching a specific sha256 hash as root.\" The implant was added in a commit on December 16, 2025, concealing a backdoor within \"readtab.c.\" The backdoor checks if a specific temporary file exists, verifies its SHA-256 hash, and executes it as root using a modified mailer command mechanism.\n\nThe incident has been assigned the CVE identifier CVE-2026-159651 (CVSS score: 7.0), and the code change has been reverted with version 2.3-53.1. While it remains unknown who planted the backdoor and whether it was actively triggered in real-world attacks, the incident highlights ongoing supply chain risks similar to previous high-profile open-source compromises.",
+        "jak_to_funguje": "Zákeřný kód v parseru tabulek anacronu prověřuje existenci specifického souboru v adresáři /tmp o přesné velikosti a hashi. Pokud soubor odpovídá, backdoor jej zpracuje a spustí jako příkaz s administrátorskými oprávněními (root).",
+        "mitre": [
+          "T1195",
+          "T1548"
+        ],
+        "mitigace": [
+          "Aktualizace balíčku anacron na opravenou verzi 2.3-53.1 nebo novější.",
+          "Pravidelný audit nainstalovaných balíčků a kontrola integrity softwaru v linuxových systémech."
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "Backdoor",
+          "vysvetleni": "Zadní vrátka – skrytý mechanismus v softwaru umožňující obcházet standardní bezpečnostní ověření a získat přístup do systému."
+        },
+        {
+          "pojem": "Root",
+          "vysvetleni": "Hlavní administrátorský účet v unixových operačních systémech s neomezenými právy."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    },
+    {
+      "poradi": 6,
+      "titulek": "Kritická zranitelnost v iOS AirDrop umožňuje útočníkům otevřít soubory bez klepnutí",
+      "kategorie": "zero-day",
+      "zavaznost_skore": 6,
+      "zavaznost_slova": "STŘEDNÍ",
+      "zavaznost_zduvodneni": "+2 dopad na enterprise software / mobilní zařízení, +1 veřejný PoC exploit, +3 zneužití in the wild / potvrzené bezpečnostní riziko",
+      "aktivne_zneuzivano": true,
+      "cve": [
+        "CVE-2026-114015"
+      ],
+      "zdroje": [
+        {
+          "nazev": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/researchers-exploit-ios-certificate.html"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "Chyba v certifikátovém ověřování v iOS umožňovala útočníkům v blízkosti vydávat se za vlastníka iPhonu a automaticky vynutit otevření zaslaného souboru přes AirDrop.",
+        "cil": "Apple iOS (iPhone zařízení).",
+        "dopad_laici": "Majitelé iPhonů byli vystaveni riziku, že blízký útočník mohl bez jejich vědomí a souhlasu doručit a otevřít škodlivý soubor. Apple tuto chybu opravil v aktualizaci iOS 27.3.1."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "A certificate flaw in iOS let a nearby attacker pose as an iPhone's owner via AirDrop and push a file that opened without a tap, even on phones set to receive only from contacts, security firm Calif reported. Apple fixed the flaw, tracked as CVE-2026-114015, in iOS 27.3.1. Research by Stefan Esser found the flaw also broke the identity check in AirDrop's TLS handshake, removing the prompt that normally lets a recipient decline a file.\n\nImpersonating an owner required proximity, an iPhone with AirDrop enabled, and two records tied to the owner's Apple Account: the account certificate and a signed validation record. The bug itself lies in Apple's build of BoringSSL, an open-source TLS library. A certificate that failed to parse was silently dropped, and the next certificate in line was treated as the real one, so a broken leaf certificate followed by the owner's genuine records passed the check.\n\nCalif demonstrated the attack on an iPhone 18 Pro running iOS 27.3 with AirDrop set to Contacts Only: a laptop posing as the owner sent a PDF, and the phone accepted and opened it. Installing the update closes the impersonation route, and users are urged to update all devices linked to their Apple Account.",
+        "jak_to_funguje": "Chyba parsování certifikátu v knihovně BoringSSL způsobila, že selhání ověření prvního certifikátu bylo ignorováno a systém akceptoval následující platné záznamy vlastníka. Tím došlo k obcházení výzvy k potvrzení příjmu souboru v protokolu AirDrop.",
+        "mitre": [
+          "T1557",
+          "T1203"
+        ],
+        "mitigace": [
+          "Aktualizace operačního systému iOS na verzi 27.3.1 nebo novější.",
+          "Vypnutí AirDropu v prostředí se zvýšeným rizikem fyzické blízkosti neznámých osob."
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "TLS Handshake",
+          "vysvetleni": "Úvodní fázová komunikace při navazování šifrovaného spojení, kde dochází k ověření totožnosti stran."
+        },
+        {
+          "pojem": "BoringSSL",
+          "vysvetleni": "Knihovna pro kryptografický protokol TLS vyvinutá společností Google jako úprava OpenSSL."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    }
+  ]
+}
