@@ -11,7 +11,7 @@
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="CTI Svodka">
-    <title>Threat Intel Svodka | 25.12.2026</title>
+    <title>Threat Intel Svodka | 26.12.2026</title>
     <style>
         :root { --bg-main: #0d1117; --bg-card: #161b22; --bg-acc: #090d13; --border: #30363d; --text-main: #e6edf3; --text-muted: #8b949e; --accent: #58a6ff; }
         * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -58,25 +58,25 @@
     <div class="container">
         <header class="site-header">
             <div><h1>🛡️ Cyber Threat Intelligence</h1></div>
-            <span style="color: var(--accent); font-family: monospace;">25.12.2026 • 6 hrozeb</span>
+            <span style="color: var(--accent); font-family: monospace;">26.12.2026 • 9 hrozeb</span>
         </header>
         <main>
         <article class="card sev-critical" style="--sev-color: #ff3b30;">
             <header class="card-header">
                 <div class="score-box">
-                    <span class="score-num">10<small>/10</small></span>
+                    <span class="score-num">9<small>/10</small></span>
                     <span class="score-word">KRITICKÁ</span>
                 </div>
                 <div class="title-box">
-                    <div class="meta-tags"><span class="badge badge-cat">ZERO-DAY</span><span class="badge badge-itw">🔥 IN THE WILD</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-107101" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-107101</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-107105" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-107105</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-13403" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-13403</a></div>
-                    <h2>#1 Kritická zranitelnost v Trellix HX Console umožňuje RCE bez autentizace</h2>
+                    <div class="meta-tags"><span class="badge badge-cat">MALWARE</span><span class="badge badge-itw">🔥 IN THE WILD</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-0740" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-0740</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-106125" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-106125</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-13001" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-13001</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-15748" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-15748</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-18351" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-18351</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-32475" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-32475</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-5718" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-5718</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-75604" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-75604</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-81780" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-81780</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-87902" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-87902</a></div>
+                    <h2>#1 Masivní útočná kampaň zneužívá zranitelný firewall k napadání WordPress webů pomocí AI skenerů</h2>
                 </div>
             </header>
             <section class="quick-summary">
-                <p><strong>🎯 Cíl:</strong> Trellix HX Console a podniková bezpečnostní infrastruktura.</p>
-                <p><strong>⚡ Podstata:</strong> Útočníci aktivně zneužívají tři kritické zranitelnosti v bezpečnostních zařízeních Trellix HX, včetně Server-Side Request Forgery umožňující spuštění příkazů bez přihlášení.</p>
+                <p><strong>🎯 Cíl:</strong> Webové servery a redakční systémy WordPress využívající zranitelné zásuvné moduly pro nahrávání souborů a formuláře.</p>
+                <p><strong>⚡ Podstata:</strong> Útočníci ovládli firewall indonéské univerzity a proměnili ho v řídicí infrastrukturu pro masivní skenování přes 351 000 webů. Pomocí automatizovaných AI skenerů zneužívají zranitelnosti v zásuvných modulech WordPressu pro nahrávání souborů a instalují Webshell Alfa Team.</p>
                 <div class="layman-impact">
-                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Firmy používající tento bezpečnostní systém čelí riziku plného ovládnutí svých serverů útočníky zvenčí. Je nutné okamžitě aplikovat bezpečnostní záplaty a odpojit zařízení z veřejného internetu.</p>
+                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Návštěvníci napadených webových stránek mohou být přesměrováni na podvodné stránky nebo se nakazit škodlivým kódem. Správci webů riskují úplnou ztrátu kontroly nad svými stránkami a únik dat.</p>
                 </div>
             </section>
             <details class="tech-accordion">
@@ -84,28 +84,24 @@
                 <div class="accordion-content">
                     <div class="section-block">
                         <h3>📄 Překlad článku</h3>
-                        <p class="long-text">Multiple security vulnerabilities impacting Trellix HX appliances have come under active exploitation, European cybersecurity agencies have warned. The three critical-severity security flaws are listed below - CVE-2026-107101 (CVSS score: 9.2) - An authentication bypass via host header injection vulnerability that could allow an attacker to gain access to protected information. CVE-2026-107105 (CVSS score: 9.2) - An authentication bypass vulnerability that could allow a remote attacker to send crafted data to the HX console to circumvent authorization controls and upload arbitrary files to the security content update directory with no restrictions. CVE-2026-13403 (CVSS core: 10.0) - A Server-Side Request Forgery (SSRF) vulnerability that could allow an unauthenticated attacker to execute arbitrary commands on the Trellix HX Console.
+                        <p class="long-text">Bezpečnostní výzkumníci odhalili detaily rozsáhlé kampaně, ve které útočník využil firewall patřící síti indonéské univerzity jako útočnou infrastrukturu zaměřenou na weby provozované na systému WordPress. IP adresy 103.69.197.43 a 103.69.197.44 patří síti indonéské univerzity a představují jeden firewall OPNsense založený na systému FreeBSD, uvedli výzkumníci společnosti Censys Andrew Northern a Mark Ellzey. Od 22. prosince 2026 tento firewall sloužil jako pracovní adresář operátora, úložiště pro Webshell škodlivé záťaže a posluchače zpětného volání.
 
-&quot;The vulnerabilities can be exploited without authentication,&quot; the Netherlands National Cyber Security Centre (NCSC-NL) said in an advisory. &quot;It is known from reliable sources that these vulnerabilities were exploited.&quot; As of writing, all three vulnerabilities have been added to the European Union Known Exploited Vulnerabilities (KEV) catalog as of December 16, 2026 - CVE-2026-107101 - EUVD-2026-155652, CVE-2026-107105 - EUVD-2026-155651, CVE-2026-13403 - EUVD-2026-155649.
+V rámci jediné operace bylo prohledáno více než 351 000 webových stránek zaměřených na zásuvný modul Drag and Drop Multiple File Upload for Contact Form 7 pro WordPress, následováno 54 029 weby se zásuvným modulem Forminator a 24 995 weby se zásuvným modulem File Manager. Útok je navržen tak, aby vyhledal weby WordPress se zranitelnými moduly, zneužil chyby v přenosu souborů, získal přístup a nasadil Webshell nazvaný Alfa Team pro trvalý vzdálený přístup. V závěrečné fázi jsou detaily o kompromitovaném webu odeslány operátorovi prostřednictvím platformy Telegram.
 
-Trellix, in its own advisory, said it has released updates to &quot;remediate a zero-day vulnerability&quot; for which it received reports of active exploitation from a &quot;small number of HX customers.&quot; The vulnerability, it added, could allow an unauthenticated user to gain control of an internet-facing HX appliance. Zero-day exploitation was confirmed by Trellix on December 5, 2026.
-
-Besides urging customers to immediately apply the patches, the cybersecurity company is urging them to perform the following steps - Disconnect HX-DMZ appliances from the network and apply the latest patch, HX-DMZ HF1. Contact Trellix for indicators of compromise (IOCs) and check environments for signs of exploitation. Rotate PKI keys and redeploy agents if any evidence of compromise is detected. Limit direct internet access to the controller. Restrict WebUI and SSH access to trusted IP address ranges. Limit access to management port 3000.
-
-&quot;Whether a system is actually vulnerable to access from the internet depends on the network architecture and the configured firewall rules,&quot; NCSC-NL said. &quot;Shielding the management interface and the associated endpoints on a separate management network limits external accessibility and, consequently, exposure to exploitation.&quot;</p>
+Sada nástrojů útočníka odkazuje na 14 zranitelností odhalených v roce 2026 a také na útoky cílící na moduly bez přidělených CVE kódů. Každý útok odesílá neautentizované požadavky na veřejné koncové body modulů. Pro zajištění persistence útočník vytváří kopie Webshell mimo adresáře, které moduly automaticky čistí. Bezpečnostní platforma Censys odhalila 1 103 veřejně přístupných souborů patřících útočníkovi, včetně 424 Python skriptů, 50 shell skriptů a 15 skenerů. Výzkumníci zaznamenali známky využití AI asistenta OpenCode a časové pásmo vytvořeného archivu odpovídá Iránskému standardnímu času (UTC+03:30).</p>
                     </div>
                     <div class="section-block">
                         <h3>⚙️ Jak to funguje</h3>
-                        <p>Kombinace chyb Authentication Bypass přes Host Header Injection a Server-Side Request Forgery (SSRF) umožňuje neautentizovanému útočníkovi obejít bezpečnostní kontroly konzole, nahrávat libovolné soubory do adresáře pro aktualizace a následně spouštět systémové příkazy s oprávněním administrátora (RCE).</p>
+                        <p>Útočník zneužil kompromitovaný OPNsense firewall k hostování útočného frameworku. Automatizované skenery zasílají neautentizované HTTP POST požadavky na koncovky zranitelných WordPress pluginů (např. Contact Form 7, Forminator). Zranitelnosti spočívají v nedostatečné validaci přípon nahrávaných souborů, což umožňuje nahrát svévolný PHP kód. V případě pluginu Contact Form 7 útočník nahrává upravený soubor .htaccess, který opětovně povoluje spouštění PHP skriptů v adresáři pro nahrávání souborů. Následně nahrává Webshell Alfa Team pro získání vzdáleného přístupu a informace o napadeném serveru odesílá přes Telegram API.</p>
                     </div>
                     <div class="grid-2col">
-                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Okamžitá aktualizace firmwaru na opravenou verzi a instalace záplaty HX-DMZ HF1.</li><li>Odpojení HX-DMZ zařízení z přímého přístupu do veřejného internetu.</li><li>Omezení přístupu k WebUI, SSH a portu 3000 pouze na důvěryhodné IP rozsahy a interní sítě.</li><li>Rotace PKI klíčů a kontrola systémových logů na indikátory kompromitace (IoC).</li></ul></div>
-                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1190</code></li><li><code>T1078</code></li><li><code>T1210</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +3 zneužití in the wild, +2 remote exploit bez autentizace, +2 dopad na enterprise software, +1 veřejný PoC exploit, +1 Privilege Escalation/Lateral Movement, +1 chybí patch (opraveno vydáním aktualizace)</p></div>
+                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Okamžitě aktualizujte všechny WordPress pluginy na nejnovější záplatované verze.</li><li>Zkontrolujte adresáře /wp-content/ a /wp-content/uploads/ na přítomnost neautorizovaných PHP souborů a neznámých .htaccess souborů.</li><li>Zablokujte IP adresy 103.69.197.43 a 103.69.197.44 na hraničních firewallech.</li><li>Zakžte spouštění PHP skriptů v adresářích určených výhradně pro nahrávání médií.</li></ul></div>
+                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1190</code></li><li><code>T1505.003</code></li><li><code>T1059.006</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +3 Aktivní zneužívání v praxi (masivní skenování a kompromitace webů), +2 Remote exploit bez autentizace, +2 Dopad na enterprise webovou infrastrukturu WordPress, +1 Veřejně dostupné útočné nástroje a skripty, +1 Umožňuje Privilege Escalation a nasazení persistentního Webshell.</p></div>
                     </div>
-                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>RCE:</strong> Remote Code Execution – schopnost útočníka vzdáleně spustit libovolný kód či příkazy na napadeném systému.</div><div class='glossary-item'><strong>SSRF:</strong> Server-Side Request Forgery – zranitelnost, která umožňuje přimět server k odesílání HTTP požadavků na libovolná místa, často dovnitř interní sítě.</div><div class='glossary-item'><strong>Authentication Bypass:</strong> Obejití autentizace – technika umožňující přistupovat k systému nebo funkcím bez nutnosti ověření totožnosti.</div><div class='glossary-item'><strong>Host Header Injection:</strong> Manipulace s HTTP hlavičkou Host za účelem oklamání webové aplikace ohledně cílové domény.</div></div>
+                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>Webshell:</strong> Škodlivý skript nahraný na webový server, který útočníkovi umožňuje vzdáleně ovládat server přes webové rozhraní.</div><div class='glossary-item'><strong>POST požadavek:</strong> Metoda protokolu HTTP používaná k odesílání dat na server, například při odesílání formulářů nebo nahrávání souborů.</div><div class='glossary-item'><strong>Persistence:</strong> Schopnost útočníka udrženit si přístup do kompromitovaného systému i po restartu nebo vyčištění dočasných souborů.</div></div>
                 </div>
             </details>
-            <footer class="card-footer"><span>🔗 Zdroje: <a href="https://thehackernews.com/2026/12/attackers-exploit-3-critical-trellix-hx.html" target="_blank" rel="noopener noreferrer">The Hacker News ↗</a></span></footer>
+            <footer class="card-footer"><span>🔗 Zdroje: <a href="https://thehackernews.com/2026/12/attacker-abuses-universitys-firewall-in.html" target="_blank" rel="noopener noreferrer">The Hacker News ↗</a></span></footer>
         </article>
         
         <article class="card sev-high" style="--sev-color: #ff9500;">
@@ -115,15 +111,15 @@ Besides urging customers to immediately apply the patches, the cybersecurity com
                     <span class="score-word">VYSOKÁ</span>
                 </div>
                 <div class="title-box">
-                    <div class="meta-tags"><span class="badge badge-cat">ZERO-DAY</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-14847" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2025-14847</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-155101" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-155101</a></div>
-                    <h2>#2 Kritická zranitelnost v MongoDB Ops Manager umožňuje reset administrátorského hesla</h2>
+                    <div class="meta-tags"><span class="badge badge-cat">DATA-BREACH</span><span class="badge badge-itw">🔥 IN THE WILD</span></div>
+                    <h2>#2 Zneužití vyzrazeného klíče Eclipse Adoptium k manipulaci s adresami pro stažení Java Temurin</h2>
                 </div>
             </header>
             <section class="quick-summary">
-                <p><strong>🎯 Cíl:</strong> Databázová platforma MongoDB Ops Manager (verze 8.0.x a 9.0.x).</p>
-                <p><strong>⚡ Podstata:</strong> Zranitelnost typu authentication bypass v MongoDB Ops Manager umožňuje neautentizovaným útočníkům resetovat heslo globálního vlastníka a získat plná administrátorská práva.</p>
+                <p><strong>🎯 Cíl:</strong> Dodavatelský řetězec vývojového prostředí Java (Eclipse Temurin JDK) a organizace spoléhající na automatizované stahování z Adoptium Marketplace.</p>
+                <p><strong>⚡ Podstata:</strong> Vyzrazené přístupové klíče projektu Eclipse Adoptium byly zneužity k modifikaci odkazů ke stažení balíčku Eclipse Temurin 17 pro Linux. Útočník přesměroval odkaz na vnější server, přičemž zfalšované záznamy podepsal legitimním podpisovým klíčem tržiště.</p>
                 <div class="layman-impact">
-                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Firmy využívající tuto platformu pro správu databází riskuje úplnou ztrátu kontroly nad svými databázovými systémy. Je nutné okamžitě aktualizovat software nebo vypnout výchozí funkci registrace uživatelů.</p>
+                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Pokud by útok نجal, vývojáři a IT systémy firem stahující Javu by mohli nevedomky stáhnout podvržený software. Samotné binární soubory instalátorů však změněny nebyly.</p>
                 </div>
             </section>
             <details class="tech-accordion">
@@ -131,28 +127,24 @@ Besides urging customers to immediately apply the patches, the cybersecurity com
                 <div class="accordion-content">
                     <div class="section-block">
                         <h3>📄 Překlad článku</h3>
-                        <p class="long-text">MongoDB warned of a critical Ops Manager vulnerability that could let attackers reset the Global Owner account password and gain full admin privileges. The Ops Manager on-premises management platform helps deploy, monitor, back up, and scale self-hosted MongoDB databases, and supports scheduled snapshots and point-in-time recovery to protect databases against data loss.
+                        <p class="long-text">Bot účet patřící projektu Eclipse Adoptium přesměroval odkaz ke stažení Linuxové verze Eclipse Temurin 17 na vnější webový hostitel po dobu necelých pěti minut. Upravený záznam nesl čerstvé podpisy, které se ověřují vůči podpisovému klíči tržiště projektu. K události došlo několik hodin poté, co byl tento klíč a další tajné klíče CI/CD vytištěny do veřejných protokolů služby GitHub.
 
-Tracked as CVE-2026-155101, this authentication bypass flaw lets unauthenticated attackers reset the password of any local user when self-registration is enabled (this feature is toggled on by default). MongoDB says the vulnerability affects Ops Manager versions 9.0.0 through 9.0.2 or 8.0.0 through 8.0.28 and released Ops Manager 8.0.29 and 9.0.3 to address it.
+Zda tržiště někdy zfalšovaný záznam reálně doručilo uživatelům, nebylo potvrzeno a výzkumníci nezjistili žádnou změnu v samotných vydaných souborech Temurin. Záznam si zachoval oficiální název archivu i kontrolní součet SHA-256, takže klient ověřující kontrolní součet by jakýkoliv podvržený obsah odmítl. Společnost Adoptium potvrdila bezpečnostní incident, obměnila dotčené tajné klíče a dočasně odstavila své API pro stahování.
 
-Attackers can register a &quot;case-fold twin&quot; account (whose username or identifier matches a target user&#x27;s except for uppercase/lowercase Unicode character variations) and use its password reset token to overwrite the target account&#x27;s password. Taking over a Global Owner account grants the attackers full administrative control over the Ops Manager console, allowing them to read or modify data across every managed organization and project while locking out legitimate admins.
-
-&quot;A Unicode case-handling mismatch in the password reset feature of MongoDB Ops Manager lets an unauthenticated party, on installations where self-registration is enabled (the default), set the password of another local user account, including the Global Owner,&quot; the MongoDB team explained on Tuesday. &quot;This may result in full administrative access to the Ops Manager installation, unauthorized reading and changing of data in every organization and project, and loss of access for the affected user.&quot;
-
-Shodan currently tracks more than 157,000 Internet-exposed MongoDB servers, but there is no information on how many are honeypots or have the Ops Manager console exposed online. MongoDB admins who can&#x27;t immediately apply patches are advised to disable open self-registration by setting mms.user.invitationOnly=true in the Ops Manager configuration file.</p>
+K úniku došlo v důsledku spustitelných postupů (workflows) pod bot účty eclipse-temurin-bot a adoptium-bot, které převedly tajné klíče CI na seznamy dekadických čísel a vytiskly je do veřejných protokolů GitHub Actions, což obešlo maskování protokolů. Mezi cílena data patřil podpisový klíč tržiště, přístupové údaje k Artifactory, Docker Hub, Jenkins, tokeny pro Slack a Codecov a identity s oprávněním Contributor v celém Azure předplatném projektu.</p>
                     </div>
                     <div class="section-block">
                         <h3>⚙️ Jak to funguje</h3>
-                        <p>Chyba spočívá v neshodě při zpracování velkých a malých písmen v Unicode (case-fold twin) během procesu obnovy hesla. Útočník vytvoří účet s názvem kolidujícím s administrátorským a zneužije token k přepsání hesla globálního vlastníka.</p>
+                        <p>Útočník využil chybějící detekce desítkového formátu dat v maskovacích filtrech GitHub Actions k vytvoření CI pipeline, která vyexportovala tajné klíče v číselném tvaru do veřejných logů. S takto získaným klíčem pro podepisování dat tržiště a přístupovým tokenem bota adoptium-bot vytvořil a schválil Pull Request v repositáři marketplace-data. PR změnil URL adresu ke stažení balíčku Temurin JDK 17.0.21.1+2 na externí doménu 93ymtz.dnslog.cn, přičemž podepsal nový záznam platným podpisovým klíčem.</p>
                     </div>
                     <div class="grid-2col">
-                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Aktualizace MongoDB Ops Manager na verze 8.0.29, 9.0.3 nebo novější.</li><li>Zakázání veřejné registrace uživatelů nastavením parametrů v konfiguračním souboru (mms.user.invitationOnly=true).</li><li>Omezení přístupu ke konzoli správce pouze na interní síť nebo VPN.</li></ul></div>
-                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1078</code></li><li><code>T1110</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +2 remote exploit bez autentizace, +2 dopad na enterprise software, +1 veřejný PoC exploit, +1 Privilege Escalation/Lateral Movement, +2 chybí patch / nutnost aktualizace</p></div>
+                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Ověřujte kryptografické kontrolní součty (SHA-256) a GPG podpisy stažených binárních souborů JDK z externích zdrojů.</li><li>Implementujte striktní kontrolu logů v CI/CD kanálech zabraňující úniku tajných klíčů v jakémkoliv formátování.</li><li>Revokujte a obměňte všechny tokeny a klíče spojené s CI/CD infrastrukturou projektu.</li></ul></div>
+                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1195.001</code></li><li><code>T1552.005</code></li><li><code>T1078</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +3 Aktivní zneužívání v praxi (útočník zneužil klíče k vytvoření zfalšovaného Pull Requestu), +2 Zneužití přístupu bez autentizace přes vyzrazené tokeny, +2 Dopad na enterprise infrastrukturu (Temurin Java je využíván na 35 % produkčních Java služeb), +1 Získání zvýšených oprávnění (Contributor práva v Azure předplatném).</p></div>
                     </div>
-                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>Case-Fold Twin:</strong> Účet se shodným jménem jako jiný uživatel, lišící se pouze velikostí písmen nebo Unicode variantami znaků.</div></div>
+                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>CI/CD:</strong> Automatizovaný proces vývoje softwaru zahrnující průběžnou integraci a doručování kódu.</div><div class='glossary-item'><strong>Pull Request:</strong> Zpracování návrhu na změnu kódu v verzovacím systému Git, které vyžaduje sloučení do hlavní větve.</div><div class='glossary-item'><strong>SHA-256:</strong> Kryptografická funkce vytvářející unikátní otisk (hash) souboru pro ověření jeho integrity.</div></div>
                 </div>
             </details>
-            <footer class="card-footer"><span>🔗 Zdroje: <a href="https://www.bleepingcomputer.com/news/security/critical-mongodb-ops-manager-flaw-lets-hackers-reset-admin-passwords/" target="_blank" rel="noopener noreferrer">BleepingComputer ↗</a></span></footer>
+            <footer class="card-footer"><span>🔗 Zdroje: <a href="https://thehackernews.com/2026/12/leaked-adoptium-key-used-to-sign.html" target="_blank" rel="noopener noreferrer">The Hacker News ↗</a></span></footer>
         </article>
         
         <article class="card sev-high" style="--sev-color: #ff9500;">
@@ -162,15 +154,15 @@ Shodan currently tracks more than 157,000 Internet-exposed MongoDB servers, but 
                     <span class="score-word">VYSOKÁ</span>
                 </div>
                 <div class="title-box">
-                    <div class="meta-tags"><span class="badge badge-cat">ZERO-DAY</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-126983" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-126983</a></div>
-                    <h2>#3 Závažná zranitelnost v protokolu SMB umožňuje falšování podpisů v systémech Windows</h2>
+                    <div class="meta-tags"><span class="badge badge-cat">DATA-BREACH</span><span class="badge badge-itw">🔥 IN THE WILD</span></div>
+                    <h2>#3 Útočníci zneužili logickou chybu v Coinbase k odcizení 85,6 milionu dolarů z firemních prostředků</h2>
                 </div>
             </header>
             <section class="quick-summary">
-                <p><strong>🎯 Cíl:</strong> Operační systémy Windows 11 a Windows Server.</p>
-                <p><strong>⚡ Podstata:</strong> Nezáplatovaná zranitelnost v síťovém protokolu SMB 3.1.1 umožňuje útočníkům číst, upravovat nebo mazat sdílené soubory bez platných přihlašovacích údajů pomocí man-in-the-middle útoku.</p>
+                <p><strong>🎯 Cíl:</strong> Firemní finanční prostředky a systém pro zpracování transakcí kryptoměnové platformy Coinbase.</p>
+                <p><strong>⚡ Podstata:</strong> Útočníci zneužili logickou chybu ve službě zpracování vkladů kryptoměnové burzy Coinbase a odcizili přibližně 85,6 milionu dolarů z firemní hotovosti. Účetní i uživatelské prostředky klientů zůstaly nedotčeny.</p>
                 <div class="layman-impact">
-                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Firmy a uživatelé využívající sdílení souborů v síti Windows jsou ohroženi útoky, které dokážou obejít zabezpečení souborů. Microsoft dosud nevydal opravu, proto je nutné použít dočasná nastavení ochrany.</p>
+                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Běžní uživatelé a klienti burzy o své peníze nepřišli. Incident zasáhl pouze vlastní finanční rezervy provozovatele burzy.</p>
                 </div>
             </section>
             <details class="tech-accordion">
@@ -178,26 +170,24 @@ Shodan currently tracks more than 157,000 Internet-exposed MongoDB servers, but 
                 <div class="accordion-content">
                     <div class="section-block">
                         <h3>📄 Překlad článku</h3>
-                        <p class="long-text">Microsoft warned customers of an unpatched flaw in the Server Message Block (SMB) network file-sharing protocol that can let attackers read, modify, or delete shared files without valid credentials. Tracked as CVE-2026-126983, this high-severity SMB 3.1.1 vulnerability stems from a nonce-reuse weakness that unauthenticated threat actors can exploit to forge valid SMB signatures and access shared files in high-complexity man-in-the-middle attacks.
+                        <p class="long-text">Útočníci zneužili chybu při zpracování vkladů na burze Coinbase a odcizili vlastní finanční prostředky společnosti, potvrdila firma. Společnost označila ztrátu za malou část firemní hotovosti a uvedla, že chyba byla opravena. Nebyl zaznamenán žádný neoprávněný přístup k interním systémům ani účtům a prostředky zákazníků nebyly ovlivněny.
 
-&quot;An attacker who can intercept a victim&#x27;s SMB traffic, on a session that negotiated the AES-GMAC signing algorithm, could forge validly signed SMB requests and responses for that session,&quot; Microsoft explained in a Wednesday advisory. &quot;The attacker could then read, modify or delete any files the signed-in user can access. No account on the server is required. Systems that do not negotiate AES-GMAC signing are not exposed to this issue.&quot;
+Služba pro zpracování vkladů určuje, kdy je příchozí platba připsána na účet. Chyba v této logice může platformu stát vlastní peníze, i když nedojde ke kompromitaci účtu. Šéf bezpečnosti Coinbase Jeff Lunglhofer potvrdil incident na síti X a uvedl, že společnost pracuje na navrácení prostředků a stíhání odpovědných osob.
 
-The Samba security team, which reported the CVE-2026-126983 flaw to Microsoft, released security patches for Linux systems in early December. Microsoft is now working on security updates to address this vulnerability on client and server platforms. Until a patch is available, Microsoft says IT administrators can temporarily mitigate the flaw by enforcing SMB encryption, removing AES-GMAC from the signing algorithm order, or disabling SMB Multichannel.
-
-The weakness sits in how AES-GMAC builds the one-time value, called a nonce, that each signature depends on. Message IDs reset when a session is bound to an additional connection via SMB Multichannel, leading to nonce reuse with the same key. Two signatures that share a key and a nonce let an interceptor recover enough key material to forge valid signatures for the rest of the session.</p>
+On-chain analytici zaznamenali neobvyklé výbery několik hodin před oficiálním vyjádřením. Analýza ukazují, že z Coinbase bylo během několika hodin vybráno přibližně 85,6 milionu dolarů, převážně ve stablecoinu USDC. Tyto prostředky byly následně zprostředkovaně směněny za 42 454 etherů a 18,68 milionu DAI napříč 40 peněženkami spojenými s jedním aktérem.</p>
                     </div>
                     <div class="section-block">
                         <h3>⚙️ Jak to funguje</h3>
-                        <p>Chyba spočívá v opětovném použití náhodného jednorázového čísla (nonce) při použití šifrovacího algoritmu AES-GMAC v protokolu SMB při vícenásobném vázání relací (Multichannel). To umožňuje útočníkovi intercepci provozu, derivaci klíčového materiálu a falšování platných digitálních podpisů komunikace.</p>
+                        <p>Chyba se nacházela v aplikační logice backendové služby odpovědné za verifikaci příchozích vkladů (deposit processing service). Služba nesprávně vyhodnotila nevalidní nebo opakované transakční požadavky jako úspěšné příchozí vklady a připsala odpovídající kredit na účet útočníka, aniž by došlo ke skutenčnému převodu krycích prostředků z vnější sítě. Útočník následně vygeneroval legitimní požadavek na výběr takto vzniklého kreditu z firemních rezerv Coinbase.</p>
                     </div>
                     <div class="grid-2col">
-                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Vynucení SMB šifrování na serverech a klientech.</li><li>Odstranění algoritmu AES-GMAC z preferovaného pořadí podpisových algoritmů.</li><li>Dočasné zakázání SMB Multichannel (pokud to prostředí umožňuje).</li><li>Omezení přístupu na TCP port 445 pouze na důvěryhodné síťové segmenty.</li></ul></div>
-                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1557</code></li><li><code>T1040</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +2 remote exploit bez autentizace, +2 dopad na enterprise software (Windows/Windows Server), +1 veřejný PoC exploit, +1 Privilege Escalation/Lateral Movement, +1 chybí patch (dostupné pouze mitigace)</p></div>
+                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Zavedení striktní oboustranné validace a transakčního odsouhlasení (reconciliation) mezi blockchainovými uzly a interní databází vkladů.</li><li>Implementace limitů pro okamžité výbery při zjištění anomálního objemu transakcí.</li></ul></div>
+                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1078</code></li><li><code>T1565</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +3 Aktivní zneužívání v praxi (reálná krádež 85,6 mil. USD), +2 Remote exploit bez autentizace v logice zpracování vkladů, +2 Dopad na enterprise finanční infrastrukturu kryptoměnové burzy.</p></div>
                     </div>
-                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>Nonce:</strong> Náhodné nebo jednorázové číslo používané v kryptografii k zabránění opakovacím útokům.</div><div class='glossary-item'><strong>Man-in-the-Middle:</strong> Typ útoku, při kterém útočník tajně odposlouchává a může pozměňovat komunikaci mezi dvěma stranami.</div><div class='glossary-item'><strong>SMB:</strong> Server Message Block – síťový protokol pro sdílení souborů a tiskáren v systémech Windows.</div></div>
+                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>On-chain:</strong> Transakce nebo data zaznamenaná přímo vřejně v blockchainové síti.</div><div class='glossary-item'><strong>Stablecoin:</strong> Kryptoměna, její hodnota je navázána na tradiční měnu, nejčastěji americký dolar (USD).</div></div>
                 </div>
             </details>
-            <footer class="card-footer"><span>🔗 Zdroje: <a href="https://www.bleepingcomputer.com/news/security/microsoft-shares-mitigations-for-unpatched-windows-smb-flaw/" target="_blank" rel="noopener noreferrer">BleepingComputer ↗</a> • <a href="https://thehackernews.com/2026/12/microsoft-warns-of-unpatched-smb-flaw.html" target="_blank" rel="noopener noreferrer">The Hacker News ↗</a></span></footer>
+            <footer class="card-footer"><span>🔗 Zdroje: <a href="https://thehackernews.com/2026/12/hackers-exploit-coinbase-deposit.html" target="_blank" rel="noopener noreferrer">The Hacker News ↗</a></span></footer>
         </article>
         
         <article class="card sev-high" style="--sev-color: #ff9500;">
@@ -207,15 +197,15 @@ The weakness sits in how AES-GMAC builds the one-time value, called a nonce, tha
                     <span class="score-word">VYSOKÁ</span>
                 </div>
                 <div class="title-box">
-                    <div class="meta-tags"><span class="badge badge-cat">ZERO-DAY</span><span class="badge badge-itw">🔥 IN THE WILD</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-81578" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-81578</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-82078" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-82078</a></div>
-                    <h2>#4 Zranitelnosti v nástroji PaperCut NG a MF cílící na podnikové tiskové servery</h2>
+                    <div class="meta-tags"><span class="badge badge-cat">MALWARE</span><span class="badge badge-itw">🔥 IN THE WILD</span></div>
+                    <h2>#4 Útoky Magecart zneužívají protokol WebRTC k nenápadnému kradení platebních karet z e-shopů</h2>
                 </div>
             </header>
             <section class="quick-summary">
-                <p><strong>🎯 Cíl:</strong> Podnikové tiskové servery PaperCut NG a MF.</p>
-                <p><strong>⚡ Podstata:</strong> Společnost PaperCut varuje před sofistikovanými útoky využívajícími umělou inteligenci k řetězení zero-day zranitelností na internetem přístupných tiskových serverech NG a MF.</p>
+                <p><strong>🎯 Cíl:</strong> Zákazníci nakupující na internetových obchodech využívajících kompromitované skripty třetích stran (CDN, widgety přístupnosti).</p>
+                <p><strong>⚡ Podstata:</strong> Útočníci nasadili na pokladní stránky významných e-shopů (Supré, Electrolux) škodlivé skripty (skimmery KghRtc a RTCGnaw). Skimmery využívají protokol WebRTC k exfiltraci údajů o platebních kartách přímo z prohlížeče, čímž obcházejí běžné bezpečnostní protokoly serveru.</p>
                 <div class="layman-impact">
-                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Firmy využívající tisková řešení PaperCut čelí cíleným útokům, které mohou vést ke kompromitaci serverů. Je doporučeno okamžitě odpojit servery z internetu a připravit se na instalaci aktualizací.</p>
+                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Lidé, kteří nakupovali na zasažených e-shopech, mohou mít odcizená čísla platebních karet včetně CVV kódů. Měli by zkontrolovat výpisy z účtů a případně zablokovat karty.</p>
                 </div>
             </section>
             <details class="tech-accordion">
@@ -223,24 +213,24 @@ The weakness sits in how AES-GMAC builds the one-time value, called a nonce, tha
                 <div class="accordion-content">
                     <div class="section-block">
                         <h3>📄 Překlad článku</h3>
-                        <p class="long-text">Printing software company PaperCut is warning that hackers are using AI tools to exploit complex chains of vulnerabilities in internet-facing NG and MF servers. The company says that &quot;complex AI generated multi-step attacks are currently being developed and used,&quot; and it is &quot;aware of targeted exploitation of servers.&quot; The software vendor received private reports from security intelligence groups and Anthropic about the flaws and has developed patches for the issues exploited in attacks.
+                        <p class="long-text">Australský prodejce módy Supré oznámil, že více než 32 000 zákazníkům mohly být odcizeny údaje o platebních kartách v rámci skenovacího útoku. Skimmer byl na pokladní stránce přítomen od 10. listopadu do 24. prosince 2026. Kompromitace byla připsána útočné skupině KghRtc (známé též jako QuickFetch), která k odčerpání dat o kartách využívá protokol WebRTC.
 
-In a security advisory, PaperCut is alerting customers that it will release versions 26.0.8 and 25.0.15 of PaperCut NG and MF to address vulnerabilities already being exploited. &quot;We are aware that attackers across the industry are using advanced AI techniques to reverse engineer patches, so it is important that customers stay up to date with releases in a timely manner,&quot; PaperCut says. The vendor noted that recently released versions 26.0.7 and 25.0.14 are affected and fixes cannot be backported to version 24 or earlier.
+Tyto útoky nekompromitují přímo samotné webové stránky e-shopů. Místo toho zneužívají otevřené sítě pro doručování obsahu (CDN), jako je jsDelivr, widgety přístupnosti, reklamní a analytické skripty. Jakmile zákazník vstoupí do pokladny, KghRtc zneužije kanál videohovoru v prohlížeči, takže odcizené karty se neobjeví v běžných webových logách. Zaváděcí skript domluví relaci WebRTC přes šifrování AES-256-GCM, získá přenosový server TURN a odesílá RSA-1024 šifrovaná pole karet zpět stejným kanálem.
 
-Until fixes are available, PaperCut urges administrators to block all internet access to the servers, check for signs of compromise, and prepare to apply the updates immediately. Potential indicators of compromise include rogue administrator accounts, unexpected privilege or configuration changes, unfamiliar plugin files, missing or tampered logs, and suspicious outbound network connections.</p>
+Podobnému útoku variantou RTCGnaw čelila společnost Electrolux na svých pěti australských obchodech, kde byl skimmer přítomen přibližně 4 měsíce až do odhalení 25. prosince. Zachycená data byla exfiltrována buď jako falešné požadavky na obrázky (pixel.gif), nebo přes kanál WebRTC/WebSocket. V případě selhání se skript přepíná na záložní protokoly.</p>
                     </div>
                     <div class="section-block">
                         <h3>⚙️ Jak to funguje</h3>
-                        <p>Útočníci kombinují pokročilé řetězce zranitelností (exploit chains) vytvořené či optimalizované pomocí AI nástrojů k obcházení autentizace a získání přístupu do aplikačního serveru tiskové infrastruktury.</p>
+                        <p>Škodlivý kód je injektován zneužitím zranitelných skriptů třetích stran (např. widgety pro přístupnost nebo souhlas s cookies). Po načtení na pokladní stránce e-shopu zaváděcí skript (loader) vytvoří objekt RTCPeerConnection a naváže spojení přes protokol WebRTC za použití TURN relé serverů útočníka. Skript odchytává události stisku kláves a formulářová pole (číslo karty, expirace, CVV, jméno, adresa). Data jsou zašifrována pomocí RSA-1024 / AES-256-GCM a odeslána přes datový kanál WebRTC (RTCDataChannel), čímž zcela obchází standardní HTTP/HTTPS logování webového serveru a WAF pravidla.</p>
                     </div>
                     <div class="grid-2col">
-                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Okamžité zablokování veřejného internetového přístupu k serverům PaperCut (včetně reverzních proxy).</li><li>Aktualizace na verze 26.0.8 / 25.0.15 ihned po jejich vydání.</li><li>Kontrola systémových logů a detekce podezřelých administrátorských účtů či pluginů.</li></ul></div>
-                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1190</code></li><li><code>T1078</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +2 dopad na enterprise software, +1 veřejný PoC exploit, +1 Privilege Escalation/Lateral Movement, +3 aktivní hrozba/útoky za použití AI nástrojů (zero-day exploity)</p></div>
+                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Nasazení přísné politiky Content Security Policy (CSP), která omezuje povolená spojení pouze na důvěryhodné domény a zakazuje neautorizovaný WebRTC provoz.</li><li>Využití Subresource Integrity (SRI) pro všechny skripty načítané z externích CDN.</li><li>Pravidelný audity a izolace skriptů třetích stran na platobních stránkách.</li></ul></div>
+                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1056.001</code></li><li><code>T1195.002</code></li><li><code>T1041</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +3 Aktivní zneužívání v praxi (zasaženo přes 32 000 zákazníků Supré a obchody Electrolux), +2 Vzdálené neautentizované vložení skriptu přes dodavatelský řetězec CDN/skriptů třetích stran, +2 Dopad na enterprise e-commerce platformy.</p></div>
                     </div>
-                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>Exploit Chain:</strong> Řetězec několika na sebe navazujících zranitelností, jejichž zneužitím útočníci dosáhnou kompletního ovládnutí systému.</div></div>
+                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>WebRTC:</strong> Technologie umožňující webovým prohlížečům přímé audio a video spojení a přenos dat v reálném čase bez nutnosti instalace zásuvných modulů.</div><div class='glossary-item'><strong>Magecart:</strong> Označení pro typ kybernetických útoků zaměřených na vkládání škodlivých skriptů do e-commerce webů s cílem krást údaje z platebních karet.</div><div class='glossary-item'><strong>Content Security Policy:</strong> Bezpečnostní mechanismus prohlížeče, který definuje, z jakých zdrojů lze na webu načítat a spouštět kód.</div></div>
                 </div>
             </details>
-            <footer class="card-footer"><span>🔗 Zdroje: <a href="https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/" target="_blank" rel="noopener noreferrer">BleepingComputer ↗</a> • <a href="https://thehackernews.com/2026/12/papercut-warns-of-ai-generated-attacks.html" target="_blank" rel="noopener noreferrer">The Hacker News ↗</a></span></footer>
+            <footer class="card-footer"><span>🔗 Zdroje: <a href="https://thehackernews.com/2026/12/webrtc-skimmer-may-have-stolen-32000.html" target="_blank" rel="noopener noreferrer">The Hacker News ↗</a></span></footer>
         </article>
         
         <article class="card sev-high" style="--sev-color: #ff9500;">
@@ -250,15 +240,15 @@ Until fixes are available, PaperCut urges administrators to block all internet a
                     <span class="score-word">VYSOKÁ</span>
                 </div>
                 <div class="title-box">
-                    <div class="meta-tags"><span class="badge badge-cat">ZERO-DAY</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-159651" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-159651</a></div>
-                    <h2>#5 Kritický backdoor objeven v linuxovém balíčku anacron v Ubuntu a Debianu</h2>
+                    <div class="meta-tags"><span class="badge badge-cat">DATA-BREACH</span><span class="badge badge-itw">🔥 IN THE WILD</span></div>
+                    <h2>#5 Únik dat v platební skupině Nexi zasáhl údaje o kartách ze 42 000 transakcí včetně CVV kódů</h2>
                 </div>
             </header>
             <section class="quick-summary">
-                <p><strong>🎯 Cíl:</strong> Operační systémy Debian a Ubuntu (balíček anacron).</p>
-                <p><strong>⚡ Podstata:</strong> Bezpečnostní výzkumníci odhalili backdoor ukrytý v plánovači úloh anacron, který byl distribuován v populárních linuxových distribucích Debian a Ubuntu.</p>
+                <p><strong>🎯 Cíl:</strong> Infrastruktura pro zpracování platebních transakcí společnosti Nexi Group a údaje klientů využívajících jejich platební brány.</p>
+                <p><strong>⚡ Podstata:</strong> Italská platební skupina Nexi odhalila neoprávněný přístup ke svým systémům, při kterém útočníci získali citlivá data o platebních kartách z přibližně 42 000 transakcí. V některých případech došlo i k úniku CVV kódů a kontaktních údajů.</p>
                 <div class="layman-impact">
-                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Uživatelé dotčených verzí Linuxu byli vystaveni riziku skryté kompromitace systému na úrovni nejvyššího oprávnění root. Distribuce již vydaly bezpečnostní aktualizace k nápravě.</p>
+                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Uživatelé, jejichž transakce byly dotčeny, by měli sledovat své bankovní účty. Díky silnému dvoufázovému ověření (potvrzení v aplikaci / biometrie) samotný únik k provádění nových plateb útočníkům nestačí.</p>
                 </div>
             </section>
             <details class="tech-accordion">
@@ -266,24 +256,24 @@ Until fixes are available, PaperCut urges administrators to block all internet a
                 <div class="accordion-content">
                     <div class="section-block">
                         <h3>📄 Překlad článku</h3>
-                        <p class="long-text">Cybersecurity researchers have disclosed details of a backdoor inserted into Debian&#x27;s anacron that&#x27;s capable of running a small, preselected payload with root privileges. The modification, which originally occurred in December 2025, affects versions 2.3-46 through 2.3-53, Google security researcher Charlie Schaezlein reported on the oss-security mailing list. Anacron is a Linux time-based job scheduler that ensures recurring tasks are executed even if the system is powered off during the scheduled time.
+                        <p class="long-text">Italská platební skupina Nexi oznámila, že zjištěný neoprávněný přístup k jejím systémům umožnil útočníkům získat citlivá transakční data omezeného počtu zákazníků. Incident odhalený 10. prosince 2026 vedl ke krádeži údajů o kartách z přibližně 42 000 transakcí. V malém počtu případů únik zahrnoval také CVV kódy a kontaktní údaje zákazníků.
 
-&quot;During an audit of Debian packages, we discovered a backdoor in anacron affecting versions 2.3-46 through 2.3-53,&quot; Schaezlein said. &quot;This backdoor allows an attacker to run a 4 KB payload matching a specific sha256 hash as root.&quot; The implant was added in a commit on December 16, 2025, concealing a backdoor within &quot;readtab.c.&quot; The backdoor checks if a specific temporary file exists, verifies its SHA-256 hash, and executes it as root using a modified mailer command mechanism.
+Společnost Nexi zdůraznila, že díky silným protokolům autentizace plateb (např. notifikace v mobilních aplikacích a biometrie) samotné znalosti těchto údajů nestačí k dokončení platby podléhající těmto pravidlům. Zasažené transakce představují pouze 0,0001 % z přibližně 42 miliard transakcí, které Nexi Group ročně zpracovává.
 
-The incident has been assigned the CVE identifier CVE-2026-159651 (CVSS score: 7.0), and the code change has been reverted with version 2.3-53.1. While it remains unknown who planted the backdoor and whether it was actively triggered in real-world attacks, the incident highlights ongoing supply chain risks similar to previous high-profile open-source compromises.</p>
+Společnost již informovala zúčastněné kartové asociace i dotčené zákazníky, přijala opatření k zamezení úniku, posílila monitorování podvodů a uvědomila příslušné orgány pro ochranu osobních údajů v Itálii.</p>
                     </div>
                     <div class="section-block">
                         <h3>⚙️ Jak to funguje</h3>
-                        <p>Zákeřný kód v parseru tabulek anacronu prověřuje existenci specifického souboru v adresáři /tmp o přesné velikosti a hashi. Pokud soubor odpovídá, backdoor jej zpracuje a spustí jako příkaz s administrátorskými oprávněními (root).</p>
+                        <p>Útočníci získali neoprávněný přístup k podsystémům uchovávajícím transakční logy a data o zpracovávaných platbách. V důsledku chybějícího nebo selhavšího šifrování dat v klidu (data-at-rest) v dotčeném datovém úložišti dokázali útočníci extrahovat záznamy obsahující čísla karet, expirační data a neoprávněně uložené CVV kódy z dočasných paměťových struktur.</p>
                     </div>
                     <div class="grid-2col">
-                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Aktualizace balíčku anacron na opravenou verzi 2.3-53.1 nebo novější.</li><li>Pravidelný audit nainstalovaných balíčků a kontrola integrity softwaru v linuxových systémech.</li></ul></div>
-                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1195</code></li><li><code>T1548</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +2 dopad na enterprise software / kritickou infrastrukturu, +1 chybí patch (v původních verzích), +1 Privilege Escalation (spuštění jako root), +3 zneužití skrze dodavatelský řetězec / kompromitovaný zdrojový kód</p></div>
+                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Zajistit striktní dodržování standardu PCI-DSS a zákaz trvalého ukládání CVV kódů po autorizaci transakce.</li><li>Zesílit monitorovací protokoly pro detekci neobvyklých datových exfiltraci z databází transakcí.</li></ul></div>
+                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1530</code></li><li><code>T1005</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +3 Aktivní zneužívání / potvrzený únik dat v praxi, +2 Vzdálené získání dat bez autentizace ze systémů zpracovatele, +2 Dopad na enterprise evropskou platební infrastrukturu.</p></div>
                     </div>
-                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>Backdoor:</strong> Zadní vrátka – skrytý mechanismus v softwaru umožňující obcházet standardní bezpečnostní ověření a získat přístup do systému.</div><div class='glossary-item'><strong>Root:</strong> Hlavní administrátorský účet v unixových operačních systémech s neomezenými právy.</div></div>
+                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>CVV:</strong> Tří- nebo čtyřmístný bezpečnostní kód vytištěný na platební kartě sloužící k ověření při platbách na internetu.</div><div class='glossary-item'><strong>PCI-DSS:</strong> Globální bezpečnostní standard pro organizace zpracovávající kreditní a debetní karty.</div></div>
                 </div>
             </details>
-            <footer class="card-footer"><span>🔗 Zdroje: <a href="https://thehackernews.com/2026/12/google-uncovers-linux-backdoor-hidden.html" target="_blank" rel="noopener noreferrer">The Hacker News ↗</a></span></footer>
+            <footer class="card-footer"><span>🔗 Zdroje: <a href="https://thehackernews.com/2026/12/nexi-breach-exposes-card-data-from.html" target="_blank" rel="noopener noreferrer">The Hacker News ↗</a></span></footer>
         </article>
         
         <article class="card sev-medium" style="--sev-color: #ffcc00;">
@@ -293,15 +283,15 @@ The incident has been assigned the CVE identifier CVE-2026-159651 (CVSS score: 7
                     <span class="score-word">STŘEDNÍ</span>
                 </div>
                 <div class="title-box">
-                    <div class="meta-tags"><span class="badge badge-cat">ZERO-DAY</span><span class="badge badge-itw">🔥 IN THE WILD</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-114015" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-114015</a></div>
-                    <h2>#6 Kritická zranitelnost v iOS AirDrop umožňuje útočníkům otevřít soubory bez klepnutí</h2>
+                    <div class="meta-tags"><span class="badge badge-cat">ZERO-DAY</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-114015" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-114015</a></div>
+                    <h2>#6 Zranitelnost certifikátů v iOS umožňuje útočníkům v dosahu doručit PDF přes AirDrop bez potvrdzovacího dotazu</h2>
                 </div>
             </header>
             <section class="quick-summary">
-                <p><strong>🎯 Cíl:</strong> Apple iOS (iPhone zařízení).</p>
-                <p><strong>⚡ Podstata:</strong> Chyba v certifikátovém ověřování v iOS umožňovala útočníkům v blízkosti vydávat se za vlastníka iPhonu a automaticky vynutit otevření zaslaného souboru přes AirDrop.</p>
+                <p><strong>🎯 Cíl:</strong> Zařízení Apple iPhone s operačním systémem iOS (opraveno v verzi iOS 27.3.1).</p>
+                <p><strong>⚡ Podstata:</strong> Chyba při zpracování certifikátů v knihovně BoringSSL na iOS umožnila útočníkovi v blízkém okolí vydávat se za vlastníka zařízení přes AirDrop. Díky tomu mohl poslat soubor PDF, který se na cílovém iPhone automaticky otevřel bez jakéhokoliv potvrzení uživatelem.</p>
                 <div class="layman-impact">
-                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Majitelé iPhonů byli vystaveni riziku, že blízký útočník mohl bez jejich vědomí a souhlasu doručit a otevřít škodlivý soubor. Apple tuto chybu opravil v aktualizaci iOS 27.3.1.</p>
+                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Uživatelé iPhone by měli okamžitě aktualizovat na iOS 27.3.1. Do té doby se doporučuje vypnout AirDrop nebo zapnout Režim blokování (Lockdown Mode).</p>
                 </div>
             </section>
             <details class="tech-accordion">
@@ -309,24 +299,153 @@ The incident has been assigned the CVE identifier CVE-2026-159651 (CVSS score: 7
                 <div class="accordion-content">
                     <div class="section-block">
                         <h3>📄 Překlad článku</h3>
-                        <p class="long-text">A certificate flaw in iOS let a nearby attacker pose as an iPhone&#x27;s owner via AirDrop and push a file that opened without a tap, even on phones set to receive only from contacts, security firm Calif reported. Apple fixed the flaw, tracked as CVE-2026-114015, in iOS 27.3.1. Research by Stefan Esser found the flaw also broke the identity check in AirDrop&#x27;s TLS handshake, removing the prompt that normally lets a recipient decline a file.
+                        <p class="long-text">Chyba v certifikátech v systému iOS umožnila útočníkovi v blízkosti vydávat se za vlastníka zařízení iPhone prostřednictvím funkce AirDrop a doručit soubor, který se otevřel bez nutnosti klepnutí na obrazovku, a to i na telefonech nastavených pouze pro kontakty. Společnost Apple opravila zranitelnost sledovanou jako CVE-2026-114015 v aktualizaci iOS 27.3.1.
 
-Impersonating an owner required proximity, an iPhone with AirDrop enabled, and two records tied to the owner&#x27;s Apple Account: the account certificate and a signed validation record. The bug itself lies in Apple&#x27;s build of BoringSSL, an open-source TLS library. A certificate that failed to parse was silently dropped, and the next certificate in line was treated as the real one, so a broken leaf certificate followed by the owner&#x27;s genuine records passed the check.
+Výzkum Stefana Essera ze společnosti Calif odhalil, že chyba porušila kontrolu identity v protokolu TLS při navazování spojení AirDrop, čímž odstranila výzvu, která příjemci běžně umožňuje soubor odmítnout. Provedení útoku vyžadovalo fyzickou blízkost, zapnutý AirDrop a dva záznamy spojené s účtem Apple Account oběti: certifikát účtu a podepsaný validační záznam. Soukromý klíč vlastníka nebyl potřeba.
 
-Calif demonstrated the attack on an iPhone 18 Pro running iOS 27.3 with AirDrop set to Contacts Only: a laptop posing as the owner sent a PDF, and the phone accepted and opened it. Installing the update closes the impersonation route, and users are urged to update all devices linked to their Apple Account.</p>
+Samotná chyba spočívá v úpravě knihovny BoringSSL od společnosti Apple. Pokud certifikát selhal při zjišťování struktury (parsing), byl tichým způsobem ignorován a následující certifikát v pořadí byl považován za platný. Poškozený koncový certifikát následovaný legitimními záznamy vlastníka tak prošel kontrolou. Oficiální upstream knihovna BoringSSL touto chybou zasažena nebyla. Společnost Calif předvedla útok na zařízení iPhone 18 Pro s iOS 27.3 nastaveném na Kontakty pouze: notebook vydávající se za vlastníka poslal PDF, které telefon automaticky přijal a otevřel.</p>
                     </div>
                     <div class="section-block">
                         <h3>⚙️ Jak to funguje</h3>
-                        <p>Chyba parsování certifikátu v knihovně BoringSSL způsobila, že selhání ověření prvního certifikátu bylo ignorováno a systém akceptoval následující platné záznamy vlastníka. Tím došlo k obcházení výzvy k potvrzení příjmu souboru v protokolu AirDrop.</p>
+                        <p>Chyba se nachází v přizpůsobeném sestavení TLS knihovny BoringSSL v iOS. Během handshaku AirDrop TLS aplikace načítá certifikát odesílatele. Pokud odesílatel vloží záměrně malformovaný prvotní certifikát (leaf certificate), parser selže, ale kód od Apple chybu ignoruje a namísto přerušení spojení pokračuje zpracováním druhého certifikátu v řetězci. Pokud tento druhý certifikát odpovídá Apple Account vlastníka, AirDrop vyhodnotí relaci jako spojení mezi vlastními zařízeními (Same-Account) a bypassuje uživatelský dotaz pro přijetí souboru, což vede k automatickému uložení a spuštění asociovaného prohlížeče PDF.</p>
                     </div>
                     <div class="grid-2col">
-                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Aktualizace operačního systému iOS na verzi 27.3.1 nebo novější.</li><li>Vypnutí AirDropu v prostředí se zvýšeným rizikem fyzické blízkosti neznámých osob.</li></ul></div>
-                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1557</code></li><li><code>T1203</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +2 dopad na enterprise software / mobilní zařízení, +1 veřejný PoC exploit, +3 zneužití in the wild / potvrzené bezpečnostní riziko</p></div>
+                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Aktualizujte všechna zařízení Apple na iOS 27.3.1 nebo novější.</li><li>Zapněte Režim blokování (Lockdown Mode), který zamezuje automatickému přijímání souborů přes AirDrop.</li><li>V nastavení AirDrop zvolte možnost &#x27;Příjem vypnut&#x27; pokud službu aktivně nepoužíváte.</li></ul></div>
+                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1557</code></li><li><code>T1204.002</code></li><li><code>T1036</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +0 Žádné potvrzené zneužití in the wild, +2 Vzdálené neautentizované zneužití přes bezdrátový přenos AirDrop, +2 Dopad na enterprise mobilní operační systém (iOS), +1 Veřejný PoC od bezpečnostní firmy Calif, +1 Umožňuje obcházení schválení a doručení payloadu.</p></div>
                     </div>
-                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>TLS Handshake:</strong> Úvodní fázová komunikace při navazování šifrovaného spojení, kde dochází k ověření totožnosti stran.</div><div class='glossary-item'><strong>BoringSSL:</strong> Knihovna pro kryptografický protokol TLS vyvinutá společností Google jako úprava OpenSSL.</div></div>
+                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>BoringSSL:</strong> Open-source implementace protokolů TLS/SSL vyvíjená společností Google a upravovaná firmou Apple pro použití v jejích OS.</div><div class='glossary-item'><strong>TLS handshake:</strong> Počáteční proces navázání zabezpečené šifrované komunikace mezi dvěma zařízeními s ověřením identity pomocí certifikátů.</div></div>
                 </div>
             </details>
             <footer class="card-footer"><span>🔗 Zdroje: <a href="https://thehackernews.com/2026/12/researchers-exploit-ios-certificate.html" target="_blank" rel="noopener noreferrer">The Hacker News ↗</a></span></footer>
+        </article>
+        
+        <article class="card sev-medium" style="--sev-color: #ffcc00;">
+            <header class="card-header">
+                <div class="score-box">
+                    <span class="score-num">6<small>/10</small></span>
+                    <span class="score-word">STŘEDNÍ</span>
+                </div>
+                <div class="title-box">
+                    <div class="meta-tags"><span class="badge badge-cat">APT</span><span class="badge badge-itw">🔥 IN THE WILD</span></div>
+                    <h2>#7 Útočná skupina Lazarus nasazuje přepracovaný backdoor BLINDINGCAN s nástroji pro kradení hesel z prohlížečů</h2>
+                </div>
+            </header>
+            <section class="quick-summary">
+                <p><strong>🎯 Cíl:</strong> Organizace a počítače v Japonsku a enterprise subjekty cítěné v rámci operací Dream Job.</p>
+                <p><strong>⚡ Podstata:</strong> Severokorejská APT skupina Lazarus nasadila novou generaci trojského koně BLINDINGCAN. Kód byl kompletně přepsán z nuly a využívá moderní šifrování ChaCha20, výměnu klíčů X25519 a nepřímo volané systémové volání pro vyhnutí se detekci.</p>
+                <div class="layman-impact">
+                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Útoky probíhají formou cílených e-mailů s podvrženými nabídkami práce. Běžní uživatelé by neměli otevírat podezřelé přílohy e-mailů od neznámých odesílatelů.</p>
+                </div>
+            </section>
+            <details class="tech-accordion">
+                <summary>Rozbalit přeložený článek a technický rozbor</summary>
+                <div class="accordion-content">
+                    <div class="section-block">
+                        <h3>📄 Překlad článku</h3>
+                        <p class="long-text">Bezpečnostní výzkumníci identifikovali novou generaci backdooru BLINDINGCAN, který nasadila severokorejská skupina Lazarus (Hidden Cobra) při útoku na počítač v Japonsku v listopadu 2026. Nová verze si zachovává příkazovou sadu předchozích sestavení, ale kód je přepsán od základu a nyní využívá dohodu o klíčích X25519, šifrování ChaCha20, kompresi LZMA, knihovnu libcurl pro přenos a nepřímá systémová volání (indirect system calls), uvedl výzkumník Alexandru-Cristian Bardaș ze společnosti Gen Digital.
+
+BLINDINGCAN (označovaný také jako AIRDRY nebo ZetaNile) je trojský kůň pro vzdálený přístup spojený se skupinou Lazarus v rámci kampaní Operation Dream Job od začátku roku 2020. Malware doručovaný prostřednictvím phishingových e-mailů zamaskovaných jako pracovní nabídky funguje jako plnohodnotný backdoor komunikující s řídicím serverem C2 za účelem průzkumu systému, správy souborů a procesů, odchytávání úderů klávesnice, kradení hesel a spouštění libovolného kódu.
+
+Škodlivý kód spouští zaváděcí modul (Stager) uvnitř legitimního procesu svchost.exe jako persistentní službu. Zaváděcí modul naváže HTTPS POST komunikaci s C2 serverem, provede výměnu klíčů X25519 a stáhne plný modul backdooru Core (64-bitová DLL knihovna). Pro zajištění trvalé přítomnosti vytváří službu ve skupině netsvcs nebo se registruje jako bezpečnostní balíček LSA (Local Security Authority), díky čemuž je načítán přímo procesem lsass.exe při startu systému.</p>
+                    </div>
+                    <div class="section-block">
+                        <h3>⚙️ Jak to funguje</h3>
+                        <p>Stager po spuštění vygeneruje privátní klíč X25519, vypočte veřejný klíč a odešle jej na C2 server zašifrovaný pomocí natvrdo uloženého klíče ChaCha20. Server odpoví vlastním veřejným klíčem a obě strany spočítají sdílené tajemství pro další komunikaci. Na příkaz 0x1C stager stáhne DLL soubor backdooru. Backdoor namísto rozhraní WinINet používá pro síťový přenos knihovnu libcurl a pro obcházení EDR/antivirů využívá nepřímá systémová volání Native API místo standardních exportů z ntdll.dll. Backdoor dále využívá techniku DLL Sideloading přes legitimní spouštěče (např. OpenAI, DnsCache, LINE) k dešifrování a načtení finálních modulů pro kradení hesel z prohlížečů Chrome a Edge.</p>
+                    </div>
+                    <div class="grid-2col">
+                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Monitorujte vytváření nových služeb ve skupině netsvcs a modifikace klíče paměti Registry HKLM\SYSTEM\CurrentControlSet\Control\Lsa.</li><li>Blokujte spouštění DLL souborů z adresářů %LOCALAPPDATA% neznámými aplikacemi.</li><li>Implementujte detekci nepřímých systémových volání (Indirect Syscalls) v EDR řešeních.</li></ul></div>
+                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1566.001</code></li><li><code>T1574.002</code></li><li><code>T1547.005</code></li><li><code>T1555.003</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +3 Aktivní zneužívání v praxi APT skupinou v Japonsku, +2 Dopad na enterprise systémy cílů, +1 Umožňuje Privilege Escalation, token manipulation a kradení přístupových údajů z Chrome/Edge.</p></div>
+                    </div>
+                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>APT:</strong> Advanced Persistent Threat - pokročilá, dlouhodobě působící útočná skupina, často sponzorovaná státem.</div><div class='glossary-item'><strong>DLL Sideloading:</strong> Technika, při níž legitimní aplikace načte škodlivou DLL knihovnu umístěnou ve stejném adresáři namísto systémové.</div><div class='glossary-item'><strong>EDR:</strong> Endpoint Detection and Response - bezpečnostní nástroj pro průběžné monitorování a reakci na hrozby na koncových zařízeních.</div></div>
+                </div>
+            </details>
+            <footer class="card-footer"><span>🔗 Zdroje: <a href="https://thehackernews.com/2026/12/lazarus-deploys-rewritten-blindingcan.html" target="_blank" rel="noopener noreferrer">The Hacker News ↗</a></span></footer>
+        </article>
+        
+        <article class="card sev-medium" style="--sev-color: #ffcc00;">
+            <header class="card-header">
+                <div class="score-box">
+                    <span class="score-num">6<small>/10</small></span>
+                    <span class="score-word">STŘEDNÍ</span>
+                </div>
+                <div class="title-box">
+                    <div class="meta-tags"><span class="badge badge-cat">ZERO-DAY</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-154342" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-154342</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-154343" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-154343</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-93304" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-93304</a></div>
+                    <h2>#8 Bezpečnostní výzkumník odhalil tři chyby v wolfSSL umožňující obcházení mTLS autentizace klientů</h2>
+                </div>
+            </header>
+            <section class="quick-summary">
+                <p><strong>🎯 Cíl:</strong> Webové servery Nginx a embedded zařízení využívající knihovnu wolfSSL pro oboustranné ověřování TLS (mTLS).</p>
+                <p><strong>⚡ Podstata:</strong> Bezpečnostní výzkumník objavil tři způsoby, jak obejít ověřování klientských certifikátů (mTLS) v populární kryptografické knihovně wolfSSL. Neautorizovaný klient mohl získat přístup k chráněnému webovému serveru Nginx i bez platného certifikátu.</p>
+                <div class="layman-impact">
+                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Běžní uživatelé se nemusejí obávat. Správci firemních serverů a síťových prvků musejí aktualizovat knihovnu wolfSSL na nejnovější verzi, aby zabránili neoprávněnému vstupu do sítě.</p>
+                </div>
+            </section>
+            <details class="tech-accordion">
+                <summary>Rozbalit přeložený článek a technický rozbor</summary>
+                <div class="accordion-content">
+                    <div class="section-block">
+                        <h3>📄 Překlad článku</h3>
+                        <p class="long-text">Server Nginx, který odmítl certifikát klienta, přijal následující požadavek téhož klienta, protože neúspěšný první pokus změnil certifikační autority, kterým server důvěřoval. Výsledek zveřejněný bezpečnostním výzkumníkem Abhinavem Agarwalem je jedním ze tří způsobů obcházení ověřování klientských certifikátů v knihovně wolfSSL, kterou servery a vestavěná zařízení používají namísto OpenSSL.
+
+Ověřování klientských certifikátů (mTLS) vyžaduje, aby server ověřil každého připojovaného klienta vůči seznamu důvěryhodných vydavatelů. V testech umožnila každá ze tří chyb klientovi, který měl při kontrole selhat, úspěšně projít. Dvě z chyb byly opraveny ve wolfSSL verze 5.9.4 a třetí ve verzi 5.9.6.
+
+V prvním případě zůstala certifikační autorita poslaná klientem považována za důvěryhodnou i po selhání spojení až do restartu pracovního procesu serveru. Ve druhém případě byly certifikáty ze vlastního řetězce serveru považovány za důvěryhodné vydavatele pro klienty. Ve třetím případě obnovená relace pod TLS 1.3 přijala identitu klienta bez důkazu, že klient drží odpovídající soukromý klíč. Žádná z chyb neměla v době zveřejnění vyhrazený CVE kód v databázích výrobce.</p>
+                    </div>
+                    <div class="section-block">
+                        <h3>⚙️ Jak to funguje</h3>
+                        <p>U první zranitelnosti selhání verifikačního callbacku aplikace správně odmítlo první požadavek, avšak certifikát neznámé CA poslaný klientem byl chybně přidán do sdíleného správce certifikátů (Certificate Manager). Následující požadavek od stejného klienta byl vyhodnocen jako platný (HTTP 200). U druhé zranitelnosti byl řetězec certifikátů serveru nesprávně sloučen se seřazeným úložištěm Důvěryhodných CA pro klienty. U třetí zranitelnosti při obnovení TLS 1.3 relace (PSK Session Resumption) wolfSSL opomněl ověřit vlastnictví soukromého klíče klienta (CertificateVerify), což umožnilo podvrhnout jakoukoliv identitu.</p>
+                    </div>
+                    <div class="grid-2col">
+                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Aktualizujte knihovnu wolfSSL na verzi 5.9.6 nebo vyšší.</li><li>Znovu sestavte a restartujte všechny aplikace a kontejnery (např. Nginx), které wolfSSL staticky přilinkovaly.</li><li>Ověřte konfigurace ověřování klientů na všech hraničních prvcích.</li></ul></div>
+                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1556</code></li><li><code>T1078</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +0 Žádné potvrzené zneužití v praxi, +2 Vzdálené obcházení autentizace klienta bez platných přístupových údajů, +2 Dopad na enterprise webové servery (Nginx) a vestavěná zařízení, +1 Zveřejněný PoC návod od výzkumníka, +1 Umožňuje zneužití neautorizovaného přístupu.</p></div>
+                    </div>
+                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>mTLS:</strong> Mutual TLS - oboustranné ověření identity pomocí digitálních certifikátů jak na straně serveru, tak na straně klienta.</div><div class='glossary-item'><strong>CA:</strong> Certificate Authority (Certifikační autorita) - důvěryhodná entita vydávající digitální certifikáty.</div></div>
+                </div>
+            </details>
+            <footer class="card-footer"><span>🔗 Zdroje: <a href="https://thehackernews.com/2026/12/researcher-finds-3-wolfssl-client.html" target="_blank" rel="noopener noreferrer">The Hacker News ↗</a></span></footer>
+        </article>
+        
+        <article class="card sev-medium" style="--sev-color: #ffcc00;">
+            <header class="card-header">
+                <div class="score-box">
+                    <span class="score-num">4<small>/10</small></span>
+                    <span class="score-word">STŘEDNÍ</span>
+                </div>
+                <div class="title-box">
+                    <div class="meta-tags"><span class="badge badge-cat">ZERO-DAY</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-159651" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-159651</a></div>
+                    <h2>#9 Zadní vrátka v balíčku Anacron v distribuci Debian a Ubuntu umožňují lokální získání root oprávnění</h2>
+                </div>
+            </header>
+            <section class="quick-summary">
+                <p><strong>🎯 Cíl:</strong> Operační systémy Linux Debian (verze 2.3-46 až 2.3-53), Ubuntu 26.10 a Kali Linux.</p>
+                <p><strong>⚡ Podstata:</strong> Bezpečnostní výzkumníci z Google odhalili rok stará zadní vrátka (backdoor) vložená do balíčku Anacron v Linuxových distribucích Debian, Ubuntu a Kali Linux. Chyba umožňuje lokálnímu útočníkovi získat nejvyšší oprávnění (root).</p>
+                <div class="layman-impact">
+                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Běžní uživatelé osobních počítačů nejsou v bezprostředním riziku, pokud útočník již nemá přístup k jejich počítači. Správci Linuxových serverů by měli neprodleně provést aktualizaci balíčku.</p>
+                </div>
+            </section>
+            <details class="tech-accordion">
+                <summary>Rozbalit přeložený článek a technický rozbor</summary>
+                <div class="accordion-content">
+                    <div class="section-block">
+                        <h3>📄 Překlad článku</h3>
+                        <p class="long-text">Bezpečnostní výzkumníci společnosti Google odhalili zadní vrátka vložená před rokem do balíčků Anacron v distribuci Debian, která mohou útočníkům s omezeným přístupem k Linuxovému systému umožnit zvýšit jejich oprávnění na úroveň root. Zranitelnost sledovaná jako CVE-2026-159651 postihuje verze Anacron 2.3-46 až 2.3-53 distributed v testovacích a nestabilních větvích Debianu. Stabilní verze Debian 13 (Trixie) používá verzi 2.3-43 a není zasažena. Dotčený balíček se však dostal do stabilní verze Ubuntu 26.10 a Kali Linux.
+
+Anacron je nástroj pro spouštění plánovaných úloh na systémech, které neběží nepřetržitě. Škodlivý kód zavedla osoba vystupující pod jménem &#x27;Henri P&#x27; prostřednictvím úpravy kódu (commit) z 16. prosince 2025, která tvrdila, že opravuje chybu nahlášenou stejnou osobou. Úprava deklarovala přidání podpory pro kontrolu integrity skriptů pomocí kryptografických otisků (hashů).
+
+Zadní vrátka byla skryta napříč různými částmi zdrojového kódu Anacronu v souborech readtab.c a main.c. Kód kontroluje přítomnost 4KB souboru v adresáři /tmp s názvem ve tvaru /tmp/anacron-XXXXXXX. Pokud je soubor nalezen a jeho otisk SHA256 odpovídá natvrdo skrytému otisku d7f2db3b224f3a5fe4365534d3c64bbf893f5329beabd698d3c65fb93964d01d, Anacron spustí obsah tohoto souboru s oprávněními uživatele root. Výzkumník Sébastien Delafond z Debianu vrátka odstranil ve verzi 2.3-53.1.</p>
+                    </div>
+                    <div class="section-block">
+                        <h3>⚙️ Jak to funguje</h3>
+                        <p>Zadní vrátka modifikují funkci read_tab v souboru readtab.c tak, že vyhledávají soubor v adresáři /tmp odpovídající časovému razítku o přesné velikosti 4 096 bajtů. Pokud soubor existuje, funkce env_hash_line dekóduje z chybové zprávy skrytý řetězec v Base64 představující očekávaný SHA-256 hash. Funkce setup_mail v launch_job následně ověří shodu hashů. V případě shody vytvoří příkaz poštovního klienta (mailer command), který spustí obsah daného /tmp souboru jako shell příkaz s právy uživatele root (EUID 0). Jelikož adresář /tmp je zapisovatelný jakýmkoliv neprivilegovaným uživatelem, jedná se o lokální eskalaci práv (Local Privilege Escalation).</p>
+                    </div>
+                    <div class="grid-2col">
+                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Aktualizujte balíček Anacron na verzi 2.3-53.1 (Debian/Kali) nebo 2.3-50ubuntu1.1 (Ubuntu 26.10).</li><li>Zkontrolujte adresář /tmp na přítomnost souborů odpovídajících vzoru /tmp/anacron-*.</li><li>Prověřte systémové logy na neautorizované spuštění procesů s právy root pocházejících z Anacronu.</li></ul></div>
+                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1195.001</code></li><li><code>T1068</code></li><li><code>T1053.003</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +0 Žádné potvrzené zneužití in the wild, +2 Dopad na enterprise Linux infrastruktury (Debian, Ubuntu 26.10, Kali Linux), +1 Testovaný PoC sestavený výzkumníky z Google, +1 Umožňuje Privilege Escalation z běžného uživatele na root.</p></div>
+                    </div>
+                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>Root:</strong> Superuživatelský účet v operačních systémech typu Unix/Linux s neomezenými oprávněními nad celým systémem.</div><div class='glossary-item'><strong>Base64:</strong> Způsob kódování binárních dat do textového řetězce zobrazeného pomocí 64 tiskových znaků ASCII.</div><div class='glossary-item'><strong>Privilege Escalation:</strong> Získání vyšších úroveň oprávnění v systému, než jaké byly uživateli nebo procesu původně přiděleny.</div></div>
+                </div>
+            </details>
+            <footer class="card-footer"><span>🔗 Zdroje: <a href="https://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/" target="_blank" rel="noopener noreferrer">BleepingComputer ↗</a> • <a href="https://thehackernews.com/2026/12/google-uncovers-linux-backdoor-hidden.html" target="_blank" rel="noopener noreferrer">The Hacker News ↗</a></span></footer>
         </article>
         </main>
     </div>
