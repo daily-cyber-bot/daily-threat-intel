@@ -1,0 +1,214 @@
+{
+  "zpravy": [
+    {
+      "poradi": 1,
+      "titulek": "Celosvětová vlna kybernetických útoků s využitím AI frameworku ARTEX",
+      "kategorie": "apt",
+      "zavaznost_skore": 7,
+      "zavaznost_slova": "VYSOKÁ",
+      "zavaznost_zduvodneni": "+3 zneužití in the wild, +2 dopad na enterprise software / kritickou infrastrukturu, +2 chybí patch (neopravený zero-day/AI framework)",
+      "aktivne_zneuzivano": true,
+      "cve": [],
+      "zdroje": [
+        {
+          "nazev": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "Zdravotnický systém Orlando Health byl zasažen kybernetickým útokem řízeným umělou inteligencí pomocí frameworku ARTEX, což vynutilo odstávku IT systémů.",
+        "cil": "Orlando Health (zdravotnictví), dále globálně vládní, technologické a finanční sektory.",
+        "dopad_laici": "Nemocnice musely dočasně přejít na papírovou evidenci pacientů a omezit některé služby, ale péče o pacienty a pohotovosti zůstaly funkční."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "Florida healthcare system Orlando Health has confirmed that it's recent disruptions were caused by an ARTEX AI-powered cyberattack that forced the organization to take IT systems offline. In an update published on its website, Orlando Health said it began taking IT systems offline on the evening of December 20 to protect patients and employees, and its systems. Orlando Health is actively defending against a cyberattack by Artex, an AI-enabled hacking tool affecting organizations worldwide, reads the notice.\n\nThe healthcare system is working with cybersecurity experts to contain the attack and restore affected systems, warning that recovery could take anywhere from a few days to several weeks. While Orlando Health says it continues to provide patient care and all of its Florida emergency rooms remain open, the outage has forced healthcare workers to switch to pen and paper. Patients visiting Orlando Health Imaging Centers are instructed to bring paper copies of their imaging orders or have staff contact their referring physicians to obtain verbal orders.\n\nOn Thursday, Orlando Health announced that it had partially restored access to its MyChart patient portal, allowing patients to access some of their health information. However, appointment scheduling, bill payments, and prescription refill requests remain unavailable. In a Christmas Day update, Orlando Health said its IT teams continue to make progress in containing the ARTEX threat and are requiring password resets for employees. Electronic health record software vendor Epic is also providing the healthcare system with 400 Chromebooks to assist during the disruption.\n\nARTEX is an AI-powered penetration testing framework originally released as an open-source project in July 2026. The framework uses AI agents to automate various stages of a cyberattack, including discovering and exploiting vulnerabilities, escalating privileges, and stealing data, with minimal human intervention. In November, the FBI warned that multiple threat actors were using ARTEX to conduct cyberattacks worldwide, targeting organizations in the government, healthcare, technology, defense, and financial sectors.",
+        "jak_to_funguje": "Framework ARTEX využívá autonomní AI agenty k automatizaci fází kybernetického útoku, což zahrnuje skenování slabých míst, zneužívání zranitelností, Privilege Escalation a exfiltraci dat s minimální lidskou intervencí a extrémně vysokou rychlostí.",
+        "mitre": [
+          "T1595",
+          "T1190",
+          "T1078"
+        ],
+        "mitigace": [
+          "Prosazování principů zero-trust architektury",
+          "Hardening systémů a restrikce přístupu k síťovým portům",
+          "Vynucení změn hesel a automatizace procesů incident response"
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "Privilege Escalation",
+          "vysvetleni": "Zvýšení oprávnění v systému z běžného uživatele na administrátora (root)."
+        },
+        {
+          "pojem": "C2",
+          "vysvetleni": "Command and Control - server sloužící útočníkům k ovládání napadených systémů."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    },
+    {
+      "poradi": 2,
+      "titulek": "Kryptoměnová burza Coinbase napadena přes depozitní bug se ztrátou milionů dolarů",
+      "kategorie": "data-breach",
+      "zavaznost_skore": 4,
+      "zavaznost_slova": "STŘEDNÍ",
+      "zavaznost_zduvodneni": "+2 dopad na enterprise software / finanční instituci, +2 remote exploit bez autentizace",
+      "aktivne_zneuzivano": true,
+      "cve": [],
+      "zdroje": [
+        {
+          "nazev": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "Útočníci zneužili chybu v procesu zpracování vkladů na burze Coinbase a odcizili firemní finanční prostředky v kryptoměnách.",
+        "cil": "Kryptoměnová burza Coinbase.",
+        "dopad_laici": "Běžní uživatelé a jejich finanční prostředky nebyly incidentem zasaženy, útok cílil na korporátní finance společnosti."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "Cryptocurrency exchange Coinbase has confirmed that threat actors exploited a vulnerability in its platform on Christmas Day to steal corporate funds, following reports of over $86 million in suspicious cryptocurrency withdrawals. The company says it patched the vulnerability and that the incident did not impact customer funds or its corporate operations.\n\nEarly Friday morning, blockchain researcher MLM reported on Telegram that there were withdrawals of approximately $80 million in cryptocurrency from Coinbase over several hours. The withdrawals consisted primarily of USDC, a stablecoin pegged to the US dollar, as well as some Coinbase Wrapped Bitcoin (cbBTC).\n\nCoinbase later confirmed that threat actors had exploited a bug in its platform to steal corporate funds. There was no access to Coinbase systems or accounts. A small amount of Coinbase corporate cash was taken through a bug in the platform, Coinbase Support stated on X. The bug has been patched, and we are pursuing the individuals responsible and working to recover the funds.\n\nCoinbase Chief Security Officer Jeff Lunglhofer later confirmed that the vulnerability was related to how the cryptocurrency exchange processes deposits. Earlier this morning we detected a deposit processing bug that was exploited to take a small amount of our corporate cash, said Lunglhofer.",
+        "jak_to_funguje": "Chyba spočívala v nesprávné validaci logiky zpracování vkladů v aplikační vrstvě burzy, čehož útočníci využili k neoprávněnému schválení výběrů firemních prostředků.",
+        "mitre": [
+          "T1565"
+        ],
+        "mitigace": [
+          "Okamžitá oprava kódu pro validaci depozitních transakcí",
+          "Zavedení přísnějšího monitoringu on-chain transakcí a anomálií"
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "Bug",
+          "vysvetleni": "Chyba v softwarovém kódu, kterou lze potenciálně zneužít."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    },
+    {
+      "poradi": 3,
+      "titulek": "Skimmingový útok přes WebRTC odcizil platební údaje zákazníků módního e-shopu Supré",
+      "kategorie": "data-breach",
+      "zavaznost_skore": 4,
+      "zavaznost_slova": "STŘEDNÍ",
+      "zavaznost_zduvodneni": "+2 dopad na enterprise software / e-commerce platformy, +2 vzdálený útok na aplikační logiku",
+      "aktivne_zneuzivano": true,
+      "cve": [],
+      "zdroje": [
+        {
+          "nazev": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/webrtc-skimmer-may-have-stolen-32000.html"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "Útočníci nasadili na webové stránky prodejce Supré skenovací skript využívající protokol WebRTC, který kradl platební karty zákazníků přímo z prohlížeče.",
+        "cil": "E-commerce platformy, e-shop Supré a desítky dalších webů.",
+        "dopad_laici": "Zákazníkům, kteří v daném období nakupovali na dotčených webech, mohly být ukradeny údaje o platebních kartách. Je doporučeno zkontrolovat bankovní výpisy."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "Australian fashion retailer Supré has disclosed that more than 32,000 customers may have had their credit card information stolen by threat actors as part of a skimming attack that recently came to light. According to ABC News, the skimmer was present on the retailer's checkout page from November 10 until December 24, 2026. In a statement shared with Australia's public broadcaster, a spokesperson for the company said the skimmer has since been removed from the site.\n\nThe compromise of Supré's website has been attributed by Ohey and Sansec to a threat actor tracked as KghRtc (aka QuickFetch), with the skimmer leveraging WebRTC to steal card information. The development comes as multiple skimmer crews have been attributed to a massive surge in attacks targeting online retail, ticketing, accessibility, and furniture platforms in recent days.\n\nThese attacks don't directly compromise the websites themselves. Rather, they hit open-source content delivery networks (CDNs) like jsDelivr, accessibility widgets, ad and analytics scripts, and rogue Google Tag Manager containers to deliver the skimmer malware. When a shopper reaches checkout, KghRtc hijacks the browser's video-call channel so stolen cards never appear in ordinary web logs.",
+        "jak_to_funguje": "Skript zneužívá protokol WebRTC (běžně určený pro videohovory) k navázání šifrovaného datového kanálu přímo mezi prohlížečem oběti a serverem útočníka, čímž obchází běžné webové logy a bezpečnostní filtry.",
+        "mitre": [
+          "T1189",
+          "T1539"
+        ],
+        "mitigace": [
+          "Implementace Content Security Policy (CSP) s přísnými restrikcemi na externí skripty",
+          "Pravidelný audit třetích stran, widgetů a CDNs vkládaných do webových stránek"
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "WebRTC",
+          "vysvetleni": "Web Real-Time Communication - otevřený protokol umožňující přímou komunikaci (např. video či audio) v prohlížeči."
+        },
+        {
+          "pojem": "Skimmer",
+          "vysvetleni": "Škodlivý kód vložený do webu určený ke krádeži platebních údajů uživatelů."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    },
+    {
+      "poradi": 4,
+      "titulek": "Únik platebních údajů a CVV kódů z transakcí u italské skupiny Nexi",
+      "kategorie": "data-breach",
+      "zavaznost_skore": 2,
+      "zavaznost_slova": "NÍZKÁ",
+      "zavaznost_zduvodneni": "+2 dopad na finanční instituci / enterprise software",
+      "aktivne_zneuzivano": true,
+      "cve": [],
+      "zdroje": [
+        {
+          "nazev": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/nexi-breach-exposes-card-data-from.html"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "Italská platobní skupina Nexi odhalila neoprávněný přístup k systémům, který vedl ke krádeži údajů o zhruba 42 000 transakcích včetně některých CVV kódů.",
+        "cil": "Platební systémy skupiny Nexi, cca 42 000 transakcí.",
+        "dopad_laici": "Dotčení zákazníci byli informováni. Díky dvoufaktorovému ověřování plateb nelze samotná data zcizit bez schválení v mobilní aplikaci."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "Italian payments group Nexi has disclosed that it detected unauthorized access to its systems, allowing the attackers to harvest sensitive payment transaction data from a limited number of customers. The incident, which it detected on December 10, 2026, allowed unknown attackers to steal certain payment transaction data, including card details. In a small number of cases, the breach also led to unauthorized access to customers' Card Verification Value (CVV) numbers, and, in an even limited number of instances, their contact details as well.\n\nIt is important to note that, thanks to strong payment authentication protocols, knowledge of the data involved alone is not sufficient to complete transactions subject to these protocols, Nexi said in a statement. Specifically, it's estimated to have affected card data relating to approximately 42,000 transactions, which represents 0.0001% of the approximately 42 billion transactions processed annually by Nexi Group. The company has taken appropriate containment measures and notified data protection authorities.",
+        "jak_to_funguje": "Útočníci neoprávněně pronikli do systémů pro zpracování transakcí, kde získali přístup k metadatům plateb a v omezené míře i k bezpečnostním kódům karet (CVV).",
+        "mitre": [
+          "T1078",
+          "T1539"
+        ],
+        "mitigace": [
+          "Intenzifikace anti-fraudových kontrol a monitoringu",
+          "Vyrozumění vydávajících bank a dotčených držitelů karet"
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "CVV",
+          "vysvetleni": "Card Verification Value - bezpečnostní kód na zadní straně platební karty."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    },
+    {
+      "poradi": 5,
+      "titulek": "Vydání Kali Linux 2026.4 s novými nástroji a bezpečnostními aktualizacemi",
+      "kategorie": "zero-day",
+      "zavaznost_skore": 1,
+      "zavaznost_slova": "NÍZKÁ",
+      "zavaznost_zduvodneni": "Technický součet bodů je 0 (žádné zneužití in the wild, žádný remote exploit atd.), proto je dle pravidel nastaveno minimální skore 1.",
+      "aktivne_zneuzivano": false,
+      "cve": [],
+      "zdroje": [
+        {
+          "nazev": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/kali-linux-20264-released-with-5-new-tools-gnome-51/"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "Byla vydána nová verze penetrační linuxové distribuce Kali Linux 2026.4, která přináší 5 nových nástrojů, aktualizaci jádra a opravu staršího backdooru v balíčku Anacron.",
+        "cil": "Uživatelé a profesionálové v oblasti kybernetické bezpečnosti využívající Kali Linux.",
+        "dopad_laici": "Jde o běžnou aktualizaci specializovaného operačního systému pro etické hackery a bezpečnostní experty, běžných uživatelů se netýká."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "Kali Linux released version 2026.4, its final update of the year, introducing five new hacking tools, the GNOME 51 desktop environment, numerous security updates, and improved Kali NetHunter support for smartwatches. New tools added include cryptolyzer, koi, rekono, scrappy, and zeditor. This release also includes 148 package updates and upgrades the Linux kernel from version 7.1.5 to 7.2.15.\n\nAfter the release, Kali Linux also released an updated Anacron package to remove a year-old backdoor discovered by Google that could allow attackers to escalate privileges to root. Existing Kali Linux users can install the new Anacron package by updating their systems using apt update and upgrade commands, without downloading a new ISO image.",
+        "jak_to_funguje": "Nová verze aktualizuje systémové balíčky, jádro operačního systému a odstraňuje dřívější zranitelnosti a zadní vrátka v systémových nástrojích pro správu úloh.",
+        "mitre": [],
+        "mitigace": [
+          "Provedení aktualizace systému pomocí 'sudo apt update && sudo apt -y full-upgrade'",
+          "Instalace opraveného balíčku anacron"
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "Backdoor",
+          "vysvetleni": "Zadní vrátka, skrytý způsob obcházení autentizace v softwaru."
+        },
+        {
+          "pojem": "Jádro OS",
+          "vysvetleni": "Základní vrstva operačního systému, která spravuje hardware a paměť."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    }
+  ]
+}
