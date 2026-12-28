@@ -11,7 +11,7 @@
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="CTI Svodka">
-    <title>Threat Intel Svodka | 27.12.2026</title>
+    <title>Threat Intel Svodka | 28.12.2026</title>
     <style>
         :root { --bg-main: #0d1117; --bg-card: #161b22; --bg-acc: #090d13; --border: #30363d; --text-main: #e6edf3; --text-muted: #8b949e; --accent: #58a6ff; }
         * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -58,7 +58,7 @@
     <div class="container">
         <header class="site-header">
             <div><h1>🛡️ Cyber Threat Intelligence</h1></div>
-            <span style="color: var(--accent); font-family: monospace;">27.12.2026 • 5 hrozeb</span>
+            <span style="color: var(--accent); font-family: monospace;">28.12.2026 • 2 hrozeb</span>
         </header>
         <main>
         <article class="card sev-high" style="--sev-color: #ff9500;">
@@ -68,15 +68,15 @@
                     <span class="score-word">VYSOKÁ</span>
                 </div>
                 <div class="title-box">
-                    <div class="meta-tags"><span class="badge badge-cat">APT</span><span class="badge badge-itw">🔥 IN THE WILD</span></div>
-                    <h2>#1 Celosvětová vlna kybernetických útoků s využitím AI frameworku ARTEX</h2>
+                    <div class="meta-tags"><span class="badge badge-cat">ZERO-DAY</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-137445" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-137445</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-146890" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-146890</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-149118" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-149118</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-149146" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-149146</a></div>
+                    <h2>#1 Kritická zranitelnost v Apache ActiveMQ umožňující RCE přes WebSockets</h2>
                 </div>
             </header>
             <section class="quick-summary">
-                <p><strong>🎯 Cíl:</strong> Orlando Health (zdravotnictví), dále globálně vládní, technologické a finanční sektory.</p>
-                <p><strong>⚡ Podstata:</strong> Zdravotnický systém Orlando Health byl zasažen kybernetickým útokem řízeným umělou inteligencí pomocí frameworku ARTEX, což vynutilo odstávku IT systémů.</p>
+                <p><strong>🎯 Cíl:</strong> Enterprise systémy využívající message broker Apache ActiveMQ Classic.</p>
+                <p><strong>⚡ Podstata:</strong> Závažná zranitelnost v message brokeru Apache ActiveMQ Classic umožňuje vzdálené spuštění kódu bez autentizace v případě, že je povolen a dostupný WebSocket konektor.</p>
                 <div class="layman-impact">
-                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Nemocnice musely dočasně přejít na papírovou evidenci pacientů a omezit některé služby, ale péče o pacienty a pohotovosti zůstaly funkční.</p>
+                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Útočníci by mohli vzdáleně převzít kontrolu nad serverem zprostředkovávajícím zprávy ve firmě a spustit na něm libovolný kód. Je nutné provést aktualizaci softwaru na opravené verze.</p>
                 </div>
             </section>
             <details class="tech-accordion">
@@ -84,44 +84,38 @@
                 <div class="accordion-content">
                     <div class="section-block">
                         <h3>📄 Překlad článku</h3>
-                        <p class="long-text">Florida healthcare system Orlando Health has confirmed that it&#x27;s recent disruptions were caused by an ARTEX AI-powered cyberattack that forced the organization to take IT systems offline. In an update published on its website, Orlando Health said it began taking IT systems offline on the evening of December 20 to protect patients and employees, and its systems. Orlando Health is actively defending against a cyberattack by Artex, an AI-enabled hacking tool affecting organizations worldwide, reads the notice.
-
-The healthcare system is working with cybersecurity experts to contain the attack and restore affected systems, warning that recovery could take anywhere from a few days to several weeks. While Orlando Health says it continues to provide patient care and all of its Florida emergency rooms remain open, the outage has forced healthcare workers to switch to pen and paper. Patients visiting Orlando Health Imaging Centers are instructed to bring paper copies of their imaging orders or have staff contact their referring physicians to obtain verbal orders.
-
-On Thursday, Orlando Health announced that it had partially restored access to its MyChart patient portal, allowing patients to access some of their health information. However, appointment scheduling, bill payments, and prescription refill requests remain unavailable. In a Christmas Day update, Orlando Health said its IT teams continue to make progress in containing the ARTEX threat and are requiring password resets for employees. Electronic health record software vendor Epic is also providing the healthcare system with 400 Chromebooks to assist during the disruption.
-
-ARTEX is an AI-powered penetration testing framework originally released as an open-source project in July 2026. The framework uses AI agents to automate various stages of a cyberattack, including discovering and exploiting vulnerabilities, escalating privileges, and stealing data, with minimal human intervention. In November, the FBI warned that multiple threat actors were using ARTEX to conduct cyberattacks worldwide, targeting organizations in the government, healthcare, technology, defense, and financial sectors.</p>
+                        <p class="long-text">A critical flaw in the Apache ActiveMQ Classic message broker can allow an attacker to run code without logging in on any installation that keeps a WebSocket connector enabled and reachable. The fixed releases, 5.19.13 and 6.4.1, were already out when Apache disclosed the flaw over the weekend, alongside 11 advisories for Apache Airflow provider packages. The vulnerability, tracked as CVE-2026-149118, affects versions 5.14.0 through 5.19.12 and 6.0.0 through 6.4.0. The project rates it critical, and the CVE record carries no CVSS score yet. A crafted connection request can make the broker load configuration the attacker controls, and the broker processes that request before it checks who is connecting. Passwords and access rules do not stop an attack, and any resulting code would run with the privileges of the broker process. In its security advisory, the project said a WS or WSS connector must be enabled and reachable for an attack to work, and that WebSocket transport is disabled by default in the standard broker configuration. It credits security researcher Kimheng Lim, under the handle scarface, with the find. The shipped defaults have not always had the connector off. The 5.19.6 and 6.2.5 configurations define the connector as active and listening on port 61614 across all interfaces. In 5.19.7 and 6.2.6 the same line is commented out, under a note that the extra transports are off by default to reduce the attack surface, and the files shipped with 5.19.12 and 6.4.0 keep it off. An administrator who kept a configuration file from those releases through later upgrades can still have the connector enabled, regardless of which version the broker runs now. The version number alone does not say whether a broker can be attacked. The effective configuration and who can access the connector&#x27;s port determine that. A broker on 5.19.13 or 6.4.1 is fixed, whichever configuration it carries, so the check matters most for brokers that are not patched yet and whose operators assume WebSockets are off. Both fixed versions shipped late last week, according to the project&#x27;s release announcements. The advisory names no workaround. But an attack needs a reachable connector, so disabling an unneeded WS or WSS connector, or restricting which clients can reach it, closes that path until the update is in place. Searches by The Hacker News found no public reports of attacks exploiting the flaw, and CISA&#x27;s Known Exploited Vulnerabilities catalog had no entry for it as of today. ActiveMQ has been a target before. An earlier ActiveMQ flaw was added to that catalog on April 17, amid active exploitation. The flaw is one of 17 CVE records Apache published for ActiveMQ Classic over the same weekend. One of them, CVE-2026-149146, rated important, allows an authenticated subscriber to receive messages from topics it has no permission to read via wildcard durable subscriptions. The new releases check the subscriber&#x27;s permissions when a newly created topic attaches to its subscription. For reactivated subscriptions, a separate advisory calls for enabling the opt-in WildcardAuthorizationPlugin, which the upgrade does not enable by default. Airflow Provider Fixes: The Apache Airflow project published 11 advisories for nine of its provider packages over the weekend, all listed in its advisory index. Providers are separately versioned add-on packages, so a deployment is affected only where it uses one, and each fix is a separate package update. In the Keycloak provider, default roles let a Viewer read the audit log, Variable values and Connection details (CVE-2026-137445). The flaw affects versions 0.7.2 through 0.14.0, and only single-team deployments that set up permissions with the provider&#x27;s command line tool under its AFFIRMATIVE decision strategy. Version 0.15.0 narrows the roles, and existing realms pick up the change only after the administrator runs airflow keycloak-auth-manager create-permissions again, according to the Keycloak advisory. The Kafka provider treated any broker address containing managedkafka and cloud.goog as Google Managed Kafka, without checking that the host belongs to Google, and sent it the OAuth access token from the google_cloud_default connection (CVE-2026-146890). A user who can edit a Kafka connection, but cannot read that Google connection, could point the broker address at a host they control and collect the token. The token works against Google Cloud APIs with the service account&#x27;s permissions until it expires.</p>
                     </div>
                     <div class="section-block">
                         <h3>⚙️ Jak to funguje</h3>
-                        <p>Framework ARTEX využívá autonomní AI agenty k automatizaci fází kybernetického útoku, což zahrnuje skenování slabých míst, zneužívání zranitelností, Privilege Escalation a exfiltraci dat s minimální lidskou intervencí a extrémně vysokou rychlostí.</p>
+                        <p>Zranitelnost spočívá v nesprávném zpracování připojovacích požadavků přes WebSocket protokol. Speciálně upravený požadavek dokáže donutit broker k načtení konfigurace pod kontrolou útočníka ještě před ověřením totožnosti klienta. Kód se následně provede s oprávněními procesu brokera.</p>
                     </div>
                     <div class="grid-2col">
-                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Prosazování principů zero-trust architektury</li><li>Hardening systémů a restrikce přístupu k síťovým portům</li><li>Vynucení změn hesel a automatizace procesů incident response</li></ul></div>
-                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1595</code></li><li><code>T1190</code></li><li><code>T1078</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +3 zneužití in the wild, +2 dopad na enterprise software / kritickou infrastrukturu, +2 chybí patch (neopravený zero-day/AI framework)</p></div>
+                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Aktualizovat Apache ActiveMQ Classic na verzi 5.19.13 nebo 6.4.1</li><li>Zakázat nepoužívané WebSocket (WS/WSS) konektory</li><li>Omezit síťový přístup k portům brokeru pomocí firewallu</li></ul></div>
+                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1190</code></li><li><code>T1210</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +2 Remote exploit bez autentizace, +2 Dopad na enterprise software / kritickou infrastrukturu, +1 Umožňuje Privilege Escalation nebo Lateral Movement, +2 Chybí patch / nutnost aktualizace</p></div>
                     </div>
-                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>Privilege Escalation:</strong> Zvýšení oprávnění v systému z běžného uživatele na administrátora (root).</div><div class='glossary-item'><strong>C2:</strong> Command and Control - server sloužící útočníkům k ovládání napadených systémů.</div></div>
+                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>RCE:</strong> Remote Code Execution - vzdálené spustenie kódu útočníkem na napadeném systému.</div><div class='glossary-item'><strong>WebSocket:</strong> Komunikační protokol umožňující obousměrný real-time přenos dat přes jediné TCP spojení.</div><div class='glossary-item'><strong>Broker:</strong> Softwarový systém zprostředkující zprávy mezi odesílateli a příjemci v distribuovaných aplikacích.</div></div>
                 </div>
             </details>
-            <footer class="card-footer"><span>🔗 Zdroje: <a href="https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/" target="_blank" rel="noopener noreferrer">BleepingComputer ↗</a></span></footer>
+            <footer class="card-footer"><span>🔗 Zdroje: <a href="https://thehackernews.com/2026/12/critical-apache-activemq-flaw-allows.html" target="_blank" rel="noopener noreferrer">The Hacker News ↗</a></span></footer>
         </article>
         
         <article class="card sev-medium" style="--sev-color: #ffcc00;">
             <header class="card-header">
                 <div class="score-box">
-                    <span class="score-num">4<small>/10</small></span>
+                    <span class="score-num">5<small>/10</small></span>
                     <span class="score-word">STŘEDNÍ</span>
                 </div>
                 <div class="title-box">
-                    <div class="meta-tags"><span class="badge badge-cat">DATA-BREACH</span><span class="badge badge-itw">🔥 IN THE WILD</span></div>
-                    <h2>#2 Kryptoměnová burza Coinbase napadena přes depozitní bug se ztrátou milionů dolarů</h2>
+                    <div class="meta-tags"><span class="badge badge-cat">ZERO-DAY</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160589" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-160589</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160590" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-160590</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160591" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-160591</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160592" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-160592</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160593" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-160593</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160641" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-160641</a></div>
+                    <h2>#2 Kritická zranitelnost v terminálovém editoru Vim umožňující spuštění příkazů při otevření souboru</h2>
                 </div>
             </header>
             <section class="quick-summary">
-                <p><strong>🎯 Cíl:</strong> Kryptoměnová burza Coinbase.</p>
-                <p><strong>⚡ Podstata:</strong> Útočníci zneužili chybu v procesu zpracování vkladů na burze Coinbase a odcizili firemní finanční prostředky v kryptoměnách.</p>
+                <p><strong>🎯 Cíl:</strong> Terminálová verze textového editoru Vim na unixových systémech.</p>
+                <p><strong>⚡ Podstata:</strong> Zranitelnost v terminálovém editoru Vim umožňuje spuštění operačních systémů příkazů při otevření speciálně upraveného textového souboru, a to i přes zapnutá bezpečnostní omezení modelines.</p>
                 <div class="layman-impact">
-                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Běžní uživatelé a jejich finanční prostředky nebyly incidentem zasaženy, útok cílil na korporátní finance společnosti.</p>
+                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Otevřením zdánlivě obyčejného textového souboru v textovém editoru Vim může neznámý útočník spustit škodlivé příkazy ve vašem počítači. Doporučuje se aktualizovat editor na nejnovější verzi.</p>
                 </div>
             </section>
             <details class="tech-accordion">
@@ -129,151 +123,20 @@ ARTEX is an AI-powered penetration testing framework originally released as an o
                 <div class="accordion-content">
                     <div class="section-block">
                         <h3>📄 Překlad článku</h3>
-                        <p class="long-text">Cryptocurrency exchange Coinbase has confirmed that threat actors exploited a vulnerability in its platform on Christmas Day to steal corporate funds, following reports of over $86 million in suspicious cryptocurrency withdrawals. The company says it patched the vulnerability and that the incident did not impact customer funds or its corporate operations.
-
-Early Friday morning, blockchain researcher MLM reported on Telegram that there were withdrawals of approximately $80 million in cryptocurrency from Coinbase over several hours. The withdrawals consisted primarily of USDC, a stablecoin pegged to the US dollar, as well as some Coinbase Wrapped Bitcoin (cbBTC).
-
-Coinbase later confirmed that threat actors had exploited a bug in its platform to steal corporate funds. There was no access to Coinbase systems or accounts. A small amount of Coinbase corporate cash was taken through a bug in the platform, Coinbase Support stated on X. The bug has been patched, and we are pursuing the individuals responsible and working to recover the funds.
-
-Coinbase Chief Security Officer Jeff Lunglhofer later confirmed that the vulnerability was related to how the cryptocurrency exchange processes deposits. Earlier this morning we detected a deposit processing bug that was exploited to take a small amount of our corporate cash, said Lunglhofer.</p>
+                        <p class="long-text">Opening a specially crafted text file in a vulnerable version of terminal Vim can run operating system commands with the privileges of the person who opened it, the Vim project warned yesterday. The editor&#x27;s strict modeline setting, which limits what a file is allowed to change, does not prevent it. Patch 9.2.1608 fixes the flaw. The flaw, tracked as CVE-2026-160591 and rated 8.5 (High) on the CVSS scale, affects every Vim version before 9.2.1608 when the editor runs in a terminal on a Unix-like system. Vim&#x27;s graphical version is not affected. Modelines are lines inside a text file that tell Vim how to display or edit that file, and the editor reads them by default for every user except root. The attack also needs a terminal that answers a query Vim sends automatically, and a victim who does nothing more than open the file. The strict setting, called &#x27;modelinestrict&#x27; and on by default, limits modelines to a fixed list of allowed options. Terminal key codes were never checked against that list, even though Vim&#x27;s own documentation says they cannot be set from a modeline at all. A crafted file could therefore redefine what the bytes coming back from the terminal mean. When the terminal answers the editor&#x27;s startup query for the cursor position, a vulnerable Vim reads the reply as typed keys that run a command chosen by the file&#x27;s author. The same trick works with the replies a terminal sends when its window gains or loses focus, which exposes an editor that is already running. The project closed the hole in patch 9.2.1608, which rejects any attempt to set a key code from a modeline or inside the sandbox, as described in its security advisory. It is the only High-severity item among the six security fixes in yesterday&#x27;s fix announcement. Turning off modelines is not a complete defense either. The same gap existed in Vim&#x27;s sandbox, so commands in a crafted tags file, an index used to jump through source code, could run even with modelines switched off. Defaults also vary between builds. Debian&#x27;s packaged Vim switches modelines off through its system-wide vimrc, a decision its packaging note records, though that setting does not close the tags file route. Update. Patch 9.2.1608 fixes this flaw, and 9.2.1611 or later, the last of the six patches, includes the whole batch. On distributions, check the vendor advisory for these CVE identifiers, because packages can carry the fixes under older version numbers. Alpine&#x27;s edge repository already ships 9.2.1611-r0 with all six. Check what a session uses. The command :set modeline? modelines? modelinestrict? shows the values in effect, and putting :verbose in front also shows where a setting was last changed, unless it was typed by hand. Both commands are described in Vim&#x27;s option reference. These checks describe the configuration, not whether the build is patched. Until the editor is updated, avoid opening untrusted files, and untrusted projects&#x27; tags files, in terminal Vim. No public report of attacks using the flaw had appeared by publication time, and the advisory does not mention any.</p>
                     </div>
                     <div class="section-block">
                         <h3>⚙️ Jak to funguje</h3>
-                        <p>Chyba spočívala v nesprávné validaci logiky zpracování vkladů v aplikační vrstvě burzy, čehož útočníci využili k neoprávněnému schválení výběrů firemních prostředků.</p>
+                        <p>Editor Vim zpracovává konfigurační direktivy (modelines) obsažené uvnitř otevíraných textových souborů. Kvůli chybějící validaci terminálových kódů kláves v nastavení &#x27;modelinestrict&#x27; může speciálně upravený soubor přemapovat význam slabik vrácených terminálem na příkazy, které editor následně interpretuje jako stisky kláves vyvolávající spuštění systémového příkazu.</p>
                     </div>
                     <div class="grid-2col">
-                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Okamžitá oprava kódu pro validaci depozitních transakcí</li><li>Zavedení přísnějšího monitoringu on-chain transakcí a anomálií</li></ul></div>
-                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1565</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +2 dopad na enterprise software / finanční instituci, +2 remote exploit bez autentizace</p></div>
+                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Aktualizovat Vim na verzi 9.2.1611 nebo novější</li><li>Neotevírat nedůvěryhodné textové soubory a tagové soubory v terminálovém Vimu</li></ul></div>
+                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1203</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +2 Dopad na enterprise software / kritickou infrastrukturu, +1 Veřejný PoC exploit, +1 Umožňuje Privilege Escalation nebo Lateral Movement, +1 Chybí patch / nutnost aktualizace</p></div>
                     </div>
-                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>Bug:</strong> Chyba v softwarovém kódu, kterou lze potenciálně zneužít.</div></div>
+                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>Modelines:</strong> Řádky v textových souborech určující nastavení editoru pro konkrétní soubor.</div><div class='glossary-item'><strong>Sandbox:</strong> Izolované prostředí pro bezpečné spouštění kódu s omezenými právy.</div><div class='glossary-item'><strong>CVSS:</strong> Standardizovaný systém hodnocení závažnosti počítačových zranitelností.</div></div>
                 </div>
             </details>
-            <footer class="card-footer"><span>🔗 Zdroje: <a href="https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/" target="_blank" rel="noopener noreferrer">BleepingComputer ↗</a></span></footer>
-        </article>
-        
-        <article class="card sev-medium" style="--sev-color: #ffcc00;">
-            <header class="card-header">
-                <div class="score-box">
-                    <span class="score-num">4<small>/10</small></span>
-                    <span class="score-word">STŘEDNÍ</span>
-                </div>
-                <div class="title-box">
-                    <div class="meta-tags"><span class="badge badge-cat">DATA-BREACH</span><span class="badge badge-itw">🔥 IN THE WILD</span></div>
-                    <h2>#3 Skimmingový útok přes WebRTC odcizil platební údaje zákazníků módního e-shopu Supré</h2>
-                </div>
-            </header>
-            <section class="quick-summary">
-                <p><strong>🎯 Cíl:</strong> E-commerce platformy, e-shop Supré a desítky dalších webů.</p>
-                <p><strong>⚡ Podstata:</strong> Útočníci nasadili na webové stránky prodejce Supré skenovací skript využívající protokol WebRTC, který kradl platební karty zákazníků přímo z prohlížeče.</p>
-                <div class="layman-impact">
-                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Zákazníkům, kteří v daném období nakupovali na dotčených webech, mohly být ukradeny údaje o platebních kartách. Je doporučeno zkontrolovat bankovní výpisy.</p>
-                </div>
-            </section>
-            <details class="tech-accordion">
-                <summary>Rozbalit přeložený článek a technický rozbor</summary>
-                <div class="accordion-content">
-                    <div class="section-block">
-                        <h3>📄 Překlad článku</h3>
-                        <p class="long-text">Australian fashion retailer Supré has disclosed that more than 32,000 customers may have had their credit card information stolen by threat actors as part of a skimming attack that recently came to light. According to ABC News, the skimmer was present on the retailer&#x27;s checkout page from November 10 until December 24, 2026. In a statement shared with Australia&#x27;s public broadcaster, a spokesperson for the company said the skimmer has since been removed from the site.
-
-The compromise of Supré&#x27;s website has been attributed by Ohey and Sansec to a threat actor tracked as KghRtc (aka QuickFetch), with the skimmer leveraging WebRTC to steal card information. The development comes as multiple skimmer crews have been attributed to a massive surge in attacks targeting online retail, ticketing, accessibility, and furniture platforms in recent days.
-
-These attacks don&#x27;t directly compromise the websites themselves. Rather, they hit open-source content delivery networks (CDNs) like jsDelivr, accessibility widgets, ad and analytics scripts, and rogue Google Tag Manager containers to deliver the skimmer malware. When a shopper reaches checkout, KghRtc hijacks the browser&#x27;s video-call channel so stolen cards never appear in ordinary web logs.</p>
-                    </div>
-                    <div class="section-block">
-                        <h3>⚙️ Jak to funguje</h3>
-                        <p>Skript zneužívá protokol WebRTC (běžně určený pro videohovory) k navázání šifrovaného datového kanálu přímo mezi prohlížečem oběti a serverem útočníka, čímž obchází běžné webové logy a bezpečnostní filtry.</p>
-                    </div>
-                    <div class="grid-2col">
-                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Implementace Content Security Policy (CSP) s přísnými restrikcemi na externí skripty</li><li>Pravidelný audit třetích stran, widgetů a CDNs vkládaných do webových stránek</li></ul></div>
-                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1189</code></li><li><code>T1539</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +2 dopad na enterprise software / e-commerce platformy, +2 vzdálený útok na aplikační logiku</p></div>
-                    </div>
-                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>WebRTC:</strong> Web Real-Time Communication - otevřený protokol umožňující přímou komunikaci (např. video či audio) v prohlížeči.</div><div class='glossary-item'><strong>Skimmer:</strong> Škodlivý kód vložený do webu určený ke krádeži platebních údajů uživatelů.</div></div>
-                </div>
-            </details>
-            <footer class="card-footer"><span>🔗 Zdroje: <a href="https://thehackernews.com/2026/12/webrtc-skimmer-may-have-stolen-32000.html" target="_blank" rel="noopener noreferrer">The Hacker News ↗</a></span></footer>
-        </article>
-        
-        <article class="card sev-low" style="--sev-color: #34c759;">
-            <header class="card-header">
-                <div class="score-box">
-                    <span class="score-num">2<small>/10</small></span>
-                    <span class="score-word">NÍZKÁ</span>
-                </div>
-                <div class="title-box">
-                    <div class="meta-tags"><span class="badge badge-cat">DATA-BREACH</span><span class="badge badge-itw">🔥 IN THE WILD</span></div>
-                    <h2>#4 Únik platebních údajů a CVV kódů z transakcí u italské skupiny Nexi</h2>
-                </div>
-            </header>
-            <section class="quick-summary">
-                <p><strong>🎯 Cíl:</strong> Platební systémy skupiny Nexi, cca 42 000 transakcí.</p>
-                <p><strong>⚡ Podstata:</strong> Italská platobní skupina Nexi odhalila neoprávněný přístup k systémům, který vedl ke krádeži údajů o zhruba 42 000 transakcích včetně některých CVV kódů.</p>
-                <div class="layman-impact">
-                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Dotčení zákazníci byli informováni. Díky dvoufaktorovému ověřování plateb nelze samotná data zcizit bez schválení v mobilní aplikaci.</p>
-                </div>
-            </section>
-            <details class="tech-accordion">
-                <summary>Rozbalit přeložený článek a technický rozbor</summary>
-                <div class="accordion-content">
-                    <div class="section-block">
-                        <h3>📄 Překlad článku</h3>
-                        <p class="long-text">Italian payments group Nexi has disclosed that it detected unauthorized access to its systems, allowing the attackers to harvest sensitive payment transaction data from a limited number of customers. The incident, which it detected on December 10, 2026, allowed unknown attackers to steal certain payment transaction data, including card details. In a small number of cases, the breach also led to unauthorized access to customers&#x27; Card Verification Value (CVV) numbers, and, in an even limited number of instances, their contact details as well.
-
-It is important to note that, thanks to strong payment authentication protocols, knowledge of the data involved alone is not sufficient to complete transactions subject to these protocols, Nexi said in a statement. Specifically, it&#x27;s estimated to have affected card data relating to approximately 42,000 transactions, which represents 0.0001% of the approximately 42 billion transactions processed annually by Nexi Group. The company has taken appropriate containment measures and notified data protection authorities.</p>
-                    </div>
-                    <div class="section-block">
-                        <h3>⚙️ Jak to funguje</h3>
-                        <p>Útočníci neoprávněně pronikli do systémů pro zpracování transakcí, kde získali přístup k metadatům plateb a v omezené míře i k bezpečnostním kódům karet (CVV).</p>
-                    </div>
-                    <div class="grid-2col">
-                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Intenzifikace anti-fraudových kontrol a monitoringu</li><li>Vyrozumění vydávajících bank a dotčených držitelů karet</li></ul></div>
-                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1078</code></li><li><code>T1539</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +2 dopad na finanční instituci / enterprise software</p></div>
-                    </div>
-                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>CVV:</strong> Card Verification Value - bezpečnostní kód na zadní straně platební karty.</div></div>
-                </div>
-            </details>
-            <footer class="card-footer"><span>🔗 Zdroje: <a href="https://thehackernews.com/2026/12/nexi-breach-exposes-card-data-from.html" target="_blank" rel="noopener noreferrer">The Hacker News ↗</a></span></footer>
-        </article>
-        
-        <article class="card sev-low" style="--sev-color: #34c759;">
-            <header class="card-header">
-                <div class="score-box">
-                    <span class="score-num">1<small>/10</small></span>
-                    <span class="score-word">NÍZKÁ</span>
-                </div>
-                <div class="title-box">
-                    <div class="meta-tags"><span class="badge badge-cat">ZERO-DAY</span></div>
-                    <h2>#5 Vydání Kali Linux 2026.4 s novými nástroji a bezpečnostními aktualizacemi</h2>
-                </div>
-            </header>
-            <section class="quick-summary">
-                <p><strong>🎯 Cíl:</strong> Uživatelé a profesionálové v oblasti kybernetické bezpečnosti využívající Kali Linux.</p>
-                <p><strong>⚡ Podstata:</strong> Byla vydána nová verze penetrační linuxové distribuce Kali Linux 2026.4, která přináší 5 nových nástrojů, aktualizaci jádra a opravu staršího backdooru v balíčku Anacron.</p>
-                <div class="layman-impact">
-                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Jde o běžnou aktualizaci specializovaného operačního systému pro etické hackery a bezpečnostní experty, běžných uživatelů se netýká.</p>
-                </div>
-            </section>
-            <details class="tech-accordion">
-                <summary>Rozbalit přeložený článek a technický rozbor</summary>
-                <div class="accordion-content">
-                    <div class="section-block">
-                        <h3>📄 Překlad článku</h3>
-                        <p class="long-text">Kali Linux released version 2026.4, its final update of the year, introducing five new hacking tools, the GNOME 51 desktop environment, numerous security updates, and improved Kali NetHunter support for smartwatches. New tools added include cryptolyzer, koi, rekono, scrappy, and zeditor. This release also includes 148 package updates and upgrades the Linux kernel from version 7.1.5 to 7.2.15.
-
-After the release, Kali Linux also released an updated Anacron package to remove a year-old backdoor discovered by Google that could allow attackers to escalate privileges to root. Existing Kali Linux users can install the new Anacron package by updating their systems using apt update and upgrade commands, without downloading a new ISO image.</p>
-                    </div>
-                    <div class="section-block">
-                        <h3>⚙️ Jak to funguje</h3>
-                        <p>Nová verze aktualizuje systémové balíčky, jádro operačního systému a odstraňuje dřívější zranitelnosti a zadní vrátka v systémových nástrojích pro správu úloh.</p>
-                    </div>
-                    <div class="grid-2col">
-                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Provedení aktualizace systému pomocí &#x27;sudo apt update &amp;&amp; sudo apt -y full-upgrade&#x27;</li><li>Instalace opraveného balíčku anacron</li></ul></div>
-                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><em>Nespecifikováno</em></li></ul><p class="score-reason"><strong>Skóre:</strong> Technický součet bodů je 0 (žádné zneužití in the wild, žádný remote exploit atd.), proto je dle pravidel nastaveno minimální skore 1.</p></div>
-                    </div>
-                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>Backdoor:</strong> Zadní vrátka, skrytý způsob obcházení autentizace v softwaru.</div><div class='glossary-item'><strong>Jádro OS:</strong> Základní vrstva operačního systému, která spravuje hardware a paměť.</div></div>
-                </div>
-            </details>
-            <footer class="card-footer"><span>🔗 Zdroje: <a href="https://www.bleepingcomputer.com/news/security/kali-linux-20264-released-with-5-new-tools-gnome-51/" target="_blank" rel="noopener noreferrer">BleepingComputer ↗</a></span></footer>
+            <footer class="card-footer"><span>🔗 Zdroje: <a href="https://thehackernews.com/2026/12/vim-flaw-can-run-commands-when-users.html" target="_blank" rel="noopener noreferrer">The Hacker News ↗</a></span></footer>
         </article>
         </main>
     </div>

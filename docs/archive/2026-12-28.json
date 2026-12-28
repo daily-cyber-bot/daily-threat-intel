@@ -1,0 +1,112 @@
+{
+  "zpravy": [
+    {
+      "poradi": 1,
+      "titulek": "Kritická zranitelnost v Apache ActiveMQ umožňující RCE přes WebSockets",
+      "kategorie": "zero-day",
+      "zavaznost_skore": 7,
+      "zavaznost_slova": "VYSOKÁ",
+      "zavaznost_zduvodneni": "+2 Remote exploit bez autentizace, +2 Dopad na enterprise software / kritickou infrastrukturu, +1 Umožňuje Privilege Escalation nebo Lateral Movement, +2 Chybí patch / nutnost aktualizace",
+      "aktivne_zneuzivano": false,
+      "cve": [
+        "CVE-2026-137445",
+        "CVE-2026-146890",
+        "CVE-2026-149118",
+        "CVE-2026-149146"
+      ],
+      "zdroje": [
+        {
+          "nazev": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/critical-apache-activemq-flaw-allows.html"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "Závažná zranitelnost v message brokeru Apache ActiveMQ Classic umožňuje vzdálené spuštění kódu bez autentizace v případě, že je povolen a dostupný WebSocket konektor.",
+        "cil": "Enterprise systémy využívající message broker Apache ActiveMQ Classic.",
+        "dopad_laici": "Útočníci by mohli vzdáleně převzít kontrolu nad serverem zprostředkovávajícím zprávy ve firmě a spustit na něm libovolný kód. Je nutné provést aktualizaci softwaru na opravené verze."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "A critical flaw in the Apache ActiveMQ Classic message broker can allow an attacker to run code without logging in on any installation that keeps a WebSocket connector enabled and reachable. The fixed releases, 5.19.13 and 6.4.1, were already out when Apache disclosed the flaw over the weekend, alongside 11 advisories for Apache Airflow provider packages. The vulnerability, tracked as CVE-2026-149118, affects versions 5.14.0 through 5.19.12 and 6.0.0 through 6.4.0. The project rates it critical, and the CVE record carries no CVSS score yet. A crafted connection request can make the broker load configuration the attacker controls, and the broker processes that request before it checks who is connecting. Passwords and access rules do not stop an attack, and any resulting code would run with the privileges of the broker process. In its security advisory, the project said a WS or WSS connector must be enabled and reachable for an attack to work, and that WebSocket transport is disabled by default in the standard broker configuration. It credits security researcher Kimheng Lim, under the handle scarface, with the find. The shipped defaults have not always had the connector off. The 5.19.6 and 6.2.5 configurations define the connector as active and listening on port 61614 across all interfaces. In 5.19.7 and 6.2.6 the same line is commented out, under a note that the extra transports are off by default to reduce the attack surface, and the files shipped with 5.19.12 and 6.4.0 keep it off. An administrator who kept a configuration file from those releases through later upgrades can still have the connector enabled, regardless of which version the broker runs now. The version number alone does not say whether a broker can be attacked. The effective configuration and who can access the connector's port determine that. A broker on 5.19.13 or 6.4.1 is fixed, whichever configuration it carries, so the check matters most for brokers that are not patched yet and whose operators assume WebSockets are off. Both fixed versions shipped late last week, according to the project's release announcements. The advisory names no workaround. But an attack needs a reachable connector, so disabling an unneeded WS or WSS connector, or restricting which clients can reach it, closes that path until the update is in place. Searches by The Hacker News found no public reports of attacks exploiting the flaw, and CISA's Known Exploited Vulnerabilities catalog had no entry for it as of today. ActiveMQ has been a target before. An earlier ActiveMQ flaw was added to that catalog on April 17, amid active exploitation. The flaw is one of 17 CVE records Apache published for ActiveMQ Classic over the same weekend. One of them, CVE-2026-149146, rated important, allows an authenticated subscriber to receive messages from topics it has no permission to read via wildcard durable subscriptions. The new releases check the subscriber's permissions when a newly created topic attaches to its subscription. For reactivated subscriptions, a separate advisory calls for enabling the opt-in WildcardAuthorizationPlugin, which the upgrade does not enable by default. Airflow Provider Fixes: The Apache Airflow project published 11 advisories for nine of its provider packages over the weekend, all listed in its advisory index. Providers are separately versioned add-on packages, so a deployment is affected only where it uses one, and each fix is a separate package update. In the Keycloak provider, default roles let a Viewer read the audit log, Variable values and Connection details (CVE-2026-137445). The flaw affects versions 0.7.2 through 0.14.0, and only single-team deployments that set up permissions with the provider's command line tool under its AFFIRMATIVE decision strategy. Version 0.15.0 narrows the roles, and existing realms pick up the change only after the administrator runs airflow keycloak-auth-manager create-permissions again, according to the Keycloak advisory. The Kafka provider treated any broker address containing managedkafka and cloud.goog as Google Managed Kafka, without checking that the host belongs to Google, and sent it the OAuth access token from the google_cloud_default connection (CVE-2026-146890). A user who can edit a Kafka connection, but cannot read that Google connection, could point the broker address at a host they control and collect the token. The token works against Google Cloud APIs with the service account's permissions until it expires.",
+        "jak_to_funguje": "Zranitelnost spočívá v nesprávném zpracování připojovacích požadavků přes WebSocket protokol. Speciálně upravený požadavek dokáže donutit broker k načtení konfigurace pod kontrolou útočníka ještě před ověřením totožnosti klienta. Kód se následně provede s oprávněními procesu brokera.",
+        "mitre": [
+          "T1190",
+          "T1210"
+        ],
+        "mitigace": [
+          "Aktualizovat Apache ActiveMQ Classic na verzi 5.19.13 nebo 6.4.1",
+          "Zakázat nepoužívané WebSocket (WS/WSS) konektory",
+          "Omezit síťový přístup k portům brokeru pomocí firewallu"
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "RCE",
+          "vysvetleni": "Remote Code Execution - vzdálené spustenie kódu útočníkem na napadeném systému."
+        },
+        {
+          "pojem": "WebSocket",
+          "vysvetleni": "Komunikační protokol umožňující obousměrný real-time přenos dat přes jediné TCP spojení."
+        },
+        {
+          "pojem": "Broker",
+          "vysvetleni": "Softwarový systém zprostředkující zprávy mezi odesílateli a příjemci v distribuovaných aplikacích."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    },
+    {
+      "poradi": 2,
+      "titulek": "Kritická zranitelnost v terminálovém editoru Vim umožňující spuštění příkazů při otevření souboru",
+      "kategorie": "zero-day",
+      "zavaznost_skore": 5,
+      "zavaznost_slova": "STŘEDNÍ",
+      "zavaznost_zduvodneni": "+2 Dopad na enterprise software / kritickou infrastrukturu, +1 Veřejný PoC exploit, +1 Umožňuje Privilege Escalation nebo Lateral Movement, +1 Chybí patch / nutnost aktualizace",
+      "aktivne_zneuzivano": false,
+      "cve": [
+        "CVE-2026-160589",
+        "CVE-2026-160590",
+        "CVE-2026-160591",
+        "CVE-2026-160592",
+        "CVE-2026-160593",
+        "CVE-2026-160641"
+      ],
+      "zdroje": [
+        {
+          "nazev": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/vim-flaw-can-run-commands-when-users.html"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "Zranitelnost v terminálovém editoru Vim umožňuje spuštění operačních systémů příkazů při otevření speciálně upraveného textového souboru, a to i přes zapnutá bezpečnostní omezení modelines.",
+        "cil": "Terminálová verze textového editoru Vim na unixových systémech.",
+        "dopad_laici": "Otevřením zdánlivě obyčejného textového souboru v textovém editoru Vim může neznámý útočník spustit škodlivé příkazy ve vašem počítači. Doporučuje se aktualizovat editor na nejnovější verzi."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "Opening a specially crafted text file in a vulnerable version of terminal Vim can run operating system commands with the privileges of the person who opened it, the Vim project warned yesterday. The editor's strict modeline setting, which limits what a file is allowed to change, does not prevent it. Patch 9.2.1608 fixes the flaw. The flaw, tracked as CVE-2026-160591 and rated 8.5 (High) on the CVSS scale, affects every Vim version before 9.2.1608 when the editor runs in a terminal on a Unix-like system. Vim's graphical version is not affected. Modelines are lines inside a text file that tell Vim how to display or edit that file, and the editor reads them by default for every user except root. The attack also needs a terminal that answers a query Vim sends automatically, and a victim who does nothing more than open the file. The strict setting, called 'modelinestrict' and on by default, limits modelines to a fixed list of allowed options. Terminal key codes were never checked against that list, even though Vim's own documentation says they cannot be set from a modeline at all. A crafted file could therefore redefine what the bytes coming back from the terminal mean. When the terminal answers the editor's startup query for the cursor position, a vulnerable Vim reads the reply as typed keys that run a command chosen by the file's author. The same trick works with the replies a terminal sends when its window gains or loses focus, which exposes an editor that is already running. The project closed the hole in patch 9.2.1608, which rejects any attempt to set a key code from a modeline or inside the sandbox, as described in its security advisory. It is the only High-severity item among the six security fixes in yesterday's fix announcement. Turning off modelines is not a complete defense either. The same gap existed in Vim's sandbox, so commands in a crafted tags file, an index used to jump through source code, could run even with modelines switched off. Defaults also vary between builds. Debian's packaged Vim switches modelines off through its system-wide vimrc, a decision its packaging note records, though that setting does not close the tags file route. Update. Patch 9.2.1608 fixes this flaw, and 9.2.1611 or later, the last of the six patches, includes the whole batch. On distributions, check the vendor advisory for these CVE identifiers, because packages can carry the fixes under older version numbers. Alpine's edge repository already ships 9.2.1611-r0 with all six. Check what a session uses. The command :set modeline? modelines? modelinestrict? shows the values in effect, and putting :verbose in front also shows where a setting was last changed, unless it was typed by hand. Both commands are described in Vim's option reference. These checks describe the configuration, not whether the build is patched. Until the editor is updated, avoid opening untrusted files, and untrusted projects' tags files, in terminal Vim. No public report of attacks using the flaw had appeared by publication time, and the advisory does not mention any.",
+        "jak_to_funguje": "Editor Vim zpracovává konfigurační direktivy (modelines) obsažené uvnitř otevíraných textových souborů. Kvůli chybějící validaci terminálových kódů kláves v nastavení 'modelinestrict' může speciálně upravený soubor přemapovat význam slabik vrácených terminálem na příkazy, které editor následně interpretuje jako stisky kláves vyvolávající spuštění systémového příkazu.",
+        "mitre": [
+          "T1203"
+        ],
+        "mitigace": [
+          "Aktualizovat Vim na verzi 9.2.1611 nebo novější",
+          "Neotevírat nedůvěryhodné textové soubory a tagové soubory v terminálovém Vimu"
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "Modelines",
+          "vysvetleni": "Řádky v textových souborech určující nastavení editoru pro konkrétní soubor."
+        },
+        {
+          "pojem": "Sandbox",
+          "vysvetleni": "Izolované prostředí pro bezpečné spouštění kódu s omezenými právy."
+        },
+        {
+          "pojem": "CVSS",
+          "vysvetleni": "Standardizovaný systém hodnocení závažnosti počítačových zranitelností."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    }
+  ]
+}
