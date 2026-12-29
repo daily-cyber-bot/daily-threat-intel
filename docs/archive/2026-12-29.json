@@ -1,0 +1,122 @@
+{
+  "zpravy": [
+    {
+      "poradi": 1,
+      "titulek": "Kritická zranitelnost v SonicWall SMA1000 aktivně zneužita útočníky",
+      "kategorie": "zero-day",
+      "zavaznost_skore": 8,
+      "zavaznost_slova": "VYSOKÁ",
+      "zavaznost_zduvodneni": "+3 zneužití in the wild, +2 remote exploit bez autentizace, +2 dopad na enterprise software, +1 chybí patch v některých kontextech / KEV zařazení",
+      "aktivne_zneuzivano": true,
+      "cve": [
+        "CVE-2026-152654",
+        "CVE-2026-83548",
+        "CVE-2026-83549",
+        "CVE-2026-102255",
+        "CVE-2026-125615",
+        "CVE-2026-139968",
+        "CVE-2026-144980",
+        "CVE-2026-155261"
+      ],
+      "zdroje": [
+        {
+          "nazev": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/cisa-confirms-sonicwall-auth-bypass-now-exploited-in-attacks/"
+        },
+        {
+          "nazev": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/cisa-warns-of-active-exploitation-of.html"
+        },
+        {
+          "nazev": "CISA Advisories",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "Americká agentura CISA potvrdila aktivní zneužívání autentizačního obcházení v bránách SonicWall SMA1000 a nařídila federálním úřadům okamžitou nápravu.",
+        "cil": "Manažerské rozhraní a REST API zařízení SonicWall SMA1000 Series (modely 6210, 7210, 8200v).",
+        "dopad_laici": "Útočníci mohou bez přihlášení převzít kontrolu nad podnikovými VPN bránami a získat přístup do vnitřní sítě firem a úřadů. Správci musí okamžitě aktualizovat firmware a zabezpečit rozhraní."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "Americká agentura pro kybernetickou a infrastrukturní bezpečnost (CISA) potvrdila, že nově opravená zranitelnost typu authentication bypass v produktech SonicWall je nyní aktivně zneužívána při útocích, a nařídila federálním agenturám zabezpečit jejich systémy do čtvrtka. Chyba, evidovaná pod označením CVE-2026-152654, postihuje správcovské konzole REST API u zařízení řady SonicWall SMA1000 (6210, 7210, 8200v) a umožňuje vzdáleným útočníkům bez oprávnění ovládnout základní operační systém, pokud je zároveň dosažitelná služba SSH.\n\nSpolečnost SonicWall byla informována o podezřelých pokusech o zneužití cílících na tuto zranitelnost, přičemž doporučila uživatelům běžícím na verzích 12.4.3-03670 (platform-hotfix) a starších 12.4.* okamžitý upgrade na opravené verze. Zabezpečovací dohledová síť Shadowserver aktuálně eviduje téměř 400 IP adres s otisky SMA1000 vystavených do internetu, přičemž některé již mohou být opravené.\n\nV pondělí CISA potvrdila, že CVE-2026-152654 je aktivně zneužívána, a zařadila ji do katalogu známých zneužívaných zranitelností (KEV). Vládním agenturám nařídila ochranu sítí do 31. prosince dle směrnice BOD 26-04. Přestože směrnice cílí na federální subjekty, CISA vyzývá i soukromý sektor k prioritnímu patchování. Správci, kteří nemohou okamžitě provést aktualizaci, mají omezit přístup ke správcovskému rozhraní a zablokovat příchozí SSH provoz.",
+        "jak_to_funguje": "Zranitelnost typu authentication bypass na REST API rozhraní umožňuje neautentizovanému útočníkovi obejít bezpečnostní kontroly. V kombinaci s dosažitelnou službou SSH lze dosáhnout eskalace oprávnění a kompletního převzetí podkladového operačního systému síťové brány.",
+        "mitre": [
+          "T1190",
+          "T1078",
+          "T1068"
+        ],
+        "mitigace": [
+          "Okamžitě aktualizovat firmware SonicWall SMA1000 na nejnovější opravené sestavení dle doporučení výrobce.",
+          "Omezit přístup k managementovému rozhraní a rozhraní SSH pouze na důvěryhodné interní IP adresy.",
+          "Prověřit systémy a protokoly na známky kompromitace a neautorizované aktivity."
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "REST API",
+          "vysvetleni": "Architektonický styl pro webová rozhraní umožňující komunikaci a správu systémů přes HTTP protokoly."
+        },
+        {
+          "pojem": "Authentication bypass",
+          "vysvetleni": "Typ zranitelnosti, která útočníkovi umožňuje obejít mechanismy ověřování totožnosti a přistupovat do systému bez platných přihlašovacích údajů."
+        },
+        {
+          "pojem": "SSH",
+          "vysvetleni": "Síťový protokol sloužící k zabezpečenému vzdálenému správcovskému přístupu k operačním systémům."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    },
+    {
+      "poradi": 2,
+      "titulek": "Kritická zranitelnost v Cacti umožňující vytvoření administrátorského účtu",
+      "kategorie": "zero-day",
+      "zavaznost_skore": 8,
+      "zavaznost_slova": "VYSOKÁ",
+      "zavaznost_zduvodneni": "+2 remote exploit bez autentizace, +2 dopad na monitoring infrastruktury, +1 veřejný PoC exploit, +1 umožňuje Privilege Escalation (vytvoření admin účtu), +2 vysoká závažnost CVSS / skóre 9.8",
+      "aktivne_zneuzivano": false,
+      "cve": [
+        "CVE-2018-10059"
+      ],
+      "zdroje": [
+        {
+          "nazev": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/critical-cacti-flaw-lets-attackers.html"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "V síťovém monitorovacím nástroji Cacti byla objevena kritická zranitelnost umožňující neautentizovaným útočníkům vytvořit administrátorský účet na specifických konfiguracích serveru Nginx a PHP-FPM.",
+        "cil": "Monitorovací nástroj Cacti ve verzích 1.2.0 až 1.2.31 na platformách s webovým serverem Nginx předávajícím požadavky do PHP-FPM.",
+        "dopad_laici": "Nástroj pro sledování sítě může být napaden cizí osobou bez znalosti hesla, která si vytvoří administrátorský přístup a získá přehled o síťové infrastruktuře. Je nutné upravit konfiguraci webového serveru."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "Kritická zranitelnost v síťovém monitorovacím nástroji Cacti umožňuje uživateli bez přihlášení vytvořit trvalý administrátorský účet. Obcházení autentizace funguje pouze v případech, kdy server Nginx předává požadavky do PHP-FPM bez předchozí kontroly existence požadovaného souboru. Poradní dokument publikovaný na GitHubu projektového týmu Cacti uvádí verze 1.2.0 až 1.2.31 jako zasažené, přičemž skóre závažnosti dosahuje hodnoty 9.8 z 10 a opravená verze prozatím nebyla vydána. K dispozici jsou veřejné exploity.\n\nObjev pochází od výzkumníka používajícího přezdívku musicurgy. V laboratorních testech se obcházení projevilo na Cacti 1.2.31 běžícím na Rocky Linux 9 s výchozími konfiguračními soubory Nginxu a PHP. Chyba spočívá v tom, že Cacti vynechává kontrolu přihlášení pro vybrané stránky a název stránky určuje ze souboru na konci cesty. Pokud Nginx přeposílá požadavek bez kontroly, URL obsahující řetězec jako /cacti/user_admin.php/logout.php/ spustí skript pro správu uživatelů, zatímco aplikace vyhodnocuje pouze bezpečný koncový segment.\n\nDokumentace doporučuje jako dočasnou mitigaci úpravu konfiguračních bloků Nginxu tak, aby explicitně ověřovaly existenci souborů pomocí direktivy if (!-f $document_root$fastcgi_script_name) { return 404; }, případně úpravu nastavení cgi.fix_pathinfo=0 v PHP-FPM.",
+        "jak_to_funguje": "Chyba logiky zpracování URL cest v kombinaci s nesprávnou konfigurací Nginx/PHP-FPM umožňuje spuštění administračního skriptu bez splnění ověřovacích podmínek přihlášení (path traversal / request smuggling v kontextu chybějící validace existence souboru).",
+        "mitre": [
+          "T1190",
+          "T1078"
+        ],
+        "mitigace": [
+          "Omezit síťový přístup k webovému rozhraní Cacti pouze na důvěryhodné sítě.",
+          "Zkontrolovat konfiguraci Nginxu a přidat kontrolu existence souborů před předáním do PHP-FPM.",
+          "Nastavit cgi.fix_pathinfo=0 v konfiguračním souboru PHP-FPM po důkladném otestování funkčnosti."
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "PHP-FPM",
+          "vysvetleni": "Alternativní implementace PHP FastCGI s užitečnými funkcemi pro zatížené servery."
+        },
+        {
+          "pojem": "Nginx",
+          "vysvetleni": "Vysokovýkonný webový server a reverzní proxy server."
+        },
+        {
+          "pojem": "PoC",
+          "vysvetleni": "Proof of Concept – kód nebo postup prokazující existenci zranitelnosti v praxi."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    }
+  ]
+}
