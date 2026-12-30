@@ -1,0 +1,63 @@
+{
+  "zpravy": [
+    {
+      "poradi": 1,
+      "titulek": "Kritická zranitelnost v ByteDance UI-TARS umožňuje spuštění příkazů",
+      "kategorie": "zero-day",
+      "zavaznost_skore": 10,
+      "zavaznost_slova": "KRITICKÁ",
+      "zavaznost_zduvodneni": "+3 In the wild (aktivně zneužíváno podle VulnCheck KEV) +2 Remote exploit bez autentizace +2 Enterprise software / kritická infrastruktura +1 Veřejný PoC exploit +1 Umožňuje Privilege Escalation / Lateral Movement +1 Chybí patch v balíčcích npm",
+      "aktivne_zneuzivano": true,
+      "cve": [
+        "CVE-2026-81735",
+        "CVE-2025-66414",
+        "CVE-2026-77359",
+        "CVE-2026-95855"
+      ],
+      "zdroje": [
+        {
+          "nazev": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/"
+        },
+        {
+          "nazev": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/hackers-exploit-cvss-100-bytedance-ui.html"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "V open-source AI agentovi UI-TARS od společnosti ByteDance byla zjištěna maximálně závažná zranitelnost (CVSS 10.0), která umožňuje vzdálené spuštění příkazů bez autentizace. Oprava sice vznikla na GitHubu, ale nikdy nebyla publikována do oficiálního repozitáře npm, kde uživatelé stahují zranitelný kód.",
+        "cil": "Serverové komponenty UI-TARS (Model Context Protocol servery) a vývojářské stanice.",
+        "dopad_laici": "Útočníci mohou zcela ovládnout servery provozující umělou inteligenci a následně proniknout do firemní sítě. Pokud používáte tento nástroj, okamžitě omezte jeho síťový přístup."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "A maximum-severity security flaw impacting ByteDance UI-TARS, an open-source artificial intelligence (AI) agent, has come under active exploitation in the wild. The vulnerability, tracked as CVE-2026-81735 (CVSS score: 10.0), is a case of missing authentication for a critical function that could allow arbitrary command execution as the user running the server. According to Pluto Security, which discovered and reported the flaw in June 2026, ByteDance merged a patch for the issue on GitHub, but never ported that fix to npm. As of November 9, 2026, the open-source GitHub project has been archived. It has over 4,100 forks and 39,600 stars. In HTTP mode, the Model Context Protocol servers that ship with UI-TARS-desktop listen on every network interface and never ask for credentials, security researchers Yotam Perkal and Avishai Gonen said. As a result, successful exploitation of the flaw could allow an attacker to obtain a shell or access to files on the server. Given that an MCP server exposes tools like run_command or run_script, an attacker could leverage this behavior, coupled with the lack of authentication, to remotely execute commands.\n\nTo make matters worse, npm packages related to UI-TARS still ship a vulnerable version, as the GitHub fix only helps users who build directly from source. Affected packages include mcp-http-server (version 1.2.4), @agent-infra/mcp-server-commands (version 1.2.29), and @agent-infra/mcp-server-filesystem (version 1.2.29). Users are also installing these packages heavily; between the CVEs' publication on August 27, 2026, and December 26, 2026, npm recorded tens of thousands of downloads. Pluto said it also discovered a second Domain Name System (DNS) rebinding vulnerability (GHSA-h392-jwjc-v348, CVSS score: 9.6) that could be exploited to run commands on a server that listens only on localhost. DNS rebinding is an attack that tricks a browser into treating an external domain and an internal IP address as the same origin, thereby abusing the lack of HTTP Host header validation.\n\nWhile both Google Chrome and Mozilla Firefox have built-in protections against DNS rebinding, they are only enforced for requests that attempt to cross the boundary from the public internet to the private network. A web page already hosted inside the private network can still reach the localhost service, as can malicious browser extensions. Similar vulnerabilities have also been identified in CircleCI's @circleci/mcp-server-circleci (CVE-2026-95855) and jupyter-mcp-server (CVE-2026-77359). In a hypothetical attack scenario, an attacker could chain both vulnerabilities to move laterally from one machine to another, leveraging exposed tool functionality to take over servers and target developer laptops.",
+        "jak_to_funguje": "Model Context Protocol (MCP) servery v HTTP módu poslouchají na všech síťových rozhraních bez ověření totožnosti. Chybějící autentizace a absence sanace Host headeru umožňují útočníkům prostřednictvím DNS rebindingu a přímých HTTP požadavků spouštět libovolné systémové příkazy (RCE) pod oprávněními běžícího procesu.",
+        "mitre": [
+          "T1190",
+          "T1059",
+          "T1552"
+        ],
+        "mitigace": [
+          "Přepněte MCP servery z HTTP módu do režimu stdio.",
+          "Izolujte nebo zcela odstraňte zranitelné npm balíčky UI-TARS.",
+          "Proveďte forenzní audit systémů, rotujte API klíče, SSH klíče a cloudové přihlašovací údaje."
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "RCE",
+          "vysvetleni": "Vzdálené spuštění kódu (Remote Code Execution) – schopnost útočníka spustit libovolné příkazy na napadeném systému."
+        },
+        {
+          "pojem": "Model Context Protocol",
+          "vysvetleni": "Standardizovaný protokol (MCP) pro komunikaci AI modelů s externími nástroji a zdroji dat."
+        },
+        {
+          "pojem": "DNS rebinding",
+          "vysvetleni": "Síťový útok obcházející bezpečnostní model prohlížeče (Same-Origin Policy), kdy škodlivá stránka přiměje oběť komunikovat s lokální službou na localhostu."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    }
+  ]
+}

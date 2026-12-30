@@ -11,7 +11,7 @@
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="CTI Svodka">
-    <title>Threat Intel Svodka | 29.12.2026</title>
+    <title>Threat Intel Svodka | 30.12.2026</title>
     <style>
         :root { --bg-main: #0d1117; --bg-card: #161b22; --bg-acc: #090d13; --border: #30363d; --text-main: #e6edf3; --text-muted: #8b949e; --accent: #58a6ff; }
         * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -58,25 +58,25 @@
     <div class="container">
         <header class="site-header">
             <div><h1>🛡️ Cyber Threat Intelligence</h1></div>
-            <span style="color: var(--accent); font-family: monospace;">29.12.2026 • 2 hrozeb</span>
+            <span style="color: var(--accent); font-family: monospace;">30.12.2026 • 1 hrozeb</span>
         </header>
         <main>
-        <article class="card sev-high" style="--sev-color: #ff9500;">
+        <article class="card sev-critical" style="--sev-color: #ff3b30;">
             <header class="card-header">
                 <div class="score-box">
-                    <span class="score-num">8<small>/10</small></span>
-                    <span class="score-word">VYSOKÁ</span>
+                    <span class="score-num">10<small>/10</small></span>
+                    <span class="score-word">KRITICKÁ</span>
                 </div>
                 <div class="title-box">
-                    <div class="meta-tags"><span class="badge badge-cat">ZERO-DAY</span><span class="badge badge-itw">🔥 IN THE WILD</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-152654" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-152654</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-83548" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-83548</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-83549" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-83549</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-102255" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-102255</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-125615" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-125615</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-139968" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-139968</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-144980" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-144980</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-155261" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-155261</a></div>
-                    <h2>#1 Kritická zranitelnost v SonicWall SMA1000 aktivně zneužita útočníky</h2>
+                    <div class="meta-tags"><span class="badge badge-cat">ZERO-DAY</span><span class="badge badge-itw">🔥 IN THE WILD</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-81735" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-81735</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-66414" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2025-66414</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-77359" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-77359</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-95855" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-95855</a></div>
+                    <h2>#1 Kritická zranitelnost v ByteDance UI-TARS umožňuje spuštění příkazů</h2>
                 </div>
             </header>
             <section class="quick-summary">
-                <p><strong>🎯 Cíl:</strong> Manažerské rozhraní a REST API zařízení SonicWall SMA1000 Series (modely 6210, 7210, 8200v).</p>
-                <p><strong>⚡ Podstata:</strong> Americká agentura CISA potvrdila aktivní zneužívání autentizačního obcházení v bránách SonicWall SMA1000 a nařídila federálním úřadům okamžitou nápravu.</p>
+                <p><strong>🎯 Cíl:</strong> Serverové komponenty UI-TARS (Model Context Protocol servery) a vývojářské stanice.</p>
+                <p><strong>⚡ Podstata:</strong> V open-source AI agentovi UI-TARS od společnosti ByteDance byla zjištěna maximálně závažná zranitelnost (CVSS 10.0), která umožňuje vzdálené spuštění příkazů bez autentizace. Oprava sice vznikla na GitHubu, ale nikdy nebyla publikována do oficiálního repozitáře npm, kde uživatelé stahují zranitelný kód.</p>
                 <div class="layman-impact">
-                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Útočníci mohou bez přihlášení převzít kontrolu nad podnikovými VPN bránami a získat přístup do vnitřní sítě firem a úřadů. Správci musí okamžitě aktualizovat firmware a zabezpečit rozhraní.</p>
+                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Útočníci mohou zcela ovládnout servery provozující umělou inteligenci a následně proniknout do firemní sítě. Pokud používáte tento nástroj, okamžitě omezte jeho síťový přístup.</p>
                 </div>
             </section>
             <details class="tech-accordion">
@@ -84,67 +84,24 @@
                 <div class="accordion-content">
                     <div class="section-block">
                         <h3>📄 Překlad článku</h3>
-                        <p class="long-text">Americká agentura pro kybernetickou a infrastrukturní bezpečnost (CISA) potvrdila, že nově opravená zranitelnost typu authentication bypass v produktech SonicWall je nyní aktivně zneužívána při útocích, a nařídila federálním agenturám zabezpečit jejich systémy do čtvrtka. Chyba, evidovaná pod označením CVE-2026-152654, postihuje správcovské konzole REST API u zařízení řady SonicWall SMA1000 (6210, 7210, 8200v) a umožňuje vzdáleným útočníkům bez oprávnění ovládnout základní operační systém, pokud je zároveň dosažitelná služba SSH.
+                        <p class="long-text">A maximum-severity security flaw impacting ByteDance UI-TARS, an open-source artificial intelligence (AI) agent, has come under active exploitation in the wild. The vulnerability, tracked as CVE-2026-81735 (CVSS score: 10.0), is a case of missing authentication for a critical function that could allow arbitrary command execution as the user running the server. According to Pluto Security, which discovered and reported the flaw in June 2026, ByteDance merged a patch for the issue on GitHub, but never ported that fix to npm. As of November 9, 2026, the open-source GitHub project has been archived. It has over 4,100 forks and 39,600 stars. In HTTP mode, the Model Context Protocol servers that ship with UI-TARS-desktop listen on every network interface and never ask for credentials, security researchers Yotam Perkal and Avishai Gonen said. As a result, successful exploitation of the flaw could allow an attacker to obtain a shell or access to files on the server. Given that an MCP server exposes tools like run_command or run_script, an attacker could leverage this behavior, coupled with the lack of authentication, to remotely execute commands.
 
-Společnost SonicWall byla informována o podezřelých pokusech o zneužití cílících na tuto zranitelnost, přičemž doporučila uživatelům běžícím na verzích 12.4.3-03670 (platform-hotfix) a starších 12.4.* okamžitý upgrade na opravené verze. Zabezpečovací dohledová síť Shadowserver aktuálně eviduje téměř 400 IP adres s otisky SMA1000 vystavených do internetu, přičemž některé již mohou být opravené.
+To make matters worse, npm packages related to UI-TARS still ship a vulnerable version, as the GitHub fix only helps users who build directly from source. Affected packages include mcp-http-server (version 1.2.4), @agent-infra/mcp-server-commands (version 1.2.29), and @agent-infra/mcp-server-filesystem (version 1.2.29). Users are also installing these packages heavily; between the CVEs&#x27; publication on August 27, 2026, and December 26, 2026, npm recorded tens of thousands of downloads. Pluto said it also discovered a second Domain Name System (DNS) rebinding vulnerability (GHSA-h392-jwjc-v348, CVSS score: 9.6) that could be exploited to run commands on a server that listens only on localhost. DNS rebinding is an attack that tricks a browser into treating an external domain and an internal IP address as the same origin, thereby abusing the lack of HTTP Host header validation.
 
-V pondělí CISA potvrdila, že CVE-2026-152654 je aktivně zneužívána, a zařadila ji do katalogu známých zneužívaných zranitelností (KEV). Vládním agenturám nařídila ochranu sítí do 31. prosince dle směrnice BOD 26-04. Přestože směrnice cílí na federální subjekty, CISA vyzývá i soukromý sektor k prioritnímu patchování. Správci, kteří nemohou okamžitě provést aktualizaci, mají omezit přístup ke správcovskému rozhraní a zablokovat příchozí SSH provoz.</p>
+While both Google Chrome and Mozilla Firefox have built-in protections against DNS rebinding, they are only enforced for requests that attempt to cross the boundary from the public internet to the private network. A web page already hosted inside the private network can still reach the localhost service, as can malicious browser extensions. Similar vulnerabilities have also been identified in CircleCI&#x27;s @circleci/mcp-server-circleci (CVE-2026-95855) and jupyter-mcp-server (CVE-2026-77359). In a hypothetical attack scenario, an attacker could chain both vulnerabilities to move laterally from one machine to another, leveraging exposed tool functionality to take over servers and target developer laptops.</p>
                     </div>
                     <div class="section-block">
                         <h3>⚙️ Jak to funguje</h3>
-                        <p>Zranitelnost typu authentication bypass na REST API rozhraní umožňuje neautentizovanému útočníkovi obejít bezpečnostní kontroly. V kombinaci s dosažitelnou službou SSH lze dosáhnout eskalace oprávnění a kompletního převzetí podkladového operačního systému síťové brány.</p>
+                        <p>Model Context Protocol (MCP) servery v HTTP módu poslouchají na všech síťových rozhraních bez ověření totožnosti. Chybějící autentizace a absence sanace Host headeru umožňují útočníkům prostřednictvím DNS rebindingu a přímých HTTP požadavků spouštět libovolné systémové příkazy (RCE) pod oprávněními běžícího procesu.</p>
                     </div>
                     <div class="grid-2col">
-                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Okamžitě aktualizovat firmware SonicWall SMA1000 na nejnovější opravené sestavení dle doporučení výrobce.</li><li>Omezit přístup k managementovému rozhraní a rozhraní SSH pouze na důvěryhodné interní IP adresy.</li><li>Prověřit systémy a protokoly na známky kompromitace a neautorizované aktivity.</li></ul></div>
-                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1190</code></li><li><code>T1078</code></li><li><code>T1068</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +3 zneužití in the wild, +2 remote exploit bez autentizace, +2 dopad na enterprise software, +1 chybí patch v některých kontextech / KEV zařazení</p></div>
+                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Přepněte MCP servery z HTTP módu do režimu stdio.</li><li>Izolujte nebo zcela odstraňte zranitelné npm balíčky UI-TARS.</li><li>Proveďte forenzní audit systémů, rotujte API klíče, SSH klíče a cloudové přihlašovací údaje.</li></ul></div>
+                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1190</code></li><li><code>T1059</code></li><li><code>T1552</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +3 In the wild (aktivně zneužíváno podle VulnCheck KEV) +2 Remote exploit bez autentizace +2 Enterprise software / kritická infrastruktura +1 Veřejný PoC exploit +1 Umožňuje Privilege Escalation / Lateral Movement +1 Chybí patch v balíčcích npm</p></div>
                     </div>
-                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>REST API:</strong> Architektonický styl pro webová rozhraní umožňující komunikaci a správu systémů přes HTTP protokoly.</div><div class='glossary-item'><strong>Authentication bypass:</strong> Typ zranitelnosti, která útočníkovi umožňuje obejít mechanismy ověřování totožnosti a přistupovat do systému bez platných přihlašovacích údajů.</div><div class='glossary-item'><strong>SSH:</strong> Síťový protokol sloužící k zabezpečenému vzdálenému správcovskému přístupu k operačním systémům.</div></div>
+                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>RCE:</strong> Vzdálené spuštění kódu (Remote Code Execution) – schopnost útočníka spustit libovolné příkazy na napadeném systému.</div><div class='glossary-item'><strong>Model Context Protocol:</strong> Standardizovaný protokol (MCP) pro komunikaci AI modelů s externími nástroji a zdroji dat.</div><div class='glossary-item'><strong>DNS rebinding:</strong> Síťový útok obcházející bezpečnostní model prohlížeče (Same-Origin Policy), kdy škodlivá stránka přiměje oběť komunikovat s lokální službou na localhostu.</div></div>
                 </div>
             </details>
-            <footer class="card-footer"><span>🔗 Zdroje: <a href="https://www.bleepingcomputer.com/news/security/cisa-confirms-sonicwall-auth-bypass-now-exploited-in-attacks/" target="_blank" rel="noopener noreferrer">BleepingComputer ↗</a> • <a href="https://thehackernews.com/2026/12/cisa-warns-of-active-exploitation-of.html" target="_blank" rel="noopener noreferrer">The Hacker News ↗</a> • <a href="https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener noreferrer">CISA Advisories ↗</a></span></footer>
-        </article>
-        
-        <article class="card sev-high" style="--sev-color: #ff9500;">
-            <header class="card-header">
-                <div class="score-box">
-                    <span class="score-num">8<small>/10</small></span>
-                    <span class="score-word">VYSOKÁ</span>
-                </div>
-                <div class="title-box">
-                    <div class="meta-tags"><span class="badge badge-cat">ZERO-DAY</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2018-10059" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2018-10059</a></div>
-                    <h2>#2 Kritická zranitelnost v Cacti umožňující vytvoření administrátorského účtu</h2>
-                </div>
-            </header>
-            <section class="quick-summary">
-                <p><strong>🎯 Cíl:</strong> Monitorovací nástroj Cacti ve verzích 1.2.0 až 1.2.31 na platformách s webovým serverem Nginx předávajícím požadavky do PHP-FPM.</p>
-                <p><strong>⚡ Podstata:</strong> V síťovém monitorovacím nástroji Cacti byla objevena kritická zranitelnost umožňující neautentizovaným útočníkům vytvořit administrátorský účet na specifických konfiguracích serveru Nginx a PHP-FPM.</p>
-                <div class="layman-impact">
-                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Nástroj pro sledování sítě může být napaden cizí osobou bez znalosti hesla, která si vytvoří administrátorský přístup a získá přehled o síťové infrastruktuře. Je nutné upravit konfiguraci webového serveru.</p>
-                </div>
-            </section>
-            <details class="tech-accordion">
-                <summary>Rozbalit přeložený článek a technický rozbor</summary>
-                <div class="accordion-content">
-                    <div class="section-block">
-                        <h3>📄 Překlad článku</h3>
-                        <p class="long-text">Kritická zranitelnost v síťovém monitorovacím nástroji Cacti umožňuje uživateli bez přihlášení vytvořit trvalý administrátorský účet. Obcházení autentizace funguje pouze v případech, kdy server Nginx předává požadavky do PHP-FPM bez předchozí kontroly existence požadovaného souboru. Poradní dokument publikovaný na GitHubu projektového týmu Cacti uvádí verze 1.2.0 až 1.2.31 jako zasažené, přičemž skóre závažnosti dosahuje hodnoty 9.8 z 10 a opravená verze prozatím nebyla vydána. K dispozici jsou veřejné exploity.
-
-Objev pochází od výzkumníka používajícího přezdívku musicurgy. V laboratorních testech se obcházení projevilo na Cacti 1.2.31 běžícím na Rocky Linux 9 s výchozími konfiguračními soubory Nginxu a PHP. Chyba spočívá v tom, že Cacti vynechává kontrolu přihlášení pro vybrané stránky a název stránky určuje ze souboru na konci cesty. Pokud Nginx přeposílá požadavek bez kontroly, URL obsahující řetězec jako /cacti/user_admin.php/logout.php/ spustí skript pro správu uživatelů, zatímco aplikace vyhodnocuje pouze bezpečný koncový segment.
-
-Dokumentace doporučuje jako dočasnou mitigaci úpravu konfiguračních bloků Nginxu tak, aby explicitně ověřovaly existenci souborů pomocí direktivy if (!-f $document_root$fastcgi_script_name) { return 404; }, případně úpravu nastavení cgi.fix_pathinfo=0 v PHP-FPM.</p>
-                    </div>
-                    <div class="section-block">
-                        <h3>⚙️ Jak to funguje</h3>
-                        <p>Chyba logiky zpracování URL cest v kombinaci s nesprávnou konfigurací Nginx/PHP-FPM umožňuje spuštění administračního skriptu bez splnění ověřovacích podmínek přihlášení (path traversal / request smuggling v kontextu chybějící validace existence souboru).</p>
-                    </div>
-                    <div class="grid-2col">
-                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Omezit síťový přístup k webovému rozhraní Cacti pouze na důvěryhodné sítě.</li><li>Zkontrolovat konfiguraci Nginxu a přidat kontrolu existence souborů před předáním do PHP-FPM.</li><li>Nastavit cgi.fix_pathinfo=0 v konfiguračním souboru PHP-FPM po důkladném otestování funkčnosti.</li></ul></div>
-                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1190</code></li><li><code>T1078</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +2 remote exploit bez autentizace, +2 dopad na monitoring infrastruktury, +1 veřejný PoC exploit, +1 umožňuje Privilege Escalation (vytvoření admin účtu), +2 vysoká závažnost CVSS / skóre 9.8</p></div>
-                    </div>
-                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>PHP-FPM:</strong> Alternativní implementace PHP FastCGI s užitečnými funkcemi pro zatížené servery.</div><div class='glossary-item'><strong>Nginx:</strong> Vysokovýkonný webový server a reverzní proxy server.</div><div class='glossary-item'><strong>PoC:</strong> Proof of Concept – kód nebo postup prokazující existenci zranitelnosti v praxi.</div></div>
-                </div>
-            </details>
-            <footer class="card-footer"><span>🔗 Zdroje: <a href="https://thehackernews.com/2026/12/critical-cacti-flaw-lets-attackers.html" target="_blank" rel="noopener noreferrer">The Hacker News ↗</a></span></footer>
+            <footer class="card-footer"><span>🔗 Zdroje: <a href="https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/" target="_blank" rel="noopener noreferrer">BleepingComputer ↗</a> • <a href="https://thehackernews.com/2026/12/hackers-exploit-cvss-100-bytedance-ui.html" target="_blank" rel="noopener noreferrer">The Hacker News ↗</a></span></footer>
         </article>
         </main>
     </div>
