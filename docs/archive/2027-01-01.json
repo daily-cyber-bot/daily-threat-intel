@@ -1,0 +1,290 @@
+{
+  "zpravy": [
+    {
+      "poradi": 1,
+      "titulek": "Kritická zranitelnost v HaloPSA zneužívaná v reálném prostředí",
+      "kategorie": "zero-day",
+      "zavaznost_skore": 8,
+      "zavaznost_slova": "VYSOKÁ",
+      "zavaznost_zduvodneni": "+3 In the wild (aktivně zneužíváno) +2 Remote exploit bez autentizace +2 Dopad na enterprise software +1 Veřejný PoC exploit",
+      "aktivne_zneuzivano": true,
+      "cve": [
+        "CVE-2026-160777"
+      ],
+      "zdroje": [
+        {
+          "nazev": "The Hacker News",
+          "url": "https://thehackernews.com/2027/01/cisa-orders-federal-agencies-to-patch.html"
+        },
+        {
+          "nazev": "CISA Advisories",
+          "url": "https://www.cisa.gov/news-events/alerts/2026/12/31/cisa-adds-one-known-exploited-vulnerability-catalog"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "Agenti útočníků aktivně zneužívají kritickou chybu v autentizaci v platformě HaloPSA pro přístup k ticketům a provádění SQL operací.",
+        "cil": "Platforma HaloPSA od Halo Service Solutions",
+        "dopad_laici": "Útočníci mohou bez ověření získat plnou kontrolu nad podnikovým systémem pro správu požadavků a kradou citlivá data. Firmy musí okamžitě aktualizovat software."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "Americká agentura CISA potvrdila, že kybernetičtí útočníci aktivně zneužívají nově opravenou zranitelnost v platformě HaloPSA. Agentura zařadila CVE-2026-160777 s CVSS skóre 9.3 (označovanou také jako Halo2Shell) do svého katalogu zneužitých zranitelností (KEV) a nařídila federálním úřadům její okamžité zopatchování do 3. ledna 2027.\n\nZranitelnost spočívá v obejití autentizace pomocí alternativní cesty nebo kanálu v koncovém bodu /api/Tickets. To umožňuje neautentizovanému útočníkovi přistoupit k důvěryhodné funkcionalitě importu ticketů a spouštět útočníkem kontrolované SQL operace pod přihlašovacími údaji databáze HaloPSA. To lze využít k vytvoření administrátorské API aplikace, resetování hesel administrátorů a mazání ticketů.\n\nBritská společnost Halo Service Solutions potvrdila detekci zneužití této chyby na některých neopravených self-hosted instancích Professional Services Automation (PSA) a vyzvala zákazníky k okamžitému odpojení od internetu a aktualizaci na verze 2.250.115 (stable) a 2.264.9 (beta). Firma rovněž zaznamenala rozsáhlé automatizované skenování platformy pomocí autonomních ofenzivních frameworků jako ARTEX.\n\nV reakci na incidenty Halo dočasně stáhla zkušební instance a zakázala anonymní a neautentizované funkce. Zákazníkům se doporučuje vynutit jednotné přihlašování nebo vícefaktorové ověřování pro agenty a zkontrolovat API aplikace.",
+        "jak_to_funguje": "Chyba typu Authentication Bypass Using an Alternate Path or Channel umožňuje útočníkovi odeslat HTTP požadavek na specifický API koncový bod /api/Tickets, který obchází standardní vrstvu ověření totožnosti. Vzhledem k chybějící validaci v koncovém bodu získá útočník práva databázového uživatele, což v kombinaci s injektáží SQL dotazů vede k eskalaci privilegií na úroveň administrátora.",
+        "mitre": [
+          "T1190",
+          "T1505",
+          "T1078"
+        ],
+        "mitigace": [
+          "Aktualizovat HaloPSA na verze 2.250.115 (stable), 2.264.9 (beta) nebo vyšší.",
+          "Dočasně odpojit self-hosted instance z veřejného internetu před aplikací záplaty.",
+          "Vynutit SSO a MFA pro všechny administrátory a agenty.",
+          "Zkontrolovat aktivní API aplikace a odstranit nepoužívané integrace."
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "SQL operace",
+          "vysvetleni": "Příkazy zasílané do relační databáze, které zde mohou sloužit k neoprávněnému čtení či modifikaci dat."
+        },
+        {
+          "pojem": "Authentication Bypass",
+          "vysvetleni": "Chyba v aplikační logice, která umožňuje obejít mechanismy ověření totožnosti a přistupovat k systému bez zapsání platných přihlašovacích údajů."
+        },
+        {
+          "pojem": "API",
+          "vysvetleni": "Rozhraní pro programování aplikací, které umožňuje komunikaci mezi různými softwarovými systémy."
+        },
+        {
+          "pojem": "Zero-day",
+          "vysvetleni": "Zranitelnost v software, o které výrobce ještě neví nebo na ni nemá oficiální opravu v době, kdy je aktivně zneužívána."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    },
+    {
+      "poradi": 2,
+      "titulek": "Zero-day zranitelnosti v Trellix HX Console zneužívané v reálných útocích",
+      "kategorie": "zero-day",
+      "zavaznost_skore": 8,
+      "zavaznost_slova": "VYSOKÁ",
+      "zavaznost_zduvodneni": "+3 In the wild (aktivně zneužíváno jako zero-day) +2 Remote exploit bez autentizace +2 Dopad na enterprise software +1 Chybí patch (v době počátku útoků)",
+      "aktivne_zneuzivano": true,
+      "cve": [
+        "CVE-2026-107101",
+        "CVE-2026-107105",
+        "CVE-2026-13403",
+        "CVE-2026-149566",
+        "CVE-2026-94182",
+        "CVE-2026-160616",
+        "CVE-2026-160618",
+        "CVE-2026-160619"
+      ],
+      "zdroje": [
+        {
+          "nazev": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/cisa-flags-8-actively-exploited-flaws.html"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "CISA zařadila do katalogu KEV osm zranitelností včetně řetězu zero-day chyb v Trellix HX Console a chyb v PaperCut a VMware vCenter.",
+        "cil": "Trellix HX Console, VMware vCenter, PaperCut NG a MF",
+        "dopad_laici": "Útočníci zneužili chyby k proniknutí do firemních bezpečnostních systémů a serverů pro správu tisku. Ohrožené organizace musí okamžitě aktualizovat software."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "Americká agentura CISA přidala do svého katalogu Known Exploited Vulnerabilities (KEV) osm závažných zranitelností ovlivňujících produkty Trellix HX Console, Broadcom VMware vCenter a PaperCut NG/MF. Mezi nejzávažnější patří trojice chyb v Trellix HX Console (CVE-2026-107101, CVE-2026-107105 a CVE-2026-13403), které útočníci řetězili k obejití autentizace a vzdálenému spuštění kódu (RCE) v rámci cílených zero-day útoků na menší počet zákazníků.\n\nPrvní zranitelnost CVE-2026-107101 (CVSS 9.2) spočívá v podvržení hlavičky Host, čímž dochází k obejití ověření totožnosti. Na ni navazuje CVE-2026-107105 (CVSS 9.2), která skrze alternativní cestu umožňuje nahrání libovolných souborů do adresáře pro aktualizace bezpečnostního obsahu. Řetězec uzavírá Server-Side Request Forgery (SSRF) v generátoru PDF souborů označený jako CVE-2026-13403 (CVSS 10.0), jenž vede k exekuci příkazů pod oprávněním aplikace.\n\nKromě toho CISA upozornila na zranitelnost příkazového řádku v linuxovém workflow VMware vCenter (CVE-2026-149566) a čtveřici chyb v tiskovém řešení PaperCut NG/MF (včetně CVE-2026-94182 a deserializační chyby CVE-2026-160619). Společnost PaperCut varovala před AI asistovanými útoky na exponované instance a vydala bezpečnostní záplaty.",
+        "jak_to_funguje": "Útočníci kombinují síťové útoky typu SSRF s podvržením HTTP hlaviček a neautorizovaným nahráváním souborů (Arbitrary File Upload). Využitím těchto slabin v koncových bodech bez nutnosti předchozí autentizace dokážou do systému nahrát škodlivý kód a ten následně vzdáleně spustit v kontextu systémového uživatele.",
+        "mitre": [
+          "T1190",
+          "T1210",
+          "T1059"
+        ],
+        "mitigace": [
+          "Nainstalovat nejnovější bezpečnostní aktualizace pro Trellix HX Console, VMware vCenter a PaperCut NG/MF.",
+          "Omezit přístup k citlivým administračním portálům pouze z důvěryhodných interních sítí.",
+          "Monitorovat integritu souborového systému, zejména adresáře pro rozšíření a logy aplikací."
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "Server-Side Request Forgery",
+          "vysvetleni": "Zranitelnost, která umožňuje útočníkovi přimět server, aby odesílal HTTP požadavky na interní či externí adresy určené útočníkem."
+        },
+        {
+          "pojem": "Deserializace",
+          "vysvetleni": "Proces převodu serializovaných datových struktur zpět do objektů v paměti aplikace; nebezpečná deserializace může vést ke spuštění kódu."
+        },
+        {
+          "pojem": "Zero-day",
+          "vysvetleni": "Zranitelnost, která je aktivně zneužívána dříve, než výrobce vydá oficiální opravu."
+        },
+        {
+          "pojem": "Remote Code Execution",
+          "vysvetleni": "Schopnost útočníka vzdáleně spustit libovolný kód na napadeném systému."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    },
+    {
+      "poradi": 3,
+      "titulek": "iOS exploit kit d0wnp0ur zneužívá novou WebKit zranitelnost ke krádeži cookies",
+      "kategorie": "zero-day",
+      "zavaznost_skore": 7,
+      "zavaznost_slova": "VYSOKÁ",
+      "zavaznost_zduvodneni": "+2 Remote exploit bez autentizace +2 Dopad na enterprise software +1 Veřejný PoC exploit +1 Umožňuje krádež relací (Lateral Movement/Account Takeover)",
+      "aktivne_zneuzivano": false,
+      "cve": [
+        "CVE-2026-132519"
+      ],
+      "zdroje": [
+        {
+          "nazev": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/new-ios-exploit-kit-d0wnp0ur-targets-iphones-to-steal-session-cookies/"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "Bezpečnostní výzkumníci objevili nový exploit kit d0wnp0ur, který využívá nedávnou WebKit zranitelnost v iOS k extrakci cookies a krádeži účtů.",
+        "cil": "Apple iPhone s operačním systémem iOS 27.0 až 27.2.1",
+        "dopad_laici": "Návštěva infikovaných webových stránek může ohrozit vaše přihlášení k online službám. Apple již vydal opravu, proto je nutné aktualizovat zařízení."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "Nový exploit kit pro iOS s názvem „d0wnp0ur“ byl nasazen na kompromitovaných webových stránkách s cílem napadnout zranitelné iPhony a ukrást relace (session cookies) uživatelů. Kit byl objeven společností Report URI dne 28. prosince, kdy se web pokusil doručit škodlivý JavaScript jejich webovému crawleru imitujícímu iPhone s iOS 27. Analýza provedená ve spolupráci s firmou iVerify ukázala, že útočníci aktivně testovali kód na návštěvnících webu a během 55 hodin provedli nejméně 449 změn.\n\nEskalace vývoje proběhla poté, co bezpečnostní výzkumník zveřejnil funkční exploit kód pro CVE-2026-132519, což je zranitelnost ve WebKitu opravená Applem 14. prosince v iOS 27.3. Útočníci tento kód integrovali do svého kitu během 14 hodin. Škodlivý skript detekuje verzi iOS a cílí na zařízení s verzemi 27.0 až 27.2.1. Pouhá návštěva infikované stránky stačí ke spuštění útoku bez interakce uživatele.\n\nPodle výzkumníků útočníci kompromitovali menší množství webů s nízkou návštěvností (především turecké streamingové weby a arabský web pro dospělé) za účelem testování. Vývoj probíhal rychlostí až 40 změn za hodinu, což naznačuje nasazení nástrojů umělé inteligence pro psaní kódu. Hlavním cílem je krádež Safari session cookies, která útočníkům umožňují převzít ověřené online účty bez znalosti hesla nebo nutnosti obcházet dvoufaktorové ověření.",
+        "jak_to_funguje": "Exploit kit zneužívá paměťovou zranitelnost v komponentě WebKit prostřednictvím crafted JavaScriptu doručeného při pouhém načtení webové stránky (Drive-by download). Kód po úspěšném prolomení sandboksu přistupuje k úložišti prohlížeče a exfiltruje autentizační soubory cookie.",
+        "mitre": [
+          "T1189",
+          "T1539",
+          "T1203"
+        ],
+        "mitigace": [
+          "Aktualizovat zařízení Apple na iOS/iPadOS 27.3.1 nebo novější.",
+          "Starší nepodporovaná zařízení aktualizovat na iPadOS 26.7.4.",
+          "Používat bezpečnostní blokování skriptů na nedůvěryhodných webech."
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "WebKit",
+          "vysvetleni": "Vykreslovací jádro webového prohlížeče Safari a dalších aplikací v systému iOS."
+        },
+        {
+          "pojem": "Session cookies",
+          "vysvetleni": "Malé datové soubory ukládané v prohlížeči, které udržují uživatele přihlášeného k webové službě bez nutnosti neustále zadávat heslo."
+        },
+        {
+          "pojem": "Drive-by download",
+          "vysvetleni": "Automatické stažení a spuštění škodlivého kódu v počítači nebo telefonu pouhou návštěvou webové stránky."
+        },
+        {
+          "pojem": "Sandbox",
+          "vysvetleni": "Izolované běhové prostředí v operačním systému, které omezuje akcie aplikací a brání jim v přístupu k systémovým souborům."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    },
+    {
+      "poradi": 4,
+      "titulek": "Kritická zranitelnost ve Virginii vedla k nouzovému stavu kvůli AI kyberútokům",
+      "kategorie": "zero-day",
+      "zavaznost_skore": 6,
+      "zavaznost_slova": "STŘEDNÍ",
+      "zavaznost_zduvodneni": "+2 Remote exploit bez autentizace +2 Dopad na kritickou infrastrukturu +1 Umožňuje Privilege Escalation +1 Veřejné šíření autonomních frameworků",
+      "aktivne_zneuzivano": true,
+      "cve": [],
+      "zdroje": [
+        {
+          "nazev": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/virginia-declares-state-of-emergency-over-escalating-ai-cyberattacks/"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "Guvernér státu Virginia vyhlásil nouzový stav v reakci na vlnu kyberútoků poháněných autonomními AI agenty.",
+        "cil": "Státní agentury a kritická infrastruktura ve Virginii (USA)",
+        "dopad_laici": "Státní správa čelí masivním automatizovaným útokům, které narušují provoz některých úřadů a systémů sociálních služeb. Veřejnost je vyzvána k ostražitosti."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "Guvernérka Virginie Abigail Spanberger vyhlásila ve čtvrtek nouzový stav v reakci na eskalující kybernetické hrozby a probíhající útoky cílící na státní agentury, které jsou poháněny umělou inteligencí. Deklarace uvolňuje až 12 milionů dolarů v nouzovém financování a aktivuje Národní gardu Virginie na podporu kybernetických operací.\n\nV posledních týdnech čelila Virginia útokům na systémy podpory v nezaměstnanosti a .NET aplikacím napříč osmi systémy ve čtyřech státních agenturách. Mezi 24. a 25. prosincem byly zasaženy aplikace ministerstva sociálních služeb (CommonHelp a Virginia Case Management System) a externí dodavatel Brandt Information Services hostující web pro správu divoké přírody. Výkonný exekutivní příkaz varuje, že umělá inteligence zvyšuje rychlost a rozsah útoků za hranice běžných obranných možností státu.\n\nTento krok činí Virginii nejméně pátým americkým státem, který tento měsíc vyhlásil nouzový stav kvůli AI útokům (po Marylandu, Missouri, Kansasu a Wyomingu). Celosvětový nárůst automatizovaných útoků je poháněn nástupem autonomních penetračních frameworků jako ARTEX a Cairn, které využívají AI agenty k provádění průzkumu, hledání zranitelností, eskalaci privilegií a krádeži dat s minimálním lidským zásahem.",
+        "jak_to_funguje": "Autonomní ofenzivní frameworky (AOF) využívají LLM a specializované agenty k iterativnímu zkoumání perimetru organizace. Po detekci zranitelného koncového bodu automaticky sestaví exploit, provedou Lateral Movement a eskalují oprávnění v řádu minut namísto dnů.",
+        "mitre": [
+          "T1595",
+          "T1190",
+          "T1078",
+          "T1098"
+        ],
+        "mitigace": [
+          "Automatizovat detekční a reakční procesy pro pokrytí vysoké rychlosti AI útoků.",
+          "Zavedení přísné segmentace sítě a Zero Trust architektury.",
+          "Monitoring anomálních vzorců chování API a autentizačních systémů."
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "Lateral Movement",
+          "vysvetleni": "Pohyb útočníka uvnitř napadené sítě za účelem získání přístupu k dalším systémům a citlivým datům."
+        },
+        {
+          "pojem": "Privilege Escalation",
+          "vysvetleni": "Eskalace oprávnění; proces, kdy útočník získá vyšší práva v systému (např. práva administrátora) z původně omezeného účtu."
+        },
+        {
+          "pojem": "Framework",
+          "vysvetleni": "Ucelený softwarový rámec či platforma poskytující základní strukturu pro vývoj aplikací nebo provádění testů."
+        },
+        {
+          "pojem": "Rekon</i>oi</i>tACE",
+          "vysvetleni": "Fáze shromažďování informací o cílové síti či systému před samotným útokem."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    },
+    {
+      "poradi": 5,
+      "titulek": "Zranitelnost v textovém editoru Vim umožňuje spuštění příkazů při otevření souboru",
+      "kategorie": "zero-day",
+      "zavaznost_skore": 6,
+      "zavaznost_slova": "STŘEDNÍ",
+      "zavaznost_zduvodneni": "+2 Dopad na enterprise software +1 Veřejný PoC exploit +1 Umožňuje Privilege Escalation +2 Remote exploit (lokální spuštění přes soubor)",
+      "aktivne_zneuzivano": false,
+      "cve": [
+        "CVE-2026-160591"
+      ],
+      "zdroje": [
+        {
+          "nazev": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/vim-flaw-lets-a-crafted-text-file-run-commands-when-opened/"
+        }
+      ],
+      "rychly_vycuc": {
+        "podstata": "Zranitelnost v terminálovém editoru Vim pro Linux a macOS umožňuje spuštění příkazů operačního systému při otevření speciálně upraveného textového souboru.",
+        "cil": "Vim pro terminál (verze před 9.2.1608)",
+        "dopad_laici": "Otevření nedůvěryhodného textového souboru v příkazovém řádku může nepozorovaně spustit škodlivý kód ve vašem počítači. Uživatelé by měli aktualizovat editor Vim."
+      },
+      "technicky_kontext": {
+        "detailni_preklad": "Zranitelnost v terminálovém textovém editoru Vim pro Linux a unixové systémy umožňuje útočníkům spustit libovolné příkazy operačního systému, když uživatel otevře speciálně vytvořený textový soubor. Přísná ochrana modifikací souborů (modeline protection), která je standardně zapnutá pro běžné uživatele, útoku nezabrání. Chyba, označená jako CVE-2026-160591, obdržela vysoké skore závažnosti 8.5 a postihuje všechny verze terminálového Vimu před verzí 9.2.1608 vydanou 27. prosince. Grafická verze editoru zasažena není.\n\nPodle vývojářů Vimu se útočníkem dodané příkazy spouštějí s oprávněním uživatele, který soubor otevřel. Ačkoliv nebyly hlášeny reálné útoky, veřejně dostupné proof-of-concept (PoC) exploity již existují. Problém prení z funkce modeline, která umožňuje definovat nastavení editoru uvnitř textových souborů. Nedostatečná validace terminálových klávesových kódů umožňuje obejít bezpečnostní omezení, včetně nastavení modelinestrict.\n\nManipulací s interpretací automatických terminálových odpovědí může škodlivý soubor vyvolat nechtěné spuštění příkazů bez vyžádání dalších stisků kláves. Vývojový tým Vimu chybu vyřešil zákazem modifikací terminálových kódů v modelinách a v kontextech sandboxu. Uživatelé jsou vyzváni k aktualizaci na verzi 9.2.1608 nebo vyšší.",
+        "jak_to_funguje": "Funkce modeline ve Vimu parsuje řádky obsahující konfigurační direktivy. Kvůli nedostatečné validaci terminálových sekvencí klávesových kódů dokáže crafted textový soubor simulovat odpovědi terminálu, které Vim interpretuje jako instrukce k provedení systémového příkazu v kontextu uživatele.",
+        "mitre": [
+          "T1203",
+          "T1059",
+          "T1204"
+        ],
+        "mitigace": [
+          "Aktualizovat terminálový Vim na verzi 9.2.1608 nebo novější.",
+          "Vyvarovat se otevírání nedůvěryhodných textových souborů a repozitářů kódu v terminálovém Vimu."
+        ]
+      },
+      "slovnicek": [
+        {
+          "pojem": "Modeline",
+          "vysvetleni": "Funkce editoru Vim, která umožňuje nastavit chování editoru na základě speciálních řádků v otevíraném textovém souboru."
+        },
+        {
+          "pojem": "Sandbox",
+          "vysvetleni": "Izolované bezpečnostní prostředí omezující dopad případného napadení."
+        },
+        {
+          "pojem": "Proof-of-Concept",
+          "vysvetleni": "Demonstrační kód, který dokazuje existenci zranitelnosti a její zneužitelnost v praxi."
+        }
+      ],
+      "jistota_extrakce": "VYSOKÁ"
+    }
+  ]
+}

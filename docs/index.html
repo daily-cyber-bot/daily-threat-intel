@@ -11,7 +11,7 @@
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="CTI Svodka">
-    <title>Threat Intel Svodka | 31.12.2026</title>
+    <title>Threat Intel Svodka | 01.01.2027</title>
     <style>
         :root { --bg-main: #0d1117; --bg-card: #161b22; --bg-acc: #090d13; --border: #30363d; --text-main: #e6edf3; --text-muted: #8b949e; --accent: #58a6ff; }
         * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -58,25 +58,25 @@
     <div class="container">
         <header class="site-header">
             <div><h1>🛡️ Cyber Threat Intelligence</h1></div>
-            <span style="color: var(--accent); font-family: monospace;">31.12.2026 • 6 hrozeb</span>
+            <span style="color: var(--accent); font-family: monospace;">01.01.2027 • 5 hrozeb</span>
         </header>
         <main>
-        <article class="card sev-critical" style="--sev-color: #ff3b30;">
+        <article class="card sev-high" style="--sev-color: #ff9500;">
             <header class="card-header">
                 <div class="score-box">
-                    <span class="score-num">10<small>/10</small></span>
-                    <span class="score-word">KRITICKÁ</span>
+                    <span class="score-num">8<small>/10</small></span>
+                    <span class="score-word">VYSOKÁ</span>
                 </div>
                 <div class="title-box">
-                    <div class="meta-tags"><span class="badge badge-cat">ZERO-DAY</span><span class="badge badge-itw">🔥 IN THE WILD</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-107101" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-107101</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-107105" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-107105</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-13403" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-13403</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-149566" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-149566</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160616" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-160616</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160618" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-160618</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160619" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-160619</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-94182" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-94182</a></div>
-                    <h2>#1 Kritická RCE zranitelnost v Trellix HX Console a PaperCut</h2>
+                    <div class="meta-tags"><span class="badge badge-cat">ZERO-DAY</span><span class="badge badge-itw">🔥 IN THE WILD</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160777" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-160777</a></div>
+                    <h2>#1 Kritická zranitelnost v HaloPSA zneužívaná v reálném prostředí</h2>
                 </div>
             </header>
             <section class="quick-summary">
-                <p><strong>🎯 Cíl:</strong> Podnikové systémy pro správu sítí a bezpečnost, servery Trellix HX, VMware vCenter a tisková řešení PaperCut.</p>
-                <p><strong>⚡ Podstata:</strong> Agentura CISA přidala do katalogu zneužívaných zranitelností (KEV) celkem 8 chyb postihujících podnikové platformy Trellix HX Console, Broadcom VMware vCenter a PaperCut NG/MF.</p>
+                <p><strong>🎯 Cíl:</strong> Platforma HaloPSA od Halo Service Solutions</p>
+                <p><strong>⚡ Podstata:</strong> Agenti útočníků aktivně zneužívají kritickou chybu v autentizaci v platformě HaloPSA pro přístup k ticketům a provádění SQL operací.</p>
                 <div class="layman-impact">
-                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Útočníci mohou zcela ovládnout firemní servery a přístupové body přes internet bez nutnosti znát heslo. Firmy musí okamžitě aktualizovat zasažený software.</p>
+                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Útočníci mohou bez ověření získat plnou kontrolu nad podnikovým systémem pro správu požadavků a kradou citlivá data. Firmy musí okamžitě aktualizovat software.</p>
                 </div>
             </section>
             <details class="tech-accordion">
@@ -84,24 +84,26 @@
                 <div class="accordion-content">
                     <div class="section-block">
                         <h3>📄 Překlad článku</h3>
-                        <p class="long-text">The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Wednesday added eight security flaws impacting Trellix HX Console, Broadcom VMware vCenter, and PaperCut NG and MF to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation.
+                        <p class="long-text">Americká agentura CISA potvrdila, že kybernetičtí útočníci aktivně zneužívají nově opravenou zranitelnost v platformě HaloPSA. Agentura zařadila CVE-2026-160777 s CVSS skóre 9.3 (označovanou také jako Halo2Shell) do svého katalogu zneužitých zranitelností (KEV) a nařídila federálním úřadům její okamžité zopatchování do 3. ledna 2027.
 
-The Trellix HX Console flaws added to the KEV catalog are listed below - CVE-2026-107101 (CVSS score: 9.2) - An authentication bypass by spoofing vulnerability that could allow an unauthenticated remote attacker to inject a crafted Host header to bypass authentication and gain access to protected information. - CVE-2026-107105 (CVSS score: 9.2) - An authentication bypass using an alternate path or channel vulnerability that could allow an unauthenticated remote attacker with network access to send specially crafted data to bypass application authorization controls and upload arbitrary files to the security-content update directory. - CVE-2026-13403 (CVSS score: 10.0) - A server-side request forgery vulnerability in an unauthenticated PDF generation endpoint that could allow an unauthenticated remote attacker to supply an arbitrary code query parameter that causes server-side requests and permits arbitrary command execution.
+Zranitelnost spočívá v obejití autentizace pomocí alternativní cesty nebo kanálu v koncovém bodu /api/Tickets. To umožňuje neautentizovanému útočníkovi přistoupit k důvěryhodné funkcionalitě importu ticketů a spouštět útočníkem kontrolované SQL operace pod přihlašovacími údaji databáze HaloPSA. To lze využít k vytvoření administrátorské API aplikace, resetování hesel administrátorů a mazání ticketů.
 
-According to CISA, CVE-2026-107101 can be chained with CVE-2026-107105 and CVE-2026-13403 to sidestep authentication and achieve execution of arbitrary code. Earlier this month, Trellix said the vulnerabilities have been exploited as zero-days in attacks targeting a small number of HX customers. Also exploited in the wild is CVE-2026-149566 (CVSS score: 7.2), a case of authenticated command injection in the sendmail workflow of VMware vCenter that a malicious actor with network access and administrative privileges can exploit to run arbitrary commands on vCenter.</p>
+Britská společnost Halo Service Solutions potvrdila detekci zneužití této chyby na některých neopravených self-hosted instancích Professional Services Automation (PSA) a vyzvala zákazníky k okamžitému odpojení od internetu a aktualizaci na verze 2.250.115 (stable) a 2.264.9 (beta). Firma rovněž zaznamenala rozsáhlé automatizované skenování platformy pomocí autonomních ofenzivních frameworků jako ARTEX.
+
+V reakci na incidenty Halo dočasně stáhla zkušební instance a zakázala anonymní a neautentizované funkce. Zákazníkům se doporučuje vynutit jednotné přihlašování nebo vícefaktorové ověřování pro agenty a zkontrolovat API aplikace.</p>
                     </div>
                     <div class="section-block">
                         <h3>⚙️ Jak to funguje</h3>
-                        <p>Zranitelnosti umožňují obejití autentizace (Authentication Bypass) pomocí podvržených HTTP hlaviček nebo alternativních cest, přičemž kombinace s SSRF (Server-Side Request Forgery) a chybami v deserializaci dat vede k RCE (Remote Code Execution) v kontextu aplikačního serveru.</p>
+                        <p>Chyba typu Authentication Bypass Using an Alternate Path or Channel umožňuje útočníkovi odeslat HTTP požadavek na specifický API koncový bod /api/Tickets, který obchází standardní vrstvu ověření totožnosti. Vzhledem k chybějící validaci v koncovém bodu získá útočník práva databázového uživatele, což v kombinaci s injektáží SQL dotazů vede k eskalaci privilegií na úroveň administrátora.</p>
                     </div>
                     <div class="grid-2col">
-                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Okamžitě aplikovat bezpečnostní záplaty poskytnuté výrobci (Trellix, Broadcom, PaperCut).</li><li>Omezit přístup k citlivým administračním portálům pouze z důvěryhodných vnitřních sítí (VPN) a odpojit je z přímého dosahu veřejného internetu.</li></ul></div>
-                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1190</code></li><li><code>T1210</code></li><li><code>T1068</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +3 In the wild (aktivne zneuzivano), +2 Remote exploit bez autentizace, +2 Dopad na enterprise software, +1 Veřejný PoC exploit, +1 Privilege Escalation / RCE, +1 Chybí patch v době zjištění</p></div>
+                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Aktualizovat HaloPSA na verze 2.250.115 (stable), 2.264.9 (beta) nebo vyšší.</li><li>Dočasně odpojit self-hosted instance z veřejného internetu před aplikací záplaty.</li><li>Vynutit SSO a MFA pro všechny administrátory a agenty.</li><li>Zkontrolovat aktivní API aplikace a odstranit nepoužívané integrace.</li></ul></div>
+                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1190</code></li><li><code>T1505</code></li><li><code>T1078</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +3 In the wild (aktivně zneužíváno) +2 Remote exploit bez autentizace +2 Dopad na enterprise software +1 Veřejný PoC exploit</p></div>
                     </div>
-                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>Authentication Bypass:</strong> Způsob obejití přihlašovacího mechanismu, kdy útočník získá přístup bez platných přihlašovacích údajů.</div><div class='glossary-item'><strong>RCE:</strong> Remote Code Execution – schopnost útočníka vzdáleně spouštět libovolný kód na napadeném systému.</div><div class='glossary-item'><strong>SSRF:</strong> Server-Side Request Forgery – zranitelnost umožňující přimět server, aby odesílal HTTP požadavky na místní nebo externí cíle podle vůle útočníka.</div></div>
+                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>SQL operace:</strong> Příkazy zasílané do relační databáze, které zde mohou sloužit k neoprávněnému čtení či modifikaci dat.</div><div class='glossary-item'><strong>Authentication Bypass:</strong> Chyba v aplikační logice, která umožňuje obejít mechanismy ověření totožnosti a přistupovat k systému bez zapsání platných přihlašovacích údajů.</div><div class='glossary-item'><strong>API:</strong> Rozhraní pro programování aplikací, které umožňuje komunikaci mezi různými softwarovými systémy.</div><div class='glossary-item'><strong>Zero-day:</strong> Zranitelnost v software, o které výrobce ještě neví nebo na ni nemá oficiální opravu v době, kdy je aktivně zneužívána.</div></div>
                 </div>
             </details>
-            <footer class="card-footer"><span>🔗 Zdroje: <a href="https://thehackernews.com/2026/12/cisa-flags-8-actively-exploited-flaws.html" target="_blank" rel="noopener noreferrer">The Hacker News ↗</a> • <a href="https://www.cisa.gov/news-events/alerts/2026/12/30/cisa-adds-eight-known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener noreferrer">CISA Advisories ↗</a></span></footer>
+            <footer class="card-footer"><span>🔗 Zdroje: <a href="https://thehackernews.com/2027/01/cisa-orders-federal-agencies-to-patch.html" target="_blank" rel="noopener noreferrer">The Hacker News ↗</a> • <a href="https://www.cisa.gov/news-events/alerts/2026/12/31/cisa-adds-one-known-exploited-vulnerability-catalog" target="_blank" rel="noopener noreferrer">CISA Advisories ↗</a></span></footer>
         </article>
         
         <article class="card sev-high" style="--sev-color: #ff9500;">
@@ -111,15 +113,15 @@ According to CISA, CVE-2026-107101 can be chained with CVE-2026-107105 and CVE-2
                     <span class="score-word">VYSOKÁ</span>
                 </div>
                 <div class="title-box">
-                    <div class="meta-tags"><span class="badge badge-cat">DATA-BREACH</span><span class="badge badge-itw">🔥 IN THE WILD</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-149407" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-149407</a></div>
-                    <h2>#2 Útok na Apache Software Foundation přes veřejné demo Syncope</h2>
+                    <div class="meta-tags"><span class="badge badge-cat">ZERO-DAY</span><span class="badge badge-itw">🔥 IN THE WILD</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-107101" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-107101</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-107105" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-107105</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-13403" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-13403</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-149566" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-149566</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-94182" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-94182</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160616" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-160616</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160618" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-160618</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160619" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-160619</a></div>
+                    <h2>#2 Zero-day zranitelnosti v Trellix HX Console zneužívané v reálných útocích</h2>
                 </div>
             </header>
             <section class="quick-summary">
-                <p><strong>🎯 Cíl:</strong> Infrastruktura Apache Software Foundation, systémy pro správu identit (IAM) a zálohy.</p>
-                <p><strong>⚡ Podstata:</strong> Neznámí útočníci pronikli do vnitřních systémů Apache Software Foundation skrze zranitelnost v online demo verzi nástroje Apache Syncope.</p>
+                <p><strong>🎯 Cíl:</strong> Trellix HX Console, VMware vCenter, PaperCut NG a MF</p>
+                <p><strong>⚡ Podstata:</strong> CISA zařadila do katalogu KEV osm zranitelností včetně řetězu zero-day chyb v Trellix HX Console a chyb v PaperCut a VMware vCenter.</p>
                 <div class="layman-impact">
-                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Útočníci získali přístup k interním záznamům a pověřením organizace zastřešující řada open-source projektů. Byla provedena výměna hesel a uzavření děr.</p>
+                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Útočníci zneužili chyby k proniknutí do firemních bezpečnostních systémů a serverů pro správu tisku. Ohrožené organizace musí okamžitě aktualizovat software.</p>
                 </div>
             </section>
             <details class="tech-accordion">
@@ -127,59 +129,24 @@ According to CISA, CVE-2026-107101 can be chained with CVE-2026-107105 and CVE-2
                 <div class="accordion-content">
                     <div class="section-block">
                         <h3>📄 Překlad článku</h3>
-                        <p class="long-text">The Apache Software Foundation (ASF) disclosed a security breach after attackers gained access to internal systems and backups in an early December incident. The ASF said they exploited a high-severity flaw (tracked as CVE-2026-149407) affecting an online demo of Apache Syncope, an open-source Identity and Access Management (IAM) system maintained by the ASF. The breach was discovered on December 8 and allowed threat actors to access credentials and backups stored on ASF&#x27;s internal systems. The Syncope security team released security updates on December 21 to address CVE-2026-149407, the ConnId CMD connector bundle flaw that was exploited to breach ASF&#x27;s systems. The maintainers said admins with entitlements to create or update connectors can exploit the vulnerability to execute arbitrary commands with the privileges of the Syncope Core process.</p>
+                        <p class="long-text">Americká agentura CISA přidala do svého katalogu Known Exploited Vulnerabilities (KEV) osm závažných zranitelností ovlivňujících produkty Trellix HX Console, Broadcom VMware vCenter a PaperCut NG/MF. Mezi nejzávažnější patří trojice chyb v Trellix HX Console (CVE-2026-107101, CVE-2026-107105 a CVE-2026-13403), které útočníci řetězili k obejití autentizace a vzdálenému spuštění kódu (RCE) v rámci cílených zero-day útoků na menší počet zákazníků.
+
+První zranitelnost CVE-2026-107101 (CVSS 9.2) spočívá v podvržení hlavičky Host, čímž dochází k obejití ověření totožnosti. Na ni navazuje CVE-2026-107105 (CVSS 9.2), která skrze alternativní cestu umožňuje nahrání libovolných souborů do adresáře pro aktualizace bezpečnostního obsahu. Řetězec uzavírá Server-Side Request Forgery (SSRF) v generátoru PDF souborů označený jako CVE-2026-13403 (CVSS 10.0), jenž vede k exekuci příkazů pod oprávněním aplikace.
+
+Kromě toho CISA upozornila na zranitelnost příkazového řádku v linuxovém workflow VMware vCenter (CVE-2026-149566) a čtveřici chyb v tiskovém řešení PaperCut NG/MF (včetně CVE-2026-94182 a deserializační chyby CVE-2026-160619). Společnost PaperCut varovala před AI asistovanými útoky na exponované instance a vydala bezpečnostní záplaty.</p>
                     </div>
                     <div class="section-block">
                         <h3>⚙️ Jak to funguje</h3>
-                        <p>Zranitelnost v balíčku ConnId CMD connector umožňovala administrátorům (v tomto případě získaným přes veřejně přístupné testovací demo rozhraní) spouštět libovolné příkazy operačního systému v kontextu procesu Syncope Core.</p>
+                        <p>Útočníci kombinují síťové útoky typu SSRF s podvržením HTTP hlaviček a neautorizovaným nahráváním souborů (Arbitrary File Upload). Využitím těchto slabin v koncových bodech bez nutnosti předchozí autentizace dokážou do systému nahrát škodlivý kód a ten následně vzdáleně spustit v kontextu systémového uživatele.</p>
                     </div>
                     <div class="grid-2col">
-                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Aktualizovat Apache Syncope na verze 4.1.5 nebo 4.2.0.</li><li>Zkontrolovat konfigurační adresáře a odstranit soubor ConnId CMD connector JAR, pokud je přítomen, a restartovat instance Core.</li></ul></div>
-                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1190</code></li><li><code>T1078</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +3 In the wild (únik dat a přístup do vnitřních systémů ASF), +2 Remote exploit bez autentizace, +2 Dopad na enterprise software (IAM infrastruktura), +1 Chybí patch v době incidentu</p></div>
+                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Nainstalovat nejnovější bezpečnostní aktualizace pro Trellix HX Console, VMware vCenter a PaperCut NG/MF.</li><li>Omezit přístup k citlivým administračním portálům pouze z důvěryhodných interních sítí.</li><li>Monitorovat integritu souborového systému, zejména adresáře pro rozšíření a logy aplikací.</li></ul></div>
+                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1190</code></li><li><code>T1210</code></li><li><code>T1059</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +3 In the wild (aktivně zneužíváno jako zero-day) +2 Remote exploit bez autentizace +2 Dopad na enterprise software +1 Chybí patch (v době počátku útoků)</p></div>
                     </div>
-                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>IAM:</strong> Identity and Access Management – systémy pro správu uživatelských účtů, identit a jejich přístupových práv.</div><div class='glossary-item'><strong>ConnId CMD connector:</strong> Modul pro připojení externích systémů, který v tomto případě obsahoval chybu umožňující spouštění systémových příkazů.</div></div>
+                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>Server-Side Request Forgery:</strong> Zranitelnost, která umožňuje útočníkovi přimět server, aby odesílal HTTP požadavky na interní či externí adresy určené útočníkem.</div><div class='glossary-item'><strong>Deserializace:</strong> Proces převodu serializovaných datových struktur zpět do objektů v paměti aplikace; nebezpečná deserializace může vést ke spuštění kódu.</div><div class='glossary-item'><strong>Zero-day:</strong> Zranitelnost, která je aktivně zneužívána dříve, než výrobce vydá oficiální opravu.</div><div class='glossary-item'><strong>Remote Code Execution:</strong> Schopnost útočníka vzdáleně spustit libovolný kód na napadeném systému.</div></div>
                 </div>
             </details>
-            <footer class="card-footer"><span>🔗 Zdroje: <a href="https://www.bleepingcomputer.com/news/security/apache-software-foundation-discloses-breach-resets-credentials/" target="_blank" rel="noopener noreferrer">BleepingComputer ↗</a></span></footer>
-        </article>
-        
-        <article class="card sev-high" style="--sev-color: #ff9500;">
-            <header class="card-header">
-                <div class="score-box">
-                    <span class="score-num">8<small>/10</small></span>
-                    <span class="score-word">VYSOKÁ</span>
-                </div>
-                <div class="title-box">
-                    <div class="meta-tags"><span class="badge badge-cat">ZERO-DAY</span><span class="badge badge-itw">🔥 IN THE WILD</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-5777" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2025-5777</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-141110" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-141110</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-19490" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-19490</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-8452" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-8452</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-88771" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-88771</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-88772" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-88772</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-88773" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-88773</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-90436" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-90436</a></div>
-                    <h2>#3 Mass-pwn kampaň zneužívající autentizační chybu v Citrix NetScaler</h2>
-                </div>
-            </header>
-            <section class="quick-summary">
-                <p><strong>🎯 Cíl:</strong> Podnikové VPN brány a síťové prvky Citrix NetScaler / ADC po celém světě.</p>
-                <p><strong>⚡ Podstata:</strong> Automatizovaná kampaň skenovala tisíce bran Citrix NetScaler a zneužívala starší autentizační chybu k získání platných relací během několika sekund.</p>
-                <div class="layman-impact">
-                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Útočníci hromadně prověřovali zabezpečení firemních bran pro vzdálený přístup. Ohrožené instituce čelí riziku neoprávněného vstupu do vnitřní sítě.</p>
-                </div>
-            </section>
-            <details class="tech-accordion">
-                <summary>Rozbalit přeložený článek a technický rozbor</summary>
-                <div class="accordion-content">
-                    <div class="section-block">
-                        <h3>📄 Překlad článku</h3>
-                        <p class="long-text">A mass exploitation campaign has targeted thousands of Citrix NetScaler endpoints using a now-patched authentication bypass vulnerability, according to new findings from SOCRadar. The activity, which took place on December 24, 2026, scanned 9,337 Citrix NetScaler endpoints located in 69 countries for CVE-2026-19490 (CVSS score: 9.3), an authentication bypass vulnerability that was patched by Citrix in August 2026. The vulnerability has since come under active exploitation in the wild. 98 of the 9,337 endpoints tested as vulnerable, and 94 of them returned a valid session cookie within an eight-second run. Furthermore, the threat actor has been observed picking six gateways that issued a valid session without a login for follow-on activity, unsuccessfully attempting to obtain root access via CVE-2026-88771.</p>
-                    </div>
-                    <div class="section-block">
-                        <h3>⚙️ Jak to funguje</h3>
-                        <p>Zranitelnost CVE-2026-19490 umožňuje obejít autentizaci a získat platný session cookie bez nutnosti přihlášení,čehož útočníci využili k rychlému převzetí kontroly nad relacemi na zranitelných zařízeních.</p>
-                    </div>
-                    <div class="grid-2col">
-                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Nainstalovat nejnovější bezpečnostní aktualizace od společnosti Citrix pro NetScaler ADC a Gateway.</li><li>Prověřit logy zařízení na podezřelé relace a pokusy o eskalaci oprávnění.</li></ul></div>
-                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1190</code></li><li><code>T1078</code></li><li><code>T1133</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +3 In the wild (masivní skenování a zneužití v reálném světě), +2 Remote exploit bez autentizace, +2 Dopad na enterprise brány (Citrix NetScaler), +1 Veřejný PoC exploit</p></div>
-                    </div>
-                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>Session Cookie:</strong> Malý soubor nebo token, který prokazuje, že uživatel je již úspěšně přihlášen k aplikaci či službě.</div><div class='glossary-item'><strong>NetScaler:</strong> Produkt společnosti Citrix sloužící jako aplikační firewall a brána pro vzdálený přístup do firemní sítě.</div></div>
-                </div>
-            </details>
-            <footer class="card-footer"><span>🔗 Zdroje: <a href="https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html" target="_blank" rel="noopener noreferrer">The Hacker News ↗</a></span></footer>
+            <footer class="card-footer"><span>🔗 Zdroje: <a href="https://thehackernews.com/2026/12/cisa-flags-8-actively-exploited-flaws.html" target="_blank" rel="noopener noreferrer">The Hacker News ↗</a></span></footer>
         </article>
         
         <article class="card sev-high" style="--sev-color: #ff9500;">
@@ -187,17 +154,103 @@ According to CISA, CVE-2026-107101 can be chained with CVE-2026-107105 and CVE-2
                 <div class="score-box">
                     <span class="score-num">7<small>/10</small></span>
                     <span class="score-word">VYSOKÁ</span>
+                </div>
+                <div class="title-box">
+                    <div class="meta-tags"><span class="badge badge-cat">ZERO-DAY</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-132519" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-132519</a></div>
+                    <h2>#3 iOS exploit kit d0wnp0ur zneužívá novou WebKit zranitelnost ke krádeži cookies</h2>
+                </div>
+            </header>
+            <section class="quick-summary">
+                <p><strong>🎯 Cíl:</strong> Apple iPhone s operačním systémem iOS 27.0 až 27.2.1</p>
+                <p><strong>⚡ Podstata:</strong> Bezpečnostní výzkumníci objevili nový exploit kit d0wnp0ur, který využívá nedávnou WebKit zranitelnost v iOS k extrakci cookies a krádeži účtů.</p>
+                <div class="layman-impact">
+                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Návštěva infikovaných webových stránek může ohrozit vaše přihlášení k online službám. Apple již vydal opravu, proto je nutné aktualizovat zařízení.</p>
+                </div>
+            </section>
+            <details class="tech-accordion">
+                <summary>Rozbalit přeložený článek a technický rozbor</summary>
+                <div class="accordion-content">
+                    <div class="section-block">
+                        <h3>📄 Překlad článku</h3>
+                        <p class="long-text">Nový exploit kit pro iOS s názvem „d0wnp0ur“ byl nasazen na kompromitovaných webových stránkách s cílem napadnout zranitelné iPhony a ukrást relace (session cookies) uživatelů. Kit byl objeven společností Report URI dne 28. prosince, kdy se web pokusil doručit škodlivý JavaScript jejich webovému crawleru imitujícímu iPhone s iOS 27. Analýza provedená ve spolupráci s firmou iVerify ukázala, že útočníci aktivně testovali kód na návštěvnících webu a během 55 hodin provedli nejméně 449 změn.
+
+Eskalace vývoje proběhla poté, co bezpečnostní výzkumník zveřejnil funkční exploit kód pro CVE-2026-132519, což je zranitelnost ve WebKitu opravená Applem 14. prosince v iOS 27.3. Útočníci tento kód integrovali do svého kitu během 14 hodin. Škodlivý skript detekuje verzi iOS a cílí na zařízení s verzemi 27.0 až 27.2.1. Pouhá návštěva infikované stránky stačí ke spuštění útoku bez interakce uživatele.
+
+Podle výzkumníků útočníci kompromitovali menší množství webů s nízkou návštěvností (především turecké streamingové weby a arabský web pro dospělé) za účelem testování. Vývoj probíhal rychlostí až 40 změn za hodinu, což naznačuje nasazení nástrojů umělé inteligence pro psaní kódu. Hlavním cílem je krádež Safari session cookies, která útočníkům umožňují převzít ověřené online účty bez znalosti hesla nebo nutnosti obcházet dvoufaktorové ověření.</p>
+                    </div>
+                    <div class="section-block">
+                        <h3>⚙️ Jak to funguje</h3>
+                        <p>Exploit kit zneužívá paměťovou zranitelnost v komponentě WebKit prostřednictvím crafted JavaScriptu doručeného při pouhém načtení webové stránky (Drive-by download). Kód po úspěšném prolomení sandboksu přistupuje k úložišti prohlížeče a exfiltruje autentizační soubory cookie.</p>
+                    </div>
+                    <div class="grid-2col">
+                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Aktualizovat zařízení Apple na iOS/iPadOS 27.3.1 nebo novější.</li><li>Starší nepodporovaná zařízení aktualizovat na iPadOS 26.7.4.</li><li>Používat bezpečnostní blokování skriptů na nedůvěryhodných webech.</li></ul></div>
+                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1189</code></li><li><code>T1539</code></li><li><code>T1203</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +2 Remote exploit bez autentizace +2 Dopad na enterprise software +1 Veřejný PoC exploit +1 Umožňuje krádež relací (Lateral Movement/Account Takeover)</p></div>
+                    </div>
+                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>WebKit:</strong> Vykreslovací jádro webového prohlížeče Safari a dalších aplikací v systému iOS.</div><div class='glossary-item'><strong>Session cookies:</strong> Malé datové soubory ukládané v prohlížeči, které udržují uživatele přihlášeného k webové službě bez nutnosti neustále zadávat heslo.</div><div class='glossary-item'><strong>Drive-by download:</strong> Automatické stažení a spuštění škodlivého kódu v počítači nebo telefonu pouhou návštěvou webové stránky.</div><div class='glossary-item'><strong>Sandbox:</strong> Izolované běhové prostředí v operačním systému, které omezuje akcie aplikací a brání jim v přístupu k systémovým souborům.</div></div>
+                </div>
+            </details>
+            <footer class="card-footer"><span>🔗 Zdroje: <a href="https://www.bleepingcomputer.com/news/security/new-ios-exploit-kit-d0wnp0ur-targets-iphones-to-steal-session-cookies/" target="_blank" rel="noopener noreferrer">BleepingComputer ↗</a></span></footer>
+        </article>
+        
+        <article class="card sev-medium" style="--sev-color: #ffcc00;">
+            <header class="card-header">
+                <div class="score-box">
+                    <span class="score-num">6<small>/10</small></span>
+                    <span class="score-word">STŘEDNÍ</span>
+                </div>
+                <div class="title-box">
+                    <div class="meta-tags"><span class="badge badge-cat">ZERO-DAY</span><span class="badge badge-itw">🔥 IN THE WILD</span></div>
+                    <h2>#4 Kritická zranitelnost ve Virginii vedla k nouzovému stavu kvůli AI kyberútokům</h2>
+                </div>
+            </header>
+            <section class="quick-summary">
+                <p><strong>🎯 Cíl:</strong> Státní agentury a kritická infrastruktura ve Virginii (USA)</p>
+                <p><strong>⚡ Podstata:</strong> Guvernér státu Virginia vyhlásil nouzový stav v reakci na vlnu kyberútoků poháněných autonomními AI agenty.</p>
+                <div class="layman-impact">
+                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Státní správa čelí masivním automatizovaným útokům, které narušují provoz některých úřadů a systémů sociálních služeb. Veřejnost je vyzvána k ostražitosti.</p>
+                </div>
+            </section>
+            <details class="tech-accordion">
+                <summary>Rozbalit přeložený článek a technický rozbor</summary>
+                <div class="accordion-content">
+                    <div class="section-block">
+                        <h3>📄 Překlad článku</h3>
+                        <p class="long-text">Guvernérka Virginie Abigail Spanberger vyhlásila ve čtvrtek nouzový stav v reakci na eskalující kybernetické hrozby a probíhající útoky cílící na státní agentury, které jsou poháněny umělou inteligencí. Deklarace uvolňuje až 12 milionů dolarů v nouzovém financování a aktivuje Národní gardu Virginie na podporu kybernetických operací.
+
+V posledních týdnech čelila Virginia útokům na systémy podpory v nezaměstnanosti a .NET aplikacím napříč osmi systémy ve čtyřech státních agenturách. Mezi 24. a 25. prosincem byly zasaženy aplikace ministerstva sociálních služeb (CommonHelp a Virginia Case Management System) a externí dodavatel Brandt Information Services hostující web pro správu divoké přírody. Výkonný exekutivní příkaz varuje, že umělá inteligence zvyšuje rychlost a rozsah útoků za hranice běžných obranných možností státu.
+
+Tento krok činí Virginii nejméně pátým americkým státem, který tento měsíc vyhlásil nouzový stav kvůli AI útokům (po Marylandu, Missouri, Kansasu a Wyomingu). Celosvětový nárůst automatizovaných útoků je poháněn nástupem autonomních penetračních frameworků jako ARTEX a Cairn, které využívají AI agenty k provádění průzkumu, hledání zranitelností, eskalaci privilegií a krádeži dat s minimálním lidským zásahem.</p>
+                    </div>
+                    <div class="section-block">
+                        <h3>⚙️ Jak to funguje</h3>
+                        <p>Autonomní ofenzivní frameworky (AOF) využívají LLM a specializované agenty k iterativnímu zkoumání perimetru organizace. Po detekci zranitelného koncového bodu automaticky sestaví exploit, provedou Lateral Movement a eskalují oprávnění v řádu minut namísto dnů.</p>
+                    </div>
+                    <div class="grid-2col">
+                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Automatizovat detekční a reakční procesy pro pokrytí vysoké rychlosti AI útoků.</li><li>Zavedení přísné segmentace sítě a Zero Trust architektury.</li><li>Monitoring anomálních vzorců chování API a autentizačních systémů.</li></ul></div>
+                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1595</code></li><li><code>T1190</code></li><li><code>T1078</code></li><li><code>T1098</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +2 Remote exploit bez autentizace +2 Dopad na kritickou infrastrukturu +1 Umožňuje Privilege Escalation +1 Veřejné šíření autonomních frameworků</p></div>
+                    </div>
+                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>Lateral Movement:</strong> Pohyb útočníka uvnitř napadené sítě za účelem získání přístupu k dalším systémům a citlivým datům.</div><div class='glossary-item'><strong>Privilege Escalation:</strong> Eskalace oprávnění; proces, kdy útočník získá vyšší práva v systému (např. práva administrátora) z původně omezeného účtu.</div><div class='glossary-item'><strong>Framework:</strong> Ucelený softwarový rámec či platforma poskytující základní strukturu pro vývoj aplikací nebo provádění testů.</div><div class='glossary-item'><strong>Rekon&lt;/i&gt;oi&lt;/i&gt;tACE:</strong> Fáze shromažďování informací o cílové síti či systému před samotným útokem.</div></div>
+                </div>
+            </details>
+            <footer class="card-footer"><span>🔗 Zdroje: <a href="https://www.bleepingcomputer.com/news/security/virginia-declares-state-of-emergency-over-escalating-ai-cyberattacks/" target="_blank" rel="noopener noreferrer">BleepingComputer ↗</a></span></footer>
+        </article>
+        
+        <article class="card sev-medium" style="--sev-color: #ffcc00;">
+            <header class="card-header">
+                <div class="score-box">
+                    <span class="score-num">6<small>/10</small></span>
+                    <span class="score-word">STŘEDNÍ</span>
                 </div>
                 <div class="title-box">
                     <div class="meta-tags"><span class="badge badge-cat">ZERO-DAY</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160591" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-160591</a></div>
-                    <h2>#4 Kritická zranitelnost v textovém editoru Vim umožňuje spuštění příkazů</h2>
+                    <h2>#5 Zranitelnost v textovém editoru Vim umožňuje spuštění příkazů při otevření souboru</h2>
                 </div>
             </header>
             <section class="quick-summary">
-                <p><strong>🎯 Cíl:</strong> Terminálové verze textového editoru Vim na systémech Linux a macOS před verzí 9.2.1608.</p>
-                <p><strong>⚡ Podstata:</strong> Zranitelnost v terminálovém textovém editoru Vim umožňuje útočníkům spustit libovolné příkazy operačního systému prostým otevřením speciálně upraveného textového souboru.</p>
+                <p><strong>🎯 Cíl:</strong> Vim pro terminál (verze před 9.2.1608)</p>
+                <p><strong>⚡ Podstata:</strong> Zranitelnost v terminálovém editoru Vim pro Linux a macOS umožňuje spuštění příkazů operačního systému při otevření speciálně upraveného textového souboru.</p>
                 <div class="layman-impact">
-                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Otevřením podezřelého textového souboru v editoru Vim může dojít k okamžitému spuštění škodlivého kódu v počítači uživatele. Je nutné editor aktualizovat.</p>
+                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Otevření nedůvěryhodného textového souboru v příkazovém řádku může nepozorovaně spustit škodlivý kód ve vašem počítači. Uživatelé by měli aktualizovat editor Vim.</p>
                 </div>
             </section>
             <details class="tech-accordion">
@@ -205,98 +258,24 @@ According to CISA, CVE-2026-107101 can be chained with CVE-2026-107105 and CVE-2
                 <div class="accordion-content">
                     <div class="section-block">
                         <h3>📄 Překlad článku</h3>
-                        <p class="long-text">A vulnerability in the terminal-based Vim text editor for Linux and other Unix-like systems allows attackers to execute arbitrary operating system commands when users open specially crafted text files. The editor’s strict modeline protection, which is enabled by default for non-root users, does not prevent exploitation. Tracked as CVE-2026-160591, the vulnerability received a high severity score of 8.5 and affects all Vim for terminal versions before 9.2.1608. The vulnerability stems from Vim&#x27;s modeline functionality, a feature that lets users define editor settings directly within text files. Insufficient validation of terminal key-code options enables attackers to bypass existing security restrictions, including those enforced by the modelinestrict setting.</p>
+                        <p class="long-text">Zranitelnost v terminálovém textovém editoru Vim pro Linux a unixové systémy umožňuje útočníkům spustit libovolné příkazy operačního systému, když uživatel otevře speciálně vytvořený textový soubor. Přísná ochrana modifikací souborů (modeline protection), která je standardně zapnutá pro běžné uživatele, útoku nezabrání. Chyba, označená jako CVE-2026-160591, obdržela vysoké skore závažnosti 8.5 a postihuje všechny verze terminálového Vimu před verzí 9.2.1608 vydanou 27. prosince. Grafická verze editoru zasažena není.
+
+Podle vývojářů Vimu se útočníkem dodané příkazy spouštějí s oprávněním uživatele, který soubor otevřel. Ačkoliv nebyly hlášeny reálné útoky, veřejně dostupné proof-of-concept (PoC) exploity již existují. Problém prení z funkce modeline, která umožňuje definovat nastavení editoru uvnitř textových souborů. Nedostatečná validace terminálových klávesových kódů umožňuje obejít bezpečnostní omezení, včetně nastavení modelinestrict.
+
+Manipulací s interpretací automatických terminálových odpovědí může škodlivý soubor vyvolat nechtěné spuštění příkazů bez vyžádání dalších stisků kláves. Vývojový tým Vimu chybu vyřešil zákazem modifikací terminálových kódů v modelinách a v kontextech sandboxu. Uživatelé jsou vyzváni k aktualizaci na verzi 9.2.1608 nebo vyšší.</p>
                     </div>
                     <div class="section-block">
                         <h3>⚙️ Jak to funguje</h3>
-                        <p>Chyba spočívá v nedostatečné validaci terminálových klávesových zkratek a nastavení uvnitř tzv. modelines (konfiguračních příkazů vkládaných do textových souborů). Útočník může obejít bezpečnostní sandbox a přimět Vim k automatickému provedení systémových příkazů bez varování.</p>
+                        <p>Funkce modeline ve Vimu parsuje řádky obsahující konfigurační direktivy. Kvůli nedostatečné validaci terminálových sekvencí klávesových kódů dokáže crafted textový soubor simulovat odpovědi terminálu, které Vim interpretuje jako instrukce k provedení systémového příkazu v kontextu uživatele.</p>
                     </div>
                     <div class="grid-2col">
-                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Aktualizovat Vim na verzi 9.2.1608 nebo novější.</li><li>Vyhýbat se otevírání nedůvěryhodných textových souborů v terminálové verzi Vimu.</li></ul></div>
-                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1203</code></li><li><code>T1059</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +2 Remote/file-based exploit bez nutnosti interakce, +1 Veřejný PoC exploit, +1 Privilege Escalation (spuštění pod oprávněním uživatele), +2 Dopad na vývojářské prostředí / enterprise systémy, +1 Chybí patch v původních verzích</p></div>
+                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Aktualizovat terminálový Vim na verzi 9.2.1608 nebo novější.</li><li>Vyvarovat se otevírání nedůvěryhodných textových souborů a repozitářů kódu v terminálovém Vimu.</li></ul></div>
+                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1203</code></li><li><code>T1059</code></li><li><code>T1204</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +2 Dopad na enterprise software +1 Veřejný PoC exploit +1 Umožňuje Privilege Escalation +2 Remote exploit (lokální spuštění přes soubor)</p></div>
                     </div>
-                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>Modeline:</strong> Funkce textového editoru Vim, která umožňuje nastavit chování editoru pomocí speciálních řádků textu uvnitř otevíraného souboru.</div><div class='glossary-item'><strong>Sandbox:</strong> Izolované běhové prostředí, které omezuje akce, jež může spuštěný program provést v operačním systému.</div></div>
+                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>Modeline:</strong> Funkce editoru Vim, která umožňuje nastavit chování editoru na základě speciálních řádků v otevíraném textovém souboru.</div><div class='glossary-item'><strong>Sandbox:</strong> Izolované bezpečnostní prostředí omezující dopad případného napadení.</div><div class='glossary-item'><strong>Proof-of-Concept:</strong> Demonstrační kód, který dokazuje existenci zranitelnosti a její zneužitelnost v praxi.</div></div>
                 </div>
             </details>
             <footer class="card-footer"><span>🔗 Zdroje: <a href="https://www.bleepingcomputer.com/news/security/vim-flaw-lets-a-crafted-text-file-run-commands-when-opened/" target="_blank" rel="noopener noreferrer">BleepingComputer ↗</a></span></footer>
-        </article>
-        
-        <article class="card sev-high" style="--sev-color: #ff9500;">
-            <header class="card-header">
-                <div class="score-box">
-                    <span class="score-num">7<small>/10</small></span>
-                    <span class="score-word">VYSOKÁ</span>
-                </div>
-                <div class="title-box">
-                    <div class="meta-tags"><span class="badge badge-cat">ZERO-DAY</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-157642" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-157642</a></div>
-                    <h2>#5 Kritická zranitelnost v Linuxovém jádře BunkerBuster obchází IPv6 firewally</h2>
-                </div>
-            </header>
-            <section class="quick-summary">
-                <p><strong>🎯 Cíl:</strong> Síťový subsystém Netfilter v linuxovém jádře podporujícím IPv6.</p>
-                <p><strong>⚡ Podstata:</strong> 12 let stará bezpečnostní chyba v linuxovém jádře (BunkerBuster) umožňuje vzdáleným útočníkům obejít pravidla IPv6 firewallu a připojit se k blokovaným službám.</p>
-                <div class="layman-impact">
-                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Útočníci mohou obejít síťové ochrany a přistoupit k interním službám (například vzdálené správě SSH), které by měl firewall chránit před přístupem z internetu.</p>
-                </div>
-            </section>
-            <details class="tech-accordion">
-                <summary>Rozbalit přeložený článek a technický rozbor</summary>
-                <div class="accordion-content">
-                    <div class="section-block">
-                        <h3>📄 Překlad článku</h3>
-                        <p class="long-text">A 12-year-old Linux kernel security flaw (dubbed BunkerBuster) can let remote attackers bypass host-based IPv6 firewall rules and reach internal or restricted network services like SSH, even when the firewall explicitly blocks external access. Tokyo-based cybersecurity firm Ikotas Labs found the vulnerability (tracked as CVE-2026-157642) in the kernel&#x27;s Netfilter subsystem and submitted a patch last week. When the kernel reassembled an IPv6 packet containing certain extension headers, it could record the wrong position for the transport header, which contains the destination port. An attacker can exploit this discrepancy to make a packet match traffic the firewall allows.</p>
-                    </div>
-                    <div class="section-block">
-                        <h3>⚙️ Jak to funguje</h3>
-                        <p>Při rekonstrukci fragmentovaných IPv6 paketů s určitými hlavičkami dochází k chybnému určení pozice transportní hlavičky obsahující cílový port. Firewall vyhodnotí paket jako povolený, přičemž TCP stack serveru následně správně přečte skutečný (jinak blokovaný) port.</p>
-                    </div>
-                    <div class="grid-2col">
-                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Aktualizovat linuxové jádro na opravené verze (např. 6.6.166, 6.12.123, 6.18.69, 7.3.10, 7.4).</li><li>Dočasně zakázat zpracování IPv6 paketů, pokud to infrastruktura umožňuje.</li></ul></div>
-                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1562</code></li><li><code>T1046</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +2 Remote exploit bez autentizace, +2 Dopad na enterprise serverové infrastruktury, +1 Veřejný PoC exploit, +1 Obcházení bezpečnostních mechanismů (firewall), +1 Chybí patch v původních verzích</p></div>
-                    </div>
-                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>Netfilter:</strong> Framework uvnitř linuxového jádra, který poskytuje síťové operace včetně filtrování paketů a NATu.</div><div class='glossary-item'><strong>Fragmentace paketů:</strong> Rozdělení velkého síťového paketu na menší části, které jsou následně na cílovém zařízení opět složeny.</div></div>
-                </div>
-            </details>
-            <footer class="card-footer"><span>🔗 Zdroje: <a href="https://www.bleepingcomputer.com/news/security/new-bunkerbuster-linux-kernel-flaw-lets-attackers-bypass-firewalls/" target="_blank" rel="noopener noreferrer">BleepingComputer ↗</a></span></footer>
-        </article>
-        
-        <article class="card sev-high" style="--sev-color: #ff9500;">
-            <header class="card-header">
-                <div class="score-box">
-                    <span class="score-num">7<small>/10</small></span>
-                    <span class="score-word">VYSOKÁ</span>
-                </div>
-                <div class="title-box">
-                    <div class="meta-tags"><span class="badge badge-cat">ZERO-DAY</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-162355" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-162355</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-162356" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-162356</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-162357" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-162357</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-162358" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-162358</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-162359" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-162359</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-162360" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-162360</a><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-162361" target="_blank" rel="noopener noreferrer" class="badge badge-cve">CVE-2026-162361</a></div>
-                    <h2>#6 Zranitelnosti v UniFi OS umožňující obcházení autentizace</h2>
-                </div>
-            </header>
-            <section class="quick-summary">
-                <p><strong>🎯 Cíl:</strong> Směrovače, brány, síťové firewally a cloudové klíče řady Ubiquiti UniFi.</p>
-                <p><strong>⚡ Podstata:</strong> Společnost Ubiquiti vydala opravy pro 10 chyb v UniFi OS, včetně kritických nedostatků umožňujících obcházení autentizace a únik citlivých informací.</p>
-                <div class="layman-impact">
-                    <p><strong>🌍 Co to znamená pro běžné lidi:</strong> Útočníci s přístupem do sítě by mohli obejít zabezpečení a získat kontrolu nad síťovými prvky nebo uživatelskými účty. Je nutné provést aktualizaci firmware.</p>
-                </div>
-            </section>
-            <details class="tech-accordion">
-                <summary>Rozbalit přeložený článek a technický rozbor</summary>
-                <div class="accordion-content">
-                    <div class="section-block">
-                        <h3>📄 Překlad článku</h3>
-                        <p class="long-text">UniFi has released security updates to address 10 security flaws in UniFi OS, including critical bugs that could be exploited to expose sensitive information and bypass authentication. CVE-2026-162355 and CVE-2026-162356 (both CVSS score: 9.6) involve file path controls and missing authorization issues enabling low-privileged network attackers to obtain sensitive information for unauthorized account modifications. CVE-2026-162357 (CVSS score: 9.0) is a session isolation flaw leading to authentication bypass. The issues have been addressed in UniFi OS version 6.1.13 and later.</p>
-                    </div>
-                    <div class="section-block">
-                        <h3>⚙️ Jak to funguje</h3>
-                        <p>Chyby v chybějící autorizaci, správě relací a řízení přístupu k souborům umožňují uživatelům s nízkými oprávněními v síti číst citlivé konfigurační údaje a provádět neoprávněné změny v uživatelských adresářích.</p>
-                    </div>
-                    <div class="grid-2col">
-                        <div class="section-block"><h3>🛡️ Mitigace</h3><ul><li>Aktualizovat UniFi OS a související zařízení (Cloud Keys, Dream Machines, brány) na verzi 6.1.13 nebo novější.</li></ul></div>
-                        <div class="section-block"><h3>🎯 MITRE ATT&amp;CK</h3><ul><li><code>T1078</code></li><li><code>T1210</code></li></ul><p class="score-reason"><strong>Skóre:</strong> +2 Remote/network exploit, +2 Dopad na enterprise síťové prvky (Ubiquiti UniFi), +1 Chyby v řízení přístupu a autentizaci (CVSS 9.6), +1 Chybí patch v původním stavu, +1 Potenciál k modifikaci účtů</p></div>
-                    </div>
-                    <div class="section-block glossary"><h3>📖 Slovníček pojmů</h3><div class='glossary-item'><strong>Session Isolation:</strong> Mechanismus zajišťující, že uživatelské relace jsou přísně oddělené a data jedné relace nemohou být přístupná z jiné.</div></div>
-                </div>
-            </details>
-            <footer class="card-footer"><span>🔗 Zdroje: <a href="https://thehackernews.com/2026/12/ubiquiti-patches-critical.html" target="_blank" rel="noopener noreferrer">The Hacker News ↗</a></span></footer>
         </article>
         </main>
     </div>
